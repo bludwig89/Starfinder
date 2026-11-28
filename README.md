@@ -2,7 +2,7 @@
 
 An interactive Starfinder Second Edition (Player Core) character sheet that runs in any browser and installs like an app.
 
-**Open it:** https://bludwig89.github.io/starfinder/
+**Open it:** https://bludwig89.github.io/Starfinder/
 
 ## What it does
 - Build a character from ancestry, heritage, background and class dropdowns; boosts, HP, skills, saves, AC and proficiencies are calculated for you, levels 1–20.
