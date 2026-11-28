@@ -1,0 +1,151 @@
+Archaic Text|Adventuring Gear||||L|10|0|A religious text, recipe collection, novel, or vintage schematics.
+Autograppler|Adventuring Gear||||||0|Anchoring device attached to a cable line with an Interact action.
+Cable Line|Adventuring Gear||||||0|Industrial cable of high-durability plastic.
+Camping Kit|Adventuring Gear||||2|30|0|Weatherproof tent for four Medium or two Large creatures, plus supplies.
+Climbing Kit|Adventuring Gear||||||0|50 feet of cable line, a grappling hook, and climbing gear.
+Container|Adventuring Gear||||||0|Backpacks, briefcases, duffel bags, and handbags.
+Data Chip|Adventuring Gear|||||2|0|Memory for a text, photo album, or similar data.
+Explorer's Canteen|Adventuring Gear||||L|30|0|Two-compartment thermos.
+Field Scientist's Toolkit|Adventuring Gear||||||0|Chemalyzer, microscope, and sampling tools.
+Flashlight|Adventuring Gear||||||0|Sheds bright light.
+Hacking Toolkit|Adventuring Gear||||||0|Required for Computers checks to Hack.
+Holoskin|Adventuring Gear||||||0|Holographic projector worn on a belt or limb strap.
+Holospark|Adventuring Gear||||L|3|0|Tiny holoprojector disguised as jewelry.
+Hygiene Kit|Adventuring Gear||||L|2|0|Tools and products for good hygiene.
+Infiltrator's Toolkit|Adventuring Gear||||||0|Needed to Pick Locks or Disable Devices.
+Infinity Deck|Adventuring Gear|||||2|0|Replica of a deck that appeared during the Gap.
+Lock|Adventuring Gear|||||2|0|Commercial lock (DC 15 Thievery, two successes).
+Maker's App|Adventuring Gear|||||10|0|Comm unit app with formulas for common items.
+Maker's Toolkit|Adventuring Gear||||||0|Needed to create items from UPBs.
+Microphone|Adventuring Gear||||L|8|0|Cordless device that records and transmits audio.
+Musical Instrument|Adventuring Gear||||||0|Modern and traditional instruments.
+Repair Toolkit|Adventuring Gear||||||0|Delicate tools and supplies for repairs.
+Sunshades|Adventuring Gear||||||0|Make everyone look cooler.
+Wheelchair|Adventuring Gear||||2|1|0|Variety of sizes and styles.
+Chemalyzer|Adventuring Gear||||L|150|1|+1 circumstance bonus to some skill checks to identify substances.
+Comm Unit|Adventuring Gear||||L|7|1|Pocket-sized communicator and minor computer.
+Emergency Beacon|Adventuring Gear||||L|100|1|Distress beacon; requires a battery.
+Medkit|Adventuring Gear||||||1|Analgesics, bandages, gauze, and suturing tools.
+Portable Amp|Adventuring Gear||||L|50|1|Synced to an instrument to amplify sound.
+Datapad|Adventuring Gear|||||250|2|Handheld computer incorporating a comm unit.
+Magboots|Adventuring Gear||||1|350|2|Magnetic boots toggled with an Interact action.
+Microgoggles|Adventuring Gear||||L|250|2|Magnifying lenses and lights.
+Radiation Sweeper|Adventuring Gear||||1|350|2|Detects radiation within 120 feet.
+Fire Extinguisher|Adventuring Gear||||||3|Sprays foam in a 15-foot cone.
+Autorecognition Lens|Augmentations|Cybernetics|Tech|||5|0|Artificial eye lens wired into your brain.
+Hearing Aid|Augmentations|Cybernetics|Tech|||5|0|Fits into your ear canal.
+Moodskin|Augmentations|Magitech|Magical, Magitech|||35|0|Nanites in your skin react to your mood.
+Prosthetic Limb|Augmentations|Cybernetics|Tech|||5|0|Replaces a missing or damaged limb.
+Datajack|Augmentations|Cybernetics|Tech||||1|Programmable data port installed in your body.
+Dermal Plating|Augmentations|Cybernetics|Tech||||1|Hardened plates help deflect physical attacks.
+Dragon Gland|Augmentations|Biotech|Biotech||||1|Implanted magical gland.
+Gill Sheath|Augmentations|Biotech|Biotech|||200|1|Oxygen-filtering nodules let you breathe water.
+Hideaway Limb|Augmentations|Cybernetics|Tech||||1|Hidden compartment in a limb.
+Retinal Reflectors|Augmentations|Cybernetics|Tech|||200|1|Reflective implants protect your eyes.
+Telepathy Node|Augmentations|Magitech|Magical, Magitech|||200|1|Rune-carved device granting telepathy.
+Vocal Modulator|Augmentations|Cybernetics|Tech|||90|1|Actuators that alter your voice.
+Photosynthetic Skin|Augmentations|Biotech|Biotech|||300|2|Skin cells draw nourishment from light.
+Venom Spur|Augmentations|Biotech|Biotech|||320|2|Retractable spur delivers venom.
+Wildwise Graft|Augmentations|Biotech|Biotech|||250|2|Fungus on your vocal cords.
+Darkvision Capacitors|Augmentations|Cybernetics|Tech||||3|Cybernetic eyes grant darkvision.
+Psychoactive Eyes|Augmentations|Magitech|Magical, Magitech||||3|Psychoactive dyes in your irises.
+Ultralight Wings|Augmentations|Biotech|Biotech||||3|Foldable wings on your shoulder blades.
+Voice Amplifier|Augmentations|Cybernetics|Tech|||500|3|Greatly increases the volume of your voice.
+Laser Eye|Augmentations|Biotech|Biotech|||770|4|Implanted laser eye.
+Speed Suspension|Augmentations|Cybernetics|Tech||||4|Cybernetic joints and tendons increase speed.
+Cardiac Accelerator|Augmentations|Cybernetics|Tech|||1300|5|Heart implant you can trigger for a burst.
+Cloaking Skin|Augmentations|Magitech|Magical, Magitech||||8|Pores that bend light around you.
+Shielding Skin|Augmentations|Biotech|Biotech||||8|Engineered skin protects your body.
+Regenerative Rune Splice|Augmentations|Magitech|Magical, Magitech|||6500|9|Enchanted genes you can activate to heal.
+Autodreamer|Augmentations|Cybernetics|Tech|||13000|11|Microchip active while you sleep.
+Nano-Optics Node|Augmentations|Cybernetics|Tech|||12000|11|Crystalline node in your occipital lobe.
+Artificial Immortalizer|Augmentations|Apex Augmentations|Apex|||150000|17|Apex: enhances circulatory system (Con).
+Cognition Accelerator|Augmentations|Apex Augmentations|Apex|||150000|17|Apex: augments brain processing (Int).
+Cosmic Connector|Augmentations|Apex Augmentations|Apex|||150000|17|Apex: opens mind to cosmic truths (Wis).
+Hypernerves|Augmentations|Apex Augmentations|Apex|||150000|17|Apex: enhances nervous system (Dex).
+Muscle Invigorator|Augmentations|Apex Augmentations|Apex|||150000|17|Apex: muscles in peak condition (Str).
+Presence Intensifier|Augmentations|Apex Augmentations|Apex|||150000|17|Apex: intensifies personality (Cha).
+Electromag Grenade|Grenades||Consumable, Electricity, Grenade, Tech||L||0|Shocking field deals electricity damage.
+Flash Grenade|Grenades||Consumable, Grenade, Light, Tech, Visual||L||0|Blast of bright light that can blind.
+Frag Grenade|Grenades||Consumable, Grenade, Tech||L||0|Cloud of shrapnel deals piercing damage.
+Grenade Launcher|Grenades|Grenade Launchers|Tech|held in 2 hands|3||0|Rotating-barrel automatic launcher.
+Incendiary Grenade|Grenades||Consumable, Fire, Grenade, Tech||L||0|Ignited chemical blast deals fire damage.
+Smoke Grenade|Grenades||Consumable, Grenade, Tech||L||0|Cloud of concealing smoke.
+Hardlight Handwraps|Magic Items||Invested, Magical, Tech|worn gloves|||0|Customizable glowing handwraps.
+Reusable Grenade Shell|Magic Items||Grenade, Magical, Tech|held in 1 hand|1|80|1|Grenade shell shaped like a brutaris ball.
+Spell Ampoule|Magic Items||Consumable, Magical|held in 1 hand|L||1|Ready-to-use spell in a vial.
+Spell Gem|Magic Items||Consumable, Magical|held in 1 hand|L||1|Latticed gemstone holding a spell.
+Akashic Lens|Magic Items||Invested, Magical, Tech|worn eyepiece|||3|Magical contact lens or spectacles.
+Duo-Enhancers|Magic Items||Invested, Magical, Tech|worn armbands or gloves|L|500|3|Linked magitech bracers.
+Programmer's Plushie|Magic Items||Invested, Magical, Tech|held, stowed, or within reach|L||3|Magical plush companion.
+Spell Chip|Magic Items||Magical, Tech|installed in a computer or comm unit|||3|Chip holding a spell.
+Diva's Microphone|Magic Items||Invested, Magical, Tech|held in 1 hand|L||4|Crystal microphone.
+Null Space Chamber|Magic Items||Extradimensional, Magical, Tech|worn|||4|Extradimensional storage device.
+Aeon Stone|Magic Items||Invested, Magical, Uncommon|worn|||5|Orbiting Azlanti gemstone.
+Antigrav Harness|Magic Items||Invested, Magical, Tech|worn garment|1||6|Synthweave harness that negates gravity.
+Pain Journal|Magic Items||Invested, Magical, Tech|held in 2 hands|L||7|Emotions empower its poems.
+Celebrity Serum|Medical Items||Consumable, Serum|held in 1 hand|L|30|1|Grants a +1 bonus to social checks.
+Hypopen|Medical Items||Consumable, Nanite, Tech|held in 1 hand|L||1|Specialized nanite injector.
+Medpatch|Medical Items||Consumable, Healing, Tech|held in 1 hand|L||1|Accelerates natural healing; regain HP.
+Sprayflesh|Medical Items||Consumable|held in 1 hand|L|30|1|Sprays biomass into a wound.
+Bone Serum|Medical Items||Consumable, Serum|held in 1 hand|L|50|2|Black sludge from elebrian bone.
+Infiltrator Serum|Medical Items||Consumable, Serum|held in 1 hand|L|50|2|+1 item bonus to Sneak and Disable a Device.
+Shimmerstone Serum|Medical Items||Consumable, Serum|held in 1 hand|L|50|2|Blue tincture granting a +1 item bonus.
+Commando Serum|Medical Items||Consumable, Serum|held in 1 hand|L|100|3|Grants 1d10+5 temporary HP.
+Sharpshooter Serum|Medical Items||Consumable, Serum|held in 1 hand|L||4|Enhances senses for ranged attacks.
+Cold Iron|Precious Materials||||||2|Extra damage to devils and fey.
+Silver|Precious Materials||||||2|Extra damage to creatures weak to silver.
+Abysium|Precious Materials||Uncommon||||11|Luminescent blue-green metal.
+Adamantine|Precious Materials||Uncommon||||11|Extremely hard black metal.
+Aucturnite|Precious Materials||Rare||||11|Dull yellow ore from Aucturn.
+Siccatite|Precious Materials||Rare||||11|Metal surrounded by extreme heat or cold.
+Djezet|Precious Materials||Rare||||12|Rust-red metal, liquid at room temperature.
+Noqual|Precious Materials||Rare||||12|Light, strong anti-magic metal.
+Shimmerstone|Precious Materials||Rare||||12|Psychically active crystalline ore.
+Orichalcum|Precious Materials||Rare||||18|Weapons gain an extra upgrade slot.
+Cost of Living|Services||||||0|Weekly/monthly standard of living costs.
+Spellcasting|Services||||||0|Hire a spellcaster to cast a spell for you.
+Weapon Potency|Solarian Crystals|Core Crystal|Magical|added to solar weapon or flare|||2|Item bonus to attack rolls with solar weapon.
+Striking|Solarian Crystals|Core Crystal|Magical|added to solar weapon or flare|||4|Adds weapon damage dice.
+Cycling|Solarian Crystals|Orbital Crystal|Magical|added to solar weapon or flare||2000|6|Greater control over attunement cycle.
+Gluon|Solarian Crystals|Orbital Crystal|Magical|added to solar weapon or flare|||6|Causes lasting wounds.
+Graviton|Solarian Crystals|Orbital Crystal|Magical|added to solar weapon or flare|||7|Increases gravity around your solar weapon.
+Photon|Solarian Crystals|Orbital Crystal|Magical|added to solar weapon or flare|||7|Increases photon flow.
+Quasar|Solarian Crystals|Orbital Crystal|Magical, Uncommon|added to solar weapon or flare||30000|13|Condenses solar energy into a point.
+Basic Environmental Protection|Upgrades|Environmental Protection|Tech|armor with exposed trait|L|10|0|Protects against the effects of space.
+Bipod|Upgrades|Weapon Upgrades|Tech|weapon with kickback|1||0|Steadies kickback weapons.
+Filtered Rebreather|Upgrades|Environmental Protection|Tech|installed in armor|L||0|Supplements environmental protections.
+Silencer|Upgrades|Weapon Upgrades|Tech|ranged weapon|L||0|Reduces noise.
+Undermounted Grenade Launcher|Upgrades|Weapon Upgrades|Tech|two-handed weapon|1||0|Bracket-mounted grenade launcher.
+Darkvision Visor|Upgrades|Armor Upgrades|Tech|installed in armor|L|150|1|Grants darkvision.
+Force Field|Upgrades|Armor Upgrades|Tech|installed in armor|varies||1|Absorbs damage with its own HP.
+Glamer Projector|Upgrades|Armor Upgrades|Magical, Tech|installed in armor|L|100|1|Holograms change armor's appearance.
+Radiation Buffer|Upgrades|Environmental Protection|Tech|installed in armor|1||1|Lead lining against radiation.
+Sniper's Scope|Upgrades|Weapon Upgrades|Tech|weapon (sight)|L||1|Telescopic sight.
+Thermal Capacitor|Upgrades|Environmental Protection|Tech|installed in armor|L||1|Protects from extreme heat and cold.
+Uniclamp|Upgrades|Weapon Upgrades|Tech|installed in a weapon|L|100|1|All-purpose accessory holder.
+Auto-CPR Unit|Upgrades|Armor Upgrades|Tech|installed in armor|L|200|2|Monitors vitals and resuscitates.
+Load Lifter|Upgrades|Armor Upgrades|Tech|installed in armor|L||2|Carry and lift beyond your limits.
+Smuggler's Grip|Upgrades|Weapon Upgrades|Tech|one-handed weapon (grip)|||2|Helps conceal your weapon.
+Jump Jets|Upgrades|Armor Upgrades|Tech|installed in armor|L|550|3|Supercharge your leaps.
+Retrieval Boosters|Upgrades|Weapon Upgrades|Tech|thrown weapon||550|3|Thrown weapon returns to you.
+Fireburst Chamber|Upgrades|Weapon Upgrades|Tech|grenade launcher|L|750|4|Direct grenade detonations.
+Ghost Killer|Upgrades|Weapon Upgrades|Magical, Tech|installed in a weapon||750|4|Harm incorporeal creatures.
+Maneuvering Unit|Upgrades|Armor Upgrades|Tech|installed in armor|L||4|Stabilizers for zero gravity.
+Merciful|Upgrades|Weapon Upgrades|Magical, Tech|installed in a weapon||700|4|Weapon deals nonlethal damage.
+Active Camouflage|Upgrades|Armor Upgrades|Tech|installed in armor|L||5|Hardlight projectors camouflage you.
+Fear Projector|Upgrades|Weapon Upgrades|Emotion, Fear, Magical, Mental, Tech|installed in a weapon|||5|Wounds frighten the target.
+Jetpack|Upgrades|Armor Upgrades|Tech|installed in armor|L||5|Lets you fly.
+Cloaking Device|Upgrades|Armor Upgrades|Magical, Tech|installed in armor|L||8|Bends light around your body.
+Energy Shielding|Upgrades|Armor Upgrades|Magical, Tech|installed in armor|L||8|Energy resistance.
+Entropic Destabilizer|Upgrades|Weapon Upgrades|Magical, Tech, Void|installed in a weapon|||8|Adds void damage.
+Explosive Defense Unit|Upgrades|Armor Upgrades|Tech|installed in armor|L|4200|8|Protects against explosions.
+Flaming Module|Upgrades|Weapon Upgrades|Fire, Magical, Tech|installed in a weapon|||8|Adds fire damage.
+Frost Module|Upgrades|Weapon Upgrades|Cold, Magical, Tech|installed in a weapon|||8|Adds cold damage.
+Loudener|Upgrades|Weapon Upgrades|Sonic, Tech|weapon without a silencer|L||8|Adds sonic damage.
+Shock Module|Upgrades|Weapon Upgrades|Electricity, Magical, Tech|installed in a weapon|||8|Adds electricity damage.
+Truesight Sight|Upgrades|Weapon Upgrades|Magical, Tech|weapon (sight)|||8|See through illusions.
+Holy Module|Upgrades|Weapon Upgrades|Holy, Magical, Tech|installed in a weapon|||11|Adds spirit damage vs. unholy.
+Animated Intelligence|Upgrades|Weapon Upgrades|Magical, Tech, Uncommon|installed in a weapon|||12|Virtual intelligence in the weapon.
+Adaptive Energy Shielding|Upgrades|Armor Upgrades|Magical, Tech|armor with energy shielding|L|22500|13|Changes resisted energy type.
+Quicklock|Upgrades|Weapon Upgrades|Magical, Tech, Uncommon|installed in a weapon|L|100000|16|Tracking devices for a weapon.

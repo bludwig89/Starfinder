@@ -1,0 +1,339 @@
+Enlarge Quantum Field|6|Anchoring, Concentrate, Witchwarper|1||Your quantum field slowly grows.
+Fog of War|6|Soldier|2||Flash and smoke from gunfire conceal you.
+Hair Trigger|6|Operative|R||Ranged Strike against a triggering foe.
+Hang in There|6|Envoy, Healing|1|Expert in Diplomacy|Psych up yourself or an ally to heal.
+Hurry|6|Envoy, Mental, Traversal|1||Urge an ally to pick up the pace.
+I'll Be Back|6|Soldier|F||Get right back up when downed.
+Intimidating Taunt|6|Concentrate, Mental, Soldier|1|Trained in Intimidation|Taunt a foe to focus on you.
+Kick it into Overdrive|6|Operative, Traversal|F||A burst of intense movement.
+Network Shield|6|Mystic|R||Condense your network into a shield.
+New Epiphany|6|Mystic||expert in another connection skill|Gain another connection's epiphany.
+Nimbus Block|6|Attuned, Manifestation, Solarian||Nimbus Ward; Solar Shield|Combine your defensive manifestations.
+Offensive Defense|6|Soldier|2||Overcharge a shield into a concussive blast.
+Predict Outcome|6|Witchwarper|||Spend 10 minutes glimpsing probable futures.
+Punitive Strike|6|Soldier|R||Strike a foe's momentary lapse in defense.
+Quantum Aura|6|Witchwarper|||Become the nexus of your warped reality.
+Radiant Bond|6|Mystic|||Transfer Vitality with extra benefits.
+Skirmish Strike|6|Flourish, Operative|1||Attack as you move.
+Solar Barrage|6|Attuned, Disharmony, Flourish, Solarian|2||Fire multiple shots with your solar flare.
+Solar Flare|6|Archetype||Solarian Dedication|Create and maintain a solar flare.
+Solar Nimbus|6|Archetype||Solarian Dedication|Gain the Nimbus Surge reaction.
+Star Brand|6|Attuned, Manifestation, Solarian|1||Brand a creature with solar energy.
+Suppressing Fire|6|Archetype||Soldier Dedication|Gain the suppressing fire class feature.
+Tactical Swap|6|Flourish, Operative|1||Swap weapons with a practiced motion.
+Unhindered Advance|6|Operative||Tactical Advance|Ignore difficult terrain on Tactical Advance.
+Advanced First Aid|7|General, Healing, Manipulate, Skill||Master in Medicine|Reduce frightened or sickened.
+Akashic Sync|7|GS|1|Master in Occultism|Briefly connect to the Akashic Record.
+Battle Cry|7|GS||Master in Intimidation|Demoralize as you roll initiative.
+Bizarre Magic|7|GS||Master in Occultism|Your magic is harder to identify.
+Break Curse|7|Concentrate, Exploration, General, Healing, Skill||Master in Occultism or Religion|Spend 8 hours to break a curse.
+Deific Obedience|7|GS||Master in Religion; follower|Gain boons from your deity.
+Expeditious Search|7|General||master in Perception|Search at greater speed.
+Foil Senses|7|GS||Master in Stealth|Foil creatures' special senses.
+Fool the Camera|7|GS||Master in Computers|Fool security cameras and tech.
+Impeccable Crafting|7|GS||Master in Crafting; Specialty Crafting|Craft flawless creations efficiently.
+Kip Up|7|GS|F|Master in Acrobatics|Stand up without triggering reactions.
+Monster Crafting|7|GS||Master in Survival|Use monster parts in crafting.
+Planar Survival|7|GS||Master in Survival|Subsist on other planes.
+Predator's Eye|7|GS||Expert in Nature|Your eye magnifies distant targets.
+Prescient Consumable|7|General||Prescient Planner|Predict which consumables you'll need.
+Push It|7|GS||Master in Piloting|Piloting successes go further.
+Quick Climb|7|GS||Master in Athletics|Climb faster.
+Quick Recognition|7|GS||Master in a magic skill|Recognize Spells swiftly.
+Quick Swim|7|GS||Master in Athletics|Swim faster.
+Quick Unlock|7|GS||Master in Thievery|Pick a Lock with 1 action.
+Religious Talisman|7|GS||Master in Religion; follower|Bless a religious symbol.
+Shameless Request|7|GS||Master in Diplomacy|Make outrageous Requests.
+Slippery Secrets|7|GS||Master in Deception|Evade attempts to uncover your secrets.
+Swift Sneak|7|GS||Master in Stealth|Move your full Speed when you Sneak.
+Terrified Retreat|7|GS||Master in Intimidation|Critically Demoralized foes flee.
+Wall Jump|7|GS||Master in Athletics|Jump off walls.
+Advanced Epiphany|8|Mystic|||Gain your connection's advanced epiphany.
+Advanced Warp|8|Witchwarper|||Gain your paradox's advanced warp spell.
+Ammo Hoarder|8|Soldier|||Methodical burst fire conserves ammo.
+Bring It On!|8|Soldier|1||Bravado bolsters your defenses.
+Cheer Up|8|Envoy, Healing|1|Trained in Medicine|Help an ally overcome a condition.
+Concentrated Shot|8|Flourish, Soldier|2||Focused fire on a single foe.
+Confounding Disquisition|8|Envoy, Mental|2|Trained in Deception or Diplomacy|Enthrall a foe with a convoluted speech.
+Danger Zone|8|Anchoring, Witchwarper, Zone|1||Merge your field with a dangerous reality.
+Defy Gravity|8|Attuned, Solarian|||Break the bonds of gravity.
+Expanded Connection|8|Archetype||Basic Mystic Spellcasting|More spells in your repertoire.
+Flicker Strike|8|Attuned, Cycle, Solarian, Teleportation|2||Teleport as you attack.
+Look Alive|8|Envoy, Traversal||Watch Out|Warn an ally to move away from danger.
+Mindward Shield|8|Attuned, Manifestation, Solarian||Solar Shield|Your shield wards your mind.
+Momentum|8|Attuned, Flourish, Solarian|1||Use your last attack's momentum to move.
+Opening Volley|8|Operative|1||Shoot, then follow up.
+Operative Exploit|8|Archetype||Specialized Operative|Gain your specialization's exploit.
+Overwatch|8|Soldier|R||Concentrate fire on a target.
+Parkour|8|Flourish, Operative|1||Dash forward, unhindered by obstacles.
+Propulsive Shield|8|Attuned, Solarian||Solar Shield|Blasts through your shield propel you.
+Quantum Breadth|8|Archetype||Basic Witchwarper Spellcasting|Expand your repertoire.
+Quantum Entanglement|8|Anchoring, Concentrate, Witchwarper|1||Prevent creatures from leaving your field.
+Really Get 'Em!|8|Archetype||Envoy Dedication|Gain the Lead by Example benefit.
+Run Hot|8|Soldier|3||Push your weapon past its limits.
+Sidestep|8|Envoy|R||Step out of the way of an attack.
+Solar Wind|8|Attuned, Solarian|||Partly discorporate your body.
+Starfinder Provisions|8|Archetype||Starfinder Field Agent Dedication|The Society provides provisions.
+Toppling Shot|8|Operative|2||Shots unbalance your foe.
+Tripartite Mind|8|Emotion, Manipulate, Mental, Mystic|R||Duplicate your consciousness.
+Twin Shooter|8|Operative||Twin Draw|Dangerous with two guns.
+Veteran Trap Finder|8|Archetype||Danger Awareness; Mission Briefing|Use Mission Lore to find traps.
+Basic Insectile Flight|9|Shirren|||Evolve insectile wings.
+Big Mouth|9|Ysoki||Cheek Pouches|Larger cheek pouches.
+Convergent Evolution|9|Barathu|||Sample the genetics of creatures.
+Cooperative Soul|9|Human||Cooperative Nature|A soul-deep bond with your companions.
+Cosmic Traveler|9|Prismeni|||Survive in the Drift.
+Eager Combatant|9|Traversal, Vesk|F||Stride eagerly into battle.
+Expansive Verse|9|Barathu||Dreamer Barathu|Your songs grow more complex.
+Guarded Thoughts|9|Lashunta|||Block mental attacks.
+Harmonic Shielding|9|Pahtra||Harmonic Sensitivity|Compensate for hypersensitivity.
+History Buff|9|Kasatha||Historian|Cataloged countless customs and histories.
+Hush|9|Concentrate, Skittermander|1||Fall utterly silent.
+Incredible Improvisation|9|Human|F||+4 to an untrained check.
+Internal Respirator|9|Android|||Synthesize oxygen internally.
+Melodic Adaptation|9|Pahtra||Trained in a magic skill|Hear the thrum of magic.
+Meyel's Melody|9|Pahtra||Meyel's Chosen Pahtra|Divine rhythm pulses through your blood.
+Multitalented|9|Human|||Gain a 2nd-level multiclass dedication.
+Offensive Subroutine|9|Android||Nanite Surge|Nanites augment your attacks.
+Opening Roar|9|Vesk||Expert in Intimidation|Roar at the start of combat.
+Plated Deflection|9|Vesk||Plated Vesk or Armor Ace|Deflect with your plate scales.
+Psychic Master|9|Shirren||Psychic Talent|Stronger psychic abilities.
+Psychic Mastery|9|Lashunta||Psychic Talent|Stronger psychic abilities.
+Remote Access|9|Prismeni|||Probe computers with your mind.
+Repair Module|9|Android, Concentrate|1||Trigger self-repair programming.
+Resonant Weapon|9|Borai, Divine, Spirit|1||Pulse spiritual energy into a weapon.
+Revitalized by the Drift|9|Prismeni|||The Drift restores you.
+Secrete Numbing Saliva|9|Skittermander|1|Everwhelp|Stomach-mouth secretes numbing saliva.
+Shroud of Shattered Spirits|9|Borai|R||Restless spirits gather around you.
+Uncanny Awareness|9|Fortune, Kasatha|||In tune with your surroundings.
+Underfoot|9|Ysoki||Shipborn or Tunnel Ysoki|Use your size against larger foes.
+Unleash Pneuma|9|Borai|2||Unleash your spiritual essence.
+Zoomies|9|Skittermander|1|Hyper|Unleash pent-up energy.
+Anchoring Impacts|10|Soldier, Suppressed||suppressing fire|Suppressing attacks pin foes.
+Brutal Barrage|10|Flourish, Soldier|1||Prepare the perfect shot.
+Careful Strike|10|Attuned, Flourish, Solarian|1||Focus your solar weapon's trajectory.
+Clinging Flare|10|Attuned, Cycle, Flourish, Solarian|1||Your flare wraps around foes.
+Come Get Some!|10|Soldier|R||Fight on to the last.
+Cut 'Em Deep|10|Envoy||Master in Intimidation|Insults and threats always hit.
+Dance!|10|Soldier, Suppressed||suppressing fire|Compel foes to dodge your attacks.
+Data Bond|10|Mystic||occult connection|Speak with computers.
+Got 'Em!|10|Envoy|F||Quick follow-up to your directive.
+Impeding Shot|10|Operative|2||Hinder your target with a shot.
+Life Bond|10|Mystic||primal connection|Speak with animals and plants.
+Muzzle Flash|10|Operative|2||Your attack distracts your foe.
+Opportune Retort|10|Operative|R||Take advantage of an opening.
+Practiced Escape|10|Operative|R||Escape close-quarters combat.
+Primary Target|10|Archetype||Soldier Dedication|Gain the primary target class feature.
+Quickened Casting|10|Concentrate, Mystic, Spellshape, Technomancer, Witchwarper|F||Cast a cantrip or low spell faster.
+Share Quantum Aura|10|Anchoring, Concentrate, Manipulate, Witchwarper, Zone|1|Quantum Aura|Share your quantum field.
+Shell Shower|10|Soldier|F||Shower foes with spent shells.
+Smooth Diversions|10|Envoy||Master in Deception|Practiced at diverting attention.
+Soul Furnace|10|Concentrate, Healing, Solarian|1||Burn away afflictions with your soul.
+Sprint|10|Operative, Traversal|2 or 3||Sprint at top speed.
+Swap Upgrades|10|Archetype|1|Starfinder Field Agent Dedication|Swap prepared gear upgrades.
+Tag Team|10|Envoy|R||Seize the opening an ally provides.
+Twin Guard|10|Solarian|R|Twin Weapons|Intercept an attack with a weapon.
+Twisted Dark Zone|10|Anchoring, Darkness, Witchwarper, Zone|1||Expose reality to pure darkness.
+Ascended Stability|12|Attuned, Solarian|R||Briefly enter a meditative state.
+Bullet Hell|12|Soldier|2||Sustained bursts fill an area.
+Convert Elemental Essence|12|Mystic|R|elemental connection|Network absorbs elemental essence.
+Convert Illumination|12|Darkness, Manipulate, Mystic|R|shadow connection|Network regains HP from darkness.
+Convert Information|12|Mystic|1|akashic connection|Analyzing enemies empowers you.
+Convert Life Force|12|Concentrate, Mystic, Vitality|1|healing connection|Sacrifice HP to heal others.
+Convert Tempo|12|Mystic|1-3|rhythm connection|Dance across the battlefield.
+Covering Flare|12|Attuned, Flourish, Solarian|2||Use your flare to cover yourself.
+Death Blossom|12|Soldier|3|Run Hot|Spin and fire indiscriminately.
+Dual Aim|12|Operative|||Sharpshooter skills improve.
+Expert Mystic Spellcasting|12|Archetype||Basic Mystic Spellcasting|Expert spellcasting benefits.
+Expert Witchwarper Spellcasting|12|Archetype||Basic Witchwarper Spellcasting|Expert spellcasting benefits.
+Grazing Shot|12|Flourish, Operative|2||A shot that's hard to fully miss.
+Greater Epiphany|12|Mystic|||Gain your connection's greater epiphany.
+Greater Warp|12|Witchwarper|||Gain your paradox's greater warp spell.
+Gun Expert|12|Archetype||Operative Dedication|Expert in simple and martial guns.
+Hammer the Nail|12|Soldier||Shoving Shot|Maximize pushes from your barrage.
+In Another Life|12|Witchwarper|||Behold other versions of yourself when you rest.
+Leader's Confidence|12|Archetype||Envoy Dedication|Gain leader's confidence.
+Line 'Em Up|12|Operative|2||A trick shot through multiple foes.
+Load-Bearing Hero|12|Soldier|R||Hold up crumbling structures.
+Master Spy|12|Archetype||Operative Dedication|Expert in Perception.
+Overwhelming Shot|12|Operative|2||Pierce through resistance.
+Radiant Zone|12|Anchoring, Light, Witchwarper, Zone|1||Your reality becomes brilliantly bright.
+Rocket Jump|12|Soldier|2||Fire as you jump to propel yourself.
+Running Shot|12|Flourish, Operative, Traversal|2||Rush forward and fire.
+Secondary Directive|12|Envoy, Flourish|1||Follow up a directive with another.
+Sense Abnormalities|12|Detection, Witchwarper|||Sixth sense for ambient magic.
+Situational Awareness|12|Envoy|2||Ready a directive.
+Solar Manifestation Expert|12|Archetype||Solarian Dedication|Expert in solar flare and weapon.
+Soldier's Toughness|12|Archetype||Soldier Dedication|Master in Fortitude saves.
+That'll Show 'Em|12|Envoy||Watch Out|Follow up a warning with an attack.
+Unstoppable Directives|12|Envoy|||Your directives keep going.
+Wormhole|12|Attuned, Cycle, Solarian, Teleportation|2||Rip a tunnel through space.
+Advanced General Training|13|Human|||Gain a general feat.
+Advantageous Assault|13|Vesk|||Press on against weakened foes.
+Chattermander|13|Skittermander|||Cast speak with animals.
+Consistent Communalism|13|Shirren||Communalism|Always ready to help allies.
+Consistent Surge|13|Android||Nanite Surge|Effective nanites.
+Corrosive Venting|13|Barathu||Vent Gas|Caustic vented gas.
+Damoritosh's Claw|13|Vesk|1|focus pool|Pray to Damoritosh for strength.
+Disciple of the Cycle|13|Kasatha|||Embrace the cycle of life.
+Drift Blink|13|Prismeni, Teleportation|R||Slip into the Drift momentarily.
+Encode Presence|13|Prismeni, Visual|2||Obscure your presence.
+Explosive Surprise|13|Ysoki||Cheek Pouches|Ysoki martial art with grenades.
+Focus Pheromones|13|Fortune, Lashunta|1||Purposefully deploy pheromones.
+Frequent Drifter|13|Prismeni||Drift Hop|Stronger Drift connection.
+Inner Wellspring|13|Human|1|focus pool|Regain a Focus Point under stress.
+Internal Chemistry|13|Barathu|||Tweak your anatomy.
+Intuitive Talent|13|Borai|F||Embrace new experiences.
+Linguistic Master|13|Shirren|||Supernatural mastery of language.
+Opportunistic Hug|13|Skittermander|R||Hug a foe.
+Overcome Shame|13|Fortune, Vesk|F||Clear your mind of distractions.
+Perfectly Balanced|13|Kasatha|||Find balance between your natures.
+Psychic Investigator|13|Lashunta||Psychic Bully or Scholar|Investigate telepathically.
+Remix World's Rhythm|13|Pahtra||Expert in Performance|Remix the world's rhythm.
+Revivification Protocol|13|Android|F||Nanites revive you automatically.
+Scramble Tech|13|Prismeni|||Infect tech with a thought.
+Scrupulous Stalker|13|Pahtra|F||Scan surroundings for threats.
+Skulking Strike|13|Ysoki|R|Underfoot|Surprise attack from below.
+Stubborn Corpse|13|Borai|||Refuse to die.
+Stubborn Persistence|13|Human|||Persist through fatigue.
+Supersonic Speed|13|Skittermander||Zoomies|Move incredibly fast.
+Synthetic Speech|13|Android||Artificial Scion or similar|Cast speak with computers daily.
+Unconventional Expertise|13|Shirren||Unconventional Weaponry|Advance your weapon powers.
+360 No Scope|14|Operative|2|Parkour|Trick shot during a daredevil move.
+Big Bang|14|Attuned, Disharmony, Solarian|3||Manifest a fragment of cosmic force.
+Bond Spell|14|Mystic, Spellshape|R||Pulse energy through your bond.
+Borrow Spell|14|Concentrate, Witchwarper|F||Borrow a spell across time and space.
+Bullet Fever|14|Operative|R||Frenzy instead of falling.
+Clustered Shots|14|Fortune, Operative|2||Spray bullets at a target.
+Down to the Wire|14|Envoy|R||Show your team exactly what to do.
+Fan the Hammer|14|Soldier|1||Keep blasting.
+Fish in a Barrel|14|Operative|2||Hit easy targets hard.
+Follow-Up Fire|14|Flourish, Operative|F||Shoot again after a miss.
+Infused Spell|14|Mystic, Spellshape|1||Infuse magic with vital energy.
+Master Plan|14|Envoy|||Review plans during daily preparations.
+Multiverse Magic|14|Witchwarper|||Access spells from other realities.
+Persistent Quantum Field|14|Witchwarper|2||Create a stable quantum field.
+Ready to Roll|14|Envoy|F||React instinctively with a directive.
+Run, Cowards!|14|Soldier|||Corral panicked enemies.
+Scattering Fire|14|Soldier||Shoving Shot|Your onslaught scatters enemies.
+Singularity|14|Attuned, Darkness, Death, Disharmony, Solarian|3||Call upon an unstoppable cosmic force.
+Stellar Shield Collapse|14|Attuned, Solarian|F|Solar Shield; Black Hole or Supernova|Collapse your solar shield.
+Terror-Forming|14|Soldier|2||Blast apart the battlefield.
+Unstable Flare|14|Attuned, Disharmony, Flourish, Solarian|2|Solar Barrage|Supercharge your flare.
+Vector Reflector|14|Soldier|R||Armor absorbs kinetic energy.
+You Can Do It|14|Envoy, Flourish, Mental|1||Motivate an ally to lead by example.
+Akashic Transcendence|15|GS||Legendary in Occultism; Akashic Sync|Your eye opens to greater truths.
+Cloud Jump|15|GS||Legendary in Athletics|Jump incredible distances.
+Craft Anything|15|GS||Legendary in Crafting|Craft just about anything.
+Divine Guidance|15|GS||Legendary in Religion|Find guidance in scripture.
+Fly Anything|15|GS||Legendary in Piloting|Pilot any vehicle.
+Legendary Codebreaker|15|GS||Legendary in Society|Decode quickly.
+Legendary Linguist|15|GS||Legendary in Society; Multilingual|Create pidgin languages.
+Legendary Medic|15|GS||Legendary in Medicine|Remove conditions with medicine.
+Legendary Negotiation|15|GS|3|Legendary in Diplomacy|Negotiate in adverse situations.
+Legendary Performer|15|GS||Legendary in Performance; Virtuosic Performer|Galaxy-wide fame.
+Legendary Professional|15|GS||Legendary in Lore|Fame in your profession.
+Legendary Sneak|15|GS||Legendary in Stealth; Swift Sneak|Always sneaking.
+Legendary Survivalist|15|GS||Legendary in Survival|Survive indefinitely without food.
+Legendary Thief|15|GS||Legendary in Thievery; Pickpocket|Steal the impossible.
+Legendary Troll|15|GS|1|Legendary in Deception|Troll a foe's Will DC.
+Scare to Death|15|Emotion, Fear, General, Incapacitation, Skill|1|Legendary in Intimidation|Frighten foes to death.
+Unified Theory|15|GS||Legendary in Arcana|Use Arcana for all magic.
+Attuned Blow|16|Solarian|||Use manifestations immediately.
+Burst Fire|16|Operative||Double Tap|A calculated burst.
+Cloaking Field|16|Operative|2||Bend light around you.
+Effortless Influencer|16|Envoy||Influence|Master manipulator.
+Explosive Deflection|16|Operative|R||Detonate a grenade with a shot.
+Extend Directive|16|Envoy|F||Repeat your directive.
+Extreme Accuracy|16|Operative||Keep Them In Your Sights|Aim benefits apply more broadly.
+Folded Paradoxes|16|Witchwarper||master in another paradox skill|Gain a second paradox.
+Get Them!|16|Envoy|||Get 'Em! on any number of foes.
+Harmonic Convergence|16|Solarian|||Dissonance grants clarity.
+Light 'Em Up|16|Soldier, Suppressed|2||Suppressed foes can't hide.
+Overkill|16|Soldier, Suppressed|||Assure success with overwhelming fire.
+Soldier's Training|16|Soldier|||Constant drills improve you.
+Syncretic Epiphany|16|Mystic||master in another connection skill|Gain another connection's benefits.
+Vitality Web|16|Mystic|||Manifest your bond as a web.
+Zone Overlap|16|Anchoring, Witchwarper, Zone|1||A second zone overlaps your field.
+Allsix|17|Fortune, Skittermander|1||Roll twice on your next roll.
+Baleful Presence|17|Borai||Baleful Gaze|Unleash anger at the living.
+Battle Saint|17|Vesk|||Ascend to living battle saint.
+Bolstered by Battle|17|Vesk|F||Thrive in combat.
+Boundless Brachiator|17|Pahtra|||Take a leap of faith.
+Boundless Energy|17|Skittermander||Zoomies|Unending energy.
+Centered Mind|17|Lashunta||Center Thoughts|Instinctively resist mental effects.
+Cleanse Spirit|17|Kasatha|||Traditional kasatha cleansing.
+Combine|17|Barathu, Manipulate|2||Merge your body with an ally's.
+Drift Strike|17|Prismeni|1||Launch a creature into the Drift.
+Grandmother's Favorite|17|Ysoki|||Faith in Grandmother Rat.
+Manifold Evolution|17|Barathu||Convergent Evolution|Cataloged countless genetic codes.
+Memory Matrix|17|Android|||Refuse to surrender autonomy.
+Mental Deflection|17|Lashunta, Mental|R|Expert in Occultism; focus pool|Deflect mental spells.
+Nanite Form|17|Android, Concentrate, Polymorph|2||Become a swarm of nanites.
+Persistent Confidence|17|Human||Confident Actualization|Use it more often.
+Psychic Paragon|17|Lashunta||Psychic Mastery|Stronger psychic abilities.
+Reliable Grace|17|Kasatha||Natural Grace|Exceptional body control.
+Scatter Thoughts|17|Shirren|R||Shield your mind.
+Slip From Sight|17|Ysoki|F||Become invisible.
+Song of My People|17|Pahtra|||A mournful supernatural dirge.
+Spectra Ascendant|17|Prismeni||Cosmic Traveler|Ascend your spectral nature.
+Swarm Evolution|17|Shirren||Swarm Exile Shirren|Evolve Swarm traits.
+Too Stubborn to Die|17|Human|R||Return from the brink of death.
+Undying|17|Borai|R||Refuse to die again.
+Attuned Wards|18|Attuned, Solarian|||Extend stellar control to defenses.
+Bullet Dance|18|Flourish, Operative, Traversal|3||Dance across the battlefield firing.
+Complete Transposition|18|Anchoring, Teleportation, Witchwarper|||Swap places using alternate realities.
+Coordinated Fire|18|Auditory, Soldier|3||Unload alongside allies.
+Damoritosh's Grip|18|Soldier|||A legendary soldier.
+Fast Synergy|18|Envoy|||People follow your lead.
+Homing Mote|18|Manifestation, Solarian|||Rely on ranged motes.
+Improvised Legend|18|Envoy|F|Improvised Mastery|Use Improvised Mastery hourly.
+Infinite Magic|18|Witchwarper|||Borrow spells from other realities.
+Kill Shot|18|Flourish, Operative|2 or 3||Careful aim for a lethal shot.
+Master Mystic Spellcasting|18|Archetype||Expert Mystic Spellcasting|Master spellcasting benefits.
+Master Witchwarper Spellcasting|18|Archetype||Expert Witchwarper Spellcasting|Master spellcasting benefits.
+Network Attunement|18|Concentrate, Mystic|1||Surge of communal bond.
+Realized Epiphany|18|Mystic, Spellshape|1|legendary in connection skill|Your network realizes its potential.
+Relentless Aim|18|Operative|||Shots that never stop.
+Spread the Love|18|Soldier|2||Harry multiple foes.
+Bullet Typhoon|20|Soldier|||Destruction is second nature.
+Combat Reflexes|20|Operative|||Extensive training transforms you.
+Cosmic Alignment|20|Solarian|||True alignment with the cosmic cycle.
+Endlessly Adaptive|20|Envoy|||Adapt to anything.
+Enlightenment|20|Mystic||legendary in connection skill|Understand your connection's true nature.
+Hybrid Technique|20|Soldier|2||Combine fighting styles.
+Infinite Aim|20|Operative|||Never need a scope.
+Perfectly-Attuned|20|Attuned, Solarian|||Absolute control of attunement.
+Quantum Negation|20|Witchwarper|||Expose a target to a reality without it.
+Quantum Research|20|Witchwarper||quantum thesis|Embody your paradox.
+Transcended Existence|20|Mystic||transcendence|Transcend your connection.
+True Leader|20|Envoy|||Your team works as one.
+Android Lore|1|Android|||Trained in Crafting and Thievery, plus Android Lore.
+Internal Compartment|1|Android|||Hide a light-Bulk object in a forearm cavity.
+Nightvision Adaptation|1|Android|||Gain darkvision.
+Advanced Targeting System|5|Android|||Cast sure strike once per day as an innate spell.
+Barathu Lore|1|Barathu|||Trained in Crafting and Medicine, plus Barathu Lore.
+Tentacle Whip|1|Barathu|||Gain a 1d6 bludgeoning tentacle unarmed attack with reach.
+Darkvision Adaptation|1|Barathu|||Gain darkvision.
+Unconventional Weaponry|1|Human, Shirren|||Gain access to and familiarity with an uncommon ancestry weapon.
+Kasatha Lore|1|Kasatha|||Trained in Diplomacy and Society, plus Kasatha Lore.
+Kasathan Weapon Familiarity|1|Kasatha|||Familiarity with kasatha weapons and elegant melee weapons.
+All Hands on Deck|9|Kasatha, Skittermander|F||Count extra pairs of hands as active until your next turn.
+Double Draw|5|Kasatha, Skittermander|1||Interact twice to draw, stow, or swap items.
+Distant Telepath|1|Lashunta, Shirren||limited telepathy|Increase your limited telepathy range by 15 feet.
+Lashunta Lore|1|Lashunta|||Trained in Occultism and Society, plus Lashunta Lore.
+Pahtra Lore|1|Pahtra|||Trained in Acrobatics and Performance, plus Pahtra Lore.
+Predatory|1|Pahtra|||Gain a claw or jaws unarmed attack.
+Linguistic Prodigy|1|Shirren|||Learn two additional languages.
+Shirren Lore|1|Shirren|||Trained in Diplomacy and Society, plus Shirren Lore.
+Skittermander Lore|1|Skittermander|||Trained in Diplomacy and Society, plus Skittermander Lore.
+Vesk Weapon Familiarity|1|Vesk|||Trained with doshkos; familiarity with vesk weapons.
+Brutal Anatomy|1|Vesk|||Gain a claw, jaws, or tail unarmed attack.
+Grandmother's Lore|1|Ysoki|||Trained in Deception and Thievery, plus Lao Shu Po Lore.
+Prehensile Tail|5|Ysoki|||Your tail can hold an item and Interact.
+Ysoki Lore|1|Ysoki|||Trained in Acrobatics and Stealth, plus Ysoki Lore.
+Overcrowd|9|Ysoki|||Share a space with a Small ally while you're Small.
+Borai Lore|1|Borai|||Trained in Intimidation and Religion, plus Borai Lore.
+Prismeni Lore|1|Prismeni|||Trained in Piloting and Stealth, plus Prismeni Lore.
+Cantrip Expansion|2|Mystic, Witchwarper|||Add two cantrips to your repertoire.
+Effortless Concentration|16|Mystic|F||Sustain one active mystic spell for free.

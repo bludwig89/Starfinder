@@ -1,0 +1,330 @@
+Adaptable Limbs|1|Barathu|||Grow sturdy lower limbs to walk on land.
+Adapted Augmentations|1|Human|||Integrate augmentations as ultimate adaptation.
+Adapted Cantrip|1|Human||spellcasting class feature|Gain a cantrip from another tradition.
+Additional Lore|1|GS|||Become trained in a new Lore skill.
+Adopted Ancestry|1|General|||Immersed in another ancestry's culture.
+Alluring Pheromones|1|Lashunta|||Influence others with pheromones.
+Anchoring Strike|1|Flourish, Fortune, Witchwarper|1||Strike that anchors you amid battle.
+Arcane Sense|1|GS||Trained in Arcana|Cast 1st-rank detect magic at will.
+Armor Ace|1|Vesk|||Learned to make the most of armor.
+Armor Proficiency|1|General|||Become trained in light armor (or next category).
+Assurance|1|Fortune, GS||trained in a skill|Take a fixed result (10 + proficiency) on a skill.
+Augmented Body|1|General|||Implant an augmentation.
+Baleful Gaze|1|Borai, Concentrate, Emotion, Fear, Mental, Visual|1||Your ominous presence unnerves the living.
+Bargain Hunter|1|GS||Trained in Diplomacy|Earn Income using Diplomacy.
+Barricade|1|General, Manipulate|1||Hastily create a barricade from nearby items.
+Battle Medicine|1|General, Healing, Manipulate, Skill|1|Trained in Medicine|Patch up wounds, even in combat.
+Binaric Assault|1|Attuned, Flourish, Solarian|2||Coordinate attacks with your flare and weapon.
+Blend In|1|GS||Trained in Society|Become a forgettable face.
+Breath Control|1|General|||Breathe even in hazardous or sparse air.
+Burst of Strength|1|Fortune, Soldier|R||Draw on inner reserves to rally.
+Calm Before the Storm|1|Kasatha|||Maintain a calm demeanor facing danger.
+Canny Acumen|1|General|||Expert in a save or Perception.
+Cat Fall|1|GS||Trained in Acrobatics|Treat falls as shorter.
+Center Thoughts|1|Fortune, Lashunta, Mental|F||Focus your mind to shake off effects.
+Charming Liar|1|GS||Trained in Deception|Win over those you lie to.
+Cheek Pouches|1|Ysoki|||Store up to four items in your cheeks.
+Clinging Bite|1|Skittermander||Everwhelp heritage|Control of your stomach-mouth.
+Combat Climber|1|GS||Trained in Athletics|Fight as you climb.
+Command Tactics|1|Vesk|||A skilled leader.
+Commanding Pheromones|1|Lashunta|||Soothe or command with pheromones.
+Communalism|1|Concentrate, Fortune, Shirren|R||Broadcast helpful encouragement.
+Competitive Spirit|1|Pahtra|R||Push yourself by competing with allies.
+Cooperative Nature|1|Human|||+4 bonus to Aid checks.
+Crew Member|1|Kasatha|R||Always able to help in a pinch.
+Crowd Surfing|1|GS||Trained in Acrobatics|Move through crowds without slowing.
+Data Jockey|1|Prismeni|||Easily send data to tech devices.
+Dauntless|1|Skittermander|||Rarely discouraged or afraid.
+Deadlift|1|GS|1|Trained in Athletics|Carry 4 more Bulk for 1 minute.
+Death-Touched Caster|1|Borai|||Magic on the boundary of life and death.
+Debris Zone|1|Anchoring, Witchwarper, Zone|1||Your quantum field becomes difficult terrain.
+Dermal Spikes|1|Barathu|||Spiky protrusions jut from your body.
+Diehard|1|General|||Die at dying 5 instead of 4.
+Digital Ambassador|1|GS||Trained in Society|Use social skills through digital means.
+Digital Diversion|1|GS||Trained in Computers|Create a Diversion using Computers.
+Divine Bond|1|Mystic||divine connection|Wield some of your god's divine power.
+Drift-Touched|1|Lineage, Prismeni|1||Born or gestated inside the Drift.
+Dubious Knowledge|1|GS||trained in a Recall Knowledge skill|Learn true and false info on failure.
+Electrical Engineer|1|GS||Trained in Crafting|Fuel battery devices from other sources.
+Elusive Target|1|Operative|R||Move out of the way of attackers.
+Emotionless|1|Android|||Resistant to emotion effects.
+Etheric|1|Borai, Lineage|||Became borai through a botched resurrection.
+Experienced Professional|1|GS||Trained in Lore|Safeguard your professional endeavors.
+Experienced Smuggler|1|GS||Trained in Stealth|Smuggle things past the authorities.
+Experienced Tracker|1|GS||Trained in Survival|Track at full Speed.
+Express Driver|1|GS||Trained in Piloting|Get there fast.
+Face in the Crowd|1|GS||Trained in Deception|Get lost in a crowd.
+Fascinating Performance|1|GS||Trained in Performance|Perform to fascinate observers.
+Fast Recovery|1|General||Con +2|Bounce back quickly from afflictions.
+Favored Disguise|1|GS||Trained in Deception|A favored disguise you call upon quickly.
+Fearless|1|Vesk|||Bonus vs. fear.
+Feather Step|1|General||Dex +2|Step into difficult terrain.
+Fixation|1|Skittermander|||Fascinated with a particular topic.
+Fleet|1|General|||+5 feet Speed.
+General Training|1|Human|||Gain a 1st-level general feat.
+Go to Ground!|1|Directive, Envoy|1-2||Direct allies to find cover.
+Grasping Tendrils|1|Barathu|||Tendrils adapted for grasping.
+Group Coercion|1|GS||Trained in Intimidation|Coerce multiple targets.
+Group Impression|1|GS||Trained in Diplomacy|Make an Impression on multiple targets.
+Hampering Flare|1|Attuned, Cycle, Flourish, Solarian|1||A flare blast that hampers foes.
+Harmonic Sensitivity|1|Pahtra|||Organs sensitive to vibrations.
+Headstrong|1|Borai, Lineage|||Became borai through stubbornness.
+Hefty Hauler|1|GS||Trained in Athletics|+2 to Bulk limits.
+Hobnobber|1|GS||Trained in Diplomacy|Gather Information faster.
+Hologram Skeptic|1|GS||Trained in Computers|Spot glitches in holograms.
+Hug Master|1|Skittermander|||A good, solid hug makes everything better.
+Hyper|1|Skittermander|||Full of energy.
+Impressive Performance|1|GS||Trained in Performance|Make an Impression with Performance.
+Incredible Initiative|1|General|||+2 to initiative.
+Instinctive Aim|1|Operative|1||Draw your gun and Aim together.
+Intimidating Glare|1|GS||Trained in Intimidation|Demoralize with a glare.
+Intimidating Shot|1|GS|1|Trained in Intimidation|Demoralize with a ranged attack.
+Just Kidding!|1|Auditory, Emotion, Fortune, General, Linguistic, Skill|R|Trained in Performance|Play off a social misstep as a joke.
+Keep Them In Your Sights|1|Operative|||Always keep a target marked.
+Lengthy Diversion|1|GS||Trained in Deception|Diversions last longer.
+Lie to Me|1|GS||Trained in Deception|Use Deception to detect lies.
+Living Battery|1|Concentrate, Prismeni|||Your body produces excess electricity.
+Long Whiskered|1|Pahtra|||Whiskers function as electroreceptors.
+Management Material|1|GS||Trained in Society|Impress when discussing work.
+Meditative Analysis|1|Cycle, Solarian|1||Meditate on your foe's nature.
+Memory Recovery|1|Android|||Retain fragmentary memories.
+Metabolic Manipulation|1|Barathu|||Selectively manipulate your metabolism.
+Mobile Aim|1|Operative, Traversal|1||Aim while moving.
+Multilingual|1|GS||Trained in Society|Learn two new languages.
+Nanite Surge|1|Android|R||Stimulate your nanites for a bonus.
+Natural Ambition|1|Human|||Gain a 1st-level class feat.
+Natural Grace|1|Fortune, Kasatha|F||Supernatural control of your body.
+Natural Skill|1|Human|||Become trained in two skills.
+Necrotized|1|Borai, Lineage|||Became borai through necromancy.
+Nimble Tail|1|Ysoki|||A nimble tail that helps you.
+No Cause for Alarm|1|Auditory, Concentrate, Emotion, General, Linguistic, Mental, Skill|3|Trained in Diplomacy|Reduce panic.
+Oddity Identification|1|GS||Trained in Occultism|Identify mental and fortune magic.
+Only Slightly Dead|1|Borai|||Your living body is flush with vitality.
+Otherworldly Spell|1|Concentrate, Manipulate, Spellshape, Witchwarper|1||Your spell gains an odd appearance.
+Pardon Me|1|Envoy, Mental||Trained in Deception|Distract foes with a clever comment.
+Phishing Expertise|1|GS||Trained in Computers|Run digital fraud schemes.
+Phreaker|1|GS||Trained in Computers|Hack using alternative methods.
+Pickpocket|1|GS||Trained in Thievery|Steal closely guarded objects.
+Pin Down|1|Soldier|R||Focus fire on a resilient target.
+Plant Rumor|1|Auditory, General, Linguistic, Mental, Skill|R|Trained in Society|Subtly damage a reputation.
+Psychic Talent|1|Lashunta, Shirren|||Developed psychic abilities.
+Quick Coercion|1|GS||Trained in Intimidation|Coerce after 1 round.
+Quick Identification|1|GS||Trained in Arcana/Nature/Occultism/Religion|Identify Magic swiftly.
+Quick Install|1|GS||Trained in Crafting|Install an Upgrade in 1 minute.
+Quick Jump|1|GS||Trained in Athletics|High Jump and Long Jump as one action.
+Quick Repair|1|GS||Trained in Crafting|Repair quickly.
+Quick Squeeze|1|GS||Trained in Acrobatics|Squeeze 5 feet per round.
+Quick Swap|1|Soldier|R||Switch weapons under pressure.
+Quickened Processor|1|Android|||Quickly identify your surroundings.
+Quip|1|Envoy|R|Trained in Intimidation|Hurl an insult after an ally's success.
+Reach Spell|1|Concentrate, Mystic, Spellshape, Technomancer, Witchwarper|1||Extend the range of your spells.
+Read Lips|1|GS||Trained in Society|Read lips of nearby creatures.
+Ready Reload|1|Soldier|1||Reload carefully.
+Recognize Spell|1|General, Secret, Skill|R|Trained in Arcana/Nature/Occultism/Religion|Identify a spell as it's cast.
+Ride|1|General|||Command a mount more easily.
+Schooled in Secrets|1|GS||Trained in Occultism|Notice signs of secret societies.
+Scope Sight|1|Operative|||Viewing marks through a scope is instinctive.
+Seasoned|1|GS||Trained in cooking Lore|Master preparation of food and drink.
+Serum Crafting|1|GS||Trained in Crafting|Craft serums and medical items.
+Shield Block|1|General|R||Snap your shield in place to reduce damage.
+Sign Language|1|GS||Trained in Society|Learn sign languages.
+Size Up|1|Concentrate, Envoy, Exploration|||Observe an individual to learn about them.
+Skill Training|1|GS||Int +1|Become trained in a skill.
+Solar Shield|1|Manifestation, Solarian|||New manifestation: a small solar shield.
+Soothing Anchor|1|Witchwarper|1||Concentrate on your anchor to soothe yourself.
+Specialty Crafting|1|GS||Trained in Crafting|Bonus to Craft one kind of item.
+Spectrasoul|1|Lineage, Prismeni|||Became prismeni after a close encounter.
+Steady Balance|1|GS||Trained in Acrobatics|Keep your balance easily.
+Stellar Rush|1|Attuned, Cycle, Move, Solarian, Traversal|2||Rush forward with stellar energy.
+Streetwise|1|GS||Trained in Society|Gather Information on the streets.
+Student of the Canon|1|GS||Trained in Religion|Recognize many faiths.
+Subtle Theft|1|GS||Trained in Thievery|Steal without being noticed.
+Survey Wildlife|1|GS||Trained in Survival|Assess creatures in an area.
+Tactical Advance|1|Flourish, Move, Operative, Traversal|1||Dodge, roll, and weave out of danger.
+Take 'Em Alive!|1|Directive, Envoy|1-2||Urge allies to take down foes nonlethally.
+Tech Familiarity|1|Prismeni|||Intuitive understanding of computers.
+Terrain Expertise|1|GS||Trained in Survival|Bonus in one type of terrain.
+Terrain Stalker|1|GS||Trained in Stealth|Sneak through difficult terrain.
+Tinkering Fingers|1|Ysoki|||Learned to tinker and repair devices.
+Titan Wrestler|1|GS||Trained in Athletics|Grapple and Shove larger creatures.
+Toughness|1|General|||Gain HP equal to your level.
+Train Animal|1|GS||Trained in Nature|Teach an animal a trick.
+Trick Magic Item|1|General, Manipulate, Skill|1|Trained in Arcana/Nature/Occultism/Religion|Use a magic item you normally couldn't.
+Triune's Chosen|1|Lineage, Prismeni|||Triune chose you to become prismeni.
+Twin Weapons|1|Manifestation, Solarian|||Gain a second solar weapon.
+Urban Survivalist|1|GS||Trained in Survival|Use Survival to Subsist in cities.
+Virtuosic Performer|1|GS||Trained in Performance|Bonus with one type of performance.
+Watch Out|1|Concentrate, Envoy|R||Warn an ally, granting +2.
+Weakening Shot|1|Operative|2||Target a creature's limbs.
+Weapon Proficiency|1|General|||Become trained in all martial weapons.
+Whirling Swipe|1|Soldier|2||Wide swing to strike multiple foes.
+Widen Spell|1|Concentrate, Mystic, Spellshape, Technomancer, Witchwarper|1||Expand your spell's area.
+Without a Trace|1|GS||Trained in Deception or Thievery|Destroy or remove evidence.
+Xenodruid Bond|1|Mystic||primal connection|Join a primal order of xenodruids.
+Acquire Asset|2|Envoy, Flourish|1|Size Up|Assess a foe in the thick of battle.
+Automatic Knowledge|2|GS||expert in a Recall Knowledge skill|Recall Knowledge as a free action.
+Bond Boost|2|Mystic|R||Surge energy through your bond.
+Change of Plans|2|Envoy|R||Redirect allies when your target falls.
+Combat Hack|2|Attack, General, Manipulate, Skill|1|Expert in Computers|Hack an adjacent tech foe.
+Communal Crafting|2|GS||Expert in Crafting|Others help you Craft.
+Conceal Spell|2|Concentrate, Mystic, Spellshape, Technomancer, Witchwarper|1||Hide that you're casting.
+Confabulator|2|GS||Expert in Deception|Pile lie upon lie.
+Continual Recovery|2|GS||Expert in Medicine|Treat Wounds more often.
+Crowd Control|2|GS||Expert in Diplomacy|Be heard over a crowd.
+Danger Awareness|2|Operative|||Intuitive sense of danger.
+Defensive Gunner|2|Operative|||Defend yourself with only a gun.
+Distant Flare|2|Manifestation, Solarian|||Fire your solar flare at range.
+Dive for Cover|2|GS|1|Expert in Acrobatics|Dive and find cover.
+Don't You Die on Me!|2|Emotion, Envoy, Mental|1||Encourage a dying ally to hang on.
+Double Tap|2|Operative|2||Fire two shots at the same target.
+Eclipse Strike|2|Attuned, Cycle, Flourish, Solarian|1||Attacks create a veiling eclipse.
+Eldritch Bond|2|Mystic||occult connection|Channel strange power from beyond.
+Envoy Dedication|2|Archetype, Dedication, Multiclass||Cha +2|Multiclass envoy.
+Feign Death|2|GS|R|Expert in Deception|Lie prone and play dead.
+Fundamental Understanding|2|Witchwarper|R|analyst paradox|Understand a common spell as it's cast.
+Get in There!|2|Directive, Envoy, Traversal|1-2||Urge allies to hustle into the fight.
+Glad-Hand|2|GS||Expert in Diplomacy|Make an Impression immediately.
+Intimidating Prowess|2|GS||Str +3; Expert in Intimidation|Physically menace to Coerce or Demoralize.
+Inventor|2|Downtime, GS||Expert in Crafting|Invent formulas.
+Kill Steal|2|Operative|R||Quick shot at a foe your ally targets.
+Kiss It Better|2|General, Manipulate, Skill|1|Expert in Deception|Token medical effort that bolsters an ally.
+Lasting Coercion|2|GS||Expert in Intimidation|Coercion lasts longer.
+Magical Crafting|2|GS||Expert in Crafting|Craft magic items.
+Menacing Laughter|2|Auditory, Soldier|1||Your laughter remains audible over gunfire.
+Mutable Manifestation|2|Manifestation, Solarian|||Change manifestations on the fly.
+Mystic Dedication|2|Archetype, Dedication, Multiclass||Wis +2|Multiclass mystic.
+Nimble Crawl|2|GS||Expert in Acrobatics|Crawl up to half your Speed.
+Nonlethal Spell|2|Manipulate, Spellshape, Technomancer, Witchwarper|1||Make offensive spells nonlethal.
+Operative Dedication|2|Archetype, Dedication, Multiclass||Dex +2|Multiclass operative.
+Peek|2|Operative|1||Shoot and duck out of the way.
+Percussive Maintenance|2|Attack, GS|1|Expert in Crafting|Repair an item by smashing it.
+Powerful Leap|2|GS||Expert in Athletics|Jump farther.
+Predictive Positioning|2|Teleportation, Witchwarper|R|precog paradox|Reposition to a space from another reality.
+Quick Disguise|2|GS||Expert in Deception|Disguise in one-tenth the time.
+Quiet Allies|2|GS||Expert in Stealth|Move stealthily with a group.
+Rapid Mantel|2|GS||Expert in Athletics|Pull yourself onto ledges easily.
+Relentless Endurance|2|Soldier|R||Bounce back stronger after a hit.
+Robust Recovery|2|GS||Expert in Medicine|Folk medicine aids recovery.
+Scrub Psyche|2|Fortune, Mental, Witchwarper|R|Gap influenced paradox|Scrub a mental effect from your mind.
+Search High and Low!|2|Directive, Envoy|1-2||Allies look for enemies and hidden things.
+Shattering Impact|2|Attuned, Disharmony, Flourish, Solarian|2||Pour all effort into a single attack.
+Shot on the Run|2|Soldier, Traversal|2||Ready your weapon on the move.
+Solar Rampart|2|Solarian|||Adapt to bulkier armor.
+Solarian Dedication|2|Archetype, Dedication, Multiclass||Str +2|Multiclass solarian.
+Soldier Dedication|2|Archetype, Dedication, Multiclass||Con +2|Multiclass soldier.
+Spot Healing|2|Mystic|R||Quickly expend vitality network energy.
+Starfinder Field Agent Dedication|2|Archetype, Dedication||Starfinder Society member|Trained agent of the Starfinder Society.
+Stunt Maneuver|2|GS||Expert in Piloting|Ace piloting stunts.
+Swift Reposition|2|Operative|R||Leap away from danger.
+Tech Crafting|2|GS||Expert in Crafting|Craft level 1+ tech items.
+Unmistakable Lore|2|GS||Expert in Lore|Never get false info from your Lore.
+Unusual Treatment|2|GS||Expert in Medicine|Treat less obvious conditions.
+Ward Medic|2|GS||Expert in Medicine|Treat several patients at once.
+Warp Wounds|2|Witchwarper|R|anomaly paradox|Reality shifts to reduce damage.
+Wary Disarmament|2|GS||Expert in Thievery|Bonus vs. traps you trigger.
+Wild Bond|2|Mystic||primal connection|All living things are connected.
+Witchwarper Dedication|2|Archetype, Dedication, Multiclass||Int +2 or Cha +2|Multiclass witchwarper.
+You'll Have To Go Through Me!|2|Soldier|2||Brace to defend your allies.
+Ancestral Paragon|3|General|||Gain a 1st-level ancestry feat.
+Power Slide|3|GS|1-3|Expert in Piloting|Skid a vehicle under control.
+Prescient Planner|3|General|||Pull out a needed item you planned for.
+Take the Wheel|3|GS|1|Expert in Piloting|Board and take control of a vehicle.
+Untrained Improvisation|3|General|||Better at untrained skills.
+Adaptive Defense|4|Emotion, Manipulate, Mental, Mystic, Spellshape|1||Your network catches some damage.
+Basic Distortion|4|Archetype||Witchwarper Dedication|Gain a 1st/2nd-level witchwarper feat.
+Basic Gunner|4|Archetype||Operative Dedication|Gain a 1st/2nd-level operative feat.
+Basic Leadership|4|Archetype||Envoy Dedication|Gain a 1st/2nd-level envoy feat.
+Basic Mystic Spellcasting|4|Archetype||Mystic Dedication|Gain basic spellcasting benefits.
+Basic Mysticism|4|Archetype||Mystic Dedication|Gain a 1st/2nd-level mystic feat.
+Basic Quantum Field|4|Archetype||Witchwarper Dedication|Your quantum field gains your paradox effect.
+Basic Soldier Training|4|Archetype||Soldier Dedication|Gain a 1st/2nd-level soldier feat.
+Basic Stellar Attunement|4|Archetype||Solarian Dedication|Gain a 1st/2nd-level solarian feat.
+Basic Warp Spell|4|Archetype||Witchwarper Dedication|Gain your paradox's initial warp spell.
+Basic Witchwarper Spellcasting|4|Archetype||Witchwarper Dedication|Gain basic spellcasting benefits.
+Black Hole|4|Attuned, Solarian|2||Pull creatures with gravitational force.
+Bloody Wounds|4|Operative|||Target your mark's vital spots.
+Cloud Storage|4|Extradimensional, Mystic|||Use your network as storage.
+Collateral Witness|4|Soldier|R||A stare that intimidates witnesses.
+Cosmic Infusion|4|Attuned, Manifestation, Solarian|||Infuse attunements with more energy.
+Devastating Aim|4|Operative|||Well-placed shots inflict devastating wounds.
+Diverse Schemes|4|Envoy||Size Up|Always have a plan.
+Extended Vitality|4|Concentrate, Mystic|||Reach bonded allies farther away.
+Hampering Shot|4|Operative|2||Line up a shot to hinder your foe.
+Influence|4|Emotion, Envoy, Fortune, Mental|R||Masterful timing sways an outcome.
+Meandering Mind|4|Anchoring, Witchwarper|1||Let your mind wander to things you love.
+Mental Interference|4|Concentrate, Mental, Mystic|1||Link a target's mind to your bond.
+Mission Briefing|4|Archetype||Starfinder Field Agent Dedication|Extra preparation from briefings.
+Nimbus Ward|4|Attuned, Manifestation, Solarian|R or 1||Your nimbus protects you.
+Not in the Face|4|Envoy|R|Trained in Deception|Shield your face from harm.
+Operative Resiliency|4|Archetype||Operative Dedication|+3 HP per operative archetype feat.
+Overwhelming Assault|4|Soldier|||Overwhelm suppressed foes' defenses.
+Plasma Ejection|4|Attuned, Cycle, Flourish, Solarian|2||Eject plasma at every adjacent foe.
+Punishing Salvo|4|Soldier|1||A barrage of gunfire brings foes down.
+Quantum Recycle|4|Witchwarper|R||Manipulate your quantum field effects.
+Saw it Coming|4|Envoy, Traversal|F||Read your foe's demeanor and react.
+Sharpshooter|4|Archetype||Operative Dedication|Ranged Strikes vs. your Aim target improve.
+Shoving Shot|4|Soldier|2||Push back foes with your weapon's blast.
+Solar Weapon Customization|4|Archetype||Solarian Dedication|Add a trait to your solar weapon.
+Solarian's Resiliency|4|Archetype||Solarian Dedication|+3 HP per solarian archetype feat.
+Soldier's Resiliency|4|Archetype||Soldier Dedication|+3 HP per soldier archetype feat.
+Specialized Operative|4|Archetype||Operative Dedication|Choose a specialization.
+Spellsurge Ammo|4|Witchwarper|F||Siphon spell energy into a weapon.
+Stop Them In Their Tracks|4|Operative|1|Trained in Intimidation|Order your target to halt.
+Supernova|4|Attuned, Solarian|2||Pent-up energy erupts around you.
+Switch Target|4|Operative|F||Home in on a new target as one falls.
+Twin Draw|4|Operative|1||Draw and Aim with two guns.
+Vitality Network|4|Archetype||Mystic Dedication|Gain a vitality network with 10 HP.
+Waste Not|4|Concentrate, Mystic, Spellshape|1||Guarantee lost vital energy returns.
+Widen Area|4|Manipulate, Soldier|1||Area weapon affects more targets.
+Adaptive Adept|5|Human||Adapted Cantrip|Gain a 1st-rank spell from another tradition.
+Battleblessed|5|Pahtra|||An accomplished battledancer.
+Blood Sense|5|Vesk|||Smell blood.
+Clever Improviser|5|Human|||Better at untrained skills.
+Climbing Claws|5|Pahtra|||Extend claws to climb.
+Confident Actualization|5|Fortune, Human|F||Confidence improves a roll.
+Cornered Fury|5|Ysoki|||Fight harder when outmatched.
+Deathly Constitution|5|Borai|||Resilient from your brush with death.
+Drift Hop|5|Prismeni, Teleportation|1||Travel via the Drift.
+Eager Assistant|5|Shirren|||Love helping allies.
+Electrical Shielding|5|Prismeni|||Insulated from electricity.
+Electromagnetic Whiskers|5|Pahtra||Long Whiskered|Whiskers sense electromagnetic fields.
+Fluid Anatomy|5|Barathu|R||Distribute damage from critical hits.
+Helping Hand|5|Skittermander|F||Ready yourself to help instantly.
+Historian|5|Kasatha|||Trained in a Lore skill.
+Kasatha Weapon Elegance|5|Kasatha|||Expertise with kasatha weapons.
+Learning Experience|5|Shirren|||Absorb persistent damage.
+Lucky Improviser|5|Skittermander|||Master improviser.
+Machine Saboteur|5|Android|||Built to fight synthetic creatures.
+Masked|5|Kasatha|||Your mask hides your expressions.
+Menacing Snarl|5|Auditory, Vesk|F||Snarl to menace foes.
+Molecular Modification|5|Barathu|||Modify genetics to resist energies.
+Protective Subroutine|5|Android||Nanite Surge|Nanites augment defenses.
+Psychic Bully|5|Lashunta||Korasha or Unbound|Leverage telepathy to intimidate.
+Psychic Scholar|5|Lashunta||Damaya or Unbound|Transfer information telepathically.
+Quick Stow|5|Ysoki|F|Cheek Pouches|Quickly stow items in your pouches.
+Sensitive Antennae|5|Lashunta|||Antennae sense vibrations.
+Soul Sustenance|5|Borai|||Your soul sustains your body.
+Spectra Transmission|5|Concentrate, Prismeni|1||Project speech wirelessly.
+Tech Caster|5|Prismeni|||Empower technological magic.
+Telepathic Conduit|5|Lashunta||limited telepathy|Share telepathic communication.
+Telepathic Conduit|5|Shirren||limited telepathy|Share telepathic communication.
+Terrifying Bravado|5|Vesk|R||Laugh at failed intimidation.
+Unliving Memories|5|Borai|||Flashes of memories of the dead.
+Vent Gas|5|Barathu, Traversal|1||Vent gas to propel yourself.
+Void Blood|5|Borai|||Void-infused ichor.
+Adaptive Talent|6|Archetype||Envoy Dedication|Gain the adaptive talent class feature.
+Advanced Distortion|6|Archetype||Basic Distortion|Gain one witchwarper feat.
+Advanced Gunner|6|Archetype||Basic Gunner|Gain one operative feat.
+Advanced Leadership|6|Archetype||Basic Leadership|Gain one envoy feat.
+Advanced Mysticism|6|Archetype||Basic Mysticism|Gain one mystic feat.
+Advanced Soldier Training|6|Archetype||Basic Soldier Training|Gain one soldier feat.
+Advanced Stellar Attunement|6|Archetype||Basic Stellar Attunement|Gain one solarian feat.
+Always on Alert|6|Archetype||Starfinder Field Agent Dedication|Ready for the unexpected.
+Basic Epiphany|6|Archetype||Mystic Dedication|Gain your connection's initial epiphany.
+Constellation Vortex|6|Attuned, Concentrate, Solarian|1||Copies of your solar weapon orbit you.
+Corona|6|Attuned, Solarian|2||A corona of stellar energy.
+Covering Fire|6|Soldier|1 or 2||Shots that cover your allies.
+Destructive Dash|6|Operative|2||Dash and tear up the battlefield.
+Dirty Retort|6|Envoy|R||Turn the tables on your attacker.
+Disarming Shot|6|Operative|2||Disarm with a well-aimed shot.
+Distant Feint|6|Envoy|||Feint at range.

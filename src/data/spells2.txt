@@ -1,0 +1,199 @@
+Life Seal|S|3|DP|R|60|||Protect a creature from harmful environments.
+Lightning Bolt|S|3|AP|2|||basic Reflex|Lightning strikes all creatures in a line.
+Locate|S|3|ADO|10 minutes|500|||Learn the direction to an object.
+Mind Reading|S|3|AO|2|30||Will|Read a creature's surface thoughts.
+One with Stone|S|3|AP|2||||Meld into or turn into a stone.
+Paralyze|S|3|AO|2|30||Will|Freeze a creature in place.
+Personal Gravity|S|3|AOP|2||||Alter gravity's effects on you.
+Selective Invisibility|S|3|AO|2|500|||The target becomes invisible to almost everyone.
+Share Pain|S|3|DO|2|30||Will|Share agonizing pain with the target.
+Skyfire Wings|S|3|ADOP|2||||Your arms become fiery wings.
+Slow|S|3|AOP|2|30||Fortitude|Make a creature slower, reducing its actions.
+Speak with Plants|S|3|DOP|2||||Communicate with plants and plant creatures.
+Time's Edge|S|3|OP|2|||Fortitude|Slashing damage as targets age horribly.
+Vampiric Feast|S|3|ADO|2|touch||basic Fortitude|Void damage and temporary HP with a touch.
+Veil of Privacy|S|3|AOP|10 minutes|touch|||Protect from magical detection.
+Void Whispers|S|3|DO|2|30||Will|Eldritch voices lead the target astray.
+Wall of Thorns|S|3|AP|3|60|||Grow a wall of brambles.
+Wall of Wind|S|3|AP|3|120|||A wall of gusting winds hinders movement.
+Accelerate|F|4||2||||Speed up your personal timeline.
+Aerial Form|S|4|AP|2||||Turn into a flying combatant.
+Akashic Assistant|F|4||2|120|||Summon a projection of an etheric entity.
+Alternate Outcome|F|4||R|quantum field|||Reject the outcome for a being in your field.
+Battle Sonata|S|4|DO|2|||Will|Damage and deafen creatures with a dissonant song.
+Cairn Form|S|4|AP|2|touch|||Rocky skin enhances offense and defense.
+Clairvoyance|S|4|AO|1 minute|500|||See through an invisible magical sensor.
+Cloying Shadows|F|4||2|60||Fortitude|Command creatures' shadows to writhe.
+Commune With Tech|F|4||2|120|||Mystical connection with technology.
+Confusion|S|4|AO|2|30||Will|Befuddle a creature, making it act randomly.
+Creation|S|4|AP|1 minute|0|||Make a temporary object.
+Detect Scrying|S|4|AO|2||||Find out whether scrying effects are present.
+Dispelling Globe|S|4|ADO|2||||Counteract magic that enters this sphere.
+Divine Wrath|S|4|D|2|120||Fortitude|Damage creatures opposing your deity's will.
+Eldritch Wrath|S|4|DO|2|120||Will|Create a sickening quagmire of unspeakable power.
+Elemental Barrier|F|4||2|30|||A barrier of protective elemental energy.
+Explosion of Rot|S|4|DP|2|120||Reflex|A burst of deadly decay erupts.
+Fire Shield|S|4|AP|2||||Flames protect you and harm attackers.
+Flicker|S|4|AO|2||||Teleport short distances to avoid damage.
+Fly|S|4|ADOP|2|touch|||Grant a target a fly Speed.
+Forget|F|4||2|30|||Creatures temporarily forget about the target.
+Genetic Regeneration|S|4|DP|2|touch|||The target regenerates.
+Honeyed Words|S|4|O|2||||Make unlikely lies more believable.
+Hydraulic Torrent|S|4|P|2|60-ft line||Fortitude|Force creatures back with a line of water.
+Mountain Resilience|S|4|AP|2|touch|||Harden a creature against physical attacks.
+Nightmare|S|4|AO|10 minutes|planetary||Will|Plague a creature's dreams.
+Outcast's Curse|S|4|ADO|2|touch||Will|Curse a creature to be off-putting.
+Peaceful Bubble|S|4|AO|10 minutes|touch|||Opaque bubble prevents detection.
+Planar Tether|S|4|ADO|2|30||Will|Keep a creature on its current plane.
+Read Omens|S|4|DO|10 minutes||||Advice about an upcoming event.
+Rewrite Memory|S|4|O|2|30||Will|Alter, erase, or implant memories.
+Shape Stone|S|4|AP|2|touch|||Reshape a cube of stone.
+Shuffle Repeat|F|4||1|60|||Repeat one creature's action.
+Speak with Computers|S|4|AD|2||||Talk to a computer.
+Suggestion|S|4|AO|2|30||Will|Suggest a course of action a creature must follow.
+Talking Corpse|S|4|DO|10 minutes|touch||Will|A corpse answers three questions.
+Telepathy|S|4|AO|2||||Communicate telepathically with nearby creatures.
+Translocate|S|4|AO|2|120|||Teleport a moderate distance.
+Unfettered Movement|S|4|ADP|2|touch|||Repel effects that hold a creature in place.
+Vapor Form|S|4|AOP|2|touch|||Transform into vapor.
+Vision of Death|S|4|AO|2|120||Will|Show the target its own death.
+Vital Beacon|S|4|DP|1 minute||||Radiate healing vitality.
+Vitality Nova|F|4||2|100|||A burst of condensed vitality energy.
+Wall of Fire|S|4|AP|3|120|||A blazing wall burns creatures passing through.
+Warp World|F|4||2|quantum field||Fortitude|Recreate a powerful event from another world.
+Weight of Ages|S|4|DO|2|120||Will|Burden a target with pain and mental damage.
+Banishment|S|5|ADOP|2|30||Will|Send a creature back to its home plane.
+Breath of Life|S|5|D|R|60|||Revive a creature at the moment of death.
+Carcinization|S|5|P|2|30||Fortitude|Transform a target into a crab.
+Chrono Push|S|5|O|2|500||AC and basic Reflex|Push a target away and damage nearby creatures.
+Control Machine|S|5|AO|2|30||Will|Temporarily control a machine.
+Divine Immolation|S|5|D|2|120||Reflex|Call divine fire from the sky.
+Dreaming Potential|S|5|O|10 minutes|touch|||The target retrains in its dreams.
+Elemental Form|S|5|AP|2||||Turn into an elemental.
+False Vision|S|5|AO|10 minutes|touch|||Trick a scrying spell.
+Hallucination|S|5|AO|2|30|||Make a creature perceive one thing as another.
+Howling Blizzard|S|5|AP|2 or 3|||basic Reflex|Cold winds and snowdrifts in a cone or burst.
+Illusory Scene|S|5|AO|10 minutes|500|||An imaginary scene with multiple creatures.
+Impaling Spike|S|5|AP|2|30||Reflex|Skewer a creature with a cold iron spike.
+Magic Passage|S|5|AP|2|touch|||Open a temporary passage through a surface.
+Mind Probe|S|5|AO|1 minute|30||Will|Uncover knowledge in a creature's mind.
+Nature's Pathway|S|5|P|1 minute||||Teleport from tree to tree.
+Overload Systems|S|5|AP|2|||Reflex|Electric blast that shorts out tech.
+Plant Form|S|5|P|2||||Turn into a dangerous plant creature.
+Scouting Eye|S|5|ADO|1 minute|see text|||Invisible eye transmits what it sees.
+Sending|S|5|ADO|3|planetary|||Send a message anywhere on the planet.
+Shadow Blast|S|5|DO|2|varies||basic Reflex or Will|Damaging cone of shadow substance.
+Speak with Stones|S|5|DOP|2||||Communicate with stone.
+Subconscious Suggestion|S|5|AO|2|30||Will|Plant a triggered suggestion.
+Subjective Reality|S|5|O|1|500|||Convince yourself something doesn't exist.
+Summon Celestial|S|5|D|3|30|||Conjure a celestial to fight for you.
+Summon Dragon|S|5|ADOP|3|30|||Conjure a dragon to fight for you.
+Summon Entity|S|5|O|3|30|||Conjure an aberration to fight for you.
+Summon Fiend|S|5|D|3|30|||Conjure a fiend to fight for you.
+Summon Giant|S|5|P|3|30|||Conjure a giant to fight for you.
+Summon Monitor|S|5|D|3|30|||Conjure a planar monitor to fight for you.
+Synaptic Pulse|S|5|O|2|||Will|Slow creatures with a mental blast.
+Telekinetic Haul|S|5|AO|2|120|||Move a large object.
+Toxic Cloud|S|5|AP|3|120||basic Fortitude|A bank of poison fog rolls out.
+Truespeech|S|5|ADO|2|touch|||Understand and speak all languages.
+Wall of Ice|S|5|AP|3|120|||A foot-thick wall of ice.
+Wall of Stone|S|5|AP|3|120|||Shape a wall of stone.
+Wave of Despair|S|5|AO|2|||Will|Drive creatures in an area to despair.
+Wave of Warning|S|5|DP|2|120||Will|Hostile intent washes over your enemies.
+Chain Lightning|S|6|AP|2|500||basic Reflex|Lightning jumps from creature to creature.
+Corrosive Haze|S|6|AP|2|120||basic Fortitude|Cloud of corrosive nanites.
+Cursed Metamorphosis|S|6|AOP|2|30||Fortitude|Transform the target into a harmless animal.
+Data Drain|F|6||2|60||Will|Leech memories from the target.
+Disintegrate|S|6|A|2|120||AC and basic Fortitude|Reduce a creature or object to dust.
+Dominate|S|6|ADO|2|30||Will|A creature must obey your orders.
+Dragon Form|S|6|ADOP|2||||Turn into a dragon.
+Elemental Nova|F|6||2|240||basic Reflex|Elemental energy erupts around you.
+Field of Life|S|6|DP|2|30|||A vital field heals those within.
+Mislead|S|6|AO|2||||Turn invisible and create a duplicate.
+Never Mind|S|6|AO|2|30||Will|Stupefy a creature permanently.
+Parallel Forms|F|6||2||||Split into two versions with different fates.
+Petrify|S|6|AP|2|120||Fortitude|Turn a creature to stone.
+Phantasmal Calamity|S|6|AO|2|500||Will|Apocalyptic visions deal damage.
+Pocket Vacuum|S|6|ADP|2|120||basic Fortitude|A sudden vacuum damages creatures.
+Promession|S|6|AP|2|120||AC and Fortitude|Flash freeze a target and render it to dust.
+Quantum Analysis|F|6||1||||See the probability equations around you.
+Raise Dead|S|6|D|10 minutes|10|||Return a dead creature to life.
+Reality Wipe|F|6||2||||Reset reality within your quantum field.
+Remix|F|6||2|60|||Remix the Song of the Spheres.
+Repulsion|S|6|ADO|2|||Will|Prevent creatures from approaching you.
+Rocket Dash|S|6|A|2|||Reflex|Become a flaming rocket and rush forward.
+Scrying|S|6|AO|10 minutes|planetary||Will|Spy on a creature.
+Shadow Prison|F|6||2|120||Will|Trap the target in its regrets.
+Slice Reality|S|6|ADO|3|120||basic Reflex|A chasm of slicing entropy.
+Spirit Blast|S|6|DO|2|30||basic Fortitude|Damage a creature's spiritual essence.
+Telekinetic Strangulation|S|6|DO|2|30||AC|Strangle a target and hold it in place.
+Teleport|S|6|AO|10 minutes|100 miles|||Transport creatures a great distance.
+Time Loop|F|6||2|quantum field||Will|Trap a creature in a time loop.
+Truesight|S|6|ADOP|2||||See through illusions and transformations.
+Vampiric Exsanguination|S|6|ADO|2|||basic Fortitude|Draw blood and life from creatures in a cone.
+Vibrant Pattern|S|6|AO|2|120||Will|Lights dazzle and blind creatures.
+Vital Rebirth|F|6||R|60|||Catch a bonded creature's soul before death.
+Wall of Force|S|6|AO|3|30|||An invisible, durable plane of force.
+Wall of Plasma|S|6|AP|3|120|||A wall of damaging plasma.
+X-Ray Vision|S|6|ADO|2||||See through most solid materials.
+Absolute Zero|S|7|AP|2|500||Fortitude|Flash freeze and slow creatures.
+Contingency|S|7|A|10 minutes||||Set a spell to trigger later.
+Death Sentence|S|7|DP|2|30||basic Will|Condemn the target to be rejected by reality.
+Eclipse Burst|S|7|ADP|2|500||Reflex|Globe of darkness deals cold damage.
+Energy Aegis|S|7|ADOP|1 minute|touch|||Resistance to many energy types.
+Execute|S|7|DP|2|30|||Pull a creature toward death.
+Howl|S|7|DOP|2|||Will|A howl compels others to join in.
+Interplanar Teleport|S|7|ADOP|10 minutes|5|||Transport creatures to another plane.
+Mask of Terror|S|7|AOP|2|30|||A fearsome illusory appearance frightens.
+Planar Palace|S|7|AO|1 minute|30|||Conjure a secure demiplane dwelling.
+Planar Seal|S|7|ADO|2|120|||Barrier against teleportation and summoning.
+Possession|S|7|O|2|30||Will|Send your mind into another creature's body.
+Project Image|S|7|AO|2|30|||An illusion of yourself you can cast through.
+Regenerate|S|7|DP|2|touch|||Heal over time and regrow organs.
+Retrocognition|S|7|AO|1 minute||||Sense impressions of past events.
+Root of All Pain|S|7|P|2|touch||Fortitude|A pain-inducing root in the target's nerves.
+Sunburst|S|7|DP|2|500||Reflex|A globe of sunlight deals fire damage.
+True Target|S|7|AO|1|60|||Make multiple attacks especially accurate.
+Unfettered Pack|S|7|P|2|30|||Creatures avoid environmental hindrances.
+Void Scour|S|7|DP|2|500||Reflex|Scour the life from an area.
+Wall of Steel|S|7|AP|3|120|||A wall of solid steel.
+Warp Mind|S|7|AO|2|120||Will|Confuse a creature, possibly permanently.
+Akashic Revival|S|8|O|10 minutes|touch|||Record your body in case you die.
+Arctic Rift|S|8|AP|2|||Fortitude|Bitter cold damages and freezes.
+Desiccate|S|8|AP|2|500||basic Fortitude|Pull moisture from creatures.
+Disappearance|S|8|AO|2|touch|||Make a creature invisible, silent, undetectable.
+Divine Inspiration|S|8|D|2|touch|||Recover a creature's expended spell.
+Earthquake|S|8|AP|2|500|||A devastating earthquake.
+Gravity Field|S|8|ADOP|3|100|||A field of increased gravity.
+Moment of Renewal|S|8|DP|2|touch|||A day's recovery in an instant.
+Monstrosity Form|S|8|AP|2||||Turn into a powerful monster.
+Phantasmal Fleet|S|8|AO|2|500||Will|An illusory fleet of ships.
+Pinpoint|S|8|ADO|10 minutes|unlimited|||Learn the exact location of a creature or object.
+Punishing Winds|S|8|P|3|100|||A cyclone traps creatures.
+Singularity Seed|S|8|DP|3|100||Reflex|A dense gravitational seed sucks things in.
+Uncontrollable Dance|S|8|AO|2|touch||Will|An overwhelming urge to dance.
+Vitality Web|F|8||2|120|||A web of vital energy.
+Void Vessel|S|8|DOP|3|30|||Survive in vacuum and fly in space.
+Atomic Blast|S|9|AP|3|500||Reflex|A nuclear explosion with fallout.
+Call Cosmos|S|9|DP|2|500||basic Reflex|A column of cosmic matter burns and freezes.
+Falling Stars|S|9|AP|2|500||basic Reflex|Call down four pieces of the heavens.
+Foresight|S|9|ADO|2|touch|||Danger sense warns a creature.
+Implosion|S|9|AP|2|30||basic Fortitude|A creature collapses in on itself.
+Massacre|S|9|ADP|2|||Fortitude|Instantly kill multiple creatures.
+Metamorphosis|S|9|AP|2||||Fluidly change between forms.
+Phantasmagoria|S|9|AO|2|120||Will|Frighten and deal mental damage to many.
+Telekinetic Tantrum|S|9|AO|2|500||see text|A barrage of telekinetic energy.
+Wails of the Damned|S|9|DO|2|||Fortitude|A scream drains the living.
+Avatar|S|10|D|2||||Transform into a deity-based battle form.
+Cataclysm|S|10|AP|2|1,000||basic Reflex|An instant, devastating cataclysm.
+Event Horizon|S|10|P|2|500||Reflex|A supermassive black hole.
+Fabricated Truth|S|10|O|3|100||Will|Make creatures believe something is factual.
+Freeze Time|S|10|AO|3||||Briefly stop time.
+Gate|S|10|ADO|2|120|||Tear open a portal to another plane.
+Indestructibility|S|10|ADOP|2||||Become briefly immune to everything.
+Manifestation|S|10|ADOP|3||||Flexibly cast a 9th-rank spell.
+Nature Incarnate|S|10|P|2||||Turn into a massive avatar of nature.
+New Game|S|10|A|3|120|||Draw creatures into a VR game.
+Quantum Negation|F|10||2|quantum field||basic Will|Expose a target to a reality where it's gone.
+Remake|S|10|ADOP|1 hour|5|||Recreate a destroyed object.
+Revival|S|10|DP|2|30|||Heal and return the dead to life.

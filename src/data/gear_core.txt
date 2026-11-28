@@ -1,0 +1,104 @@
+W
+Shield Bash|M|M|Shield||1d4 B|1|||||||-1
+Fist|M|U|Brawling|Agile, Finesse, Nonlethal, Unarmed|1d4 B|1|||||||0
+Baton|M|S|Club|Analog, Finesse, Nonlethal, Parry|1d6 B|1|||||L|2|0
+Battleglove|M|S|Brawling|Agile, Analog, Free-hand|1d4 B|1||||||3|0
+Knife|M|S|Knife|Agile, Analog, Finesse, Thrown 10 ft., Versatile S|1d4 P|1|||||L|2|0
+Puzzleblade|M|S|Sword|Analog, Breakdown, Kasatha|1d8 S|2|||||1|15|0
+Shock Pad|M|S|Shock|Agile, Free-hand, Powered, Tech|1d4 E|1||||||10|0
+Zero Knife|M|S|Cryo|Agile, Finesse, Powered, Tech, Versatile P|1d4 C|1|||||L|12|0
+Aucturnite Chakram|M|M|Knife|Analog, Critical (mental), Thrown 20 ft.|1d6 S|1|||||L|15|0
+Battle Ribbon|M|M|Flail|Analog, Disarm, Finesse, Nonlethal, Reach, Trip|1d4 S|1|||||L|5|0
+Bone Scepter|M|M|Club|Analog, Modular (C and Shove, V)|1d6 Modular|1|||||L|5|0
+Cryopike|M|M|Polearm|Modular (C, Critical (Cryo), Powered and Tech, or P and Analog), Reach|1d10 Modular|2|||||1|20|0
+Doshko|M|M|Axe|Analog, Parry, Vesk|1d12 P|2|||||1|20|0
+Dueling Sword|M|M|Sword|Analog, Versatile P|1d8 S|1|||||1|10|0
+Fangblade|M|M|Axe|Backswing, Boost 1d12, Powered, Tech|1d10 S|2|||||1|27|0
+Force Needle|M|M|Dart|Agile, Backstabber, Concealable, Finesse, Injection, Tech, Ysoki|1d4 P|1|||||1|15|0
+Hammer|M|M|Hammer|Analog, Professional (Crafting), Shove|1d8 B|2|||||1|15|0
+Nano-Edge Rapier|M|M|Sword|Analog, Deadly d8, Disarm, Finesse|1d6 P|1|||||1|25|0
+Neural Lash|M|M|Flail|Analog, Nonlethal, Thought, Unwieldy, Versatile S|1d8 M|1|||||L|10|0
+Painglaive|M|M|Polearm|Boost 1d10, Powered, Reach, Tech|1d10 S|2|||||1|30|0
+Phase Cutlass|M|M|Sword|Agile, Finesse, Modular (S and Analog, or V, Powered, and Tech), Sweep|1d6 Modular|1|||||1|18|0
+Plasma Doshko|M|M|Axe|Critical (plasma), Powered, Sweep, Tech, Vesk|1d10 F|2|||||1|30|0
+Plasma Sword|M|M|Sword|Critical (plasma), Powered, Tech|1d8 F|1|||||L|15|0
+Polyglove|M|M|Shock|Arc, Powered, Professional (Computers), Tech|1d6 E|1|||||L|20|0
+Pulse Gauntlet|M|M|Sonic|Agile, Critical (brawling), Free-hand, Powered, Shove, Tech, Trip|1d4 So|1||||||15|0
+Shock Truncheon|M|M|Club|Disarm, Modular (Arc or Nonlethal), Powered, Tech|1d6 E|1|||||L|16|0
+Shooting Starknife|M|M|Knife|Agile, Analog, Deadly d6, Finesse, Thrown 20 ft., Versatile S|1d4 P|1|||||L|17|0
+Singing Spear|M|M|Spear|Modular (P, Analog and Thrown 20 ft., or So, Boost 1d10, Critical (Sonic), Powered and Tech)|1d6 Modular|2|||||1|20|0
+Tailblade|M|M|Knife|Agile, Analog, Finesse, Free-hand|1d4 S|||||||10|0
+Talon|M|M|Knife|Agile, Finesse, Modular (A, Critical (Corrosive), Tech, or S and Analog)|1d6 Modular|1|||||L|20|0
+Disintegration Lash|M|A|Corrosive|Disarm, Finesse, Powered, Razing, Reach, Tech|1d6 A|1|||||L|32|0
+Grindblade|M|A|Sword|Analog, Critical (knife), Fatal d12|1d8 S|1|||||1|25|0
+Skyfire Sword|M|A|Flame|Deadly d8, Powered, Tech, Two-Hand d10|1d8 F|1|||||1|30|0
+Thermal Dynafan|M|A|Cryo|Agile, Concealable, Finesse, modular (F and Critical (Flame), or C), Powered, Tech, Twin|1d6 Modular|1|||||L|15|0
+Acid Dart Rifle|R|S|Corrosive|Analog|1d8 A|2|80|1|5 projectiles|1|1|40|0
+Arc Pistol|R|S|Shock|Arc, Tech|1d4 E|1|30|1|10 charges|2|1|25|0
+Arc Rifle|R|S|Shock|Arc, Tech|1d6 E|2|50|1|10 charges|2|2|50|0
+Autotarget Rifle|R|S|Projectile|Analog, Automatic|1d6 P|2|30|2|20 projectiles|1|2|45|0
+Crossbolter|R|S|Crossbow|Analog|1d10 P|2|100|1|1 projectile|1|2|25|0
+Laser Pistol|R|S|Laser|Tech|1d6 F|1|40|1|10 charges|2|1|30|0
+Laser Rifle|R|S|Laser|Tech|1d8 F|2|100|1|10 charges|2|2|45|0
+Pulsecaster Pistol|R|S|Shock|Nonlethal, Tech|1d6 E|1|30|1|10 charges|2|1|30|0
+Reaction Breacher|R|S|Projectile|Concussive, Razing, Tech|1d8 B|2|100|1|3 projectiles|1|2|45|0
+Scattergun|R|S|Projectile|Analog, Area (cone), Concussive, Unwieldy|1d8 P|2|15|1|4 projectiles|1|1|40|0
+Seeker Rifle|R|S|Sniper|Analog, Kickback, Volley 30 ft.|1d10 P|2|120|1|1 projectile|1|2|60|0
+Semi-Auto Pistol|R|S|Projectile|Analog|1d6 P|1|60|1|10 projectiles|1|L|30|0
+Sonic Rifle|R|S|Sonic|Boost 1d8, Tech|1d6 So|2|40|1|10 charges|2|1|40|0
+Zero Pistol|R|S|Cryo|Tech|1d6 C|1|30|1|8 chem|2|L|30|0
+Arc Emitter|R|M|Shock|Area (cone), Nonlethal, Tech, Unwieldy|1d8 E|2|20|1|10 charges|2|1|95|0
+Assassin Rifle|R|M|Sniper|Analog, Backstabber, Breakdown, Deadly d10, Kickback, Unwieldy, Volley 30 ft|1d10 P|2|120|1|1 projectile|1|1|100|0
+Boom Pistol|R|M|Sonic|Boost 1d8, Razing, Tech|1d6 So|1|40|1|10 charges|2|1|30|0
+Breaching Gun|R|M|Projectile|Analog, Concussive, Kickback, Ranged Shove, Razing|1d10 P|2|15|1|3 projectiles|1|1|30|0
+Coil Rifle|R|M|Sniper|Boost d10, Kickback, Tech, Unwieldy, Volley 30 ft.|1d10 P|2|120|1|1 projectile|1|1|100|0
+Flamethrower|R|M|Flame|Area (cone), Tech, Unwieldy|1d10 F|2|15|1|8 chem|2|2|75|0
+Machine Gun|R|M|Projectile|Analog, Automatic|1d8 P|2|40|2|20 projectiles|1|2|80|0
+Plasma Caster|R|M|Plasma|Boost 1d10, Tech|1d8 F|2|60|1|10 charges|2|2|40|0
+Rotating Pistol|R|M|Projectile|Agile, Analog, Concealable, Concussive|1d6 P|1|60|1|6 projectiles|1|L|30|0
+Rotolaser|R|M|Laser|Automatic, Tech|1d8 F|2|30|1|10 charges|1|2|60|0
+Shirren-Eye Rifle|R|M|Sniper|Analog, Fatal d10, Kickback, Unwieldy, Volley 30 ft|1d8 P|2|120|1|1 projectile|1|1|80|0
+Shuriken Drone|R|M|Dart|Agile, Recovery, Tech, Thrown|1d4 P|1|40|0|||L|5|0
+Singing Coil|R|M|Shock|area (line), Professional (Performance), Tech, Unwieldy|1d8 E|2|40|1|10 charges|5|2|70|0
+Stellar Cannon|R|M|Projectile|Analog, Area (burst 10 ft.), Unwieldy|1d10 P|2|50|1|8 projectiles|1|2|40|0
+Zero Cannon|R|M|Cryo|Area (line), Tech, Unwieldy|1d10 C|2|40|1|8 chem|2|2|80|0
+Aeon Rifle|R|A|Laser|Aeon, Caster, Tech|1d10 F|2|60|1|10 charges|1|1|30|0
+Artillery Laser|R|A|Laser|Critical (flame), Forceful, Razing, Tech|1d10 F|2|60|1|10 charges|2|2|60|0
+Card Slinger|R|A|Dart|Agile, Concealable, Deadly d8, Professional (Deception), Tech|1d4 P|1|30|1|7 projectiles|1|L|26|0
+Gyrojet Pistol|R|A|Projectile|Analog, Ranged Shove, Ranged Trip|1d6 B|1|40|1|4 projectiles|1|1|30|0
+Magnetar Rifle|R|A|Projectile|Analog, Automatic|1d12 P|2|60|1|30 projectiles|1|2|45|0
+Plasma Cannon|R|A|Plasma|Area (burst 10 ft.), Tech, Unwieldy|1d12 F|2|40|1|10 charges|2|2|80|0
+Screamer|R|A|Sonic|Area (cone), Tech, Unwieldy|1d12 So|2|15|1|10 charges|2|2|80|0
+Starfall Pistol|R|A|Plasma|Area (line), Tech, Unwieldy|1d6 F|1|20|1|10 charges|5|L|30|0
+Streetsweeper|R|A|Sonic|Boost 1d10, Ranged Trip, Tech|1d10 So|2|40|1|10 charges|2|2|60|0
+A
+No Armor|Exposed|Unarmored|0|||||||0||
+Abadarcorp Travel Suit|Exposed, Tech|Light|1|+3|||0|2|10|0|L|Cloth
+Second Skin|Comfort, Flexible, Tech|Light|1|+4|-1||0|0|20|0|L|Polymer
+Carbon Skin|Tech|Light|1|+4|-1||0|1|30|0|1|Polymer
+Estex Suit|Comfort, Flexible, Tech|Light|1|+3|-1||1|1|30|0|L|Cloth
+Tempweave|Tech|Light|1|+4|-1||0|1|45|0|1|Composite
+Quilted Armor|Comfort, Tech|Light|2|+2|-1||1|1|15|0|1|Cloth
+Armored Coat|Comfort, Flexible, Tech|Light|2|+2|-1||2|1|20|0|1|Leather
+Microcord Armor|Tech|Light|2|+3|-1||1|1|25|0|1|Polymer
+Hardlight Series|Flexible, Noisy, Tech|Light|2|+3|-1||1|1|50|0|1|Chain
+Defrex Hide|Tech|Medium|3|+2|-2|-5 ft.|2|1|25|0|2|Leather
+Shotalashu Armor|Tech|Medium|3|+2|-2|-5 ft.|2|1|40|0|2|Composite
+Skyfire Armor|Flexible, Tech|Medium|3|+2|-2|-5 ft.|1|0|60|0|1|Ceramic
+Freebooter Armor|Tech|Medium|4|+1|-2|-5 ft.|3|1|65|0|2|Plate
+Swarmsuit|Flexible, Noisy, Tech|Medium|4|+1|-2|-5 ft.|3|1|75|0|2|Chain
+Defiance Series|Tech|Heavy|5|+1|-3|-10 ft.|3|1|200|0|3|Plate
+Thinplate|Tech|Heavy|5|+1|-3|-10 ft.|3|1|275|0|3|Composite
+Hidden Soldier Armor|Bulwark, Tech|Heavy|5|+1|-3|-10 ft.|4|1|285|0|3|Ceramic
+Kyokor Plating|Bulwark, Tech|Heavy|6|+0|-3|-10 ft.|4|1|250|0|4|Plate
+Aegis Series|Bulwark, Tech|Heavy|6|+0|-3|-10 ft.|3|0|300|0|3|Plate
+Veskarium Imperial Plate|Bulwark, Tech|Heavy|6|+0|-3|-10 ft.|4|1|325|0|5|Composite
+Flight Suit|Analog, Comfort|Unarmored|0|+5||||0|10|1|L|Cloth
+S
+Deflecting Field|Installed, Tech||1||2|4 (2)|10|0
+Irising Shield|Retractable, Tech|L|1||3|6 (3)|10|0
+Compact Shield|Analog, Compact|L|1||4|8 (4)|15|0
+Phase Shield|Retractable, Tech||2||5|10 (5)|20|0
+Carbon Shield|Analog|1|2||5|20 (10)|25|0
+Riot Shield|Analog|2|2|-5|5|20 (10)|100|0
+Mobile Bulwark|Analog, hefty +2|4|3|-10|6|24 (12)|200|0

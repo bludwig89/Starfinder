@@ -1,0 +1,200 @@
+Adhere|C|1|AOP|1|touch|||Bond two objects together or charge a surface with adhesive.
+Air Bubble|S|1|ADP|R|60|||React to create air for a creature to breathe.
+Akashic Download|S|1|O|3||||Consult the Akashic Record for info on a topic.
+Akashic Fount|F|1||1|500|||Open the target's mind to the Akashic Record.
+Alarm|S|1|ADOP|10 minutes|touch|||Be alerted if a creature enters a warded area.
+Analyze Target|C|1|ADOP|2|30|||Gather data about a target's basic physiology.
+Ant Haul|S|1|AP|2|touch|||Target can carry more.
+Anthem|F|1||1||||Compose cosmic melodies into an anthem.
+Bane|S|1|DO|2|||Will|Weaken enemies' attacks in an aura around you.
+Bless|S|1|DO|2||||Strengthen allies' attacks in an aura around you.
+Breathe Fire|S|1|AP|2|||basic Reflex|Release a small cone of flame from your mouth.
+Caustic Blast|C|1|AP|2|30||basic Reflex|Fling a glob of acid that splashes a small area.
+Cellular Stimulant|S|1|AP|1|120|||Stimulate the target's body for a short while.
+Charm|S|1|AOP|2|30||Will|A creature becomes more friendly to you.
+Cleanse Cuisine|S|1|DP|2|10|||Make food and drink safe and delicious.
+Command|S|1|ADO|2|30||Will|Bid a creature approach, run, drop something, lie prone, or stand.
+Create Water|S|1|ADP|2|0|||Conjure 2 gallons of water.
+Daze|C|1|ADO|2|60||Will|Cloud a creature's mind and possibly stun it.
+Delete|S|1|AO|2|30|||Delete data from a dataset.
+Detect Magic|C|1|ADOP|2||||Sense whether magic is nearby.
+Detect Poison|S|1|DP|2|30|||Determine whether an object or creature is poisonous.
+Disguise Magic|S|1|AO|1 minute|30|||Mask the aura of a spell or item.
+Divine Lance|C|1|D|2|60||AC|Throw divine energy that deals spirit damage.
+Dizzying Colors|S|1|AO|2|||Will|Swirling colors blind, dazzle, or stun creatures.
+Dream of Home|S|1|DO|2|30||Will|Occupy a creature's mind with memories of its home.
+Eldritch Bond|F|1||2|30|||Channel mysterious power from beyond reality.
+Eldritch Lance|C|1|DO|2|30||AC|Unleash eldritch mental damage on a target.
+Electric Arc|C|1|AP|2|30||basic Reflex|Zap one or two creatures with lightning.
+Elemental Weapon|F|1||3|30|||Create a weapon out of elemental matter.
+Enfeeble|S|1|ADO|2|30||Fortitude|Sap a creature's strength.
+Enhance Body|S|1|ADOP|2|touch|||Infuse a creature's body with magic power.
+Enhance Weapon|S|1|ADOP|2|touch|||Infuse a weapon with magic power.
+Fear|S|1|ADOP|2|30||Will|Frighten a creature, possibly making it flee.
+Figment|C|1|AO|2|30|||Create a simple auditory or visual illusion.
+Fleet Step|S|1|AP|2||||Make your Speed much faster.
+Forbidding Ward|C|1|DO|2|30|||Protect an ally against one specific enemy.
+Force Barrage|S|1|AO|1-3|120|||Pelt creatures with unerring shards of force.
+Frostbite|C|1|AP|2|60||Fortitude|Damage a creature with bitter cold.
+Gentle Landing|S|1|AP|R|60|||React to save a falling creature.
+Glow Up|S|1|AOP|2|30|||Make a target more charming to observers.
+Gouging Claw|C|1|AP|2|touch||AC|Morph your limb into a claw and attack with it.
+Grease|S|1|AP|2|30|||Cover a target or an area with slippery grease.
+Grim Tendrils|S|1|AO|2|||Fortitude|Creatures in a line take void damage and bleed.
+Guidance|C|1|DOP|1|30|||Divine guidance improves one roll.
+Gust of Wind|S|1|AP|2|60-ft line||Fortitude|Wind blows out fires and knocks back creatures.
+Harm|S|1|D|1-3|varies|||Void energy harms the living or heals undead.
+Heal|S|1|DP|1-3|varies|||Vital energy heals the living or harms undead.
+Hydraulic Push|S|1|AP|2|60||AC|Damage and push a creature with a blast of water.
+Ignition|C|1|AP|2|30||AC|Burn a creature up close or at range.
+Ill Omen|S|1|O|2|30||Will|Curse a creature with misfortune.
+Illusory Disguise|S|1|AO|2|30|||Make yourself look like a different creature.
+Illusory Object|S|1|AO|2|500|||Form a convincing illusion of an object.
+Implant Data|C|1|AO|2|30|||Implant data into a digital device.
+Infuse Vitality|S|1|D|1-3|30|||Empower attacks with vital energy vs. undead.
+Infusion|F|1||1-3|varies|||Infuse the target's essence with healing energy.
+Injury Echo|C|1|AO|2|60||Will|Deal physical damage that echoes later.
+Jump|S|1|AP|1||||Make an impressive leap.
+Light|C|1|ADOP|2|120|||Make an object glow.
+Lock|S|1|ADO|2|touch|||Make a lock much harder to open.
+Measure|C|1|ADOP|1||||Get measurements of creatures you can observe.
+Mending|S|1|ADOP|10 minutes|touch|||Repair one non-magical item.
+Message|C|1|ADO|1|120|||Speak a message to a distant creature, who can reply.
+Mind Skewer|S|1|DO|2|60||basic Will|Unleash mental damage on a target.
+Mindlink|S|1|AO|2|touch|||Mentally impart 10 minutes' worth of information.
+Motivating Ringtone|S|1|DO|2|120|||A comm unit rings out its owner's theme song.
+Mystic Armor|S|1|ADOP|2||||Ward yourself with magical armor.
+Overheat|S|1|AP|2|60||basic Reflex|Heat up a creature and its held objects.
+Pest Form|S|1|AP|2||||Turn into a nonthreatening animal.
+Phantasmal Minion|S|1|AO|3|60||Will|Create a creature of force to perform minor tasks.
+Phantom Pain|S|1|O|2|30||Will|Cause ongoing pain that sickens a creature.
+Prestidigitation|C|1|ADOP|2|10|||Perform a minor magical trick.
+Protection|S|1|DO|2|touch|||Raise a creature's AC.
+Pummeling Rubble|S|1|AP|2|||Reflex|Hurl a cone of rocks to batter creatures.
+Read Aura|C|1|ADOP|1 minute|30|||Detect if an object is magical.
+Recharge Weapon|C|1|AO|1|touch|||Create temporary ammo to fire your weapon.
+Reorient|C|1|DP|1|touch|||Help a target regain their footing.
+Ricochet|C|1|AD|2|30||basic Reflex|A spinning disk leaps between targets.
+Sanctuary|S|1|DO|2|touch|||Protect a creature from being attacked.
+Scan Environment|C|1|DP|10 minutes||||Scan nearby terrain to understand it.
+Seek the Stars|C|1|DOP|2||||Know the location of the Starstone or nearest Drift beacon.
+Shadow Snap|F|1||2|30||AC|Command the target's shadow with a snap.
+Shield|C|1|ADO|1||||A shield of magical force blocks attacks and spells.
+Shifting Surge|S|1|AO|2|30|||Change a weapon's energy type and deal bonus damage.
+Sigil|C|1|ADOP|2|touch|||Leave a magical mark.
+Sleep|S|1|AO|2|30||Will|Put creatures in a small area to sleep.
+Sonic Scream|S|1|AOP|2|||Fortitude|A scream affects creatures in a cone.
+Soothe|S|1|O|2|30|||Heal the target and bolster it against mental attacks.
+Spirit Link|S|1|DO|2|30|||Continually transfer your health to someone else.
+Stabilize|C|1|DP|2|30|||Stabilize a dying creature.
+Stumble|C|1|AP|2|100||Reflex|Microgravity causes the target to stumble.
+Summon Animal|S|1|AP|3|30|||Conjure an animal to fight for you.
+Summon Construct|S|1|A|3|30|||Conjure a construct to fight for you.
+Summon Fey|S|1|OP|3|30|||Conjure a fey to fight for you.
+Summon Instrument|C|1|ADO|3||||Call an instrument only you can play.
+Summon Plant or Fungus|S|1|P|3|30|||Conjure a plant or fungus to fight for you.
+Summon Robot|S|1|A|3|30|||Summon a robot to fight for you.
+Summon Undead|S|1|ADO|3|30|||Conjure an undead to fight for you.
+Supercharge Weapon|S|1|A|2|30|||Increase damage of a weapon's next attack.
+Sure Strike|S|1|AO|1||||Your next attack is especially accurate.
+Tailwind|S|1|AP|2||||Increase your speed for an hour.
+Tangle Vine|C|1|AP|2|30|||Conjure a vine to entangle a creature.
+Tech Intuition|F|1||R||||Glimpse how a piece of technology works.
+Telekinetic Hand|C|1|AO|2|30|||Move an object with a floating hand.
+Telekinetic Projectile|C|1|AO|2|30||AC|Fling an object at a creature.
+Thunderstrike|S|1|AP|2|120||basic Reflex|Call down a thunderbolt.
+Vitality Lash|C|1|DP|2|30||Fortitude|Damage and weaken undead with vital energy.
+Void Warp|C|1|ADO|2|30||Fortitude|Damage and weaken the living with void energy.
+Warp Presence|F|1||R|120||Will|Your presence flickers in the target's mind.
+Warp Probability|F|1||R||||Read the underlying probability of events.
+Warp Terrain|F|1||1||||Materialize terrain from another reality.
+Warp Time|F|1||1||||Temporarily alter the timeline in your quantum field.
+Wild Bond|F|1||2|30|||Infuse the target with the Universal code.
+Wisp Ally|S|1|DO|2|120||Will|A wisp of light distracts your enemies.
+Acid Grip|S|2|AP|2|120||Reflex|Move and harm foes with a hand of acid.
+Animal Form|S|2|P|2||||Turn into a dangerous animal.
+Augury|S|2|DO|10 minutes||||Predict whether a course of action brings good fortune.
+Blazing Bolt|S|2|AP|1-3|60||AC|Fire one to three flaming bolts at different foes.
+Blur|S|2|AO|2|touch|||Target's form becomes blurry and hard to hit.
+Calm|S|2|DO|2|120||Will|Suppress strong emotions and hostility.
+Caustic Conversion|S|2|AP|2|120||AC|Send nanites to dissolve your target.
+Cleanse Affliction|S|2|DOP|2|touch|||Treat a curse, disease, or poison.
+Clear Mind|S|2|DOP|2|touch|||Counteract fleeing, frightened, stupefied, and similar.
+Create Food|S|2|ADP|1 hour|30|||Feed multiple creatures with conjured food.
+Darkness|S|2|ADOP|3|120|||Suppress all light in an area.
+Darkvision|S|2|ADOP|2||||See in the dark.
+Deafness|S|2|ADOP|2|30||Fortitude|Make a creature deaf.
+Detect Thoughts|S|2|DO|2||||Sense the surface thoughts of nearby creatures.
+Dispel Magic|S|2|ADOP|2|120|||End a spell or suppress an item's magic.
+Doom Scroll|S|2|ADO|2|60||Will|Broadcast grim news that forces attention.
+Embed Message|S|2|AO|2|touch|||Leave an illusory message triggered later.
+Enlarge|S|2|AP|2|30|||Cause a creature to grow in size.
+Entangling Flora|S|2|AP|2|120|||Sprout plants to hinder movement in an area.
+Environmental Endurance|S|2|ADP|10 minutes|touch|||Protect a creature from severe cold or heat.
+Everlight|S|2|ADOP|3|touch|||Cause a gem to glow eternally.
+False Vitality|S|2|AO|2||||Gain temporary Hit Points.
+Floating Flame|S|2|AP|2|30||Reflex|Summoned fire moves at your command.
+Ghostly Carrier|S|2|AO|2|120|||A semicorporeal figure carries your touch spells.
+Humanoid Form|S|2|AOP|2||||Take the shape of a humanoid.
+Illusory Creature|S|2|AO|2|500|||Form a convincing illusion of a creature.
+Inject Nanobots|S|2|A|2|touch||AC|Inject nanobots into a foe's body.
+Instant Virus|S|2|A|2|touch||Fortitude|Implant a virus that can make the target glitch.
+Invisibility|S|2|AO|2|touch|||A creature can't be seen until it attacks.
+Knock|S|2|AO|2|30|||Make a door, lock, or container easier to open.
+Laughing Fit|S|2|AO|2|30||Will|Laughter impedes a creature's actions.
+Logic Bomb|S|2|AO|2|30|||Plant a mental bomb in a tech item.
+Mist|S|2|AP|3|120|||Conceal creatures with a cloud of mist.
+Noise Blast|S|2|ADO|2|30||Fortitude|Damage and deafen creatures with a powerful din.
+Oaken Resilience|S|2|AP|2|touch|||Confer a tree's resilience and flammability.
+One with Plants|S|2|P|2||||Meld into or turn into a plant.
+Paranoia|S|2|O|2|30||Will|Make a creature believe everyone is a threat.
+Peaceful Rest|S|2|ADOP|2|touch|||A corpse doesn't decay or become undead.
+Resist Energy|S|2|ADOP|2|touch|||Protect a creature from one energy type.
+Revealing Light|S|2|ADOP|2|120||Reflex|Dazzling light counters invisibility and concealment.
+See the Unseen|S|2|ADO|2||||Reveal invisible creatures to your sight.
+Shape Wood|S|2|AP|2|touch|||Transform unworked wood into a shape.
+Share Life|S|2|D|2|30|||Absorb half the damage another would take.
+Shatter|S|2|OP|2|30|||Shatter an object with a sonic attack.
+Shrink|S|2|AP|2|30|||Reduce a willing creature to Tiny size.
+Sift the Sphere|S|2|DO|10 minutes||||Sift the infosphere for insight about a topic.
+Silence|S|2|DO|2|touch|||Mute all sound from a willing creature.
+Skim Data|S|2|AO|2|touch|||Get the gist of the data in an object.
+Soul Surge|S|2|DP|2|60||AC|Channel your life force into a spear of energy.
+Sound Body|S|2|DOP|2|touch|||Counteract blinded, dazzled, deafened, sickened, etc.
+Speak with Animals|S|2|P|2||||Communicate with animals.
+Spiritual Armament|S|2|DO|2|120||AC|Project a weapon imbued with spiritual power.
+Status|S|2|DOP|2|touch|||Track a willing creature's location and well-being.
+Stupefy|S|2|AO|2|30||Will|Dull a target's mind.
+Summon Elemental|S|2|AP|3|30|||Conjure an elemental to fight for you.
+Sure Footing|S|2|DOP|2|touch|||Counteract clumsy, grabbed, paralyzed, and similar.
+Telekinetic Maneuver|S|2|AO|2|60|||Disarm, Reposition, Shove, or Trip a creature.
+Temporal Bullets|S|2|O|R||||Rewind time to damage with a missed attack.
+Translate|S|2|ADO|2|30|||Grant understanding of a language.
+Verdant Code|S|2|AP|2|30||Reflex|Plant matter sprouts from a computer.
+Vibe Check|S|2|O|2|60||Will|Insert intense emotions into the target.
+Void Seed|S|2|DP|2|30||Will|The target is healed by void and hurt by vitality.
+Water Breathing|S|2|ADP|1 minute|30|||Allow creatures to breathe underwater.
+Water Walk|S|2|ADP|2|touch|||Buoy a creature so it can walk on water.
+Bind Undead|S|3|ADO|2|30|||Take control of a mindless undead.
+Blindness|S|3|ADOP|2|30||Fortitude|Strike a target blind.
+Chilling Darkness|S|3|D|2|120||AC|Ray of unholy darkness deals cold damage.
+Clairaudience|S|3|AO|1 minute|500|||Hear through an invisible magical sensor.
+Cozy Crashpad|S|3|AO|1 minute|30|||Conjure a temporary sheltered cabin.
+Crisis of Faith|S|3|D|2|30||Will|Mental damage that can shake a worshipper's faith.
+Discharge|S|3|AP|2|30||Will|Depower a tech creature or equipment.
+Earthbind|S|3|AP|2|120||Fortitude|Bring a flying creature to the ground.
+Electrotether|S|3|ADOP|2|30||AC|Pull a target with electromagnetic force.
+Enthrall|S|3|AO|2|120||Will|Your speech fascinates creatures.
+Entropy Strike|S|3|ADO|2|30||AC|Shoot a ray that decays matter.
+Feline Senses|S|3|DP|2||||Senses improve with feline ears and eyes.
+Fireball|S|3|AP|2|500||basic Reflex|An explosion of fire burns creatures in an area.
+Ghost Killer Weapon|S|3|AO|2|touch|||Make a weapon affect incorporeal creatures.
+Haste|S|3|AOP|2|30|||Speed up a creature to attack or move more.
+Heroism|S|3|DO|2|touch|||Stoke a creature's inner heroism.
+Holographic Memory|S|3|DO|2|touch||Will|Extract a memory and replay it as a hologram.
+Holy Light|S|3|DP|2|120||AC|Ray of burning light; extra damage to fiends.
+Hypercognition|S|3|O|1||||Recall massive amounts of information instantly.
+Hypnotize|S|3|AO|2|120||Will|Shifting colors dazzle and fascinate.
+Insect Form|S|3|AP|2||||Turn into a dangerous giant insect.
+Irradiate|S|3|AP|2|120||Fortitude|Create a burst of magical radiation.
+Levitate|S|3|AO|2|touch|||Float an object or creature off the ground.

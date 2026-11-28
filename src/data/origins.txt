@@ -1,0 +1,86 @@
+B
+Artist|Dex,Cha|Crafting, Art Lore|Specialty Crafting
+Athlete|Str,Dex|Athletics, Sports Lore|Deadlift
+Bounty Hunter|Str,Con|Survival, Underworld Lore|Experienced Tracker
+Brutaris Player|Str,Con|Athletics, Sports Lore|Quick Jump, Titan Wrestler
+City Slicker|Dex,Cha|Deception, Settlement Lore|Face in the Crowd
+Cleaner|Dex,Cha|Deception, Underworld Lore|Without a Trace
+Comedian|Wis,Cha|Performance, Media Lore|Just Kidding!
+Cook|Con,Int|Survival, Cooking Lore|Seasoned
+Corporate Agent|Int,Cha|Society, Corporate Lore|Management Material
+Cyberborn|Str,Con|Crafting, Augmentation Lore|Augmented Body
+Detective|Int,Wis|Society, Underworld Lore|Streetwise
+Diplomat|Int,Cha|Diplomacy, Planet Lore|Group Impression
+Disciple|||
+Doctor|Dex,Int|Medicine, Life Science Lore|Battle Medicine
+Dream Prophet|Wis,Cha|Occultism, Metaphysics Lore|Schooled in Secrets
+Electrician|Con,Int|Crafting, Physical Science Lore|Electrical Engineer
+Emissary|Int,Cha|Society, Region Lore|Multilingual
+Gambler|Dex,Cha|Deception, Games Lore|Lie to Me
+Gene Splicer|Str,Int|Crafting, Life Science Lore|Serum Crafting
+Grifter|Int,Cha|Deception, Profession Lore|Charming Liar
+Hacker|Dex,Int|Computers, Infosphere Lore|Phreaker
+Icon|Con,Cha|Performance, Media Lore|Impressive Performance
+Laborer|Str,Con|Athletics, Labor Lore|Hefty Hauler
+Miner|Str,Wis|Survival, Mining Lore|Terrain Expertise
+Outlaw|Str,Cha|Intimidation, Underworld Lore|Intimidating Shot
+Prisoner|Str,Con|Stealth, Underworld Lore|Experienced Smuggler
+Raised by Belief|||Assurance
+Recluse|Con,Wis|Survival, Former Life Lore|Dubious Knowledge
+Scientist|Int,Wis|Crafting, Research Lore|Assurance
+Smuggler|Dex,Wis|Stealth, Piracy Lore|Experienced Smuggler
+Socialite|Int,Cha|Society, Home Planet Lore|Plant Rumor
+Space Pirate|Str,Dex|Intimidation, Piracy Lore|Group Coercion
+Spacefarer|Dex,Con|Piloting, Drift Lore|Express Driver
+Street Rat|Dex,Wis|Survival, Settlement Lore|Urban Survivalist
+Teacher|Int,Wis|Society, Academia Lore|Experienced Professional
+Tech Support|Con,Int|Computers, Business Lore|Quick Install
+Timelost||Society, History Lore|Dubious Knowledge
+Trooper|Str,Con|Athletics, Warfare Lore|Barricade
+Vidgamer|Dex,Int|Computers, Vidgame Lore|Hologram Skeptic
+H
+kasatha|Akitonian Kasatha|You (or one of your ancestors) traveled to the Pact Worlds on the Idari and settled on Akiton.
+ysoki|Akitonian Ysoki|You or your ancestors grew up on Akiton, scrapping crashed starships or combing junk heaps for treasures.
+android|Artificial Scion Android|Your body wasn't created in the image of a biological creature; a powerful artificial intelligence created you.
+vesk|Briskwander Vesk|Your Speed increases by 5 feet.
+shirren|Courtier Shirren|Your telepathy is stronger than most shirrens'.
+lashunta|Damaya Lashunta|You've chosen the adaptive genetics to become a damaya.
+ysoki|Deep Ysoki|You're accustomed to living in dark places.
+shirren|Defiant Shirren|You remain resolute in your defiance of the Swarm and all forms of mental control.
+barathu|Dreamer Barathu|You've communed with the cosmic melody of Liavara and it changed you.
+barathu|Early Stage Barathu|You're young and inexperienced compared to other barathus.
+skittermander|Everwhelp Skittermander|You've retained your stomachmouth into adulthood.
+skittermander|Gadraveech Skittermander|You grew up in a dangerous underground environment.
+human|Golarion Survivor Human|Your ancestors lived on Golarion and survived its disappearance.
+pahtra|Hunter-Stalker Pahtra|Your fur is especially well suited to blending into multiple environments.
+shirren|Iridescent Shirren|Your chitin is iridescent, from shirrens bred as decoys for the Swarm.
+kasatha|Kasath Survivalist|Your people never abandoned your dying home world.
+lashunta|Korasha Lashunta|You've chosen the adaptive genetics to become a korasha.
+ysoki|Longsnout Ysoki|You gain imprecise scent.
+barathu|Manufacturer Barathu|You can ingest raw materials and refine them into useful medicines.
+barathu|Merged Barathu|You're a unique entity formed from the union of two or more barathus.
+pahtra|Meyel's Chosen Pahtra|You have an undeniable streak of luck from your ancestral god Meyel.
+android|Mod Fanatic Android|Your body is compatible with armor upgrades.
+android|Networked Android|You gain shortwave communication with tech creatures.
+vesk|Nightstalker Vesk|You've adapted to live in darkness.
+vesk|Plated Vesk|Your ancestors were the hardiest specimens of vesk.
+android|Renewed Android|Many souls have inhabited your synthetic body before you.
+pahtra|Rime Walker Pahtra|You've adapted to cold environments with a fluffy fur coat.
+pahtra|Sand Roamer Pahtra|Your ancestors roamed blasted, nutrient-poor terrain.
+skittermander|Scrabbler Skittermander|You use your lowest limbs for movement rather than manipulation.
+kasatha|Shipborn Kasatha|You were born and raised on the Idari worldship.
+ysoki|Shipborn Ysoki|You were born aboard a starship or space station.
+human|Skilled Human|You become trained in one skill of your choice (expert at 5th level).
+skittermander|Skitter Raised|You grew up in a tight-knit community where teamwork rules.
+kasatha|Stellar Nomad Kasatha|You left your birthplace to journey through the wider cosmos.
+shirren|Swarm Exile Shirren|You're a more recent convert who broke from the Swarm.
+kasatha|Tempering Kasatha|You're undergoing your Tempering, a coming-of-age ritual.
+ysoki|Tunnel Ysoki|You can compress your body and squeeze through gaps.
+lashunta|Unbound Lashunta|You decided against activating your adaptive genetics.
+human|Urbanite Human|You grew up in a big city, accustomed to the largest crowds.
+vesk|Venomthought Vesk|You're one of the vesk born with psychic talents.
+human|Versatile Human|You gain a 1st-level general feat.
+vesk|Warblood Vesk|Your bloodline of warriors has honed its body over centuries.
+shirren|Winged Shirren|You possess a fully functional pair of wings.
+versatile|Borai|Undead versatile heritage (Player Core).
+versatile|Prismeni|Versatile heritage (Player Core).
