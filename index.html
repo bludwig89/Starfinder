@@ -140,6 +140,11 @@ table.sk td{padding:3px 4px;font-size:14px}table.sk td:first-child{width:1%;whit
 .defgrp{margin-top:10px}.defgrp h3{margin:0 0 6px}.dchips{display:flex;flex-wrap:wrap;gap:6px}.dchip{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;border-radius:999px;font-size:13px;background:linear-gradient(135deg,rgba(107,77,255,.25),rgba(42,168,224,.2));border:1px solid rgba(56,212,255,.35)}.dchip.weakness{border-color:color-mix(in srgb,var(--bad) 60%,transparent);background:color-mix(in srgb,var(--bad) 14%,transparent)}.dchip.immunity{border-color:rgba(61,220,151,.6);background:rgba(61,220,151,.12)}.dchip.cond{border-color:rgba(245,197,66,.55);background:rgba(245,197,66,.1)}
 .dval{width:46px!important;min-height:24px!important;padding:1px 4px!important;font-size:13px!important;text-align:center}.dx,.dstep{min-height:0;width:22px;height:22px;padding:0;border-radius:50%;font-size:12px;line-height:1;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink,#e6ecff)}.dx{color:var(--bad)}.dv{min-width:12px;text-align:center;font-weight:700}.reskind{margin:4px 0 6px}.langbtn small{opacity:.7;font-weight:500}
 .slotpick{display:flex;align-items:center;gap:10px}.slotlbl{font-size:12px;color:var(--mute)}.sdots.big{gap:6px}.sdot{width:16px;height:16px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--vio);background:transparent;opacity:.5;cursor:pointer}.sdot.on{background:var(--vio);opacity:1;box-shadow:0 0 6px var(--vio)}.sdot:hover{opacity:1}
+.numwrap{position:relative;display:block}.numwrap.inl{display:inline-block;vertical-align:middle;flex:none}.numwrap>input{width:100%!important;padding-right:30px!important}
+.numwrap .nstep{position:absolute;right:3px;top:3px;bottom:3px;display:flex;flex-direction:column;gap:2px;width:22px}
+.numwrap .nstep button{flex:1;min-height:0!important;height:auto;padding:0;border-radius:7px;border:1px solid rgba(56,212,255,.4);background:rgba(56,212,255,.1);color:var(--cy);font-size:8px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.numwrap .nstep button:hover{background:rgba(56,212,255,.25);border-color:var(--cy)}.numwrap .nstep button:active{transform:scale(.94)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .tmprow{display:flex;gap:14px;align-items:center;margin-top:8px;flex-wrap:nowrap}.tmpbox{flex:0 1 170px;min-width:130px;margin-top:-20px}.tmprow .deathrow{margin-top:0;flex:1 1 auto}.deathrow{display:flex;flex-direction:column;gap:6px;margin-top:10px}.deathrow>div{display:flex;align-items:center;gap:12px}.deathrow label{width:72px;margin:0;font-size:13px;color:var(--ink);font-weight:600}
 .ilink{background:none;border:0;padding:0;min-height:0;color:var(--vio);font-weight:700;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-size:inherit}
 .ilink:hover{color:var(--acc)}.ilink.detbtn{font-size:12px;font-weight:600;margin-top:4px;display:inline-block}
@@ -1353,6 +1358,10 @@ function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=
 /* ---------- render / events ---------- */
 let rendering=false,rerender=false;
 function render(){if(rendering){rerender=true;return}rendering=true;try{renderNow()}finally{rendering=false}if(rerender){rerender=false;setTimeout(render,0)}}
+// custom always-visible rounded steppers for every number input (native spinners are hidden)
+function enhanceNums(root=document){root.querySelectorAll('input[type=number]:not([data-nn])').forEach(i=>{i.dataset.nn=1;const w=document.createElement('span');w.className='numwrap';const cs=getComputedStyle(i);const small=parseFloat(cs.width)<110;if(small){w.classList.add('inl');w.style.width=(parseFloat(cs.width)+26)+'px'}
+ i.parentNode.insertBefore(w,i);w.appendChild(i);const st=document.createElement('span');st.className='nstep';st.innerHTML=`<button type="button" tabindex="-1" data-step="1" aria-label="Increase">▲</button><button type="button" tabindex="-1" data-step="-1" aria-label="Decrease">▼</button>`;w.appendChild(st)})}
+new MutationObserver(()=>requestAnimationFrame(()=>enhanceNums())).observe(document.documentElement,{childList:true,subtree:true});
 function renderNow(){const c=ch(),R=calc(c);const ae=document.activeElement,fid=ae&&ae.id,ss=ae&&ae.selectionStart;
  renderTop();renderTabs();const m=document.getElementById('main');
  m.innerHTML=({build:(c,R)=>vBuild(c,R),sheet:vSheet,feats:vFeats,gear:vGear,spells:vSpells,notes:vNotes,sessions:vSessions,comp:vComp}[tab])(c,R);
@@ -1379,7 +1388,7 @@ document.addEventListener('change',e=>{const t=e.target,c=ch();clampNum(t);
  if(t.type==='number')v=+v||0;setPath(c,k,v);
  if(k==='cls'){c.sub='';c.key=''}if(k==='spells.fpMax')c.spells.fp=Math.min(+c.spells.fp||0,+c.spells.fpMax);if(k==='ancestry'){c.heritage='';c.ancFree=[]}if(k==='background'){c.bgPick='';c.bgFree=''}if(k==='armor')c.armorGrade='';if(k==='shield'){c.shieldGrade='';c.shieldHp=''}if(k==='shieldGrade')c.shieldHp='';
  commit()});
-document.addEventListener('click',e=>{if(!e.target.closest('.popwrap'))document.querySelectorAll('.popover:not([hidden])').forEach(x=>x.hidden=true);const t=e.target.closest('button,[data-roll],[data-dmg],[data-tab]');if(!t)return;const c=ch(),R=calc(c);
+document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');if(sb){const i=sb.closest('.numwrap').querySelector('input');if(!i||i.disabled||i.readOnly)return;const before=i.value;try{+sb.dataset.step>0?i.stepUp():i.stepDown()}catch(x){i.value=(+i.value||0)+(+sb.dataset.step)}if(i.value!==before){i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}return}if(!e.target.closest('.popwrap'))document.querySelectorAll('.popover:not([hidden])').forEach(x=>x.hidden=true);const t=e.target.closest('button,[data-roll],[data-dmg],[data-tab]');if(!t)return;const c=ch(),R=calc(c);
  if(t.dataset.tab){tab=t.dataset.tab;render();window.scrollTo({top:0});return}
  if(t.dataset.roll!==undefined){rollCheck(t.dataset.roll,+t.dataset.mod);return}
  if(t.dataset.dmg){rollExpr(t.dataset.lbl||'Roll',t.dataset.dmg);return}
