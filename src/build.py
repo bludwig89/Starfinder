@@ -50,6 +50,10 @@ for l in open(D/'origins.txt', encoding='utf-8'):
         anc, n, sm = p
         HE.append(dict(anc=anc, n=n, sum=sm))
 
+SX = json.load(open(D/'spellx.json', encoding='utf-8'))
+for sp in SP:
+    x = SX.get(sp['n'])
+    if x: sp.update(tg=x['tg'], ar=x['ar'], rg=x['rg'], tm=x['tm'], co=x['co'], du=x['du'], su=x['su'])
 data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')))
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 tpl = open(pathlib.Path(__file__).parent/'template.html', encoding='utf-8').read()

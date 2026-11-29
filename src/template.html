@@ -282,6 +282,13 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .skbox{grid-area:box;justify-self:end;display:flex;align-items:baseline;gap:8px;padding:6px 16px;border-radius:8px;border:2px solid var(--sk);box-shadow:0 0 14px color-mix(in srgb,var(--sk) 45%,transparent);background:color-mix(in srgb,var(--sk) 12%,transparent)}
 .skbox b{font-family:'Exo 2',sans-serif;font-size:1.9rem;line-height:1;color:#fff}.skbox span{color:var(--sk);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
 .cannyp{margin-top:6px}.cannyp select{width:auto;min-width:160px}
+.slotinfo{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}.slotinfo>div{display:flex;align-items:center;gap:5px}.slotinfo span:not(.sdots){font:700 11px 'Exo 2',sans-serif;color:var(--mute);min-width:10px}
+.sdots{display:inline-flex;gap:3px}.sdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--vio);opacity:.45}.sdots i.on{background:var(--vio);opacity:1;box-shadow:0 0 5px var(--vio)}.sdots.foc i{border-color:var(--cy)}.sdots.foc i.on{background:var(--cy);box-shadow:0 0 5px var(--cy)}
+.spcol{display:flex;flex-direction:column;gap:12px;max-width:980px;margin:0 auto}
+.sphead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}.sphead h2{margin:0}
+.spres{display:flex;gap:18px;align-items:end;flex-wrap:wrap}.spres label{margin:0 0 2px}.spres .slots{margin:0}
+.spl .spstats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:6px}.spstats div{display:flex;flex-direction:column;min-width:0}.spstats span{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.spstats b{font-size:13px;font-weight:600}
+.spdesc{margin-top:4px}
 .topbox{height:118px;box-sizing:border-box;justify-content:center;overflow:hidden}
 .pclick{gap:3px!important;padding:0!important}.pipb{background:none!important;border:0!important;box-shadow:none!important;padding:4px 2px!important;min-height:0!important;min-width:0!important;width:auto!important;cursor:pointer;line-height:0;border-radius:4px}
 .pipb:hover i{opacity:1;transform:rotate(45deg) scale(1.2)}.pipb:focus-visible{outline:2px solid var(--cy)}.pipb.lock i{opacity:.22;border-style:dashed}.pipb.lock:hover i{transform:rotate(45deg)}
@@ -657,7 +664,9 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   <div class="card tight"><h2>Strikes</h2><div class="scroll"><table class="stack"><thead><tr><th>Weapon</th><th class="num">Attacks (1st / 2nd / 3rd)</th><th class="num">Damage</th></tr></thead><tbody>${strikes}</tbody></table></div>
    <p class="mute">Each attack after your first in a turn takes the multiple attack penalty: −5 then −10, or −4 then −8 with agile weapons.${c.level>=k.spec?' Weapon specialization active.':''}</p></div>
   ${k.caster?`<div class="card tight"><h2>Spellcasting</h2><div class="big"><div class="stat hasdie">${DIE("Spell attack",R.spAtk,"corner")}<b>${sg(R.spAtk)}</b><span>Spell attack</span><small>${rk(R.spR)}</small></div><div class="stat"><b>${R.spDC}</b><span>Spell DC</span><small>${R.key}</small></div><div class="stat"><b>${R.maxRank}</b><span>Max rank</span></div></div>
-   <p class="mute">Tradition: <b>${esc(R.trad||'choose a '+k.sub.label.toLowerCase()+' on Build')}</b> · Spontaneous caster · Cantrip rank ${R.maxRank}</p></div>`:''}
+   <p class="mute">Tradition: <b>${esc(R.trad||'choose a '+k.sub.label.toLowerCase()+' on Build')}</b> · Spontaneous caster · Cantrip rank ${R.maxRank}</p>
+   ${(()=>{const dots=(left,tot,cls='')=>`<span class="sdots ${cls}">${Array.from({length:tot},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}</span>`;const fpM=+c.spells.fpMax||1,fpL=Math.min(+c.spells.fp||0,fpM);const rs=[];for(let r=1;r<=10;r++)if(R.slots[r])rs.push(r);
+    return`<div class="slotinfo" aria-label="Spell slots remaining (change them on the Spells tab)" title="Remaining today — spend slots on the Spells tab"><div><span>Focus</span>${dots(fpL,fpM,'foc')}</div>${rs.map(r=>{const t=R.slots[r],l=t-(+c.spells.used[r]||0);return`<div><span>${r}</span>${dots(l,t)}</div>`}).join('')}</div>`})()}</div>`:''}
   <div class="card tight"><h2>Bulk &amp; Wealth</h2><div class="hprow"><div><span class="mute">Bulk</span><b>${R.bulk}</b></div><div><span class="mute">Encumbered</span><b>${R.enc}</b></div><div><span class="mute">Maximum</span><b>${R.maxB}</b></div></div>
    <div class="hpbar"><i style="width:${Math.min(100,R.bulk/R.maxB*100)}%;background:${R.bulk>R.enc?'var(--bad)':'var(--blu)'}"></i></div>${R.bulk>R.enc?'<p class="warn">Encumbered: clumsy 1 and −10 ft Speed.</p>':''}
    <div class="g2" style="margin-top:8px"><div><label>Credits</label>${inp('credits',c.credits,'number')}</div><div><label>UPBs</label>${inp('upb',c.upb,'number')}</div></div>
@@ -708,23 +717,31 @@ function vSpells(c,R){const k=CLS[c.cls];const tl=R.trad?R.trad[0]:'';
  const cantr=SP.filter(s=>s.t==='C'&&okTrad(s)),focus=SP.filter(s=>s.t==='F');
  let dls=`<datalist id="dlC">${cantr.map(s=>`<option value="${esc(s.n)}">${esc(dsc(s))}</option>`).join('')}</datalist><datalist id="dlF">${focus.map(s=>`<option value="${esc(s.n)}">Rank ${s.r}</option>`).join('')}</datalist>`;
  for(let r=1;r<=10;r++)if(R.slots[r])dls+=`<datalist id="dlS${r}">${SP.filter(s=>s.t==='S'&&s.r<=r&&okTrad(s)).map(s=>`<option value="${esc(s.n)}">Rank ${s.r} · ${esc(dsc(s))}</option>`).join('')}</datalist>`;
+ const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
  const castBtn=(id,s)=>{if(!s)return'';const kind=id.startsWith('spells.cantrips')?'c':id.startsWith('spells.focus')?'f':'r';const r=kind==='r'?+id.split('.')[2]:0;
   const left=kind==='r'?(R.slots[r]||0)-(+c.spells.used[r]||0):kind==='f'?+c.spells.fp||0:1;
   const lbl=kind==='c'?'Cast (cantrip)':kind==='f'?'Cast (1 Focus Point)':`Cast (rank ${r} slot)`;
   return`<button type="button" class="castbtn" data-cast="${kind}" data-r="${r}" data-n="${esc(s.n)}"${left<=0?' disabled':''} title="${left<=0?(kind==='f'?'No Focus Points left':'No rank '+r+' slots left'):lbl}">Cast</button>`};
- const sline=(id,val)=>{const s=byName(SP,val);return`<div class="feat"><div class="spellrow"><input id="${id}" data-k="${id}" list="${id.startsWith('spells.cantrips')?'dlC':id.startsWith('spells.focus')?'dlF':'dlS'+id.split('.')[2]}" value="${esc(val||'')}" placeholder="Search spells">${castBtn(id,s)}</div>${s?ilink('spell',s.n,'','Details for '+s.n):''}
-  ${s?`<div class="mute" style="margin-top:3px">${s.act?`<span class="tag">${esc(s.act)} act.</span>`:''}${s.range?`<span class="tag">${esc(s.range)}${/^\d/.test(s.range)?' ft':''}</span>`:''}${s.df?`<span class="tag">${esc(s.df)}</span>`:''} ${esc(dsc(s))} ${s.df&&/Fort|Ref|Will/.test(s.df)?`· DC ${R.spDC}`:s.df==='AC'?`· ${R0(s.n,R.spAtk,'atk '+sg(R.spAtk))}`:''}</div>`:''}</div>`};
- if(!k.caster)return dls+`<div class="grid twocol"><div class="card"><h2>Spells</h2><p class="mute">${esc(c.cls)}s don't cast spells from a repertoire. Track innate spells or archetype spells below.</p><label>Innate &amp; other spells</label>${ta('spells.innate',c.spells.innate)}</div></div>`;
+ const acts=t=>{t=String(t||'');if(/^[123]$/.test(t))return t+(t==='1'?' action':' actions');if(/^\d+ to \d+$/.test(t))return t.replace(' to ','–')+' actions';if(t==='reaction')return'Reaction';if(t==='free')return'Free action';return t};
+ const rng=s=>{const v=s.rg||s.range||'';return v?(/^\d+$/.test(v)?v+' feet':v):'—'};
+ const sline=(id,val,kind,r)=>{const s=byName(SP,val);const res=kind==='c'?'no slot':kind==='f'?'1 Focus Point':`1 ${ord(r)}-rank slot`;
+  return`<div class="feat spl"><div class="spellrow"><input id="${id}" data-k="${id}" list="${kind==='c'?'dlC':kind==='f'?'dlF':'dlS'+r}" value="${esc(val||'')}" placeholder="Search spells">${castBtn(id,s)}</div>
+  ${s?`<div class="spstats"><div><span>Range</span><b>${esc(rng(s))}</b></div><div><span>${s.tg?'Targets':'Area'}</span><b>${esc(s.tg||s.ar||'—')}</b></div><div><span>Cost</span><b>${esc(acts(s.tm||s.act))} · ${res}${s.co?' · '+esc(s.co):''}</b></div>${s.df?`<div><span>Defense</span><b>${esc(s.df)}${/Fort|Ref|Will/.test(s.df)?` · DC ${R.spDC}`:s.df==='AC'?` · ${R0(s.n,R.spAtk,'atk '+sg(R.spAtk))}`:''}</b></div>`:''}${s.du?`<div><span>Duration</span><b>${s.su?'Sustained, ':''}${esc(s.du)}</b></div>`:''}</div>
+  <div class="mute spdesc">${s.r&&kind!=='c'?`<span class="tag">Rank ${s.r}</span>`:''}${esc(dsc(s))} ${ilink('spell',s.n,'','Details for '+s.n)}</div>${kind==='r'&&s.r>r?`<div class="warn">${esc(s.n)} is a rank ${s.r} spell — too high for a ${ord(r)}-rank slot.</div>`:kind==='c'&&s.t!=='C'?'<div class="warn">This isn\'t a cantrip.</div>':''}`:''}</div>`};
+ if(!k.caster)return dls+`<div class="spcol"><div class="card"><h2>Spells</h2><p class="mute">${esc(c.cls)}s don't cast spells from a repertoire. Track innate spells or archetype spells below.</p><label>Innate &amp; other spells</label>${ta('spells.innate',c.spells.innate)}</div></div>`;
  const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);
- return dls+`<div class="grid twocol"><div class="card"><h2>Spell Statistics</h2><div class="big"><div class="stat hasdie">${DIE("Spell attack",R.spAtk,"corner")}<b>${sg(R.spAtk)}</b><span>Spell attack</span><small>${rk(R.spR)}</small></div><div class="stat"><b>${R.spDC}</b><span>Spell DC</span><small>${R.key}</small></div><div class="stat"><b>${R.maxRank}</b><span>Max rank</span></div></div>
- <p class="mute">Tradition: <b>${esc(R.trad||'choose a '+k.sub.label.toLowerCase()+' on Build')}</b> · Spontaneous caster · Cantrip rank ${R.maxRank}</p></div>
- <div class="card"><h2>Spell Slots</h2><div class="slotgrid"><div>Cantrip<b>5</b></div>${ranks.map(r=>`<div>${r}<b>${R.slots[r]}</b></div>`).join('')}</div>
- <h3>Slots Remaining Today</h3>${ranks.map(r=>`<div class="slots"><span class="lvl">${r}</span>${Array.from({length:R.slots[r]},(_,i)=>`<input type="checkbox" class="cbx" id="used${r}_${i}" data-used="${r}" data-i="${i}"${i<(+c.spells.used[r]||0)?' checked':''} aria-label="Rank ${r} slot ${i+1} used">`).join('')}</div>`).join('')}
- <p class="mute">Check a box when you spend a slot. Full rest on the Sheet clears them.</p></div>
- <div class="card"><h2>Focus</h2><div class="g2"><div><label>Focus points</label>${track('spells.fp',Math.min(+c.spells.fp||0,+c.spells.fpMax||1),+c.spells.fpMax||1,'Focus Points','focus')}</div><div><label>Focus pool max</label>${track('spells.fpMax',+c.spells.fpMax||1,3,'Focus pool max','focus')}</div></div>
- ${(c.spells.focus||[]).concat(['']).map((f,i)=>sline('spells.focus.'+i,f)).join('')}</div>
- <div class="card"><h2>Cantrips</h2>${c.spells.cantrips.map((s,i)=>sline('spells.cantrips.'+i,s)).join('')}</div>
- ${ranks.map(r=>{const arr=c.spells.rep[r]||[];return`<div class="card"><h2>Rank ${r} Repertoire</h2><p class="mute">Learn ${R.slots[r]} spells of rank ${r}. Heightening needs a signature spell.</p>${Array.from({length:R.slots[r]},(_,i)=>sline('spells.rep.'+r+'.'+i,arr[i])).join('')}</div>`}).join('')}
+ const fpMax=+c.spells.fpMax||1,fp=Math.min(+c.spells.fp||0,fpMax);
+ const head=(title,res)=>`<div class="sphead"><h2>${title}</h2><div class="spres">${res}</div></div>`;
+ return dls+`<div class="spcol">
+ <div class="card"><h2>Spellcasting</h2><div class="big"><div class="stat hasdie">${DIE("Spell attack",R.spAtk,"corner")}<b>${sg(R.spAtk)}</b><span>Spell attack</span><small>${rk(R.spR)}</small></div><div class="stat"><b>${R.spDC}</b><span>Spell DC</span><small>${R.key}</small></div><div class="stat"><b>${R.maxRank}</b><span>Max rank</span></div></div>
+ <p class="mute">Tradition: <b>${esc(R.trad||'choose a '+k.sub.label.toLowerCase()+' on Build')}</b> · Spontaneous caster · Cantrips are heightened to rank ${R.maxRank}</p>
+ <h3>Slots left today</h3><div class="slotgrid"><div>Focus<b>${fp}/${fpMax}</b></div><div>Cantrip<b>∞</b></div>${ranks.map(r=>`<div>${ord(r)}<b>${R.slots[r]-(+c.spells.used[r]||0)}/${R.slots[r]}</b></div>`).join('')}</div>
+ <p class="mute">Full rest on the Sheet restores slots and Focus Points.</p></div>
+ <div class="card">${head('Focus Spells',`<div><label>Focus Points</label>${track('spells.fp',fp,fpMax,'Focus Points','focus')}</div><div><label>Pool max</label>${track('spells.fpMax',fpMax,3,'Focus pool max','focus')}</div>`)}
+ ${(c.spells.focus||[]).concat(['']).map((f,i)=>sline('spells.focus.'+i,f,'f')).join('')}</div>
+ <div class="card">${head('Cantrips','<div class="mute">Unlimited — no slot used</div>')}${c.spells.cantrips.map((s,i)=>sline('spells.cantrips.'+i,s,'c')).join('')}</div>
+ ${ranks.map(r=>{const arr=c.spells.rep[r]||[];const used=+c.spells.used[r]||0;return`<div class="card">${head(ord(r)+' Rank',`<div><label>Slots (${R.slots[r]-used} of ${R.slots[r]} left)</label><div class="slots">${Array.from({length:R.slots[r]},(_,i)=>`<input type="checkbox" class="cbx" id="used${r}_${i}" data-used="${r}" data-i="${i}"${i<used?' checked':''} aria-label="Rank ${r} slot ${i+1} used">`).join('')}</div></div>`)}
+  <p class="mute">Repertoire: learn ${R.slots[r]} spells of rank ${r} or lower. Check a box when you spend a slot.</p>${Array.from({length:R.slots[r]},(_,i)=>sline('spells.rep.'+r+'.'+i,arr[i],'r',r)).join('')}</div>`}).join('')}
  <div class="card"><h2>Signature &amp; Innate</h2><label>Signature spells</label>${inp('spells.sig',c.spells.sig)}<label style="margin-top:6px">Innate spells</label>${ta('spells.innate',c.spells.innate)}</div></div>`}
 
 /* ---------- NOTES ---------- */
