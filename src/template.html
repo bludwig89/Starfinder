@@ -811,7 +811,13 @@ function fxCard(c,R){const F=R.F;const L=[];const li=(t,src)=>`<li>${t}${src?` <
  if(F.hw)L.push(li(`Unarmed attacks: ${F.hw.dice} damage dice, tracking +${F.hw.trk}, ${F.hw.slots} upgrade slot${F.hw.slots===1?'':'s'}`,F.hw.src));
  F.strikes.forEach(s=>L.push(li(`New Strike: ${esc(s.n)}`,s.src)));
  const sitG={};F.sit.forEach(x=>{const k=x.t+'|'+x.src+'|'+x.v;(sitG[k]=sitG[k]||{...x,ss:[]}).ss.push(x.s)});
- const SIT=Object.values(sitG).map(x=>li(`+${x.v} to ${x.ss.length>8?'any skill':esc(x.ss.join(', '))} — ${esc(x.t)}`,x.src));
+ // modifier for a situational roll: item bonuses don't stack (only the higher counts); circumstance bonuses add
+ const sitMod=(sk,x)=>{const circ=/circumstance/i.test(x.t);const base=sk==='Perception'?R.perc:R.sk[sk]?R.sk[sk].v:0;if(circ)return base+x.v;const cur=sk==='Perception'?(+c.percItem||0):Math.max(+(c.itemSk[sk])||0,F.sk[sk]?F.sk[sk][0]:0);return base-cur+Math.max(cur,x.v)};
+ const SIT=Object.values(sitG).map(x=>{const lbl=sk=>sk+' — '+x.t.replace(/\s*\(circumstance\)/,'');
+  const rolls=x.ss.length<=3?x.ss.map(sk=>{const m=sitMod(sk,x);const cur=sk==='Perception'?(+c.percItem||0):Math.max(+(c.itemSk[sk])||0,F.sk[sk]?F.sk[sk][0]:0);const nog=!/circumstance/i.test(x.t)&&cur>=x.v;return`<span class="frl"${nog?` title="No extra: a +${cur} item bonus already applies, and item bonuses don't stack"`:''}><span>${esc(sk)} ${sg(m)}${nog?' <i class="mute">(no extra)</i>':''}</span>${DIE(lbl(sk),m)}</span>`}).join('')
+   :`<span class="frl"><select class="upopt sitsel" aria-label="Skill for ${esc(x.t)}">${x.ss.map(sk=>{const m=sitMod(sk,x);return`<option value="${m}" data-l="${esc(lbl(sk))}">${esc(sk)} ${sg(m)}</option>`}).join('')}</select>${DIE(lbl(x.ss[0]),sitMod(x.ss[0],x))}</span>`;
+  const circ=/circumstance/i.test(x.t);
+  return`<li>+${x.v} ${circ?'circumstance':'item'} bonus — ${esc(x.t.replace(/\s*\(circumstance\)/,''))} <span class="fxsrc">${esc(x.src)}</span><div class="frolls">${rolls}</div></li>`});
  const N=F.notes.map(x=>li(esc(x.t),x.src));
  const T=(c.fxOn||[]).map((e,j)=>{const k=CONS[e.n];return`<span class="chipt fxon">${esc(e.n)} <i>${esc(k&&k.timed?k.timed[0]:'')}</i><button type="button" class="upx" data-fxoff="${j}" aria-label="End ${esc(e.n)}" title="Effect ended">✕</button></span>`}).join('');
  const A=F.acts.map(a=>{const used=+((c.itemUse||{})[a.src]||0);const k='itemUse.'+a.src;
@@ -1052,10 +1058,8 @@ function dupWarn(arr){const a=(arr||[]).filter(Boolean);return new Set(a).size<a
 function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byName(S,c.shield);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  const row=(name,ab,r,v,lbl)=>`<tr><td>${pips(r)}</td><td>${esc(name)}${ab?` <span class="ab">${ab}</span>`:''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
  const auto=autoSkills(c),bgL=byName(BG,c.background),L=c.level,l1n=c.lore1||(bgL&&bgL.lore)||'';
- const sitN={};R.F.sit.forEach(x=>{sitN[x.t+x.src]=(sitN[x.t+x.src]||0)+1});
- const sitChips=sk=>R.F.sit.filter(x=>x.s===sk&&sitN[x.t+x.src]<=8).map(x=>{const base=sk==='Perception'?R.perc:R.sk[sk].v;const cur=sk==='Perception'?(+c.percItem||0):Math.max(+(c.itemSk[sk])||0,R.F.sk[sk]?R.F.sk[sk][0]:0);if(x.v<=cur)return'';const v=base-cur+x.v;return` <button type="button" class="sitb" data-roll="${esc(sk+' — '+x.t)}" data-mod="${v}" title="${esc(x.src)}: +${x.v} item bonus to ${esc(x.t)} — roll ${sg(v)}">+${x.v} ${esc(x.t)}</button>`}).join('');
  const srow=(name,ab,r,v,key,min,lbl,cell,suf)=>`<tr><td>${pipsBtn(key,r,min,L,lbl||name)}</td><td>${cell||esc(name)}${ab?` <span class="ab">${ab}</span>`:''}${suf||''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
- const skillRows=SKILLS.map(([s,a])=>srow(s,a,R.sk[s].r,R.sk[s].v,'skills.'+s,auto.has(s)?1:0,'','',(R.sk[s].ap?` <span class="acp" title="Armor check penalty from ${esc(ar.n)}">${R.sk[s].ap} armor</span>`:'')+(R.sk[s].cl?' '+ENCW(R):'')+(R.sk[s].ib?` <span class="ibt" title="Item bonus from ${esc(R.sk[s].ib[1])}">+${R.sk[s].ib[0]} ${esc(R.sk[s].ib[1])}</span>`:'')+sitChips(s))).join('')
+ const skillRows=SKILLS.map(([s,a])=>srow(s,a,R.sk[s].r,R.sk[s].v,'skills.'+s,auto.has(s)?1:0,'','',(R.sk[s].ap?` <span class="acp" title="Armor check penalty from ${esc(ar.n)}">${R.sk[s].ap} armor</span>`:'')+(R.sk[s].cl?' '+ENCW(R):'')+(R.sk[s].ib?` <span class="ibt" title="Item bonus from ${esc(R.sk[s].ib[1])}">+${R.sk[s].ib[0]} ${esc(R.sk[s].ib[1])}</span>`:''))).join('')
   +srow('Lore','Int',R.lore1r,R.lore1,'lore1r',bgL&&bgL.lore?1:0,(l1n||'Lore 1')+' Lore',`<span class="lorein">${inp('lore1',l1n,'text','Lore 1, e.g. Piracy')}</span>`)
   +srow('Lore','Int',+c.lore2r||0,R.lore2,'lore2r',0,(c.lore2||'Lore 2')+' Lore',`<span class="lorein">${inp('lore2',c.lore2,'text','Lore 2, e.g. Drift')}</span>`);
  const skCount=`<div class="skcount compact">${[['Free trainings',R.trainUsed,R.trainAllowed,`Class ${k.extra} + Int ${Math.max(0,R.at.Int)}${+c.extraTrain?' + Extra '+c.extraTrain:''}`],['Skill increases',R.incUsed,R.incAllowed,'']].map(([l,u,m,n])=>{const left=m-u,st=left<0?'over':left>0?'avail':'done';return`<div class="skc ${st}"><div class="skl">${l}</div><div class="skbox"><b>${u}</b><span>of</span><b>${m}</b></div><div class="skleft">${left>0?left+' left':left<0?(-left)+' over':'All spent'}</div>${n?`<div class="mute skn">${n}</div>`:''}</div>`}).join('')}</div>`;
@@ -1079,7 +1083,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
      <div class="extrain"><label for="extraTrain">Extra trainings (feats, heritage, etc.)</label>${inp('extraTrain',c.extraTrain,'number')}</div></div>
    </div>
   </div>
-  <div class="pill wide"><b>${sg(R.perc)}</b><span>Perception ${rk(R.percR)}</span>${DIE('Perception',R.perc)}${(x=>x?`<div class="pillsit">${x}</div>`:'')(sitChips('Perception'))}</div>
+  <div class="pill wide"><b>${sg(R.perc)}</b><span>Perception ${rk(R.percR)}</span>${DIE('Perception',R.perc)}</div>
   <div class="card tight"><h2>Proficiencies &amp; Languages</h2>
    ${(()=>{const pr=(n,key)=>{const r=prof(c,key);if(!r)return'';return`<div class="pitem t${r}"><span>${n}</span><span class="rk r${r}">${RANKS[r]}</span></div>`};
     const pg=(t,h)=>h?`<div class="pgroup"><h4>${t}</h4><div class="pgrid2">${h}</div></div>`:'';
@@ -1373,6 +1377,7 @@ document.addEventListener('change',e=>{const t=e.target,c=ch();clampNum(t);
  if(t.id==='charPick'){store.cur=t.value;try{localStorage.setItem('sf2e-sheet',JSON.stringify(store))}catch(e){}render();return}
  if(t.id==='cf'){cf=t.value;renderComp();return}
  if(t.dataset.cgr){compGr[t.dataset.cgr]=t.value;renderComp();return}
+ if(t.classList.contains('sitsel')){const b=t.parentNode.querySelector('.die');if(b){b.dataset.mod=t.value;b.dataset.roll=t.selectedOptions[0].dataset.l;b.title='Roll '+t.selectedOptions[0].dataset.l}return}
  if(t.dataset.mcgr){compGr[t.dataset.mcgr]=t.value;reModal();return}
  if(t.dataset.upopt){const [key,j]=t.dataset.upopt.split('|');const h=holder(c,key);if(h&&h.up[+j]){const arr=h.up.slice();arr[+j]=Object.assign({},arr[+j],{opt:t.value});setUp(c,key,arr)}commit();return}
  if(t.id==='addW'||t.id==='addG'){const v=t.value;if(!v)return;let msg='';
