@@ -329,6 +329,31 @@ h2,.card>h2{font-size:19px!important;font-weight:800!important;letter-spacing:.0
 .top .sub{font-family:Inter,system-ui,sans-serif;letter-spacing:0;text-shadow:none;font-weight:500}.top .sub b{font-family:inherit}
 @media(prefers-reduced-motion:no-preference){html.booting .card{animation:boot .35s ease-out both}@keyframes boot{from{opacity:0;transform:translateY(4px)}}}
 }
+/* upgrades & item effects */
+.upl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
+.upslots{display:inline-flex;gap:3px;margin-right:2px}.upslots i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid rgba(56,212,255,.6);display:inline-block}.upslots i.on{background:#38d4ff}.upslots i.bad{background:var(--bad);border-color:var(--bad)}
+.upchip{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;font-weight:600;border:1px solid rgba(56,212,255,.45);background:rgba(56,212,255,.08);color:var(--ink);border-radius:4px;padding:1px 2px 1px 7px}
+.upchip i{font-style:normal;color:#9fc3ef;font-weight:700}.upchip.off{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.upx{min-height:20px!important;height:20px;width:20px;padding:0!important;font-size:11px!important;line-height:1;background:transparent;border:0;color:var(--mute)}.upx:hover{color:var(--bad)}
+.upadd{min-height:22px!important;padding:1px 8px!important;font-size:11.5px!important;background:transparent;border:1px dashed rgba(56,212,255,.6);color:#38d4ff;border-radius:4px}
+.upwarn,.warnt{color:var(--bad);font-size:11.5px;font-weight:600}
+.upopt{width:auto!important;min-height:22px!important;height:22px;padding:0 4px!important;font-size:11.5px!important}
+.upfx{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}.upnote{font-size:11px;color:var(--mute);border-left:2px solid rgba(56,212,255,.5);padding-left:5px}.upnote.crit{border-left-color:#f5c542}
+.ibt{font-size:10.5px;font-weight:700;color:#7ee0a1;border:1px solid rgba(126,224,161,.5);border-radius:4px;padding:0 4px;margin-left:2px;white-space:nowrap}
+.sitb{min-height:18px!important;padding:0 5px!important;font-size:10.5px!important;font-weight:600;margin:1px 0 1px 3px;background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.5);color:#f5c542;border-radius:4px;white-space:nowrap}
+.pillsit{width:100%;margin-top:3px}
+.fxcard h4{margin:10px 0 4px}.fxl{margin:0;padding-left:18px;font-size:13px}.fxl li{margin:2px 0}
+.fxsrc{font-size:10.5px;color:#9fc3ef;border:1px solid rgba(56,212,255,.3);border-radius:3px;padding:0 4px;white-space:nowrap}
+.fxacts .track{display:inline-flex;vertical-align:middle}.fxon i{font-style:normal;color:var(--mute);font-size:11px}
+.autol{font-size:13px;margin:2px 0 4px}.autol.dim{opacity:.6}
+.ffbox{margin-top:8px;border:1px solid rgba(56,212,255,.35);border-radius:6px;padding:6px 8px;background:rgba(56,212,255,.04)}.ffbox.on{border-color:#38d4ff;box-shadow:0 0 8px rgba(56,212,255,.25)}
+.ffrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}.ffbar{flex:1;min-width:90px;margin:0}.ffbar i{background:#38d4ff!important}
+.invcnt{margin-left:8px;font-size:12px;font-weight:600}.cnt{margin-right:6px;color:#9fc3ef}.cnt.over{color:var(--bad)}
+.usebtn{background:rgba(126,224,161,.12);border:1px solid rgba(126,224,161,.6);color:#7ee0a1}.nosell{font-size:11px}
+.uptab tr.dim{opacity:.55}.uptab td{vertical-align:top}.upscroll{max-height:48vh;overflow:auto}
+.glnote{font-size:12px;text-align:left;white-space:normal;min-width:150px;max-width:230px}
+.dmgx{display:block;font-size:11.5px;color:var(--mute);white-space:normal}
+@media print{.upadd,.upx,.sitb{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -467,6 +492,242 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sg=n=>(n>=0?'+':'')+n;
 const uid=()=>Math.random().toString(36).slice(2,10);
 
+/* ---------- upgrades & item effects (Player Core) ---------- */
+// grade index of an item (0 when ungraded); pick a per-grade value
+const GI=(ty,n,g)=>{const t=grades(ty,n);if(!t)return 0;const i=t.findIndex(r=>r[0]===g);return i<0?0:i};
+const pk=(a,i)=>a[Math.min(i,a.length-1)];
+const ENERGY=['acid','cold','electricity','fire'];
+// UPG: weapon (k:'w') and armor (k:'a') upgrades. part = one-per-weapon attachment point; req(h,i) returns a reason it can't go in, or ''.
+// fx(i,opt) → {sk,sit,res,sense,move,note,act,ff,encB,maxB,armSpd,dyingDC,rmTr} (armor) or {dmg,crit,addTr,noKick,note,act,sit} (weapon)
+const UPG={
+ 'Active Camouflage':{k:'a',fx:i=>({sk:{Stealth:i+1}})},
+ 'Adaptive Energy Shielding':{k:'a',req:h=>h.up.some(u=>u.n==='Energy Shielding')?'':'needs Energy Shielding installed first',fx:()=>({act:{a:'R',f:'once per 10 minutes',t:'Adapt — when you take acid, cold, electricity or fire damage, your Energy Shielding switches to that type.'}})},
+ 'Auto-CPR Unit':{k:'a',fx:()=>({dyingDC:2,note:'Recovery checks while dying: DC 8 + dying value.'})},
+ 'Basic Environmental Protection':{k:'a',req:h=>/\bExposed\b/i.test(h.tr)?'':'only for armor with the exposed trait',fx:()=>({rmTr:'Exposed',note:'Protects against vacuum and thick or thin atmospheres; armor loses the exposed trait.'})},
+ 'Cloaking Device':{k:'a',fx:i=>({act:{a:'1',uses:i?3:1,f:i?'three times per day':'once per day',t:'Bend Light — become invisible for 1 minute (2nd-rank invisibility).'}})},
+ 'Darkvision Visor':{k:'a',fx:()=>({sense:'Darkvision'})},
+ 'Energy Shielding':{k:'a',opt:ENERGY,fx:(i,o)=>({res:[[o||'choose a type',pk([5,10,15],i)]]})},
+ 'Explosive Defense Unit':{k:'a',fx:()=>({res:[['area acid, cold, electricity and fire damage',2]],act:{a:'2',t:'Store Grenade — keep one grenade in the unit and detonate it without harming yourself.'}})},
+ 'Filtered Rebreather':{k:'a',fx:i=>({note:'Filters most toxic atmospheres'+(i?`; +${i} status bonus to Fortitude saves against inhaled effects.`:'.')})},
+ 'Force Field':{k:'a',fx:i=>({ff:{hp:pk([6,14,20,26,32,37,42],i),rg:pk([2,3,4,5,6,7,8],i),dc:pk([0,20,19,18,17,16,15],i)}})},
+ 'Glamer Projector':{k:'a',fx:()=>({act:{a:'1',t:"Glamerize! — change your armor's appearance to any preset or custom style."}})},
+ 'Jetpack':{k:'a',fx:i=>({move:`fly ${i?40:20} ft for 1 minute (Jetpack; not while encumbered)`,act:{a:'1',t:`Fly — gain a fly Speed of ${i?40:20} feet for 1 minute. Hovering (Fly 0 ft) makes you off-guard${i?' (not at tactical)':''}. Can't lift you while encumbered.`}})},
+ 'Jump Jets':{k:'a',fx:()=>({act:{a:'1',f:'once per round',t:'Jump — Fly up to 20 feet (max 10 feet high) or 20 feet straight up; land or fall. Not while encumbered.'}})},
+ 'Load Lifter':{k:'a',fx:i=>({encB:i+1,maxB:i+1})},
+ 'Maneuvering Unit':{k:'a',fx:i=>({note:"Not off-guard or clumsy while untethered.",act:{a:'1',t:`Thrust (zero-g) — move ${pk([5,10,15,30],i)} feet in any direction and float that way.`}})},
+ 'Mobility Enhancer':{k:'a',fx:i=>({armSpd:pk([5,10],i)})},
+ 'Radiation Buffer':{k:'a',fx:i=>({res:[['poison from radiation',pk([2,4,8,12],i)]],note:`+${i+1} status bonus to Fortitude saves against radiation.`})},
+ 'Thermal Capacitor':{k:'a',fx:i=>({note:`Protected from ${pk(['mild cold and mild heat','severe cold and severe heat','extreme cold and extreme heat','incredible cold and incredible heat'],i)}.`})},
+ // weapons
+ 'Animated Intelligence':{k:'w',fx:()=>({act:{a:'2',t:'Autoattack — Release the weapon; it flies and fights on its own (see item text).'}})},
+ 'Bipod':{k:'w',req:h=>/Kickback/i.test(h.tr)?'':'only for kickback weapons',fx:()=>({noKick:true,note:'Bipod set up in your square: no kickback penalty, but you must stay in place.'})},
+ 'Entropic Destabilizer':{k:'w',fx:i=>({dmg:['1d4','void'],crit:`${i?'4d4':'2d4'} persistent void (a raised shield takes it too)`})},
+ 'Fear Projector':{k:'w',fx:i=>({crit:`target frightened ${i+1}`})},
+ 'Fireburst Chamber':{k:'w',req:h=>/Grenade Launcher/i.test(h.n)||h.up.some(u=>u.n==='Undermounted Grenade Launcher')?'':'needs a grenade launcher or an undermounted grenade launcher',fx:()=>({act:{a:'1',t:'Fireburst Mode — the launcher fires grenades as a 15-foot cone instead of at range.'}})},
+ 'Flaming Module':{k:'w',fx:i=>({dmg:['1d6','fire'],crit:`${i?'2d10':'1d10'} persistent fire${i?'; ignores fire resistance':''}`})},
+ 'Frost Module':{k:'w',fx:i=>({dmg:['1d6','cold'],crit:`slowed 1 until the end of your next turn unless it succeeds at a DC ${i?34:24} Fortitude save${i?'; ignores cold resistance':''}`})},
+ 'Ghost Killer':{k:'w',fx:()=>({addTr:'Ghost killer',note:'Harms incorporeal creatures, which can touch and wield it.'})},
+ 'Holy Module':{k:'w',fx:i=>({dmg:['1d4','spirit (3d4 vs unholy)'],crit:`dazzled (blinded if unholy) until the end of your next turn unless it saves (DC ${i?35:'see item'})`,note:"If you're unholy, you're enfeebled 2 while carrying it."})},
+ 'Loudener':{k:'w',excl:'Silencer',fx:i=>({dmg:['1d6','sonic'],crit:`deafened ${i?'permanently':'for 1 minute (1 hour on a critical failure)'} unless it succeeds at a DC ${i?34:24} Fortitude save${i?'; ignores sonic resistance':''}`})},
+ 'Merciful':{k:'w',fx:()=>({addTr:'Nonlethal',note:"Can't make lethal attacks; persistent damage is negated.",crit:'target fascinated with you for 1 minute'})},
+ 'Quicklock':{k:'w',fx:()=>({note:'Quickened while wielding it; the extra action can only be used to Strike with this weapon.'})},
+ 'Retrieval Boosters':{k:'w',req:h=>/Thrown/i.test(h.tr)?'':'only useful on thrown weapons',fx:()=>({note:'Thrown Strikes fly back to your free hand.'})},
+ 'Shock Module':{k:'w',fx:i=>({dmg:['1d6','electricity'],crit:`${i?'electricity rises to 2d10, and ':''}arcs the same electricity damage to up to two other creatures within 10 feet${i?'; ignores electricity resistance':''}`})},
+ 'Silencer':{k:'w',excl:'Loudener',req:h=>h.d&&h.d.rng==='R'?'':'only for ranged weapons',fx:i=>({note:"Doesn't make a loud noise when fired.",crit:i?"target can't make sound (see item)":''})},
+ "Smuggler's Grip":{k:'w',part:i=>i?'grip':'',req:(h,i)=>i&&h.d&&h.d.hands==='2'?'tactical grip needs a one-handed weapon':'',fx:i=>({addTr:'Concealable',note:i?'Interact: pull the weapon into an extradimensional space, leaving a palm-sized disk.':''})},
+ "Sniper's Scope":{k:'w',part:()=>'sight',fx:i=>({sit:i?[['Perception',i,'visual Seek through the scope']]:[],act:{a:'1',t:`Adjust Sight — range increment +${pk([10,10,20,40],i)} ft (+${pk([20,20,40,80],i)} ft if the base range is 50 ft or more) until your next turn.`}})},
+ 'Truesight Sight':{k:'w',part:()=>'sight',fx:i=>({sit:[['Perception',i+1,'visual Seek through the sight']],act:{a:'2',uses:1,f:'once per day',t:'See the Truth — for 10 minutes, see through illusions (see item).'}})},
+ 'Undermounted Grenade Launcher':{k:'w',req:h=>h.d&&h.d.hands==='2'?'':'only for two-handed weapons',fx:i=>({note:`Fires one loaded grenade (Area Fire, range ${pk([20,30,40,50],i)} ft${i?', tracking +'+i:''}); loading takes 10 minutes.`})},
+ 'Uniclamp':{k:'w',fx:()=>({note:'Holds one tech item of up to 1 Bulk that you can use with the weapon.'})}};
+// GFX: passive and activated effects of gear rows. inv: needs the Invested box; apex: attribute; impl:false = doesn't count toward the 4-implant limit
+const AUGX=new Set(['Autorecognition Lens','Hearing Aid','Moodskin','Prosthetic Limb']);
+const SKOPT=SKILLS.map(s=>s[0]);
+const GFX={
+ // apex augmentations (never count toward the implant limit; only one apex benefit applies)
+ 'Artificial Immortalizer':{apex:'Con',fx:()=>({note:'When you succeed at a Fortitude save against an ongoing disease or poison, you recover completely.',act:{a:'1',uses:1,f:'once per day',t:'Life Buffer — gain 50 temporary Hit Points for 1 hour.',temp:50}})},
+ 'Cognition Accelerator':{apex:'Int',fx:()=>({sit:SKOPT.map(s=>[s,3,'Recall Knowledge']),act:{a:'1',f:'once per hour',t:'Access Database — attempt three Recall Knowledge checks; any failure becomes a success.'}})},
+ 'Cosmic Connector':{apex:'Wis',fx:()=>({act:{a:'R',f:'once per hour',t:'Reground in Reality — when you fail a save against a magical effect, reroll and use the better result.'}})},
+ 'Hypernerves':{apex:'Dex',fx:()=>({sk:{Acrobatics:3},act:{a:'F',uses:1,f:'once per day',t:'Engage Hypernerves — when a reaction triggers and you have none left, gain one and use it; slowed 1 on your next turn.'}})},
+ 'Muscle Invigorator':{apex:'Str',fx:()=>({sk:{Athletics:3},act:{a:'1',uses:1,f:'once per day',t:'Strength of the Colossi — for 1 hour your melee Strikes ignore the Hardness of objects not made of adamantine or harder.'}})},
+ 'Presence Intensifier':{apex:'Cha',fx:()=>({sk:{Diplomacy:2,Intimidation:2},act:{a:'2',f:'once per hour',t:'Irresistible Idea — cast 4th-rank suggestion (DC 38).'}})},
+ // augmentations
+ 'Cardiac Accelerator':{fx:()=>({act:{a:'F',f:'once per 10 minutes',t:'Accelerate — when you Climb, Stride or Swim, +20 feet Speed for that action.'}})},
+ 'Cloaking Skin':{fx:i=>({act:{a:'1',uses:i?3:1,f:i?'three times per day':'once per day',t:`Cloak — gain ${i>1?'4th':'2nd'}-rank invisibility for 1 minute.`}})},
+ 'Darkvision Capacitors':{fx:i=>({sense:'Darkvision',sit:i?[['Perception',2,'Seek using sight']]:[]})},
+ 'Datajack':{fx:i=>({sit:i?[['Computers',i,'accessing a system through the datajack']]:[],note:'Plug into computers and data storage directly.'})},
+ 'Dermal Plating':{fx:i=>({act:{a:'1',uses:1,f:'then 24 hours to repair',t:`Raise a Shield with your limb (+1 circumstance bonus to AC, no hand needed) and Shield Block with Hardness ${pk([5,10,15,20,25,30,35],i)}.`}})},
+ 'Dragon Gland':{opt:['acid','cold','electricity','fire','sonic'],fx:(i,o)=>({act:{a:'1',f:'once per 10 minutes',t:`Exhale — 15-foot cone of ${o||'(choose a type)'} damage, basic Reflex save.`,dmg:pk(['1d6','2d6','4d6','6d6','10d6','14d6'],i),dc:pk([15,16,23,29,37,43],i),save:'Reflex'}})},
+ 'Gill Sheath':{fx:()=>({move:'breathe underwater (Gill Sheath)'})},
+ 'Hideaway Limb':{fx:()=>({sit:[['Stealth',1,'Conceal an Object in the limb']]})},
+ 'Laser Eye':{fx:()=>({strike:{n:'Laser Eye',rng:'R',cat:'U',grp:'Laser',tr:'Agile, Concealable, Fire, Tech, Unarmed',dmg:'1d4 F',hands:'',range:'60',bulk:''}})},
+ 'Nano-Optics Node':{fx:()=>({act:{a:'1',t:'X-Ray Overlay — see through most materials within 60 feet until you deactivate it (1 action).'}})},
+ 'Photosynthetic Skin':{fx:()=>({note:"You don't need to eat if you bask in sunlight 1 hour a day."})},
+ 'Psychoactive Eyes':{fx:i=>({act:{a:'2',uses:1,f:'once per day',t:'Gaze — a creature within 30 feet that can see you is fascinated for 1 round on a failed Will save (helpful on a critical failure).',dc:pk([20,20],i),save:'Will'}})},
+ 'Regenerative Rune Splice':{fx:()=>({act:{a:'2',uses:1,f:'once per day',t:'Regenerate — gain the effects of 4th-rank genetic regeneration.'}})},
+ 'Retinal Reflectors':{fx:()=>({sense:'Low-light vision',sit:[['Perception',1,'Seek using sight']]})},
+ 'Shielding Skin':{fx:i=>({save:i+1})},
+ 'Speed Suspension':{fx:i=>({spd:pk([5,10,15],i)})},
+ 'Telepathy Node':{fx:()=>({sense:'Telepathy 30 ft'})},
+ 'Ultralight Wings':{fx:i=>({fly:pk([30,30,40,60],i),sit:[['Acrobatics',pk([1,1,2,2],i),'Maneuver in Flight']]})},
+ 'Venom Spur':{fx:()=>({strike:{n:'Venom Spur',rng:'M',cat:'U',grp:'Brawling',tr:'Finesse, Poison, Unarmed',dmg:'1d6 P',hands:'',range:'',bulk:'',xdmg:['1d4','persistent poison']}})},
+ 'Vocal Modulator':{fx:()=>({sit:[['Deception',1,'Impersonate when your voice helps']]})},
+ 'Voice Amplifier':{fx:()=>({sit:[['Intimidation',1,'while switched on']],note:'While active, DCs of Perception checks to hear you drop by 5.'})},
+ 'Wildwise Graft':{fx:()=>({note:'Talk with animals, plants and fungi (basic answers); Diplomacy works on them.'})},
+ 'Autodreamer':{fx:()=>({note:'Once per day, a full 8 hours of sleep counts as a day of downtime retraining (no instructor needed).'})},
+ // magic items
+ 'Aeon Stone':{inv:1,fx:(i,o,g)=>{const t=g==='Navigating'?{sk:{Piloting:2}}:g==='Uplifting'||!g?{sk:{Acrobatics:1}}:{};const r=gRow('g','Aeon Stone',g);return Object.assign(t,g&&g!=='Uplifting'&&r?{note:r[3]}:{})}},
+ 'Akashic Lens':{inv:1,opt:SKOPT,fx:(i,o)=>({sit:[[o||'Arcana',i>1?2:1,'Recall Knowledge (Database Scan skill)']],act:{a:'2',f:'once per 10 minutes',t:'Database Scan — cast 4th-rank Akashic download using the lens.'}})},
+ 'Antigrav Harness':{inv:1,fx:i=>({sk:{Acrobatics:i+1},note:"Not off-guard or clumsy while untethered in zero-g.",act:{a:'1',t:`Gravity Alteration — treat gravity as ${i>1?'up to two steps':'one step'} higher or lower for you and your gear.`}})},
+ "Diva's Microphone":{inv:1,fx:i=>({sit:[['Performance',i+1,'with the microphone']],act:{a:'2',f:'once per 10 minutes',t:`Grand Finale — cast ${i>1?'8th':'4th'}-rank sonic scream from your space (DC ${i>1?38:27}).`}})},
+ 'Duo-Enhancers':{inv:1,fx:()=>({note:"The off-hand weapon uses your main-hand weapon's grade for damage dice and tracking (not its upgrades or damage type)."})},
+ 'Hardlight Handwraps':{inv:1,fx:i=>({hw:{dice:pk([1,1,2,2,3,3,4],i),trk:pk([0,1,1,2,2,3,3],i),slots:pk([1,1,2,2,3,3,4],i)}})},
+ 'Null Space Chamber':{fx:(i)=>({ns:pk([25,50,100,150],i)})},
+ 'Pain Journal':{inv:1,opt:['Diplomacy','Intimidation','Performance'],fx:(i,o)=>({sit:[[o||'Diplomacy',i+1,'reading from the journal']],act:{a:'2',uses:1,f:'once per day',t:'Painful Memory — cast 7th-rank share pain (DC 34) by reciting from the journal.'}})},
+ "Programmer's Plushie":{inv:1,fx:i=>({sk:{Computers:i+1},act:{a:'2',t:`Secret Password — secure a computer, container, door or lock as a ${pk(['3rd','3rd','7th'],i)}-rank lock (DC ${pk([25,25,35],i)}).`}})},
+ 'Reusable Grenade Shell':{inv:1,fx:()=>({act:{a:'1',t:'Install Grenade — load a commercial, tactical or advanced grenade; throw the shell to detonate it (shell recharges over 24 hours).'}})},
+ // tools and gear: situational bonuses
+ 'Chemalyzer':{fx:()=>({note:'+1 circumstance bonus to identify an unknown drug, medicinal, poison or chemical.'})},
+ 'Climbing Kit':{fx:i=>({sit:i?[['Athletics',1,'Climb with the kit']]:[]})},
+ 'Container':{fx:i=>({cont:2,sit:i?[['Diplomacy',1,'Make an Impression on high society']]:[]})},
+ "Explorer's Canteen":{fx:()=>({note:'+1 item bonus to saves against poisons or diseases in food and water it treats.'})},
+ "Field Scientist's Toolkit":{fx:i=>({sit:i?[['Nature',1,'Recall Knowledge']]:[]})},
+ 'Hacking Toolkit':{tool:'Computers',fx:i=>({sit:i?[['Computers',1,'checks made with the toolkit']]:[]})},
+ 'Holoskin':{fx:i=>({sit:i?[['Deception',1,'Impersonate with the holoskin']]:[]})},
+ "Infiltrator's Toolkit":{tool:'Thievery',fx:i=>({sit:i?[['Thievery',1,'Pick a Lock or Disable a Device']]:[]})},
+ 'Magboots':{fx:()=>({sit:[['Athletics',1,'Climb metal surfaces']],note:'+1 to Fortitude and Reflex DCs against Reposition, Shove and Trip on metal; walk on metal in zero-g.'})},
+ "Maker's Toolkit":{tool:'Crafting',fx:i=>({sit:i?[['Crafting',1,'Craft from UPBs']]:[]})},
+ 'Medkit':{tool:'Medicine',fx:i=>({sit:i?[['Medicine',1,'First Aid, Treat Disease/Poison/Wounds']]:[]})},
+ 'Microgoggles':{fx:()=>({note:'+2 item bonus to checks that need very close vision (forgeries, pathogens, crafting drugs).'})},
+ 'Musical Instrument':{fx:i=>({sit:i>1?[['Performance',1,'with this instrument']]:[]})},
+ 'Repair Toolkit':{tool:'Crafting',fx:i=>({sit:i?[['Crafting',1,'Repair']]:[]})},
+ 'Sunshades':{fx:i=>({note:i?'+1 item bonus to saves against blinded and dazzled effects.':''})},
+ 'Fire Extinguisher':{fx:()=>({act:{a:'1',t:'Spray foam in a 15-foot cone: puts out non-magical fire and counteracts magical fire (+14, 4th rank). Uses one chem.',chk:14,lbl:'Counteract'}})},
+ 'Autograppler':{fx:()=>({note:'Throwing it to anchor uses a ranged attack with your simple weapon proficiency (secret; usually DC 20+).'})}};
+// consumables: Use spends one
+const CONS={
+ 'Electromag Grenade':{save:'Reflex',basic:1,dmgT:'electricity'},'Frag Grenade':{save:'Reflex',basic:1,dmgT:'piercing'},'Incendiary Grenade':{save:'Reflex',basic:1,dmgT:'fire'},'Flash Grenade':{save:'Fortitude'},'Smoke Grenade':{},
+ 'Medpatch':{heal:1,timed:['10 minutes',r=>({note:'+'+((r[3].match(/bonus is \+(\d)/)||[0,1])[1])+' item bonus to saves against diseases and poisons.'})]},
+ 'Commando Serum':{temp:'1d10+5',timed:['1 minute',()=>({spd:5})]},'Celebrity Serum':{timed:['1 hour',()=>({sk:{Performance:1}})]},
+ 'Infiltrator Serum':{timed:['10 minutes',()=>({sit:[['Stealth',1,'Sneak'],['Thievery',1,'Disable a Device']]})]},
+ 'Shimmerstone Serum':{timed:['10 minutes',()=>({sit:SKOPT.map(s=>[s,2,'Recall Knowledge']),note:'+1 item bonus to saves against mental effects.'})]},
+ 'Sharpshooter Serum':{timed:['5 minutes',r=>({note:`Targets' cover bonus to AC against your ranged Strikes is ${/by 2/.test(r[3]||'')?2:1} lower.`})]},
+ 'Bone Serum':{timed:['1 hour',()=>({note:'You have void healing.'})]},
+ 'Hypopen':{msg:1},'Sprayflesh':{msg:1},'Spell Gem':{spell:1},'Spell Ampoule':{spell:1},'Spell Chip':{spell:1,keep:1}};
+const isAug=n=>{const g=byName(G,n);return!!g&&g.cat==='Augmentations'};
+const isApex=n=>{const g=byName(G,n);return!!g&&g.sub==='Apex Augmentations'};
+// upgrade holders: 'a' worn armor, 'w:i' weapon, 'g:i' gear row (Hardlight Handwraps → unarmed attacks)
+function holder(c,key){if(!key)return null;
+ if(key==='a'){const ar=armorOf(c);if(!ar||ar.n==='No Armor')return null;const gr=gRow('a',ar.n,c.armorGrade);return{key,kind:'a',n:ar.n,tr:ar.tr||'',slots:ar.custom?(+ar.slots||0):gr?gr[3]:(+ar.upg||0),up:c.armorUp||[]}}
+ const [t,ix]=key.split(':');
+ if(t==='w'){const w=c.weapons[+ix];if(!w)return null;const d=wdata(w);const gr=gRow('w',w.n,w.grade);return{key,kind:'w',n:w.n,tr:d.tr||'',d,slots:w.custom?(+w.custom.slots||0):gr?gr[3]:0,up:w.up||[]}}
+ if(t==='g'){const g=c.gear[+ix];if(!g||g.n!=='Hardlight Handwraps')return null;const i=GI('g',g.n,g.grade);return{key,kind:'w',n:'Unarmed attacks (Hardlight Handwraps)',tr:'Unarmed',d:{rng:'M',cat:'U',hands:''},slots:pk([1,1,2,2,3,3,4],i),up:g.up||[],hw:1}}
+ return null}
+function setUp(c,key,arr){if(key==='a'){c.armorUp=arr;return}const [t,ix]=key.split(':');const o=t==='w'?c.weapons[+ix]:c.gear[+ix];if(o)o.up=arr}
+const upKind=n=>{const u=UPG[n];return u?u.k:null};
+const upPart=(n,i)=>{const u=UPG[n];return u&&u.part?u.part(i):''};
+// why an upgrade can't go into a holder ('' = fits). ignore = index already installed (when checking an installed one)
+function upFit(h,n,g,ignore){const u=UPG[n];if(!u)return'not an upgrade';if(!h)return'nothing to install it in';const i=GI('g',n,g);
+ if(u.k!==h.kind)return u.k==='a'?'armor upgrade — goes in armor':'weapon upgrade — goes in a weapon';
+ const others=h.up.filter((x,j)=>j!==ignore);
+ if(ignore===undefined&&others.length>=h.slots)return h.slots?'no free upgrade slot':'this item has no upgrade slots';
+ const p=upPart(n,i);if(p&&others.some(x=>upPart(x.n,GI('g',x.n,x.g))===p))return`already has a ${p} upgrade`;
+ if(u.excl&&others.some(x=>x.n===u.excl))return`can't share a weapon with a ${u.excl}`;
+ const r=u.req?u.req(Object.assign({},h,{up:others}),i):'';return r||''}
+// gear rows whose effects apply (invested items need the box; items stored in a null space chamber don't apply)
+function gearOn(c){return c.gear.map((g,i)=>[g,i]).filter(([g])=>{const x=GFX[g.n];if(g.ns)return false;if(x&&x.inv&&!g.inv)return false;return true})}
+function apexOf(c){const a=(c.gear||[]).find(g=>GFX[g.n]&&GFX[g.n].apex&&!g.ns);return a?{a:GFX[a.n].apex,src:a.n}:null}
+// collect every active item effect
+function itemFx(c){const F={sk:{},sit:[],res:[],sense:[],move:[],notes:[],acts:[],strikes:[],save:null,spd:null,encB:0,maxB:0,armSpd:0,dyingDC:0,rmTr:[],ff:null,hw:null,cont:0,ns:0,warn:[],impl:0,invN:0,apex:apexOf(c)};
+ const add=(o,src,key,i)=>{if(!o)return;
+  Object.entries(o.sk||{}).forEach(([s,v])=>{if(!F.sk[s]||F.sk[s][0]<v)F.sk[s]=[v,src]});
+  (o.sit||[]).forEach(([s,v,t])=>F.sit.push({s,v,t,src}));
+  (o.res||[]).forEach(([t,v])=>F.res.push({t,v,src}));
+  if(o.sense)F.sense.push({t:o.sense,src});if(o.move)F.move.push({t:o.move,src});if(o.note)F.notes.push({t:o.note,src});
+  if(o.fly)F.move.push({t:`fly ${o.fly} ft with wings deployed (Interact)`,src,fly:o.fly});
+  if(o.save&&(!F.save||F.save[0]<o.save))F.save=[o.save,src];if(o.spd&&(!F.spd||F.spd[0]<o.spd))F.spd=[o.spd,src];
+  F.encB=Math.max(F.encB,o.encB||0);F.maxB=Math.max(F.maxB,o.maxB||0);F.armSpd=Math.max(F.armSpd,o.armSpd||0);if(o.dyingDC)F.dyingDC=Math.max(F.dyingDC,o.dyingDC);
+  if(o.rmTr)F.rmTr.push(o.rmTr);if(o.ff&&!F.ff)F.ff=Object.assign({src},o.ff);if(o.hw&&!F.hw)F.hw=Object.assign({src,key},o.hw);
+  if(o.cont)F.cont+=o.cont;if(o.ns)F.ns+=o.ns;if(o.strike)F.strikes.push(Object.assign({src},o.strike));
+  if(o.act)F.acts.push(Object.assign({src,key},o.act))};
+ // worn armor upgrades (only those within the slot count work)
+ const ha=holder(c,'a');if(ha)ha.up.forEach((u,j)=>{if(j>=ha.slots)return;const x=UPG[u.n];if(!x||x.k!=='a')return;const i=GI('g',u.n,u.g);add(x.fx(i,u.opt),u.n+(u.g?' ('+u.g+')':''),'a:'+j,i)});
+ // weapon upgrades: only their skill notes and actions here (damage is applied per Strike)
+ const wh=[...c.weapons.map((w,i)=>holder(c,'w:'+i))];c.gear.forEach((g,i)=>{if(g.n==='Hardlight Handwraps'&&(g.inv||!GFX[g.n].inv))wh.push(holder(c,'g:'+i))});
+ wh.forEach(h=>{if(!h)return;h.up.forEach((u,j)=>{if(j>=h.slots)return;const x=UPG[u.n];if(!x||x.k!=='w')return;const i=GI('g',u.n,u.g);const o=x.fx(i,u.opt);add({sit:o.sit,act:o.act&&Object.assign({},o.act,{t:o.act.t+' ('+h.n+')'})},u.n+(u.g?' ('+u.g+')':''),h.key+':'+j,i)})});
+ // gear
+ gearOn(c).forEach(([g,ix])=>{const x=GFX[g.n];const i=GI('g',g.n,g.grade);if(x)add(x.fx(i,g.opt,g.grade),g.n+(g.grade&&grades('g',g.n)&&grades('g',g.n).length>1?' ('+g.grade+')':''),'g:'+ix,i);
+  if(isAug(g.n)&&!isApex(g.n)&&!AUGX.has(g.n))F.impl+=Math.max(1,+g.qty||1)});
+ c.gear.forEach(g=>{if(g.inv)F.invN++});
+ // timed consumable effects
+ (c.fxOn||[]).forEach((e,j)=>{const k=CONS[e.n];if(k&&k.timed){const r=gRow('g',e.n,e.g)||['','','',''];add(k.timed[1](r),e.n+' ('+k.timed[0]+')','t:'+j,0)}});
+ if(F.impl>4)F.warn.push(`${F.impl} implanted augmentations — the limit is 4 (apex augmentations and a few cosmetic ones don't count).`);
+ if(F.invN>10)F.warn.push(`${F.invN} invested items — you can invest at most 10.`);
+ const apx=c.gear.filter(g=>GFX[g.n]&&GFX[g.n].apex);if(apx.length>1)F.warn.push(`Only one apex benefit applies: ${apx[0].n} raises ${GFX[apx[0].n].apex}; the others still give their other effects.`);
+ const es=ha?ha.up.filter((u,j)=>j<ha.slots&&u.n==='Energy Shielding').map(u=>u.opt||''):[];if(es.length!==new Set(es).size)F.warn.push('Each Energy Shielding upgrade must protect against a different damage type.');
+ if(ha&&ha.up.length>ha.slots)F.warn.push(`${ha.n} has ${ha.up.length} upgrades but only ${ha.slots} slot${ha.slots===1?'':'s'} — the extra ones don't work.`);
+ return F}
+// weapon upgrades that work on one Strike
+function strikeUps(c,w,wi){let h=null;if(wi!=null&&wi>=0)h=holder(c,'w:'+wi);
+ const d=wdata(w);if(d.cat==='U'&&(!h||!h.up.length)){const gi=c.gear.findIndex(g=>g.n==='Hardlight Handwraps'&&g.inv);if(gi>=0)h=holder(c,'g:'+gi)}
+ if(!h)return{h:null,list:[]};return{h,list:h.up.map((u,j)=>({u,j,on:j<h.slots,x:UPG[u.n],i:GI('g',u.n,u.g)}))}}
+// all Strikes: carried weapons plus augmentation attacks
+function allStrikes(c,F){F=F||itemFx(c);return c.weapons.map((w,i)=>({w,i})).concat(F.strikes.map(s=>({w:{n:s.n,custom:s,aug:s.src},i:-1})))}
+const upLbl=u=>u.n+(u.g&&grades('g',u.n)&&grades('g',u.n).length>1?' ('+u.g+')':'')+(u.opt?' — '+u.opt:'');
+
+/* ---------- upgrade & item-effect UI ---------- */
+// slot pips + one chip per installed upgrade + Install button
+function upCtl(c,h,note){if(!h)return'';if(!h.slots&&!h.up.length)return'';const used=h.up.length;
+ const chips=h.up.map((u,j)=>{const on=j<h.slots,x=UPG[u.n];const o=x&&x.opt?`<select class="upopt" data-upopt="${esc(h.key)}|${j}" aria-label="${esc(u.n)} type">${opt('','type…',u.opt)}${x.opt.map(v=>opt(v,v,u.opt)).join('')}</select>`:'';
+  return`<span class="upchip${on?'':' off'}" title="${on?esc(dsc(byName(G,u.n))):'No free slot — this upgrade does nothing until you remove one'}"><span>${esc(u.n)}${u.g&&grades('g',u.n)&&grades('g',u.n).length>1?' <i>'+esc(u.g[0])+'</i>':''}</span>${o}<button type="button" class="upx" data-uninst="${esc(h.key)}|${j}" aria-label="Uninstall ${esc(u.n)}" title="Uninstall — back to Inventory">✕</button></span>`}).join('');
+ return`<div class="upl"><span class="upslots${used>h.slots?' over':''}" title="${used} of ${h.slots} upgrade slot${h.slots===1?'':'s'} used${note?' — '+note:''}">${Array.from({length:Math.max(h.slots,used)},(_,i)=>`<i class="${i<used?(i<h.slots?'on':'bad'):''}"></i>`).join('')}</span>${chips}${used<h.slots?`<button type="button" class="upadd" data-inst="${esc(h.key)}" title="Install an upgrade${note?' ('+note+')':''}">+ Install</button>`:''}${used>h.slots?`<span class="upwarn">No free slot — remove ${used-h.slots}</span>`:''}</div>`}
+// Install picker for one item: inventory upgrades first, then buy & install
+function installHTML(c,key){const h=holder(c,key);if(!h)return'<p>That item is gone.</p>';const kn=h.kind==='a'?'armor':'weapon';
+ const inv=c.gear.map((g,i)=>[g,i]).filter(([g])=>UPG[g.n]&&UPG[g.n].k===h.kind);
+ const invRows=inv.map(([g,i])=>{const why=upFit(h,g.n,g.grade);return`<tr class="${why?'dim':''}"><td><b>${esc(upLbl({n:g.n,g:g.grade}))}</b><div class="mute">${esc(dsc(byName(G,g.n)))}</div></td><td class="num">${why?`<span class="mute">${esc(why)}</span>`:`<button class="sm" data-instg="${esc(key)}|${i}">Install</button>`}</td></tr>`}).join('');
+ const cr=+c.credits||0;
+ const shop=Object.keys(UPG).filter(n=>UPG[n].k===h.kind&&byName(G,n)).sort().map(n=>{const it=byName(G,n);const gr=cg('g',it);const p=gr?gr[2]:cost(it.price);const why=upFit(h,n,gr?gr[0]:'');const over=p!=null&&p>cr;
+  return`<tr class="${why?'dim':''}"><td><b>${esc(n)}</b> ${cgSel('g',it).replace('data-cgr','data-mcgr')}<div class="mute">Level ${gr?gr[1]:esc(it.lvl)} · ${esc(gr&&gr[3]?gr[3]:dsc(it))}</div></td><td class="num">${p==null?'—':p.toLocaleString()+' cr'}</td><td class="num">${why?`<span class="mute">${esc(why)}</span>`:`<button class="sm buy" data-binst="${esc(key)}|${esc(n)}"${over?' disabled title="Not enough credits"':''}>Buy &amp; install</button>`}</td></tr>`}).join('');
+ return`<h2>Install an upgrade — ${esc(h.n)}</h2><p class="mute">${h.up.length} of ${h.slots} slot${h.slots===1?'':'s'} used · ${cr.toLocaleString()} credits. Install Upgrade takes 10 minutes, a repair kit and one free hand.${c.gear.some(g=>g.n==='Repair Toolkit')?'':' <span class="warnt">No repair kit in your Inventory.</span>'}</p>
+ <h3>From your inventory</h3>${invRows?`<table class="stack uptab"><tbody>${invRows}</tbody></table>`:`<p class="mute">No ${kn} upgrades in your inventory.</p>`}
+ <h3>Buy &amp; install</h3><div class="scroll upscroll"><table class="stack uptab"><tbody>${shop}</tbody></table></div>`}
+// every item an upgrade could go into
+function holderKeys(c){const k=[];if(holder(c,'a'))k.push('a');c.weapons.forEach((w,i)=>k.push('w:'+i));c.gear.forEach((g,i)=>{if(g.n==='Hardlight Handwraps')k.push('g:'+i)});return k}
+// pick the item to put an upgrade in (from Compendium: buy; from Inventory: gi)
+function targetHTML(c,n,gi){const it=byName(G,n);const g=gi!=null?c.gear[gi]:null;const grade=g?g.grade:(cg('g',it)||[''])[0];const p=g?null:(()=>{const r=cg('g',it);return r?r[2]:cost(it.price)})();
+ const rows=holderKeys(c).map(k=>{const h=holder(c,k);const why=upFit(h,n,grade);return`<tr class="${why?'dim':''}"><td><b>${esc(h.n)}</b><div class="mute">${h.up.length} of ${h.slots} slot${h.slots===1?'':'s'} used${h.up.length?' · '+esc(h.up.map(upLbl).join(', ')):''}</div></td><td class="num">${why?`<span class="mute">${esc(why)}</span>`:g?`<button class="sm" data-instg="${esc(k)}|${gi}">Install here</button>`:`<button class="sm buy" data-binst="${esc(k)}|${esc(n)}"${p!=null&&p>(+c.credits||0)?' disabled title="Not enough credits"':''}>Buy &amp; install here</button>`}</td></tr>`}).join('');
+ return`<h2>Install ${esc(upLbl({n,g:grade}))}</h2><p class="mute">${esc(dsc(it))}${p!=null?' · '+p.toLocaleString()+' credits':''}</p>${rows?`<table class="stack uptab"><tbody>${rows}</tbody></table>`:'<p class="mute">You have no weapons or armor to install it in.</p>'}`}
+function spillUps(c,arr,where){(arr||[]).forEach(u=>c.gear.push({n:u.n,qty:1,bulk:(byName(G,u.n)||{}).bulk||'',note:'',grade:u.g||'',opt:u.opt||''}));if(arr&&arr.length)toast(`${arr.length} upgrade${arr.length===1?'':'s'} from ${esc(where)} moved to your Inventory.`)}
+// Item Effects & Actions card
+function fxCard(c,R){const F=R.F;const L=[];const li=(t,src)=>`<li>${t}${src?` <span class="fxsrc">${esc(src)}</span>`:''}</li>`;
+ if(F.apex)L.push(li(`${ANAME[F.apex.a]} raised to ${sg(R.at[F.apex.a])} (+1, or to +4)`,F.apex.src));
+ Object.entries(F.sk).forEach(([s,[v,src]])=>L.push(li(`+${v} item bonus to ${s}`,src)));
+ if(F.save)L.push(li(`+${F.save[0]} item bonus to saves${R.saveFx?'':` — your armor's resilient +${R.resil} is as high or higher, and item bonuses don't stack`}`,F.save[1]));
+ if(F.spd)L.push(li(`+${F.spd[0]} ft item bonus to Speed`,F.spd[1]));
+ if(F.encB)L.push(li(`Encumbered above ${R.enc} Bulk, maximum ${R.maxB}`,'Load Lifter'));
+ if(F.armSpd)L.push(li(`Armor Speed penalty reduced by ${F.armSpd} ft`,'Mobility Enhancer'));
+ if(R.contFree)L.push(li(`${R.contFree} Bulk carried in containers doesn't count`,'Container'));
+ F.res.forEach(r=>L.push(li(`Resistance ${r.v} to ${esc(r.t)}`,r.src)));F.sense.forEach(x=>L.push(li(esc(x.t),x.src)));
+ if(F.dyingDC)L.push(li(`Recovery checks: DC ${R.dyingDC} + dying value`,'Auto-CPR Unit'));
+ if(F.hw)L.push(li(`Unarmed attacks: ${F.hw.dice} damage dice, tracking +${F.hw.trk}, ${F.hw.slots} upgrade slot${F.hw.slots===1?'':'s'}`,F.hw.src));
+ F.strikes.forEach(s=>L.push(li(`New Strike: ${esc(s.n)}`,s.src)));
+ const sitG={};F.sit.forEach(x=>{const k=x.t+'|'+x.src+'|'+x.v;(sitG[k]=sitG[k]||{...x,ss:[]}).ss.push(x.s)});
+ const SIT=Object.values(sitG).map(x=>li(`+${x.v} to ${x.ss.length>8?'any skill':esc(x.ss.join(', '))} — ${esc(x.t)}`,x.src));
+ const N=F.notes.map(x=>li(esc(x.t),x.src));
+ const T=(c.fxOn||[]).map((e,j)=>{const k=CONS[e.n];return`<span class="chipt fxon">${esc(e.n)} <i>${esc(k&&k.timed?k.timed[0]:'')}</i><button type="button" class="upx" data-fxoff="${j}" aria-label="End ${esc(e.n)}" title="Effect ended">✕</button></span>`}).join('');
+ const A=F.acts.map(a=>{const used=+((c.itemUse||{})[a.src]||0);const k='itemUse.'+a.src;
+  const extra=[a.dmg?`<span class="frl"><span>${esc(a.dmg)}</span><button class="die" data-dmg="${esc(a.dmg)}" data-lbl="${esc(a.src)} damage" aria-label="Roll ${esc(a.src)} damage" title="Roll ${esc(a.dmg)}">${D20}</button></span>`:'',a.dc?`<span class="frl tgt">Target ${a.save?(a.save==='Reflex'&&a.dmg?'basic ':'')+esc(a.save):'save'} vs DC ${a.dc}</span>`:'',a.chk!=null?`<span class="frl"><span>${esc(a.lbl||'Check')} ${sg(a.chk)}</span>${DIE(a.src+' — '+(a.lbl||'check'),a.chk)}</span>`:'',a.temp?`<button type="button" class="sm ghost" data-fxtemp="${a.temp}" data-src="${esc(a.src)}"${a.uses&&used>=a.uses?' disabled':''}>Gain ${a.temp} temp HP</button>`:''].filter(Boolean).join('');
+  return`<li><b>${esc(a.src)}</b> ${actIcon(a.a)}${a.f?` <span class="mute">${esc(a.f)}</span>`:''}${a.uses?` ${track(k,used,a.uses,a.src+' uses')}`:''}<div class="mute">${esc(a.t)}</div>${extra?`<div class="frolls">${extra}</div>`:''}</li>`}).join('');
+ if(!L.length&&!SIT.length&&!N.length&&!T&&!A&&!F.warn.length)return'';
+ return`<div class="card tight fxcard"><h2>Item Effects</h2>${F.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
+  ${L.length?`<h4>Applied to your numbers</h4><ul class="fxl">${L.join('')}</ul>`:''}${T?`<h4>Active effects</h4><div class="chips">${T}</div>`:''}
+  ${SIT.length?`<h4>Situational bonuses</h4><ul class="fxl">${SIT.join('')}</ul>`:''}${N.length?`<h4>Notes</h4><ul class="fxl">${N.join('')}</ul>`:''}
+  ${A?`<h4>Item actions</h4><ul class="flist fxacts">${A}</ul><p class="mute">Daily uses reset when you take a Full rest.</p>`:''}</div>`}
+function ffBox(c,F){const f=F.ff,st=c.ff||{};const used=+st.used||0;const on=!!st.on;const hp=on?Math.min(+st.hp||0,f.hp):0;
+ return`<div class="ffbox${on?' on':''}"><div class="ffh"><b>Force Field</b> <span class="mute">${esc(f.src)} · ${f.hp} HP, regains ${f.rg} each turn${f.dc?` · critical hits become normal hits on a DC ${f.dc} flat check`:''}</span></div>
+  <div class="ffrow">${on?`<div class="hpbar ffbar"><i style="width:${hp/f.hp*100}%"></i></div><b>${hp}/${f.hp}</b>`:'<span class="mute">Inactive</span>'}
+  ${on?`<button type="button" class="sm ghost" data-ff="regen">+${f.rg} start of turn</button>${f.dc?`<button class="die" data-roll="Force field flat check (DC ${f.dc})" data-mod="0" title="Flat check DC ${f.dc} when you're critically hit" aria-label="Roll force field flat check">${D20}</button>`:''}<button type="button" class="sm ghost" data-ff="off">Deactivate</button>`:`<button type="button" class="sm" data-ff="on"${used>=3?' disabled title="Used three times today"':''}>Raise Force Field (1 action)</button>`}
+  <span class="mute">${3-used} of 3 left today</span></div>${on?'<p class="mute">Damage you take goes to the force field first.</p>':''}</div>`}
+
 /* ---------- state ---------- */
 function blank(){return{id:uid(),name:'New Character',player:'',level:1,xp:0,hero:1,ancestry:'Human',heritage:'',altBoosts:false,ancFree:[],background:'',bgPick:'',bgFree:'',cls:'Soldier',sub:'',key:'',l1:['','','',''],lv:{5:['','','',''],10:['','','',''],15:['','','',''],20:['','','','']},adj:{Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},
  canny:'',skills:{},lore1:'',lore1r:0,lore2:'',lore2r:0,itemSk:{},extraTrain:0,langs:'',feats:{},bonusFeats:[],armor:'No Armor',armorPot:0,armorRes:0,shield:'',shieldHp:'',shieldRaised:false,weapons:[{n:'Fist',pot:0,str:0}],gear:[],credits:0,upb:0,
@@ -508,7 +769,7 @@ function attrs(c){const v={Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},log=[];
  const key=keyAttr(c);if(key)boost(key);
  (c.l1||[]).forEach(boost);
  [5,10,15,20].forEach(L=>{if(c.level>=L)(c.lv[L]||[]).forEach(boost)});
- ATTRS.forEach(a=>v[a]=Math.floor(v[a])+(+c.adj[a]||0));return v}
+ ATTRS.forEach(a=>v[a]=Math.floor(v[a])+(+c.adj[a]||0));const ap=apexOf(c);if(ap)v[ap.a]=Math.max(v[ap.a]+1,4);return v}
 function keyAttr(c){const k=CLS[c.cls];if(!k)return'';return k.key.length===1?k.key[0]:(k.key.includes(c.key)?c.key:k.key[0])}
 function hasFeat(c,n){return featSlots(c).some(x=>c.feats[x.id]===n)||(c.bonusFeats||[]).includes(n)}
 // feats that raise a save/Perception rank: Canny Acumen (expert, master at 17) and Soldier's Toughness (master Fortitude)
@@ -525,23 +786,26 @@ function armorOf(c){if(c.customArmor&&c.armor===c.customArmor.n)return Object.as
 function armorRank(c,cat){return prof(c,(cat||'unarmored').toLowerCase())}
 function checkPen(c,at){const ar=armorOf(c);const pen=+(ar.chk||0);if(!pen)return 0;if(ar.str&&at.Str>=+ar.str)return 0;return pen}
 function calc(c){const at=attrs(c),L=c.level,k=CLS[c.cls]||CLS.Soldier,an=ANC[c.ancestry]||ANC.Human,key=keyAttr(c);
- const R={at,key,L};const ar=armorOf(c);
+ const R={at,key,L};const ar=armorOf(c);const F=itemFx(c);R.F=F;
  R.hpMax=an.hp+(k.hp+at.Con)*L+(+c.hp.bonus||0)+(hasFeat(c,'Toughness')?L:0);
  const sh=byName(S,c.shield);R.shieldAc=sh?sh.ac:0;R.sh=shStats(c);
  // bulk & encumbrance (SF2e Player Core): over 5+Str Bulk = encumbered (clumsy 1, −10 ft to all Speeds, min 5); max 10+Str — above that we flag "overburdened" (over the limit you can carry) and keep the encumbered penalties
- {let b=0;const bv=x=>x==='L'?.1:(parseFloat(x)||0);b+=bv(ar.bulk);if(sh)b+=bv(sh.bulk);c.weapons.forEach(w=>{const d=wdata(w);b+=bv(d.bulk)});c.gear.forEach(g=>b+=bv(g.bulk)*(+g.qty||1));
-  R.bulk=Math.floor(b*10+1e-9)/10;R.enc=5+at.Str;R.maxB=10+at.Str;R.encS=R.bulk>R.maxB?2:R.bulk>R.enc?1:0;R.clumsy=R.encS?1:0}
+ {let b=0;const bv=x=>x==='L'?.1:(parseFloat(x)||0);const ub=arr=>(arr||[]).reduce((t,u)=>t+bv((byName(G,u.n)||{}).bulk),0);b+=bv(ar.bulk)+ub(c.armorUp);if(sh)b+=bv(sh.bulk);c.weapons.forEach(w=>{const d=wdata(w);b+=bv(d.bulk)+ub(w.up)});
+  let gb=0,cb=0,nsb=0;c.gear.forEach(g=>{const x=bv(g.bulk)*(+g.qty||1)+ub(g.up);if(g.ns&&F.ns){nsb+=x;return}if(g.n==='Container')cb+=x;else gb+=x});
+  // containers: the first 2 Bulk inside each don't count; items in a null space chamber don't count
+  R.contFree=Math.min(F.cont,gb);R.nsBulk=nsb;if(F.ns&&nsb>F.ns)F.warn.push(`${Math.round(nsb*10)/10} Bulk stored in the null space chamber — its capacity is ${F.ns}.`);b+=gb+cb-R.contFree;
+  R.bulk=Math.floor(b*10+1e-9)/10;R.enc=5+at.Str+F.encB;R.maxB=10+at.Str+F.maxB;R.encS=R.bulk>R.maxB?2:R.bulk>R.enc?1:0;R.clumsy=R.encS?1:0}
  const dexCap=ar.dex===''?99:parseInt(ar.dex);R.ac=10+Math.min(at.Dex,dexCap)+pb(armorRank(c,ar.cat),L)+(gRow('a',ar.n,c.armorGrade)||[0,0,0,0,ar.ac])[4]+(+c.acItem||0)-R.clumsy;
  R.acRank=armorRank(c,ar.cat);
  R.fortR=prof(c,'fort');R.refR=prof(c,'ref');R.willR=prof(c,'will');R.percR=prof(c,'perception');
- const si=(gRow('a',ar.n,c.armorGrade)||[0,0,0,0,0,0])[5]+(+c.saveItem||0);R.resil=si-(+c.saveItem||0);
+ const rs=(gRow('a',ar.n,c.armorGrade)||[0,0,0,0,0,0])[5];R.resil=rs;R.saveFx=F.save&&F.save[0]>rs?F.save:null;const si=Math.max(rs,F.save?F.save[0]:0)+(+c.saveItem||0);
  R.fort=at.Con+pb(R.fortR,L)+si;R.ref=at.Dex+pb(R.refR,L)+si-R.clumsy;R.will=at.Wis+pb(R.willR,L)+si;
  R.perc=at.Wis+pb(R.percR,L)+(+c.percItem||0);R.init=R.perc+(hasFeat(c,'Incredible Initiative')?2:0);
  R.cdcR=prof(c,'classdc');R.classDC=10+(at[key]||0)+pb(R.cdcR,L)-(key==='Dex'?R.clumsy:0);
  R.spR=prof(c,'spell');R.spAtk=(at[key]||0)+pb(R.spR,L);R.spDC=10+R.spAtk;
- let spd=an.speed+(+c.speedBonus||0);const sp=parseInt(ar.spd)||0;if(sp){spd+=(ar.str&&at.Str>=+ar.str)?Math.min(0,sp+5):sp}if(sh&&sh.spd)spd+=parseInt(sh.spd)||0;R.speed=spd+(hasFeat(c,'Fleet')?5:0);if(R.encS)R.speed=Math.max(5,R.speed-10);
+ let spd=an.speed+(+c.speedBonus||0);let sp=parseInt(ar.spd)||0;if(sp&&F.armSpd)sp=Math.min(0,sp+F.armSpd);if(sp){spd+=(ar.str&&at.Str>=+ar.str)?Math.min(0,sp+5):sp}if(sh&&sh.spd)spd+=parseInt(sh.spd)||0;R.speed=spd+(hasFeat(c,'Fleet')?5:0)+(F.spd?F.spd[0]:0);if(R.encS)R.speed=Math.max(5,R.speed-10);
  const cp=checkPen(c,at);R.cp=cp;const flex=/Flexible/.test(ar.tr);
- R.sk={};SKILLS.forEach(([s,a])=>{const r=skillRank(c,s);let v=at[a]+pb(r,L)+(+(c.itemSk[s])||0);const ap=cp&&(a==='Str'||a==='Dex')&&!(flex&&(s==='Acrobatics'||s==='Athletics'))?cp:0;v+=ap;const cl=a==='Dex'?R.clumsy:0;v-=cl;R.sk[s]={r,v,a,ap,cl}});
+ R.sk={};SKILLS.forEach(([s,a])=>{const r=skillRank(c,s);const mi=+(c.itemSk[s])||0,ai=F.sk[s]?F.sk[s][0]:0;let v=at[a]+pb(r,L)+Math.max(mi,ai);const ap=cp&&(a==='Str'||a==='Dex')&&!(flex&&(s==='Acrobatics'||s==='Athletics'))?cp:0;v+=ap;const cl=a==='Dex'?R.clumsy:0;v-=cl;R.sk[s]={r,v,a,ap,cl,ib:ai>mi?F.sk[s]:null}});R.dyingDC=10-F.dyingDC;
  R.lore1=at.Int+pb(Math.max(+c.lore1r||0,byName(BG,c.background)?.lore?1:0),L);R.lore1r=Math.max(+c.lore1r||0,byName(BG,c.background)?.lore?1:0);
  R.lore2=at.Int+pb(+c.lore2r||0,L);
  // skill budget
@@ -552,15 +816,19 @@ function calc(c){const at=attrs(c),L=c.level,k=CLS[c.cls]||CLS.Soldier,an=ANC[c.
  R.slots=spellSlots(c);R.maxRank=Math.min(10,Math.ceil(L/2));R.trad=(k.sub.opts[c.sub]||{}).trad||'';
  return R}
 function wdata(w){return w.custom?Object.assign({n:w.n},w.custom):(byName(W,w.n)||{n:w.n,rng:'M',cat:'S',tr:'',dmg:'1d4 B'})}
-function strike(c,R,w){const d=wdata(w),at=R.at,L=c.level,k=CLS[c.cls];const tr=d.tr||'';const ranged=d.rng==='R';
+function strike(c,R,w,wi){const d=wdata(w),at=R.at,L=c.level,k=CLS[c.cls];const U=strikeUps(c,w,wi);const on=U.list.filter(x=>x.on&&x.x&&x.x.k==='w').map(x=>Object.assign({},x,{o:x.x.fx(x.i,x.u.opt)}));
+ const add=on.map(x=>x.o.addTr).filter(Boolean);const tr=[d.tr||'',...add.filter(t=>!(d.tr||'').includes(t))].filter(Boolean).join(', ');const ranged=d.rng==='R';
  const catKey={U:'unarmed',S:'simple',M:'martial',A:'advanced'}[d.cat]||'simple';let r=prof(c,catKey);
  if(ranged&&k&&k.guns&&/Analog|Tech/i.test(tr)){const gk={S:'simpleGuns',M:'martialGuns',A:'advancedGuns'}[d.cat];if(gk)r=Math.max(r,prof(c,gk))}
  let am=ranged?at.Dex:(/Finesse/i.test(tr)?Math.max(at.Str,at.Dex):at.Str);
- const gr=gRow('w',w.n,w.grade);const trk=gr?gr[5]:0;const usesDex=ranged||(/Finesse/i.test(tr)&&at.Dex>at.Str);const clu=usesDex?(R.clumsy||0):0;const atk=am+pb(r,L)+trk-clu;const agile=/Agile/i.test(tr);
- const m=(d.dmg||'1d4').match(/(\d+)d(\d+)\s*(.*)/)||[0,1,4,''];const dice=(gr?gr[4]:(+m[1]||1))+'d'+m[2];
- let dm=0;if(!ranged)dm+=at.Str;else if(/Thrown/i.test(tr))dm+=at.Str;
+ const gr=gRow('w',w.n,w.grade);const hw=d.cat==='U'&&R.F&&R.F.hw&&!gr?R.F.hw:null;const trk=hw?hw.trk:gr?gr[5]:0;const noKick=on.some(x=>x.o.noKick);const kick=/Kickback/i.test(tr)&&at.Str<2&&!noKick?2:0;const usesDex=ranged||(/Finesse/i.test(tr)&&at.Dex>at.Str);const clu=usesDex?(R.clumsy||0):0;const atk=am+pb(r,L)+trk-clu-kick;const agile=/Agile/i.test(tr);
+ const m=(d.dmg||'1d4').match(/(\d+)d(\d+)\s*(.*)/)||[0,1,4,''];const dice=(hw?hw.dice:gr?gr[4]:(+m[1]||1))+'d'+m[2];
+ let dm=0;if(!ranged)dm+=at.Str;else if(/Thrown/i.test(tr))dm+=at.Str;if(/Kickback/i.test(tr))dm+=1;
  if(k&&L>=k.spec&&r>=2){dm+=(k.gspec&&L>=k.gspec)?[0,0,4,6,8][r]:[0,0,2,3,4][r]}
- return{d,r,atk,trk,gr,clu,map:agile?[4,8]:[5,10],dice,dm,type:m[3]||'',expr:dice+(dm?sg(dm):'')}}
+ const ex=on.filter(x=>x.o.dmg).map(x=>({d:x.o.dmg[0],t:x.o.dmg[1],src:x.u.n}));if(d.xdmg)ex.push({d:d.xdmg[0],t:d.xdmg[1],src:d.n});
+ const expr=dice+(dm?sg(dm):'');const gl=d.dmg==='grenade';
+ return{d,r,atk,trk,gr,clu,kick,noKick,hw,map:agile?[4,8]:[5,10],dice,dm,type:m[3]||'',expr,tr,ex,roll:expr+ex.filter(e=>/^\d+d\d+$/.test(e.d)&&!/persistent/.test(e.t)).map(e=>'+'+e.d).join(''),
+  crit:on.filter(x=>x.o.crit).map(x=>({t:x.o.crit,src:x.u.n})),notes:on.filter(x=>x.o.note).map(x=>({t:x.o.note,src:x.u.n})),U,gl}}
 function spellSlots(c){const L=c.level,o={};for(let r=1;r<=9;r++){const u=2*r-1;o[r]=L>=u?(L===u?3:4):0}o[10]=L>=19?1:0;return o}
 function featSlots(c){const k=CLS[c.cls]||CLS.Soldier,L=c.level,out=[];
  for(let l=1;l<=L;l++){if([1,5,9,13,17].includes(l))out.push({id:'anc'+l,l,t:'Ancestry'});if(k.feats.includes(l))out.push({id:'cls'+l,l,t:'Class'});if(l%2===0)out.push({id:'skl'+l,l,t:'Skill'});if([3,7,11,15,19].includes(l))out.push({id:'gen'+l,l,t:'General'})}return out}
@@ -585,7 +853,7 @@ function castRolls(s,rank,R){if(!s)return;const nm=s.n;
  spellDice(s,rank).forEach(x=>rollExpr(`${nm} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}`,x.f))}
 function rollCheck(label,mod){const r=d(20),tot=r+mod;toast(`${esc(label)}: d20 ${r} ${sg(mod)} = <b>${tot}</b>`,r===20?'nat20':r===1?'nat1':'')}
 function rollExpr(label,expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const m=p.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=+(m[2]||1),sgn=m[1]==='-'?-1:1;const rs=[];for(let i=0;i<n;i++){const x=d(+m[3]);rs.push(x);tot+=sgn*x}parts.push('['+rs.join(',')+']')}else if(p){tot+=+p;parts.push(p)}});
- toast(`${esc(label)}: ${esc(parts.join(' '))} = <b>${tot}</b>`)}
+ toast(`${esc(label)}: ${esc(parts.join(' '))} = <b>${tot}</b>`);return tot}
 
 /* ---------- UI helpers ---------- */
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l??v)}</option>`;
@@ -681,13 +949,19 @@ function dupWarn(arr){const a=(arr||[]).filter(Boolean);return new Set(a).size<a
 function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byName(S,c.shield);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  const row=(name,ab,r,v,lbl)=>`<tr><td>${pips(r)}</td><td>${esc(name)}${ab?` <span class="ab">${ab}</span>`:''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
  const auto=autoSkills(c),bgL=byName(BG,c.background),L=c.level,l1n=c.lore1||(bgL&&bgL.lore)||'';
+ const sitN={};R.F.sit.forEach(x=>{sitN[x.t+x.src]=(sitN[x.t+x.src]||0)+1});
+ const sitChips=sk=>R.F.sit.filter(x=>x.s===sk&&sitN[x.t+x.src]<=8).map(x=>{const base=sk==='Perception'?R.perc:R.sk[sk].v;const cur=sk==='Perception'?(+c.percItem||0):Math.max(+(c.itemSk[sk])||0,R.F.sk[sk]?R.F.sk[sk][0]:0);if(x.v<=cur)return'';const v=base-cur+x.v;return` <button type="button" class="sitb" data-roll="${esc(sk+' — '+x.t)}" data-mod="${v}" title="${esc(x.src)}: +${x.v} item bonus to ${esc(x.t)} — roll ${sg(v)}">+${x.v} ${esc(x.t)}</button>`}).join('');
  const srow=(name,ab,r,v,key,min,lbl,cell,suf)=>`<tr><td>${pipsBtn(key,r,min,L,lbl||name)}</td><td>${cell||esc(name)}${ab?` <span class="ab">${ab}</span>`:''}${suf||''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
- const skillRows=SKILLS.map(([s,a])=>srow(s,a,R.sk[s].r,R.sk[s].v,'skills.'+s,auto.has(s)?1:0,'','',(R.sk[s].ap?` <span class="acp" title="Armor check penalty from ${esc(ar.n)}">${R.sk[s].ap} armor</span>`:'')+(R.sk[s].cl?' '+ENCW(R):''))).join('')
+ const skillRows=SKILLS.map(([s,a])=>srow(s,a,R.sk[s].r,R.sk[s].v,'skills.'+s,auto.has(s)?1:0,'','',(R.sk[s].ap?` <span class="acp" title="Armor check penalty from ${esc(ar.n)}">${R.sk[s].ap} armor</span>`:'')+(R.sk[s].cl?' '+ENCW(R):'')+(R.sk[s].ib?` <span class="ibt" title="Item bonus from ${esc(R.sk[s].ib[1])}">+${R.sk[s].ib[0]} ${esc(R.sk[s].ib[1])}</span>`:'')+sitChips(s))).join('')
   +srow('Lore','Int',R.lore1r,R.lore1,'lore1r',bgL&&bgL.lore?1:0,(l1n||'Lore 1')+' Lore',`<span class="lorein">${inp('lore1',l1n,'text','Lore 1, e.g. Piracy')}</span>`)
   +srow('Lore','Int',+c.lore2r||0,R.lore2,'lore2r',0,(c.lore2||'Lore 2')+' Lore',`<span class="lorein">${inp('lore2',c.lore2,'text','Lore 2, e.g. Drift')}</span>`);
  const skCount=`<div class="skcount compact">${[['Free trainings',R.trainUsed,R.trainAllowed,`class ${k.extra} + Int ${Math.max(0,R.at.Int)}${+c.extraTrain?' + '+c.extraTrain+' extra':''}`],['Skill increases',R.incUsed,R.incAllowed,`by level ${L}${L<7?' · Master at 7':''}${L<15?' · Legendary at 15':''}`]].map(([l,u,m,n])=>{const left=m-u,st=left<0?'over':left>0?'avail':'done';return`<div class="skc ${st}"><div class="skl">${l}</div><div class="skbox"><b>${u}</b><span>of</span><b>${m}</b></div><div class="skleft">${left>0?left+' left':left<0?(-left)+' over':'All spent'}</div><div class="mute skn">${n}</div></div>`}).join('')}</div>`;
- const strikes=c.weapons.map((w,i)=>{const s=strike(c,R,w);const nm=w.n;return`<tr class="hasact${s.r?'':' untrow'}"><td><b${s.r?'':' class="untr" title="Untrained in this weapon type — no proficiency bonus"'}>${esc(nm)}</b><div class="mute">${esc(s.d.tr||'')}${s.d.range?' · '+esc(s.d.range)+' ft':''}${s.d.mag?' · mag '+esc(s.d.mag):''}</div>${s.clu?ENCW(R):''}</td>
-  <td class="num" data-l="1st / 2nd / 3rd"><div class="atks">${[['1st',s.atk,''],['2nd',s.atk-s.map[0],' (2nd attack)'],['3rd',s.atk-s.map[1],' (3rd attack)']].map(([l,v,x])=>`<div class="atk" title="${l} attack">${R0(nm+x,v)}</div>`).join('')}</div></td><td class="num" data-l="Damage">${DMG(nm+' damage',s.expr,dtype(s.type))}</td></tr><tr class="actrow"><td colspan="3"><div class="actline"><div class="actl">${!w.custom&&grades('w',w.n)?gradeCtl('w','weapons.'+i+'.grade',w.n,s.gr[0]):''}</div><div class="actr">${w.custom?'':sellBtn('w:'+i,'w',w.n,s.gr&&s.gr[0])}<button class="x sm" data-delw="${i}" aria-label="Remove ${esc(nm)}" title="Drop (no refund)">✕</button></div></div></td></tr>`}).join('')||'<tr><td colspan="3" class="mute">No weapons yet — add some on the Gear tab.</td></tr>';
+ const strikes=allStrikes(c,R.F).map(({w,i})=>{const s=strike(c,R,w,i);const nm=w.n;const virt=i<0;const h=s.U.h;
+  const upc=virt?'':upCtl(c,h,h&&h.hw?'via Hardlight Handwraps':'');
+  const fxl=[s.kick?`<span class="acp" title="Kickback: −2 circumstance penalty to attack rolls unless your Strength is +2 or higher">−2 kickback</span>`:'',s.hw?`<span class="ibt" title="${esc(s.hw.src)}">${esc(s.hw.src)}</span>`:'',...s.notes.map(n=>`<span class="upnote" title="${esc(n.src)}">${esc(n.t)}</span>`),...s.crit.map(n=>`<span class="upnote crit" title="${esc(n.src)}"><b>Crit:</b> ${esc(n.t)}</span>`)].filter(Boolean).join('');
+  const exTxt=s.ex.map(e=>` + ${e.d} ${e.t}`).join('');
+  return`<tr class="${virt?'':'hasact'}${s.r?'':' untrow'}"><td><b${s.r?'':' class="untr" title="Untrained in this weapon type — no proficiency bonus"'}>${esc(nm)}</b>${virt?' <span class="tag">augmentation</span>':''}<div class="mute">${esc(s.tr||'')}${s.d.range?' · '+esc(s.d.range)+' ft':''}${s.d.mag?' · mag '+esc(s.d.mag):''}</div>${s.clu?ENCW(R):''}${upc}${fxl?`<div class="upfx">${fxl}</div>`:''}</td>
+  <td class="num" data-l="1st / 2nd / 3rd">${s.gl?`<div class="mute glnote">Area Fire — no attack roll. Targets save against the grenade (your class DC ${R.classDC}).</div>`:`<div class="atks">${[['1st',s.atk,''],['2nd',s.atk-s.map[0],' (2nd attack)'],['3rd',s.atk-s.map[1],' (3rd attack)']].map(([l,v,x])=>`<div class="atk" title="${l} attack">${R0(nm+x,v)}</div>`).join('')}</div>`}</td><td class="num" data-l="Damage">${s.gl?'<span class="mute">by grenade</span>':`<span class="val">${esc(s.expr)} <span class="mute">${esc(dtype(s.type))}</span></span><button class="die" data-dmg="${esc(s.roll)}" data-lbl="${esc(nm+' damage'+(exTxt?' ('+dtype(s.type)+exTxt+')':''))}" aria-label="Roll ${esc(nm)} damage" title="Roll ${esc(nm)} damage (${esc(s.roll)})">${D20}</button>${s.ex.length?`<span class="dmgx">${s.ex.map(e=>`+ ${esc(e.d)} ${esc(e.t)}`).join('<br>')}</span>`:''}`}</td></tr>${virt?'':`<tr class="actrow"><td colspan="3"><div class="actline"><div class="actl">${!w.custom&&grades('w',w.n)?gradeCtl('w','weapons.'+i+'.grade',w.n,s.gr[0]):''}</div><div class="actr">${w.custom?'':sellBtn('w:'+i,'w',w.n,s.gr&&s.gr[0])}<button class="x sm" data-delw="${i}" aria-label="Remove ${esc(nm)}" title="Drop (no refund)">✕</button></div></div></td></tr>`}`}).join('')||'<tr><td colspan="3" class="mute">No weapons yet — add some on the Gear tab.</td></tr>';
  const bg=byName(BG,c.background),he=byName(HE,c.heritage);
  const featList=featSlots(c).filter(x=>c.feats[x.id]).map(x=>{const f=byName(FT,c.feats[x.id]);return`<li>${ilink('feat',c.feats[x.id])} <span class="ab">${x.t} ${x.l}</span>${f?eff(dsc(f)):''}${featRolls(c,R,c.feats[x.id])}</li>`}).join('')+(c.bonusFeats||[]).filter(Boolean).map(b=>`<li>${ilink('feat',b)} <span class="ab">bonus</span>${byName(FT,b)?eff(dsc(byName(FT,b))):''}${featRolls(c,R,b)}</li>`).join('');
  const actList=(c.actions||[]).map((a,i)=>[a,i]).filter(([a])=>a.name).map(([a,i])=>`<li>${ilink('action',a.name,i)} ${actIcon(a.act)}${a.trigger?`<div class="mute">Trigger: ${esc(a.trigger)}</div>`:''}<div class="mute">${esc(a.effect)}</div></li>`).join('');
@@ -697,17 +971,17 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <div class="abilcol">${ATTRS.map(a=>`<div class="abil"><span class="abn">${ANAME[a]}</span><b>${sg(R.at[a])}</b>${DIE(ANAME[a],R.at[a])}</div>`).join('')}</div>
    <div class="c1right">
     <div class="pillrow"><div class="pill topbox"><b>${c.hero}</b><span>Hero Points</span>${track('hero',c.hero,3,'Hero Points','hero')}</div><div class="pill topbox"><b>${R.classDC}</b><span>Class DC</span><small>${rk(R.cdcR)} ${R.key}</small>${R.key==='Dex'?ENCW(R):''}</div></div>
-    <div class="card tight"><h2>Saving Throws</h2><table class="sk"><tbody>${[['fort','Fortitude','Con'],['ref','Reflex','Dex'],['will','Will','Wis']].map(([k2,n,a])=>{const fs=featSrc(c,k2);return row(n,a,R[k2+'R'],R[k2]).replace(`<span class="ab">${a}</span>`,`<span class="ab">${a}</span>${fs.map(x=>` <span class="tag" title="Rank raised by ${esc(x)}">${esc(x)}</span>`).join('')}${k2==='ref'?' '+ENCW(R):''}`)}).join('')}</tbody></table></div>
+    <div class="card tight"><h2>Saving Throws</h2><table class="sk"><tbody>${[['fort','Fortitude','Con'],['ref','Reflex','Dex'],['will','Will','Wis']].map(([k2,n,a])=>{const fs=featSrc(c,k2);return row(n,a,R[k2+'R'],R[k2]).replace(`<span class="ab">${a}</span>`,`<span class="ab">${a}</span>${fs.map(x=>` <span class="tag" title="Rank raised by ${esc(x)}">${esc(x)}</span>`).join('')}${k2==='ref'?' '+ENCW(R):''}${R.saveFx?` <span class="ibt" title="Item bonus to saves from ${esc(R.saveFx[1])}">+${R.saveFx[0]} ${esc(R.saveFx[1])}</span>`:''}`)}).join('')}</tbody></table></div>
     <div class="card tight"><h2>Skills</h2>${skCount}${k.skills.some(x=>x.startsWith('('))?`<p class="mute">${esc(c.cls)} also trains ${esc(k.skills[0])} — counted above.</p>`:''}${LEGEND}<p class="mute sktip">Click a diamond to set that rank.</p><table class="sk"><tbody>${skillRows}</tbody></table>
      <div class="extrain"><label for="extraTrain">Extra trainings (feats, heritage, etc.)</label>${inp('extraTrain',c.extraTrain,'number')}</div></div>
    </div>
   </div>
-  <div class="pill wide"><b>${sg(R.perc)}</b><span>Perception ${rk(R.percR)}</span>${DIE('Perception',R.perc)}</div>
+  <div class="pill wide"><b>${sg(R.perc)}</b><span>Perception ${rk(R.percR)}</span>${DIE('Perception',R.perc)}${(x=>x?`<div class="pillsit">${x}</div>`:'')(sitChips('Perception'))}</div>
   <div class="card tight"><h2>Proficiencies &amp; Languages</h2>
    ${(()=>{const pr=(n,key)=>{const r=prof(c,key);if(!r)return'';return`<div class="pitem t${r}"><span>${n}</span><span class="rk r${r}">${RANKS[r]}</span></div>`};
     const pg=(t,h)=>h?`<div class="pgroup"><h4>${t}</h4><div class="pgrid2">${h}</div></div>`:'';
     const langs=[...an.lang.split(', '),...String(c.langs||'').split(',').map(x=>x.trim())].filter(Boolean);
-    const senses=[an.vision,c.notes.senses].filter(Boolean);
+    const senses=[an.vision,...R.F.sense.filter(x=>x.t!==an.vision).map(x=>x.t),c.notes.senses].filter(Boolean);
     return`<div class="pgroup"><h4>Languages</h4><div class="chips">${langs.map(l=>`<span class="chipt">${esc(l)}</span>`).join('')}</div></div>
     <div class="pgroup prow2"><div><h4>Senses</h4><p>${esc(senses.join(', ')||'Normal vision')}</p></div><div><h4>Size</h4><p>${esc(an.size)}</p></div></div>
     ${pg('Weapons',pr('Unarmed','unarmed')+pr('Simple','simple')+pr('Martial','martial')+pr('Advanced','advanced'))}
@@ -716,19 +990,20 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <label>Extra senses &amp; notes</label>${inp('notes.senses',c.notes.senses)}</div>
   <div class="card tight"><h2>Defenses &amp; Conditions</h2>
    ${(g=>`<div class="scroll"><table class="stack deft"><thead><tr><th>Armor</th><th>Tier</th><th class="num">AC</th><th class="num">Check</th><th class="num">Speed</th><th class="num">Str</th><th class="num">Bulk</th></tr></thead><tbody><tr class="${ar.n!=='No Armor'||g?'hasact':''}">
-    <td data-l="Armor"><b${armorRank(c,ar.cat)?'':' class="untr" title="Untrained in this armor tier"'}>${esc(ar.n)}</b>${ar.tr?`<div class="mute">${esc(ar.tr)}</div>`:''}${g?`<div class="mute gtop">${g[3]} upgrade slot${g[3]===1?'':'s'}${g[5]?' · resilient +'+g[5]+' to saves':''}</div>`:''}</td>
+    <td data-l="Armor"><b${armorRank(c,ar.cat)?'':' class="untr" title="Untrained in this armor tier"'}>${esc(ar.n)}</b>${(t=>t?`<div class="mute">${esc(t)}</div>`:'')((ar.tr||'').split(', ').filter(x=>!R.F.rmTr.includes(x)).join(', '))}${g&&g[5]?`<div class="mute gtop">Resilient +${g[5]} to saves</div>`:''}${upCtl(c,holder(c,'a'))}</td>
     <td data-l="Tier"><span class="${armorRank(c,ar.cat)?'':'untr'}" title="${armorRank(c,ar.cat)?RANKS[armorRank(c,ar.cat)]+' in '+esc(ar.cat.toLowerCase())+' armor':'Untrained in '+esc(ar.cat.toLowerCase())+' armor'}">${esc(ar.cat)}</span></td><td class="num" data-l="AC"><b>+${g?g[4]:ar.ac}</b></td><td class="num" data-l="Check">${(()=>{const txt=R.cp?`${R.cp} check penalty to ${SKILLS.filter(([x])=>R.sk[x].ap).map(([x])=>x).join(', ')}${/Flexible/.test(ar.tr)?' (Flexible: not Acrobatics or Athletics)':''}${ar.str?` · ends at Strength +${esc(String(ar.str).replace('+',''))}`:''}`:(+(ar.chk||0)?(ar.str?`Strength +${esc(String(ar.str).replace('+',''))} met — no check penalty.`:'No check penalty applies.'):'');
-  return txt?`<span class="popwrap"><button type="button" class="chkbtn${R.cp?' warn':''}" data-pop="chkpop" aria-expanded="false" title="What this penalty affects">${esc(ar.chk)}</button><span class="popover" id="chkpop" role="tooltip" hidden>${txt}</span></span>`:esc(ar.chk||'—')})()}</td><td class="num" data-l="Speed">${esc(ar.spd||'—')}</td><td class="num" data-l="Str">${esc(ar.str||'—')}</td><td class="num" data-l="Bulk">${esc(ar.bulk||'—')}</td></tr>${ar.n!=='No Armor'||g?`<tr class="actrow"><td colspan="7"><div class="actline"><div class="actl">${g?gradeCtl('a','armorGrade',ar.n,g[0]):''}</div><div class="actr">${ar.n!=='No Armor'?`${sellBtn('a','a',ar.n,g&&g[0])}<button type="button" class="sm ghost" data-unequip="a" title="Take it off and keep it in your inventory">Unequip</button>`:''}</div></div></td></tr>`:''}</tbody></table></div>`)(gRow('a',ar.n,c.armorGrade))}
+  return txt?`<span class="popwrap"><button type="button" class="chkbtn${R.cp?' warn':''}" data-pop="chkpop" aria-expanded="false" title="What this penalty affects">${esc(ar.chk)}</button><span class="popover" id="chkpop" role="tooltip" hidden>${txt}</span></span>`:esc(ar.chk||'—')})()}</td><td class="num" data-l="Speed">${R.F.armSpd&&parseInt(ar.spd)?`<s class="mute">${esc(ar.spd)}</s> ${Math.min(0,parseInt(ar.spd)+R.F.armSpd)||'0'} ft`:esc(ar.spd||'—')}</td><td class="num" data-l="Str">${esc(ar.str||'—')}</td><td class="num" data-l="Bulk">${esc(ar.bulk||'—')}</td></tr>${ar.n!=='No Armor'||g?`<tr class="actrow"><td colspan="7"><div class="actline"><div class="actl">${g?gradeCtl('a','armorGrade',ar.n,g[0]):''}</div><div class="actr">${ar.n!=='No Armor'?`${sellBtn('a','a',ar.n,g&&g[0])}<button type="button" class="sm ghost" data-unequip="a" title="Take it off and keep it in your inventory">Unequip</button>`:''}</div></div></td></tr>`:''}</tbody></table></div>`)(gRow('a',ar.n,c.armorGrade))}
    <div class="scroll"><table class="stack deft"><thead><tr><th>Shield</th><th class="num">AC</th><th class="num">Hardness</th><th class="num">HP (BT)</th><th class="num">Bulk</th></tr></thead><tbody><tr class="${sh?'hasact':''}">
     <td data-l="Shield">${sh?`<b>${esc(sh.n)}</b><div class="mute">${esc(sh.tr||'')}${sh.spd?(sh.tr?' · ':'')+'Speed '+esc(sh.spd):''}</div>`:'<span class="mute">No shield</span>'}</td>
     ${sh?`<td class="num" data-l="AC"><b>+${sh.ac}</b></td><td class="num" data-l="Hardness">${R.sh.hard}</td><td class="num" data-l="HP (BT)"><div class="shhp2">${inp('shieldHp',c.shieldHp,'number','HP')}<span class="mute">/ ${R.sh.hp} (${R.sh.bt})</span></div></td><td class="num" data-l="Bulk">${esc(sh.bulk||'—')}</td>`:'<td colspan="4"></td>'}</tr>${sh?`<tr class="actrow"><td colspan="5"><div class="actline"><div class="actl">${grades('s',c.shield)?gradeCtl('s','shieldGrade',c.shield,R.sh.g):''}</div><div class="actr">${sellBtn('s','s',sh.n,R.sh.g)}<button type="button" class="sm ghost" data-unequip="s" title="Put it away in your inventory">Unequip</button></div></div></td></tr>`:''}</tbody></table></div>
    <div class="row invadd"><button type="button" class="shopbtn" data-gocomp="armor" title="Shop for armor and shields in the Compendium">Buy Armor</button><button type="button" class="ghost" data-toggle="caform" aria-expanded="false">Add Custom Armor</button></div>
    <div id="caform" class="customform" hidden><div class="g3"><div><label for="caN">Name</label><input id="caN"></div><div><label for="caCat">Tier</label><select id="caCat"><option>Unarmored</option><option selected>Light</option><option>Medium</option><option>Heavy</option></select></div><div><label for="caAC">AC bonus</label><input id="caAC" type="number" value="1"></div>
-    <div><label for="caDex">Dex cap</label><input id="caDex" placeholder="+3"></div><div><label for="caChk">Check penalty</label><input id="caChk" placeholder="-1"></div><div><label for="caSpd">Speed penalty</label><input id="caSpd" placeholder="-5 ft."></div><div><label for="caStr">Strength</label><input id="caStr" placeholder="2"></div><div><label for="caBulk">Bulk</label><input id="caBulk" placeholder="1"></div><div><label for="caTr">Traits</label><input id="caTr" placeholder="Flexible"></div></div><button class="ghost" id="addCA" style="margin-top:6px">Wear this armor</button></div>
-   <div class="defgrp"><h3>Resistances &amp; immunities</h3><div class="dchips">${(c.resList||[]).map((r,i)=>`<span class="dchip ${r.k.toLowerCase()}"><b>${esc(r.t)}</b> ${r.k==='Immunity'?'immunity':`${r.k.toLowerCase()} <input type="number" min="0" class="dval" id="resList.${i}.v" data-k="resList.${i}.v" value="${esc(r.v||'')}" aria-label="${esc(r.t)} ${r.k.toLowerCase()} value" placeholder="#">`}<button type="button" class="dx" data-delres="${i}" aria-label="Remove ${esc(r.t)} ${r.k.toLowerCase()}">✕</button></span>`).join('')||'<span class="mute">None</span>'}</div>
+    <div><label for="caDex">Dex cap</label><input id="caDex" placeholder="+3"></div><div><label for="caChk">Check penalty</label><input id="caChk" placeholder="-1"></div><div><label for="caSpd">Speed penalty</label><input id="caSpd" placeholder="-5 ft."></div><div><label for="caStr">Strength</label><input id="caStr" placeholder="2"></div><div><label for="caBulk">Bulk</label><input id="caBulk" placeholder="1"></div><div><label for="caTr">Traits</label><input id="caTr" placeholder="Flexible"></div><div><label for="caSlots">Upgrade slots</label><input id="caSlots" type="number" min="0" value="1"></div></div><button class="ghost" id="addCA" style="margin-top:6px">Wear this armor</button></div>
+   <div class="defgrp"><h3>Resistances &amp; immunities</h3>${R.F.res.map(r=>`<div class="autol">Resistance ${r.v} to ${esc(r.t)} <span class="fxsrc">${esc(r.src)}</span></div>`).join('')}<div class="dchips">${(c.resList||[]).map((r,i)=>`<span class="dchip ${r.k.toLowerCase()}"><b>${esc(r.t)}</b> ${r.k==='Immunity'?'immunity':`${r.k.toLowerCase()} <input type="number" min="0" class="dval" id="resList.${i}.v" data-k="resList.${i}.v" value="${esc(r.v||'')}" aria-label="${esc(r.t)} ${r.k.toLowerCase()} value" placeholder="#">`}<button type="button" class="dx" data-delres="${i}" aria-label="Remove ${esc(r.t)} ${r.k.toLowerCase()}">✕</button></span>`).join('')||'<span class="mute">None</span>'}</div>
     ${c.resist?`<label for="resist">Other</label>${inp('resist',c.resist)}`:''}<div class="row invadd"><button type="button" class="ghost" data-openmodal="res">Add Resistance</button></div></div>
    <div class="defgrp"><h3>Conditions</h3><div class="dchips">${(c.condList||[]).map((x,i)=>`<span class="dchip cond"><b>${esc(x.n)}</b>${CONDV[x.n]?`<button type="button" class="dstep" data-condv="${i}" data-d="-1" aria-label="Lower ${esc(x.n)}">−</button><span class="dv">${x.v||1}</span><button type="button" class="dstep" data-condv="${i}" data-d="1" aria-label="Raise ${esc(x.n)}">+</button>`:''}<button type="button" class="dx" data-delcond="${i}" aria-label="Remove ${esc(x.n)}">✕</button></span>`).join('')||'<span class="mute">None</span>'}</div>
-    ${c.conditions?`<label for="conditions">Other</label>${inp('conditions',c.conditions)}`:''}<div class="row invadd"><button type="button" class="ghost" data-openmodal="cond">Add Condition</button></div></div><label>Special movement</label>${inp('notes.special',c.notes.special)}</div>
+    ${c.conditions?`<label for="conditions">Other</label>${inp('conditions',c.conditions)}`:''}<div class="row invadd"><button type="button" class="ghost" data-openmodal="cond">Add Condition</button></div></div><label>Special movement</label>${R.F.move.map(m=>{const blk=m.fly&&(['Medium','Heavy'].includes(ar.cat)||R.encS);return`<div class="autol${blk?' dim':''}">${esc(m.t)}${blk?` — <span class="warnt">${R.encS?'not while encumbered':'not in more than light armor'}</span>`:''} <span class="fxsrc">${esc(m.src)}</span></div>`}).join('')}${inp('notes.special',c.notes.special)}</div>
+  ${fxCard(c,R)}
  </section>
  <section class="dcol">
   <div class="trio"><div class="shieldbox topbox"><b>${R.ac}</b><span>Armor Class</span><small>${rk(R.acRank)}${sh?` +${R.shieldAc} raised`:''}</small>${ENCW(R)}</div>
@@ -738,12 +1013,13 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    ${(()=>{const pct=Math.max(0,Math.min(100,hpc/R.hpMax*100));const st=pct<25?'low':pct<=75?'mid':'high';return`<div class="hpbar hpmain ${st}" role="meter" aria-label="Hit points" aria-valuemin="0" aria-valuemax="${R.hpMax}" aria-valuenow="${hpc}"><i style="width:${pct}%"></i></div>`})()}
    <div class="hpchg"><div><label for="hpDelta">Change HP by</label><input id="hpDelta" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 7"></div><div class="hpbtns"><button class="dmgbtn" id="hpDmg">Damage</button><button class="healbtn" id="hpHeal">Heal</button></div></div>
    <div class="tmprow"><div class="tmpbox"><label for="hp.temp">Temporary HP</label>${inp('hp.temp',c.hp.temp,'number')}</div><div class="deathrow"><div><label>Dying</label>${track('dying',c.dying,Math.max(1,4-(+c.doomed||0)),'Dying','dying')}</div><div><label>Wounded</label>${track('wounded',c.wounded,3,'Wounded','wounded')}</div><div><label>Doomed</label>${track('doomed',c.doomed,3,'Doomed','doomed')}</div></div></div>
-   ${+c.dying>=4-(+c.doomed||0)?'<p class="warn"><b>Dead:</b> dying reached its maximum.</p>':+c.dying?`<p class="mute">You die at dying ${4-(+c.doomed||0)}${+c.doomed?' (reduced by doomed)':''}. Recovery check DC ${10+(+c.dying)}.</p>`:''}
+   ${+c.dying>=4-(+c.doomed||0)?'<p class="warn"><b>Dead:</b> dying reached its maximum.</p>':+c.dying?`<p class="mute">You die at dying ${4-(+c.doomed||0)}${+c.doomed?' (reduced by doomed)':''}. Recovery check DC ${R.dyingDC+(+c.dying)}${R.F.dyingDC?' (Auto-CPR Unit)':''}.</p>`:''}
+   ${R.F.ff?ffBox(c,R.F):''}
    <button class="ghost" id="restBtn" style="margin-top:8px;width:100%">Full rest</button></div>
   <div class="card tight"><h2>Strikes</h2><div class="scroll"><table class="stack"><thead><tr><th>Weapon</th><th class="num">1st / 2nd / 3rd</th><th class="num">Damage</th></tr></thead><tbody>${strikes}</tbody></table></div>
    <div class="row invadd"><button type="button" class="shopbtn" data-gocomp="weapons" title="Shop for weapons in the Compendium">Buy Weapons</button><button type="button" class="ghost" data-toggle="cwform" aria-expanded="false">Add Custom Weapon</button></div>
    <div id="cwform" class="customform" hidden><div class="g3"><div><label for="cwN">Name</label><input id="cwN"></div><div><label for="cwR">Melee / ranged</label><select id="cwR"><option value="M">Melee</option><option value="R">Ranged</option></select></div>
-    <div><label for="cwC">Category</label><select id="cwC"><option value="U">Unarmed</option><option value="S" selected>Simple</option><option value="M">Martial</option><option value="A">Advanced</option></select></div><div><label for="cwD">Damage</label><input id="cwD" placeholder="1d6 S"></div><div><label for="cwT">Traits</label><input id="cwT" placeholder="Agile, Finesse"></div><div><label for="cwRg">Range ft</label><input id="cwRg"></div></div><button class="ghost" id="addCW" style="margin-top:6px">Add weapon</button></div>
+    <div><label for="cwC">Category</label><select id="cwC"><option value="U">Unarmed</option><option value="S" selected>Simple</option><option value="M">Martial</option><option value="A">Advanced</option></select></div><div><label for="cwD">Damage</label><input id="cwD" placeholder="1d6 S"></div><div><label for="cwT">Traits</label><input id="cwT" placeholder="Agile, Finesse"></div><div><label for="cwRg">Range ft</label><input id="cwRg"></div><div><label for="cwSl">Upgrade slots</label><input id="cwSl" type="number" min="0" value="1"></div></div><button class="ghost" id="addCW" style="margin-top:6px">Add weapon</button></div>
    <p class="mute">Each attack after your first in a turn takes the multiple attack penalty: −5 then −10, or −4 then −8 with agile weapons.${c.level>=k.spec?' Weapon specialization active.':''}</p></div>
   ${k.caster?`<div class="card tight"><h2>Spellcasting</h2><div class="big"><div class="stat hasdie">${DIE("Spell attack",R.spAtk,"corner")}<b>${sg(R.spAtk)}</b><span>Spell attack</span><small>${rk(R.spR)}</small></div><div class="stat"><b>${R.spDC}</b><span>Spell DC</span><small>${R.key}</small></div><div class="stat"><b>${R.maxRank}</b><span>Max rank</span></div></div>
    <p class="mute">Tradition: <b>${esc(R.trad||'choose a '+k.sub.label.toLowerCase()+' on Build')}</b> · Spontaneous caster · Cantrip rank ${R.maxRank}</p>
@@ -752,8 +1028,8 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   <div class="card tight"><h2>Inventory</h2><div class="hprow"><div><span class="mute">Bulk</span>${R.encS?`<span class="popwrap"><button type="button" class="bulkbtn ${R.encS>1?'bulkover':'bulkenc'}" data-pop="bulkpop" aria-expanded="false" title="What being ${R.encS>1?'overburdened':'encumbered'} does">${R.bulk}</button><span class="popover bulkpop${R.encS>1?' over':''}" id="bulkpop" role="tooltip" hidden>${ENCW(R)} ${R.encS>1?`Carrying ${R.bulk} Bulk — more than your maximum of ${R.maxB}. Drop or sell ${Math.round((R.bulk-R.maxB)*10)/10} Bulk. You're also encumbered: −1 to AC, Reflex, ranged and Dex-based attacks, and Dex-based skills; Speed −10 ft.`:`Over ${R.enc} Bulk: clumsy 1 (−1 to AC, Reflex, ranged and Dex-based attacks, Dex-based skills and DCs) and −10 ft Speed. Lose ${Math.round((R.bulk-R.enc)*10)/10} Bulk to end it.`}</span></span>`:`<b>${R.bulk}</b>`}</div><div><span class="mute">Encumbered</span><b>${R.enc}</b></div><div><span class="mute">Maximum</span><b>${R.maxB}</b></div></div>
    <div class="hpbar"><i style="width:${Math.min(100,R.bulk/R.maxB*100)}%;background:${R.encS>1?'var(--bad)':R.encS?'#f5c542':'var(--blu)'}"></i></div>
    <div class="g2" style="margin-top:8px"><div><label>Credits</label>${inp('credits',c.credits,'number')}</div><div><label>UPBs</label>${inp('upb',c.upb,'number')}</div></div>
-   <h3 class="invh">Gear</h3>${c.gear.length?'<div class="invcols mute"><span>Item</span><span>Qty</span><span>Bulk</span><span></span></div>':''}<div class="invlist">${c.gear.map((g,i)=>{const gv=grades('g',g.n),gr=gv?gRow('g',g.n,g.grade):null;return`<div class="invrow"><div class="invmain"><input id="gear.${i}.n" data-k="gear.${i}.n" value="${esc(g.n)}" aria-label="Item" placeholder="Item"><input id="gear.${i}.qty" data-k="gear.${i}.qty" type="number" value="${esc(g.qty)}" aria-label="Quantity" title="Quantity" class="invq"><input id="gear.${i}.bulk" data-k="gear.${i}.bulk" value="${esc(g.bulk)}" aria-label="Bulk" title="Bulk" placeholder="Bulk" class="invb"><button class="x" data-delg="${i}" aria-label="Remove ${esc(g.n||'item')}" title="Drop (no refund)">✕</button></div>
-    <div class="invsub">${gv?gradeCtl('g','gear.'+i+'.grade',g.n,gr[0]):''}<input id="gear.${i}.note" data-k="gear.${i}.note" value="${esc(g.note||'')}" placeholder="Notes" aria-label="Notes" class="invn"><label class="invinv"><input type="checkbox" class="cbx" id="gear.${i}.inv" data-k="gear.${i}.inv"${g.inv?' checked':''}> Invested</label>${(byName(A,g.n)&&g.n!=='No Armor')||(c.customArmor&&g.n===c.customArmor.n)?`<button type="button" class="sm ghost" data-equip="${i}">Wear</button>`:byName(S,g.n)?`<button type="button" class="sm ghost" data-equip="${i}">Equip</button>`:''}${sellBtn('g:'+i,byName(A,g.n)?'a':byName(S,g.n)?'s':'g',g.n,g.grade,+g.qty||1)}</div>${gr&&gr[3]?`<div class="mute gtop">${esc(gr[3])}</div>`:''}</div>`}).join('')||'<p class="mute">Nothing in your pack yet.</p>'}</div>
+   <h3 class="invh">Gear${(()=>{const F=R.F;const a=[];if(F.impl||c.gear.some(g=>isAug(g.n)))a.push(`<span class="cnt${F.impl>4?' over':''}" title="Implanted augmentations (limit 4; apex and cosmetic ones don't count)">Implants ${F.impl}/4</span>`);if(F.invN||c.gear.some(g=>GFX[g.n]&&GFX[g.n].inv))a.push(`<span class="cnt${F.invN>10?' over':''}" title="Invested items (limit 10)">Invested ${F.invN}/10</span>`);return a.length?' <span class="invcnt">'+a.join('')+'</span>':''})()}</h3>${R.contFree?`<p class="mute">Containers: ${R.contFree} Bulk inside them doesn't count.</p>`:''}${c.gear.length?'<div class="invcols mute"><span>Item</span><span>Qty</span><span>Bulk</span><span></span></div>':''}<div class="invlist">${c.gear.map((g,i)=>{const gv=grades('g',g.n),gr=gv?gRow('g',g.n,g.grade):null;return`<div class="invrow"><div class="invmain"><input id="gear.${i}.n" data-k="gear.${i}.n" value="${esc(g.n)}" aria-label="Item" placeholder="Item"><input id="gear.${i}.qty" data-k="gear.${i}.qty" type="number" value="${esc(g.qty)}" aria-label="Quantity" title="Quantity" class="invq"><input id="gear.${i}.bulk" data-k="gear.${i}.bulk" value="${esc(g.bulk)}" aria-label="Bulk" title="Bulk" placeholder="Bulk" class="invb"><button class="x" data-delg="${i}" aria-label="Remove ${esc(g.n||'item')}" title="Drop (no refund)">✕</button></div>
+    <div class="invsub">${gv?gradeCtl('g','gear.'+i+'.grade',g.n,gr[0]):''}<input id="gear.${i}.note" data-k="gear.${i}.note" value="${esc(g.note||'')}" placeholder="Notes" aria-label="Notes" class="invn"><label class="invinv"><input type="checkbox" class="cbx" id="gear.${i}.inv" data-k="gear.${i}.inv"${g.inv?' checked':''}> Invested</label>${R.F.ns&&g.n!=='Null Space Chamber'?`<label class="invinv" title="Stored in your null space chamber: no Bulk, no benefits"><input type="checkbox" class="cbx" id="gear.${i}.ns" data-k="gear.${i}.ns"${g.ns?' checked':''}> Null space</label>`:''}${(GFX[g.n]&&GFX[g.n].opt)?`<select class="upopt" id="gear.${i}.opt" data-k="gear.${i}.opt" aria-label="${esc(g.n)} choice">${opt('','choose…',g.opt)}${GFX[g.n].opt.map(v=>opt(v,v,g.opt)).join('')}</select>`:''}${CONS[g.n]?`<button type="button" class="sm usebtn" data-use="${i}" title="${CONS[g.n].spell?'Cast the spell named in Notes':'Use one'}">${CONS[g.n].spell?'Cast':'Use'}</button>`:''}${UPG[g.n]?`<button type="button" class="sm ghost" data-ginst="${i}" title="Install in a weapon or armor">Install</button>`:''}${g.n==='Hardlight Handwraps'?upCtl(c,holder(c,'g:'+i),'unarmed attacks'):''}${(byName(A,g.n)&&g.n!=='No Armor')||(c.customArmor&&g.n===c.customArmor.n)?`<button type="button" class="sm ghost" data-equip="${i}">Wear</button>`:byName(S,g.n)?`<button type="button" class="sm ghost" data-equip="${i}">Equip</button>`:''}${isAug(g.n)?'<span class="mute nosell" title="Augmentations are coded to your body and can\'t be resold">no resale</span>':sellBtn('g:'+i,byName(A,g.n)?'a':byName(S,g.n)?'s':'g',g.n,g.grade,+g.qty||1)}</div>${g.up&&g.up.length&&g.n!=='Hardlight Handwraps'?`<div class="mute gtop">Upgrades: ${esc(g.up.map(upLbl).join(', '))}</div>`:''}${gr&&gr[3]?`<div class="mute gtop">${esc(gr[3])}</div>`:''}</div>`}).join('')||'<p class="mute">Nothing in your pack yet.</p>'}</div>
    <div class="row invadd"><button type="button" class="shopbtn" data-gocomp="gear" title="Shop for gear in the Compendium">Buy Gear</button><button class="ghost" id="addGCustom">Add Custom Gear</button></div>
    <p class="mute">Bulk: L = light (10 L = 1). Armor, shield and weapons count toward Bulk too.</p></div>
   <div class="card tight"><h2>Features &amp; Feats</h2><ul class="flist">
@@ -857,7 +1133,7 @@ function renderComp(){const out=document.getElementById('compOut');if(!out)retur
  else if(ctab==='armor'){const ar=A.filter(has).filter(a=>!cf||a.cat===cf),sh=S.filter(has).filter(()=>!cf||cf==='Shield');
   h=(cf==='Shield'?'':`<table class="stack"><thead><tr><th>Armor</th><th>Description</th><th>Category</th><th class="num">AC</th><th class="num">Dex cap</th><th class="num">Check</th><th>Speed</th><th class="num">Str</th><th>Bulk</th><th class="num">Price</th><th></th></tr></thead><tbody>${ar.map(a=>{const gr=cg('a',a);const ut=!armorRank(c,a.cat);return`<tr><td><b${ut?' class="untr" title="You are untrained in this armor tier"':''}>${esc(a.n)}</b>${cgSel('a',a)}<div class="mute">${esc(a.tr)}${gr?` · ${gr[3]} upgrade slot${gr[3]===1?'':'s'}${gr[5]?' · Resilient +'+gr[5]:''}`:''}</div></td><td class="desc">${esc(dsc(a))}</td><td${ut?' class="untr"':''}>${esc(a.cat)}</td><td class="num">+${gr?gr[4]:a.ac}</td><td class="num">${esc(a.dex||'—')}</td><td class="num">${esc(a.chk||'—')}</td><td>${esc(a.spd||'—')}</td><td class="num">${esc(a.str||'—')}</td><td>${esc(a.bulk||'—')}</td>${(b=>b.price+b.btn)(buyCells('a',a))}</tr>`}).join('')}</tbody></table>`)+
   (cf&&cf!=='Shield'?'':`<h3>Shields</h3><table class="stack"><thead><tr><th>Shield</th><th>Description</th><th class="num">AC</th><th class="num">Hardness</th><th>HP (BT)</th><th>Speed</th><th>Bulk</th><th class="num">Price</th><th></th></tr></thead><tbody>${sh.map(s=>{const gr=cg('s',s);return`<tr><td><b>${esc(s.n)}</b>${cgSel('s',s)}<div class="mute">${esc(s.tr)}</div></td><td class="desc">${esc(dsc(s))}</td><td class="num">+${s.ac}</td><td class="num">${gr?gr[4]:esc(s.hard)}</td><td>${gr?gr[5]+' ('+gr[6]+')':esc(s.hp)}</td><td>${esc(s.spd||'—')}</td><td>${esc(s.bulk||'—')}</td>${(b=>b.price+b.btn)(buyCells('s',s))}</tr>`}).join('')}</tbody></table>`)}
- else if(ctab==='gear'){const rows=G.filter(has).filter(g=>!cf||g.cat===cf);h=`<table class="stack"><thead><tr><th>Item</th><th>Category</th><th class="num">Level</th><th>Bulk</th><th class="num">Price</th><th>Description</th><th></th></tr></thead><tbody>${rows.map(g=>{const gr=cg('g',g);return`<tr><td><b>${esc(g.n)}</b>${cgSel('g',g)}<div class="mute">${esc(g.tr)}</div></td><td>${esc(g.cat)}${g.sub?' · '+esc(g.sub):''}</td><td class="num">${gr?gr[1]:esc(g.lvl)}</td><td>${esc(g.bulk||'—')}</td>${(b=>b.price+`<td>${esc(dsc(g))}${gr&&gr[3]?`<div class="geff"><b>${esc(gr[0])}:</b> ${esc(gr[3])}</div>`:''}</td>`+b.btn)(buyCells('g',g))}</tr>`}).join('')}</tbody></table>`}
+ else if(ctab==='gear'){const rows=G.filter(has).filter(g=>!cf||g.cat===cf);h=`<table class="stack"><thead><tr><th>Item</th><th>Category</th><th class="num">Level</th><th>Bulk</th><th class="num">Price</th><th>Description</th><th></th></tr></thead><tbody>${rows.map(g=>{const gr=cg('g',g);return`<tr><td><b>${esc(g.n)}</b>${cgSel('g',g)}<div class="mute">${esc(g.tr)}</div></td><td>${esc(g.cat)}${g.sub?' · '+esc(g.sub):''}</td><td class="num">${gr?gr[1]:esc(g.lvl)}</td><td>${esc(g.bulk||'—')}</td>${(b=>b.price+`<td>${esc(dsc(g))}${gr&&gr[3]?`<div class="geff"><b>${esc(gr[0])}:</b> ${esc(gr[3])}</div>`:''}</td>`+(UPG[g.n]?b.btn.replace(/<\/td>$/,`<button class="sm ghost" data-cinst="${esc(g.n)}" title="Buy this upgrade and install it in your weapon or armor">Buy &amp; install…</button></td>`):b.btn))(buyCells('g',g))}</tr>`}).join('')}</tbody></table>`}
  else if(ctab==='spells'){const rows=SP.filter(has).filter(s=>!cf||(cf==='C'||cf==='F'?s.t===cf:cf[0]==='r'?s.r===+cf.slice(1):s.trad.includes(cf)));
   h=`<table class="stack"><thead><tr><th>Spell</th><th class="num">Rank</th><th>Traditions</th><th>Actions</th><th>Range</th><th>Defense</th><th>Description</th><th></th></tr></thead><tbody>${rows.map(s=>`<tr><td>${ilink('spell',s.n)}${s.t!=='S'?` <span class="tag">${s.t==='C'?'cantrip':'focus'}</span>`:''}</td><td class="num">${s.r}</td><td>${esc(s.trad.split('').map(x=>({A:'Arcane',D:'Divine',O:'Occult',P:'Primal'})[x]).join(', ')||'—')}</td><td>${esc(s.act)}</td><td>${esc(s.range||s.area||'—')}</td><td>${esc(s.df||'—')}</td><td>${esc(dsc(s))}</td><td><button class="sm" data-cadd="sp" data-n="${esc(s.n)}">Learn</button></td></tr>`).join('')}</tbody></table>`}
  else{const rows=FT.filter(has).filter(f=>{if(!cf)return true;const t=f.tr;if(cf==='Ancestry')return Object.keys(ANC).some(a=>t.includes(a))||/Borai|Prismeni|Lineage/.test(t);if(cf==='Class')return Object.keys(CLS).some(a=>t.includes(a));if(cf==='Skill')return /GS|Skill/.test(t);if(cf==='General')return /GS|General/.test(t);return t.includes(cf)});
@@ -869,7 +1145,7 @@ function renderComp(){const out=document.getElementById('compOut');if(!out)retur
 function renderPrint(){const c=ch(),R=calc(c),an=ANC[c.ancestry],ar=armorOf(c),sh=byName(S,c.shield);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  const head=t=>`<div class="phead"><b>${esc(c.name)}</b><span>${esc(t)} · Level ${c.level} ${esc(c.ancestry)} ${esc(c.cls)}</span></div>`;
  const sk=SKILLS.map(([s,a])=>`<tr><td>${s} (${a})</td><td>${RK[R.sk[s].r]}</td><td class="num">${sg(R.sk[s].v)}</td></tr>`).join('')+`<tr><td>${esc(c.lore1)} Lore</td><td>${RK[R.lore1r]}</td><td class="num">${sg(R.lore1)}</td></tr>`+(c.lore2?`<tr><td>${esc(c.lore2)} Lore</td><td>${RK[+c.lore2r||0]}</td><td class="num">${sg(R.lore2)}</td></tr>`:'');
- const st=c.weapons.map(w=>{const s=strike(c,R,w);return`<tr><td>${esc(w.n)}</td><td>${RK[s.r]}</td><td class="num">${sg(s.atk)} / ${sg(s.atk-s.map[0])} / ${sg(s.atk-s.map[1])}</td><td>${esc(s.expr)} ${esc(dtype(s.type))}</td><td>${esc(s.d.tr||'')}</td></tr>`}).join('');
+ const st=allStrikes(c,R.F).map(({w,i})=>{const s=strike(c,R,w,i);const ups=s.U.list.filter(x=>x.on).map(x=>upLbl(x.u));return`<tr><td>${esc(w.n)}${ups.length?`<br><small>${esc(ups.join(', '))}</small>`:''}</td><td>${RK[s.r]}</td><td class="num">${s.gl?'Area Fire':`${sg(s.atk)} / ${sg(s.atk-s.map[0])} / ${sg(s.atk-s.map[1])}`}</td><td>${s.gl?'by grenade':esc(s.expr+' '+dtype(s.type)+s.ex.map(e=>' + '+e.d+' '+e.t).join(''))}</td><td>${esc(s.tr||'')}${s.crit.length?`<br><small>Crit: ${esc(s.crit.map(x=>x.t).join('; '))}</small>`:''}</td></tr>`}).join('');
  const p1=`<div class="pp">${head('Page 1 — Statistics')}<div class="pbox">Ancestry: ${esc(c.ancestry)} · Heritage: ${esc(c.heritage)} · Background: ${esc(c.background)} · Class: ${esc(c.cls)} (${esc(c.sub)}) · Size ${an.size} · XP ${esc(c.xp)} · Hero Points ${c.hero} · Player ${esc(c.player)}</div>
  <div class="pattr">${ATTRS.map(a=>`<div><b>${sg(R.at[a])}</b>${ANAME[a]}</div>`).join('')}</div>
  <div class="pgrid" style="margin-top:6px"><div><h2>Defenses</h2><div class="pbox">AC <b>${R.ac}</b> (${esc(ar.n)}, ${RK[R.acRank]})${sh?` · Shield ${esc(sh.n)} +${sh.ac}, Hardness ${R.sh.hard}, HP ${R.sh.hp}`:''}<br>Fortitude ${sg(R.fort)} (${RK[R.fortR]}) · Ref ${sg(R.ref)} (${RK[R.refR]}) · Will ${sg(R.will)} (${RK[R.willR]})<br>HP ${hpc} / ${R.hpMax} · Temp ${+c.hp.temp||0} · Dying ${c.dying} · Wounded ${c.wounded} · Doomed ${+c.doomed||0}<br>Resistances: ${esc(resLine(c))} · Conditions: ${esc(condLine(c))}</div>
@@ -877,12 +1153,12 @@ function renderPrint(){const c=ch(),R=calc(c),an=ANC[c.ancestry],ar=armorOf(c),s
  <h2>Strikes</h2><table><tr><th>Weapon</th><th>Prof</th><th>Attack (1st / 2nd / 3rd)</th><th>Damage</th><th>Traits</th></tr>${st}</table></div><div><h2>Skills</h2><table>${sk}</table></div></div></div>`;
  const fs=featSlots(c).map(s=>`<tr><td>${s.l}</td><td>${s.t}</td><td>${esc(c.feats[s.id]||'')}</td></tr>`).join('');
  const p2=`<div class="pp">${head('Page 2 — Abilities and inventory')}<div class="pgrid"><div><h2>Feats</h2><div class="pbox">Heritage: ${esc(c.heritage)} · Background feat: ${esc((byName(BG,c.background)||{}).feat||'')}${(c.bonusFeats||[]).filter(Boolean).length?'<br>Bonus: '+esc(c.bonusFeats.filter(Boolean).join(', ')):''}</div><table><tr><th>Lvl</th><th>Type</th><th>Feat</th></tr>${fs}</table></div>
- <div><h2>Inventory</h2><div class="pbox">Armor: ${esc(ar.n)} (bulk ${esc(ar.bulk||'—')})${sh?' · Shield: '+esc(sh.n):''}<br>Weapons: ${esc(c.weapons.map(w=>w.n).join(', '))}</div><table><tr><th>Item</th><th>Qty</th><th>Bulk</th><th>Notes</th></tr>${c.gear.map(g=>`<tr><td>${esc(g.n)}</td><td>${esc(g.qty)}</td><td>${esc(g.bulk)}</td><td>${esc(g.note||'')}${g.inv?' (invested)':''}</td></tr>`).join('')}</table>
+ <div><h2>Inventory</h2><div class="pbox">Armor: ${esc(ar.n)} (bulk ${esc(ar.bulk||'—')})${(c.armorUp||[]).length?' — upgrades: '+esc(c.armorUp.map(upLbl).join(', ')):''}${sh?' · Shield: '+esc(sh.n):''}<br>Weapons: ${esc(c.weapons.map(w=>w.n).join(', '))}</div><table><tr><th>Item</th><th>Qty</th><th>Bulk</th><th>Notes</th></tr>${c.gear.map(g=>`<tr><td>${esc(g.n)}</td><td>${esc(g.qty)}</td><td>${esc(g.bulk)}</td><td>${esc(g.note||'')}${g.inv?' (invested)':''}</td></tr>`).join('')}</table>
  <div class="pbox" style="margin-top:6px">Bulk ${R.bulk} · Encumbered ${R.enc} · Max ${R.maxB} · Credits ${esc(c.credits)} · UPB ${esc(c.upb)}</div></div></div></div>`;
  const n=c.notes;const p3=`<div class="pp">${head('Page 3 — Notes and actions')}<div class="pgrid"><div><h2>Origin &amp; Appearance</h2><div class="pbox">Port of call: ${esc(n.port)} · Homeworld: ${esc(n.home)} · Age ${esc(n.age)} · ${esc(n.gender)} · ${esc(n.height)} · ${esc(n.weight)}<br>${esc(n.appearance)}</div>
  <h2>Personality</h2><div class="pbox">Attitude: ${esc(n.attitude)}<br>Deity: ${esc(n.deity)}<br>Edicts: ${esc(n.edicts)}<br>Anathema: ${esc(n.anathema)}<br>Likes: ${esc(n.likes)} · Dislikes: ${esc(n.dislikes)}<br>Catchphrases: ${esc(n.catch)}</div>
  <h2>Campaign</h2><div class="pbox">${esc(n.notes)}<br>Allies: ${esc(n.allies)}<br>Enemies: ${esc(n.enemies)}<br>Faction: ${esc(n.faction)}</div></div>
- <div><h2>Actions &amp; Reactions</h2>${c.actions.map(a=>`<div class="pbox"><b>${esc(a.name)}</b> ${actIcon(a.act)} ${esc(a.traits)}${a.trigger?'<br>Trigger: '+esc(a.trigger):''}<br>${esc(a.effect)}</div>`).join('')}</div></div></div>`;
+ <div><h2>Actions &amp; Reactions</h2>${c.actions.map(a=>`<div class="pbox"><b>${esc(a.name)}</b> ${actIcon(a.act)} ${esc(a.traits)}${a.trigger?'<br>Trigger: '+esc(a.trigger):''}<br>${esc(a.effect)}</div>`).join('')}${R.F.acts.map(a=>`<div class="pbox"><b>${esc(a.src)}</b> ${actIcon(a.a)} ${esc(a.f||'')}${a.uses?' ☐'.repeat(a.uses):''}<br>${esc(a.t)}</div>`).join('')}</div></div></div>`;
  const k=CLS[c.cls];let p4='';if(k.caster){const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);
   p4=`<div class="pp">${head('Page 4 — Spells')}<div class="pbox">Tradition ${esc(R.trad)} · Spell attack ${sg(R.spAtk)} (${RK[R.spR]}) · Spell DC ${R.spDC} · Slots: ${ranks.map(r=>r+': '+R.slots[r]).join(', ')} · Focus ${c.spells.fp}/${c.spells.fpMax}</div>
   <div class="pgrid"><div><h2>Cantrips</h2><table>${c.spells.cantrips.filter(Boolean).map(s=>`<tr><td>${esc(s)}</td><td>${esc((byName(SP,s)||{}).sum||'')}</td></tr>`).join('')}</table><h2>Focus Spells</h2><table>${c.spells.focus.filter(Boolean).map(s=>`<tr><td>${esc(s)}</td></tr>`).join('')}</table></div>
@@ -926,12 +1202,12 @@ function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=
  b+=BOX([['Player',c.player],['Level',c.level],['XP',c.xp],['Hero Points',marks(+c.hero||0,3)],['Ancestry',c.ancestry],['Heritage',c.heritage],['Background',c.background],['Class',c.cls+(c.sub?' — '+c.sub:'')],['Size',an.size],['Speed',R.speed+' ft'],['Key attribute',ANAME[R.key]||R.key],['Class DC',R.classDC]].map(x=>[x[0],x[1],20]),4);
  b+=H('Attributes');b+=BOX(ATTRS.map(a=>[ANAME[a],sg(R.at[a]),28]),6);
  b+=H('Defenses');b+=BOX([['Armor Class',`${R.ac}`,28],['Fortitude',`${sg(R.fort)}  (${RK[R.fortR]})`,24],['Reflex',`${sg(R.ref)}  (${RK[R.refR]})`,24],['Will',`${sg(R.will)}  (${RK[R.willR]})`,24],['Perception',`${sg(R.perc)}  (${RK[R.percR]})`,24],['Initiative',sg(R.init),24],['Shield',sh?`${sh.n}: +${sh.ac} AC, Hardness ${R.sh.hard}, HP ${R.sh.hp} (BT ${R.sh.bt})`:'—',18]],3);
- b+=P(`Armor: ${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''} · ${RKN(R.acRank)} · Dex cap ${ar.dex||'—'} · Check penalty ${ar.chk||'—'} · Speed penalty ${ar.spd||'—'} · Strength ${ar.str||'—'}`,{sz:18});
+ b+=P(`Armor: ${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''}${(c.armorUp||[]).length?' — upgrades: '+c.armorUp.map(upLbl).join(', '):''} · ${RKN(R.acRank)} · Dex cap ${ar.dex||'—'} · Check penalty ${ar.chk||'—'} · Speed penalty ${ar.spd||'—'} · Strength ${ar.str||'—'}`,{sz:18});
  b+=H('Hit Points');b+=BOX([['Maximum',R.hpMax,28],['Current',hpc,28],['Temporary',+c.hp.temp||0,28],['Dying',marks(+c.dying||0,4),22],['Wounded',marks(+c.wounded||0,3),22],['Doomed',marks(+c.doomed||0,3),22],['Resistances & immunities',resLine(c),18],['Conditions',condLine(c),18],['Special movement',c.notes.special||'',18]],3);
  b+=H('Skills');
  const skr=SKILLS.map(([s,a])=>[s,a,RKN(R.sk[s].r),sg(R.sk[s].v)]).concat([[(c.lore1||(bg&&bg.lore)||'—')+' Lore','Int',RKN(R.lore1r),sg(R.lore1)]]).concat(c.lore2?[[c.lore2+' Lore','Int',RKN(+c.lore2r||0),sg(R.lore2)]]:[]);
  b+=TB(['Skill','Attr','Proficiency','Modifier'],skr,[4200,1400,3000,2200]);
- b+=H('Strikes');b+=TB(['Weapon','Proficiency','Attack (1st / 2nd / 3rd)','Damage','Traits'],c.weapons.map(w=>{const s=strike(c,R,w);return[w.n+(w.grade?' ('+w.grade+')':''),RKN(s.r),`${sg(s.atk)} / ${sg(s.atk-s.map[0])} / ${sg(s.atk-s.map[1])}`,`${s.expr} ${dtype(s.type)}`,(s.d.tr||'')+(s.d.range?` · ${s.d.range} ft`:'')+(s.d.mag?` · mag ${s.d.mag}`:'')]}),[2200,1300,2200,1900,3200]);
+ b+=H('Strikes');b+=TB(['Weapon','Proficiency','Attack (1st / 2nd / 3rd)','Damage','Traits'],allStrikes(c,R.F).map(({w,i})=>{const s=strike(c,R,w,i);const ups=s.U.list.filter(x=>x.on).map(x=>upLbl(x.u));return[w.n+(w.grade?' ('+w.grade+')':'')+(ups.length?' — '+ups.join(', '):''),RKN(s.r),s.gl?'Area Fire':`${sg(s.atk)} / ${sg(s.atk-s.map[0])} / ${sg(s.atk-s.map[1])}`,s.gl?'by grenade':`${s.expr} ${dtype(s.type)}`+s.ex.map(e=>' + '+e.d+' '+e.t).join(''),(s.tr||'')+(s.d.range?` · ${s.d.range} ft`:'')+(s.d.mag?` · mag ${s.d.mag}`:'')+(s.crit.length?' · Crit: '+s.crit.map(x=>x.t).join('; '):'')]}),[2200,1300,2200,1900,3200]);
  b+=H('Proficiencies, Languages & Senses');
  const pr=(n,key)=>{const r=prof(c,key);return r?`${n} (${RKN(r)})`:''};
  b+=TB(null,[['Weapons',[pr('Unarmed','unarmed'),pr('Simple','simple'),pr('Martial','martial'),pr('Advanced','advanced'),...(k.guns?[pr('Simple guns','simpleGuns'),pr('Martial guns','martialGuns'),pr('Advanced guns','advancedGuns')]:[])].filter(Boolean).join(', ')],['Armor',[pr('Unarmored','unarmored'),pr('Light','light'),pr('Medium','medium'),pr('Heavy','heavy')].filter(Boolean).join(', ')],['Languages',[an.lang,c.langs].filter(Boolean).join(', ')],['Senses',[an.vision,c.notes.senses].filter(Boolean).join(', ')||'Normal vision']],[2400,8400]);
@@ -955,7 +1231,8 @@ function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=
  b+=H('Inventory');
  b+=TB(['Item','Qty','Bulk','Notes'],[[`${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''} — armor`,'1',ar.bulk||'',''],...(sh?[[`${sh.n}${c.shieldGrade?' ('+c.shieldGrade+')':''} — shield`,'1',sh.bulk||'',`Shield HP now: ${c.shieldHp||R.sh.hp}`]]:[]),...c.weapons.map(w=>[w.n+(w.grade?' ('+w.grade+')':''),'1',wdata(w).bulk||'','weapon']),...c.gear.map(g=>[g.n,String(g.qty??''),String(g.bulk??''),(g.note||'')+(g.inv?' (invested)':'')]),['','','',''],['','','','']],[4600,800,900,4500]);
  b+=BOX([['Bulk',R.bulk,24],['Encumbered at',R.enc,24],['Maximum',R.maxB,24],['Credits',c.credits,24],['UPBs',c.upb,24]],5);
- const acts=(c.actions||[]).filter(a=>a.name);if(acts.length){b+=H('Actions & Reactions');b+=TB(['Name','Actions','Traits','Trigger','Effect'],acts.map(a=>[a.name,(ACTI[a.act]||[a.act])[0],a.traits,a.trigger,a.effect]),[2000,1200,1500,2000,4100])}
+ const acts=(c.actions||[]).filter(a=>a.name);const ia=R.F.acts;if(acts.length||ia.length){b+=H('Actions & Reactions');b+=TB(['Name','Actions','Traits','Trigger','Effect'],acts.map(a=>[a.name,(ACTI[a.act]||[a.act])[0],a.traits,a.trigger,a.effect]).concat(ia.map(a=>[a.src,(ACTI[a.a]||[a.a])[0],'item',a.f||'',a.t+(a.uses?' Uses: '+'☐'.repeat(a.uses):'')])),[2000,1200,1500,2000,4100])}
+ {const F=R.F,L=[];if(F.apex)L.push(`${ANAME[F.apex.a]} raised (${F.apex.src})`);Object.entries(F.sk).forEach(([k2,[v,src]])=>L.push(`+${v} item bonus to ${k2} (${src})`));if(F.save)L.push(`+${F.save[0]} item bonus to saves (${F.save[1]})`);if(F.spd)L.push(`+${F.spd[0]} ft Speed (${F.spd[1]})`);F.res.forEach(r=>L.push(`Resistance ${r.v} to ${r.t} (${r.src})`));F.sense.forEach(x=>L.push(`${x.t} (${x.src})`));F.move.forEach(x=>L.push(`${x.t} (${x.src})`));F.sit.filter((x,j,a)=>a.findIndex(y=>y.t===x.t&&y.src===x.src)===j).forEach(x=>L.push(`+${x.v} situational: ${x.t} (${x.src})`));F.notes.forEach(x=>L.push(`${x.t} (${x.src})`));if(L.length){b+=H('Item Effects');L.forEach(t=>b+=P(t,{sz:18}))}}
  const n=c.notes;b+=H('Background & Notes');
  b+=TB(null,[['Port of call',n.port],['Homeworld',n.home],['Age',n.age],['Gender & pronouns',n.gender],['Height / weight',[n.height,n.weight].filter(Boolean).join(' / ')],['Appearance',n.appearance],['Attitude',n.attitude],['Deity or philosophy',n.deity],['Edicts',n.edicts],['Anathema',n.anathema],['Likes',n.likes],['Dislikes',n.dislikes],['Catchphrases',n.catch],['Allies',n.allies],['Enemies',n.enemies],['Faction',n.faction],['Campaign notes',n.notes]].map(([a,v])=>[a,v||'']),[2400,8400]);
  if((c.sessions||[]).length){b+=H('Session Log');c.sessions.forEach(s=>{b+=P(`${s.date||''} — ${s.title||''}`,{b:1,sz:20,before:80,after:20});b+=P(s.notes||'',{sz:20})})}
@@ -987,6 +1264,8 @@ document.addEventListener('change',e=>{const t=e.target,c=ch();clampNum(t);
  if(t.id==='charPick'){store.cur=t.value;try{localStorage.setItem('sf2e-sheet',JSON.stringify(store))}catch(e){}render();return}
  if(t.id==='cf'){cf=t.value;renderComp();return}
  if(t.dataset.cgr){compGr[t.dataset.cgr]=t.value;renderComp();return}
+ if(t.dataset.mcgr){compGr[t.dataset.mcgr]=t.value;reModal();return}
+ if(t.dataset.upopt){const [key,j]=t.dataset.upopt.split('|');const h=holder(c,key);if(h&&h.up[+j]){const arr=h.up.slice();arr[+j]=Object.assign({},arr[+j],{opt:t.value});setUp(c,key,arr)}commit();return}
  if(t.id==='addW'||t.id==='addG'){const v=t.value;if(!v)return;let msg='';
   if(t.id==='addW'){c.weapons.push({n:v,grade:''});msg='Added '+v+' to your weapons.'}
   else{const g=byName(G,v);if(g){c.gear.push({n:g.n,qty:1,bulk:g.bulk||'',note:''});msg='Added '+g.n+' to your gear.'}}
@@ -1011,33 +1290,47 @@ document.addEventListener('click',e=>{if(!e.target.closest('.popwrap'))document.
  if(t.dataset.pop){const p=$(t.dataset.pop);if(p){const open=p.hidden;document.querySelectorAll('.popover').forEach(x=>x.hidden=true);p.hidden=!open;t.setAttribute('aria-expanded',String(open))}return}
  if(t.dataset.sell){if(!t.dataset.arm){t.dataset.arm=1;t.textContent='Sell +'+(+t.dataset.amt).toLocaleString()+' cr?';t.classList.add('armed');setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent='Sell';t.classList.remove('armed')}},4000);return}
   const [ty,ix]=t.dataset.sell.split(':'),amt=+t.dataset.amt||0;let nm='';
-  if(ty==='w'){nm=c.weapons[+ix].n;c.weapons.splice(+ix,1)}else if(ty==='g'){nm=c.gear[+ix].n;c.gear.splice(+ix,1)}else if(ty==='a'){nm=c.armor;c.armor='No Armor';c.armorGrade=''}else if(ty==='s'){nm=c.shield;c.shield='';c.shieldGrade='';c.shieldHp=''}
+  if(ty==='w'){nm=c.weapons[+ix].n;const u=c.weapons[+ix].up;c.weapons.splice(+ix,1);spillUps(c,u,nm)}else if(ty==='g'){nm=c.gear[+ix].n;const u=c.gear[+ix].up;c.gear.splice(+ix,1);spillUps(c,u,nm)}else if(ty==='a'){nm=c.armor;c.armor='No Armor';c.armorGrade='';spillUps(c,c.armorUp,nm);c.armorUp=[]}else if(ty==='s'){nm=c.shield;c.shield='';c.shieldGrade='';c.shieldHp=''}
   c.credits=(+c.credits||0)+amt;commit();toast(`Sold <em class="tn">${esc(nm)}</em> for ${amt.toLocaleString()} credits — ${(+c.credits).toLocaleString()} now.`);return}
- if(t.dataset.unequip){const ty=t.dataset.unequip;if(ty==='a'&&c.armor&&c.armor!=='No Armor'){c.gear.push({n:c.armor,qty:1,bulk:armorOf(c).bulk||'',note:'armor, not worn',grade:c.armorGrade||''});toast('Took off '+esc(c.armor)+' — it\'s in your inventory.');c.armor='No Armor';c.armorGrade=''}
+ if(t.dataset.unequip){const ty=t.dataset.unequip;if(ty==='a'&&c.armor&&c.armor!=='No Armor'){c.gear.push({n:c.armor,qty:1,bulk:armorOf(c).bulk||'',note:'armor, not worn',grade:c.armorGrade||'',up:c.armorUp||[]});c.armorUp=[];toast('Took off '+esc(c.armor)+' — it\'s in your inventory.');c.armor='No Armor';c.armorGrade=''}
   if(ty==='s'&&c.shield){const x=byName(S,c.shield);c.gear.push({n:c.shield,qty:1,bulk:(x&&x.bulk)||'',note:'shield, not equipped',grade:c.shieldGrade||''});toast('Put away '+esc(c.shield)+' — it\'s in your inventory.');c.shield='';c.shieldGrade='';c.shieldHp=''}commit();return}
  if(t.dataset.equip!==undefined){const i=+t.dataset.equip,g=c.gear[i];if(!g)return;const isA=!!byName(A,g.n)||!!(c.customArmor&&g.n===c.customArmor.n);c.gear.splice(i,1);
-  if(isA){if(c.armor&&c.armor!=='No Armor')c.gear.push({n:c.armor,qty:1,bulk:armorOf(c).bulk||'',note:'armor, not worn',grade:c.armorGrade||''});c.armor=g.n;c.armorGrade=g.grade||''}
+  if(isA){if(c.armor&&c.armor!=='No Armor')c.gear.push({n:c.armor,qty:1,bulk:armorOf(c).bulk||'',note:'armor, not worn',grade:c.armorGrade||'',up:c.armorUp||[]});c.armor=g.n;c.armorGrade=g.grade||'';c.armorUp=g.up||[]}
   else{if(c.shield){const x=byName(S,c.shield);c.gear.push({n:c.shield,qty:1,bulk:(x&&x.bulk)||'',note:'shield, not equipped',grade:c.shieldGrade||''})}c.shield=g.n;c.shieldGrade=g.grade||'';c.shieldHp=''}
   commit();toast((isA?'Now wearing ':'Equipped ')+esc(g.n)+'.');return}
+ if(t.dataset.inst){window.__mod={t:'inst',key:t.dataset.inst};reModal();return}
+ if(t.dataset.ginst!==undefined){const g=c.gear[+t.dataset.ginst];if(g){window.__mod={t:'tgt',n:g.n,gi:+t.dataset.ginst};reModal()}return}
+ if(t.dataset.cinst){window.__mod={t:'tgt',n:t.dataset.cinst};reModal();return}
+ if(t.dataset.instg){const [key,gi]=t.dataset.instg.split('|');const g=c.gear[+gi],h=holder(c,key);if(!g||!h)return;const why=upFit(h,g.n,g.grade);if(why){toast(esc(why));return}
+  setUp(c,key,[...h.up,{n:g.n,g:g.grade||'',opt:g.opt||''}]);if((+g.qty||1)>1)g.qty=(+g.qty)-1;else c.gear.splice(+gi,1);closeModal();commit();toast(`Installed <em class="tn">${esc(upLbl({n:g.n,g:g.grade}))}</em> in ${esc(h.n)} (Install Upgrade: 10 minutes).`);return}
+ if(t.dataset.binst){const [key,n]=t.dataset.binst.split('|');const h=holder(c,key),it=byName(G,n);if(!h||!it)return;const gr=cg('g',it);const why=upFit(h,n,gr?gr[0]:'');if(why){toast(esc(why));return}const p=gr?gr[2]:cost(it.price);const cr=+c.credits||0;if(p!=null&&p>cr){toast('Not enough credits for '+esc(n)+'.');return}if(p!=null)c.credits=cr-p;
+  setUp(c,key,[...h.up,{n,g:gr?gr[0]:'',opt:''}]);closeModal();commit();toast(`Bought and installed <em class="tn">${esc(upLbl({n,g:gr?gr[0]:''}))}</em> in ${esc(h.n)}${p!=null?' for '+p.toLocaleString()+' credits — '+(+c.credits).toLocaleString()+' left':''}.`);return}
+ if(t.dataset.uninst){const [key,j]=t.dataset.uninst.split('|');const h=holder(c,key);if(!h)return;const arr=h.up.slice();const u=arr.splice(+j,1)[0];if(!u)return;setUp(c,key,arr);c.gear.push({n:u.n,qty:1,bulk:(byName(G,u.n)||{}).bulk||'',note:'',grade:u.g||'',opt:u.opt||''});commit();toast(`Uninstalled ${esc(u.n)} — it's in your Inventory.`);return}
+ if(t.dataset.use!==undefined){useItem(c,R,+t.dataset.use);return}
+ if(t.dataset.fxoff!==undefined){(c.fxOn||[]).splice(+t.dataset.fxoff,1);commit();return}
+ if(t.dataset.fxtemp){const v=+t.dataset.fxtemp,src=t.dataset.src;c.hp.temp=Math.max(+c.hp.temp||0,v);c.itemUse=c.itemUse||{};c.itemUse[src]=(+c.itemUse[src]||0)+1;commit();toast(`${esc(src)}: ${v} temporary Hit Points (temporary HP don't stack — you keep the higher amount).`);return}
+ if(t.dataset.ff){const f=R.F.ff;if(!f)return;const st=c.ff=c.ff||{on:false,hp:0,used:0};const a=t.dataset.ff;
+  if(a==='on'){if((+st.used||0)>=3)return;st.on=true;st.hp=f.hp;st.used=(+st.used||0)+1;toast(`Force field up: ${f.hp} HP for 1 minute.`)}
+  if(a==='regen'&&st.on){st.hp=Math.min(f.hp,(+st.hp||0)+f.rg)}if(a==='off'){st.on=false;st.hp=0}commit();return}
  if(t.dataset.gocomp){tab='comp';ctab=t.dataset.gocomp;cf='';cq='';render();window.scrollTo({top:0});return}
  if(t.dataset.ctab){ctab=t.dataset.ctab;cf='';render();return}
  const id=t.id;
  if(id==='hpDmg'||id==='hpHeal'){const n=Math.max(0,+document.getElementById('hpDelta').value||0);let cur=c.hp.cur==null?R.hpMax:c.hp.cur;
-  if(id==='hpDmg'){let left=n;const tmp=+c.hp.temp||0;const ab=Math.min(tmp,left);c.hp.temp=tmp-ab;left-=ab;cur=Math.max(0,cur-left)}else cur=Math.min(R.hpMax,cur+n);c.hp.cur=cur;commit();return}
- if(id==='restBtn'){c.hp.cur=R.hpMax;c.hp.temp=0;c.spells.used={};c.spells.fp=c.spells.fpMax;c.dying=0;c.wounded=0;c.doomed=Math.max(0,(+c.doomed||0)-1);commit();toast('Rested: HP, spell slots and Focus Points restored; wounded cleared; doomed reduced by 1.');return}
+  if(id==='hpDmg'){let left=n;if(R.F.ff&&c.ff&&c.ff.on){const ab=Math.min(+c.ff.hp||0,left);c.ff.hp-=ab;left-=ab;if(c.ff.hp<=0){c.ff.on=false;c.ff.hp=0;toast(`Force field down after absorbing ${ab} — it can't be raised again for 10 minutes.`)}else toast(`Force field absorbed ${ab} damage (${c.ff.hp} left).`)}const tmp=+c.hp.temp||0;const ab=Math.min(tmp,left);c.hp.temp=tmp-ab;left-=ab;cur=Math.max(0,cur-left)}else cur=Math.min(R.hpMax,cur+n);c.hp.cur=cur;commit();return}
+ if(id==='restBtn'){c.hp.cur=R.hpMax;c.hp.temp=0;c.spells.used={};c.spells.fp=c.spells.fpMax;c.dying=0;c.wounded=0;c.doomed=Math.max(0,(+c.doomed||0)-1);c.itemUse={};c.ff={on:false,hp:0,used:0};c.fxOn=[];commit();toast('Rested: HP, spell slots and Focus Points restored; wounded cleared; doomed reduced by 1; daily item uses reset.');return}
  if(id==='addBonus'){(c.bonusFeats=c.bonusFeats||[]).push('');commit();return}
  if(t.dataset.delbonus){c.bonusFeats.splice(+t.dataset.delbonus,1);commit();return}
  if(id==='addWBtn'){const v=document.getElementById('addW').value;if(v){c.weapons.push({n:v,grade:''});commit()}return}
  if(t.dataset.toggle){const f=$(t.dataset.toggle);if(f){f.hidden=!f.hidden;t.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden){const x=f.querySelector('input');if(x)x.focus()}}return}
  if(id==='addCA'){const n=$('caN').value.trim();if(!n){$('caN').focus();return}const num=v=>String(v||'').trim();
-  if(c.armor&&c.armor!=='No Armor'){const o=armorOf(c);c.gear.push({n:c.armor,qty:1,bulk:o.bulk||'',note:'armor, not worn',grade:c.armorGrade||''})}
-  const sgn=v=>{v=num(v);return v&&!/^[-+]/.test(v)&&v!=='0'?'+'+v:v};c.customArmor={n,cat:$('caCat').value,ac:+$('caAC').value||0,dex:sgn($('caDex').value),chk:num($('caChk').value),spd:num($('caSpd').value),str:num($('caStr').value),bulk:num($('caBulk').value),tr:num($('caTr').value),upg:'',price:'',lvl:'',grp:''};
+  if(c.armor&&c.armor!=='No Armor'){const o=armorOf(c);c.gear.push({n:c.armor,qty:1,bulk:o.bulk||'',note:'armor, not worn',grade:c.armorGrade||'',up:c.armorUp||[]});c.armorUp=[]}
+  const sgn=v=>{v=num(v);return v&&!/^[-+]/.test(v)&&v!=='0'?'+'+v:v};c.customArmor={n,cat:$('caCat').value,ac:+$('caAC').value||0,dex:sgn($('caDex').value),chk:num($('caChk').value),spd:num($('caSpd').value),str:num($('caStr').value),bulk:num($('caBulk').value),tr:num($('caTr').value),upg:'',slots:+$('caSlots').value||0,price:'',lvl:'',grp:''};
   c.armor=n;c.armorGrade='';commit();toast('Now wearing '+esc(n)+'.');return}
- if(id==='addCW'){const n=document.getElementById('cwN').value.trim();if(!n)return;c.weapons.push({n,pot:0,str:0,custom:{rng:$('cwR').value,cat:$('cwC').value,dmg:$('cwD').value||'1d4 B',tr:$('cwT').value,range:$('cwRg').value,hands:'',mag:'',bulk:''}});commit();return}
- if(t.dataset.delw){c.weapons.splice(+t.dataset.delw,1);commit();return}
+ if(id==='addCW'){const n=document.getElementById('cwN').value.trim();if(!n)return;c.weapons.push({n,pot:0,str:0,custom:{rng:$('cwR').value,cat:$('cwC').value,dmg:$('cwD').value||'1d4 B',tr:$('cwT').value,range:$('cwRg').value,hands:'',mag:'',bulk:'',slots:$('cwSl')?+$('cwSl').value||0:0}});commit();return}
+ if(t.dataset.delw){const w=c.weapons[+t.dataset.delw];c.weapons.splice(+t.dataset.delw,1);if(w)spillUps(c,w.up,w.n);commit();return}
  if(id==='addGBtn'){const v=document.getElementById('addG').value;const g=byName(G,v);if(g){c.gear.push({n:g.n,qty:1,bulk:g.bulk||'',note:''});commit()}return}
  if(id==='addGCustom'){c.gear.push({n:'',qty:1,bulk:'',note:''});commit();return}
- if(t.dataset.delg){c.gear.splice(+t.dataset.delg,1);commit();return}
+ if(t.dataset.delg){const g=c.gear[+t.dataset.delg];c.gear.splice(+t.dataset.delg,1);if(g)spillUps(c,g.up,g.n||'item');commit();return}
  if(id==='addAct'){c.actions.push({name:'',act:'1',traits:'',trigger:'',effect:''});commit();return}
  if(id==='addSess'){const d=new Date();const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');(c.sessions=c.sessions||[]).unshift({date:iso,title:'Session '+(c.sessions.length+1),notes:''});commit();setTimeout(()=>{const el=$('sessions.0.notes');if(el)el.focus()},0);return}
  if(t.dataset.delsess!==undefined){if(t.dataset.arm){c.sessions.splice(+t.dataset.delsess,1);commit()}else{t.dataset.arm=1;t.textContent='Tap again to delete'}return}
@@ -1065,9 +1358,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.popwrap'))document.
   c.credits=cr-diff;setPath(c,k,nx[0]);commit();toast(`Upgraded ${esc(n)} to <em class="tn">${nx[0]}</em> for ${diff.toLocaleString()} credits — ${(+c.credits).toLocaleString()} left.`);return}
  if(t.dataset.cadd){const n=t.dataset.n,ty=t.dataset.cadd;let msg='';
   if('wasg'.includes(ty)){const it=byName({w:W,a:A,s:S,g:G}[ty],n);const gr=it?cg(ty,it):null;const p=gr?gr[2]:cost(it&&it.price);if(p!=null){const cr=+c.credits||0;if(p>cr){toast('Not enough credits for '+esc(n)+'.');return}c.credits=cr-p}
-   const prevA=c.armor,prevS=c.shield;
+   const prevA=c.armor,prevS=c.shield,prevAG=c.armorGrade;
    const gname=gr?gr[0]:'';if(ty==='w')c.weapons.push({n,grade:gname});if(ty==='a'){c.armor=n;c.armorGrade=gname}if(ty==='s'){c.shield=n;c.shieldGrade=gname;c.shieldHp=''}if(ty==='g'){c.gear.push({n,qty:1,bulk:it.bulk||'',note:'',grade:gname})}
-   if(ty==='a'&&prevA&&prevA!=='No Armor'&&prevA!==n)c.gear.push({n:prevA,qty:1,bulk:(byName(A,prevA)||{}).bulk||'',note:'armor, not worn'});
+   if(ty==='a'&&prevA&&prevA!=='No Armor'&&prevA!==n){c.gear.push({n:prevA,qty:1,bulk:(byName(A,prevA)||{}).bulk||'',note:'armor, not worn',grade:prevAG||'',up:c.armorUp||[]});c.armorUp=[]}
    if(ty==='s'&&prevS&&prevS!==n)c.gear.push({n:prevS,qty:1,bulk:(byName(S,prevS)||{}).bulk||'',note:'shield, not equipped'});
    msg=(p!=null?`Bought ${gname&&gname!=='Commercial'?gname+' ':''}${n} for ${p.toLocaleString()} credits — ${(+c.credits).toLocaleString()} left.`:`Added ${n} (price varies — adjust credits yourself).`)+(ty==='a'?' Now wearing it.':ty==='s'?' Now equipped.':'');
    persist();renderTop();renderComp();toast(esc(msg));return}
@@ -1082,8 +1375,20 @@ document.addEventListener('click',e=>{if(!e.target.closest('.popwrap'))document.
  if(id==='exportBtn'){exportDocx();return}
  if(id==='printBtn'){openPrint();return}
  if(id==='ioBtn'){openIO();return}
- if(t.dataset.close!==undefined){document.getElementById('modalRoot').innerHTML='';return}
+ if(t.dataset.close!==undefined){closeModal();return}
 });
+function closeModal(){window.__mod=null;document.getElementById('modalRoot').innerHTML=''}
+function reModal(){const m=window.__mod,c=ch();if(!m)return;const sc=document.querySelector('.modal .upscroll');const top=sc?sc.scrollTop:0;modal(m.t==='inst'?installHTML(c,m.key):targetHTML(c,m.n,m.gi));const s2=document.querySelector('.modal .upscroll');if(s2)s2.scrollTop=top}
+// Use / Cast a consumable from Inventory
+function useItem(c,R,i){const g=c.gear[i];if(!g)return;const k=CONS[g.n];if(!k)return;const r=gRow('g',g.n,g.grade)||['','','',''];const nm=g.n+(g.grade&&grades('g',g.n)&&grades('g',g.n).length>1?' ('+g.grade+')':'');let keep=!!k.keep;
+ if(k.spell){const sp=byName(SP,String(g.note||'').trim());if(!sp){toast(`Type the stored spell's name in the Notes box of ${esc(g.n)} first.`);return}const rank=sp.t==='C'?R.maxRank:sp.r;toast(`Cast <em class="tn">${esc(sp.n)}</em> from ${esc(nm)} at rank ${rank} — uses your spell attack and DC.${keep?'':' The '+esc(g.n.toLowerCase())+' is used up.'}`);castRolls(sp,rank,R)}
+ else if(k.save!==undefined||/Grenade/.test(g.n)){const dm=(r[3].match(/(\d+d\d+)/)||[])[1];const rad=(r[3].match(/radius is (\d+) feet|Radius (\d+) feet/)||[]);const ft=rad[1]||rad[2];
+  toast(`Throw <em class="tn">${esc(nm)}</em>${ft?' — '+ft+'-foot burst':''}${k.save?`: creatures attempt a ${k.basic?'basic ':''}${k.save} save against your class DC <b>${R.classDC}</b>`:''}. ${esc(r[3].replace(/The (burst )?radius is \d+ feet,? (and )?/,'').replace(/^Radius \d+ feet/,''))}`);if(dm)rollExpr(nm+' damage ('+k.dmgT+')',dm)}
+ else if(k.heal){const f=(r[3].match(/heals (\S+) Hit Points/)||[])[1]||'1d6';const tot=rollExpr(nm+' healing',f);const R2=calc(c);const cur=c.hp.cur==null?R2.hpMax:c.hp.cur;c.hp.cur=Math.min(R2.hpMax,cur+tot)}
+ else if(k.temp){const tot=rollExpr(nm+' temporary HP',k.temp);c.hp.temp=Math.max(+c.hp.temp||0,tot)}
+ else if(k.msg)toast(`<em class="tn">${esc(nm)}</em>: ${esc(r[3]||dsc(byName(G,g.n)))}`);
+ if(k.timed){c.fxOn=(c.fxOn||[]).filter(e=>e.n!==g.n);c.fxOn.push({n:g.n,g:g.grade||''});if(!k.heal&&!k.temp)toast(`<em class="tn">${esc(nm)}</em> active for ${esc(k.timed[0])} — see Item Effects. Remove it there when it ends.`)}
+ if(!keep){if((+g.qty||1)>1)g.qty=(+g.qty)-1;else c.gear.splice(i,1)}commit()}
 function modal(html){document.getElementById('modalRoot').innerHTML=`<div class="modal" data-close-bg><div class="card" role="dialog" aria-modal="true">${html}<div class="row" style="margin-top:10px;justify-content:end"><button class="ghost" data-close>Close</button></div></div></div>`}
 function openPrint(){renderPrint();if(!HOSTED){window.print();return}
  modal(`<h2>Print or Save as PDF</h2><p>The sheet is laid out like your 4-page PDF when printed. If no print dialog opened, open this page on its own (full screen) and press <b>Ctrl+P</b> (Windows) or <b>⌘P</b> (Mac), then choose “Save as PDF”.</p>`)}
@@ -1101,8 +1406,8 @@ async function openIO(){const c=ch();const json=JSON.stringify(c,null,1);
  document.getElementById('impFile').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(imp)};
  document.getElementById('impGo').onclick=()=>imp(document.getElementById('impText').value);
  const del=document.getElementById('delChar');del.onclick=()=>{if(del.dataset.arm){const id=store.cur;delete store.chars[id];dirtyIds.add(id);if(!Object.keys(store.chars).length){const n=blank();store.chars[n.id]=n}store.cur=Object.keys(store.chars)[0];document.getElementById('modalRoot').innerHTML='';persist();render()}else{del.dataset.arm=1;del.textContent='Tap again to delete permanently'}}}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modalRoot').innerHTML=''});
-document.getElementById('modalRoot').addEventListener('click',e=>{if(e.target.matches('[data-close-bg]'))e.target.parentNode.innerHTML=''});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('modalRoot').addEventListener('click',e=>{if(e.target.matches('[data-close-bg]'))closeModal()});
 window.addEventListener('resize',()=>{document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')});
 document.documentElement.classList.add('booting');render();setTimeout(()=>document.documentElement.classList.remove('booting'),700);
 

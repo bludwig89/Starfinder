@@ -68,7 +68,6 @@ Presence Intensifier|Augmentations|Apex Augmentations|Apex|||150000|17|Apex: int
 Electromag Grenade|Grenades||Consumable, Electricity, Grenade, Tech||L||0|Shocking field deals electricity damage.
 Flash Grenade|Grenades||Consumable, Grenade, Light, Tech, Visual||L||0|Blast of bright light that can blind.
 Frag Grenade|Grenades||Consumable, Grenade, Tech||L||0|Cloud of shrapnel deals piercing damage.
-Grenade Launcher|Grenades|Grenade Launchers|Tech|held in 2 hands|3||0|Rotating-barrel automatic launcher.
 Incendiary Grenade|Grenades||Consumable, Fire, Grenade, Tech||L||0|Ignited chemical blast deals fire damage.
 Smoke Grenade|Grenades||Consumable, Grenade, Tech||L||0|Cloud of concealing smoke.
 Hardlight Handwraps|Magic Items||Invested, Magical, Tech|worn gloves|||0|Customizable glowing handwraps.
@@ -128,6 +127,7 @@ Auto-CPR Unit|Upgrades|Armor Upgrades|Tech|installed in armor|L|200|2|Monitors v
 Load Lifter|Upgrades|Armor Upgrades|Tech|installed in armor|L||2|Carry and lift beyond your limits.
 Smuggler's Grip|Upgrades|Weapon Upgrades|Tech|one-handed weapon (grip)|||2|Helps conceal your weapon.
 Jump Jets|Upgrades|Armor Upgrades|Tech|installed in armor|L|550|3|Supercharge your leaps.
+Mobility Enhancer|Upgrades|Armor Upgrades|Tech|installed in armor|L|1000|3|Braces reduce armor's Speed penalty.
 Retrieval Boosters|Upgrades|Weapon Upgrades|Tech|thrown weapon||550|3|Thrown weapon returns to you.
 Fireburst Chamber|Upgrades|Weapon Upgrades|Tech|grenade launcher|L|750|4|Direct grenade detonations.
 Ghost Killer|Upgrades|Weapon Upgrades|Magical, Tech|installed in a weapon||750|4|Harm incorporeal creatures.
