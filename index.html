@@ -131,6 +131,9 @@ table.sk td{padding:3px 4px;font-size:14px}table.sk td:first-child{width:1%;whit
 .tbox:hover{background:color-mix(in srgb,var(--tk,var(--vio)) 20%,transparent)}.tbox.on{background:var(--tk,var(--vio))}
 .track.hero{justify-content:center;--tk:var(--blu)}.track.focus{--tk:var(--vio);padding-top:7px}.track.dying{--tk:var(--bad)}.track.wounded{--tk:var(--r3)}.track.doomed{--tk:#4a4a5a}
 :root[data-theme=dark] .track.doomed,.track.doomed{--tk:light-dark(#4a4a5a,#9a9ab0)}
+.attrpin{position:sticky;top:calc(var(--toph,118px) + var(--tabsh,42px));z-index:12;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:-4px 0 12px;padding:8px 10px;background:rgba(8,14,30,.96);backdrop-filter:blur(6px);border:1px solid rgba(160,131,255,.45);border-radius:10px;box-shadow:0 6px 18px #0008}
+.pinat{display:flex;align-items:baseline;justify-content:center;gap:6px;background:var(--vio2);clip-path:polygon(10% 0,90% 0,100% 50%,90% 100%,10% 100%,0 50%);padding:5px 4px}.pinat span{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mute)}.pinat b{font:700 20px/1 'Exo 2',system-ui,sans-serif;color:#e9e1ff;text-shadow:0 0 8px rgba(160,131,255,.7)}
+@media(max-width:600px){.attrpin{gap:3px;padding:6px;top:var(--tabsh,42px)}.pinat{flex-direction:column;align-items:center;gap:0}.pinat b{font-size:17px}.pinat span{font-size:9.5px}}
 .tmprow{display:flex;gap:16px;align-items:flex-start;margin-top:8px;flex-wrap:wrap}.tmpbox{flex:0 1 170px;min-width:130px}.tmprow .deathrow{margin-top:0;flex:1 1 auto}.deathrow{display:flex;flex-direction:column;gap:6px;margin-top:10px}.deathrow>div{display:flex;align-items:center;gap:12px}.deathrow label{width:72px;margin:0;font-size:13px;color:var(--ink);font-weight:600}
 .ilink{background:none;border:0;padding:0;min-height:0;color:var(--vio);font-weight:700;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-size:inherit}
 .ilink:hover{color:var(--acc)}.ilink.detbtn{font-size:12px;font-weight:600;margin-top:4px;display:inline-block}
@@ -611,7 +614,7 @@ function renderTop(){const c=ch(),R=calc(c);const hpc=c.hp.cur==null?R.hpMax:c.h
  document.getElementById('top').innerHTML=`<div class="row1"><div class="nm">${esc(c.name||'Unnamed')}<div class="idline">${[['Level',c.level],['Ancestry',c.ancestry+(c.heritage&&c.heritage!==c.ancestry?' ('+c.heritage+')':'')],['Class',c.cls+(c.sub?' · '+c.sub:'')],['Background',c.background||'—']].map(([l,v])=>`<span class="idp"><i>${l}</i>${esc(v)}</span>`).join('')}</div><div class="sub"><span id="sync" class="syncpill">${esc(syncMsg)}</span></div></div>
  <select id="charPick" aria-label="Character">${Object.values(store.chars).map(x=>opt(x.id,x.name||'Unnamed',store.cur)).join('')}</select>
  <button id="newChar">New</button><button id="dupChar">Copy</button><button id="ioBtn">Save / Load</button><button id="exportBtn" title="Download a Word (.docx) copy of this character — also opens in Pages">Export</button><button id="printBtn">Print</button></div>`;
- document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px')}
+ document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');{const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')}}
 const TABS=[['build','Build'],['sheet','Sheet'],['feats','Feats'],['spells','Spells'],['notes','Notes'],['sessions','Sessions'],['comp','Compendium']];
 function renderTabs(){document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}
 
@@ -624,7 +627,8 @@ function vBuild(c,R){const an=ANC[c.ancestry],k=CLS[c.cls],bg=byName(BG,c.backgr
  const boostRow=L=>{const on=c.level>=L,arr=L===1?c.l1:c.lv[L],key=L===1?'l1':'lv.'+L;
   return`<div class="brow${on?'':' locked'}"><div class="blv"><span class="lvl">${L}</span><span class="mute">${on?'Level '+L:'Unlocks at level '+L}</span></div><div class="g4">${[0,1,2,3].map(i=>{const h=sel(key+'.'+i,ATTRS,arr[i],'—');return`<div>${on?h:h.replace('<select ','<select disabled ')}</div>`}).join('')}</div>${on?dupWarn(arr):''}</div>`};
  const subOpts=Object.keys(k.sub.opts);
- return`<div class="grid twocol">
+ return`<div class="attrpin" aria-label="Attribute modifiers">${ATTRS.map(a=>`<div class="pinat"><span>${a}</span><b>${sg(R.at[a])}</b></div>`).join('')}</div>
+ <div class="grid twocol">
  <div class="bcolL">
  <div class="card"><h2>Identity</h2><div class="g2"><div><label>Character name</label>${inp('name',c.name)}</div><div><label>Player</label>${inp('player',c.player)}</div>
  <div><label>Level</label>${sel('level',Array.from({length:20},(_,i)=>i+1),c.level)}</div><div><label>XP</label>${inp('xp',c.xp,'number')}</div></div></div>
@@ -1072,7 +1076,7 @@ async function openIO(){const c=ch();const json=JSON.stringify(c,null,1);
  const del=document.getElementById('delChar');del.onclick=()=>{if(del.dataset.arm){const id=store.cur;delete store.chars[id];dirtyIds.add(id);if(!Object.keys(store.chars).length){const n=blank();store.chars[n.id]=n}store.cur=Object.keys(store.chars)[0];document.getElementById('modalRoot').innerHTML='';persist();render()}else{del.dataset.arm=1;del.textContent='Tap again to delete permanently'}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modalRoot').innerHTML=''});
 document.getElementById('modalRoot').addEventListener('click',e=>{if(e.target.matches('[data-close-bg]'))e.target.parentNode.innerHTML=''});
-window.addEventListener('resize',()=>document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px'));
+window.addEventListener('resize',()=>{document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')});
 document.documentElement.classList.add('booting');render();setTimeout(()=>document.documentElement.classList.remove('booting'),700);
 
 /* account sync */
