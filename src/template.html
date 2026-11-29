@@ -531,7 +531,7 @@ function rollExpr(label,expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l??v)}</option>`;
 const sel=(id,arr,cur,blankLbl)=>`<select id="${id}" data-k="${id}">${blankLbl!==undefined?opt('',blankLbl,cur):''}${arr.map(a=>Array.isArray(a)?opt(a[0],a[1],cur):opt(a,a,cur)).join('')}</select>`;
 const pips=r=>`<span class="pips" title="${RANKS[r]}" aria-label="${RANKS[r]}">${[0,1,2,3,4].map(i=>`<i class="t${i}${i<=r?' f':''}${i===r?' cur':''}"><em>${RK[i]}</em></i>`).join('')}</span>`;
-const pipsBtn=(key,r,min,L,name)=>`<span class="pips pclick" role="group" aria-label="${esc(name)} proficiency: ${RANKS[r]}">${[0,1,2,3,4].map(i=>{const lock=(i===3&&L<7)||(i===4&&L<15)||i<min;return`<button type="button" class="pipb${lock?' lock':''}" data-skr="${esc(key)}" data-v="${i}" data-min="${min}" data-nm="${esc(name)}" aria-label="${esc(name)}: ${RANKS[i]}" aria-pressed="${i===r}" title="${i===r&&i>min?RANKS[i]+' (click to lower)':i<min?'Trained automatically':(i===3&&L<7)?'Master needs level 7':(i===4&&L<15)?'Legendary needs level 15':RANKS[i]}"><i class="t${i}${i<=r?' f':''}${i===r?' cur':''}"><em>${RK[i]}</em></i></button>`}).join('')}</span>`;
+const pipsBtn=(key,r,min,L,name)=>`<span class="pips pclick" role="group" aria-label="${esc(name)} proficiency: ${RANKS[r]}">${[0,1,2,3,4].map(i=>{const lock=(i===3&&L<7)||(i===4&&L<15)||i<min;return`<button type="button" class="pipb${lock?' lock':''}" data-skr="${esc(key)}" data-v="${i}" data-min="${min}" data-nm="${esc(name)}" aria-label="${esc(name)}: ${RANKS[i]}" aria-pressed="${i===r}" title="${i<min?'Trained automatically':(i===3&&L<7)?'Master needs level 7':(i===4&&L<15)?'Legendary needs level 15':RANKS[i]}"><i class="t${i}${i<=r?' f':''}${i===r?' cur':''}"><em>${RK[i]}</em></i></button>`}).join('')}</span>`;
 const LEGEND=`<div class="legend">${RANKS.map((n,i)=>`<span><span class="rk r${i}">${RK[i]}</span>${n}</span>`).join('')}</div>`;
 const rk=r=>`<span class="rk r${r}">${RK[r]}</span>`;
 const D20='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><path d="M12 7.2l4.4 7.6H7.6z"/><path d="M12 2v5.2M20.66 7l-4.26 7.8M3.34 7l4.26 7.8M7.6 14.8L3.34 17M16.4 14.8l4.26 2.2M7.6 14.8L12 22l4.4-7.2"/></svg>';
@@ -616,7 +616,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <div class="c1right">
     <div class="pillrow"><div class="pill topbox"><b>${c.hero}</b><span>Hero Points</span>${track('hero',c.hero,3,'Hero Points','hero')}</div><div class="pill topbox"><b>${R.classDC}</b><span>Class DC</span><small>${rk(R.cdcR)} ${R.key}</small></div></div>
     <div class="card tight"><h2>Saving Throws</h2><table class="sk"><tbody>${row('Fortitude','Con',R.fortR,R.fort)}${row('Reflex','Dex',R.refR,R.ref)}${row('Will','Wis',R.willR,R.will)}</tbody></table></div>
-    <div class="card tight"><h2>Skills</h2>${skCount}${k.skills.some(x=>x.startsWith('('))?`<p class="mute">${esc(c.cls)} also trains ${esc(k.skills[0])} — counted above.</p>`:''}${LEGEND}<p class="mute sktip">Click a diamond to set that rank; click the current rank to lower it.</p><table class="sk"><tbody>${skillRows}</tbody></table>
+    <div class="card tight"><h2>Skills</h2>${skCount}${k.skills.some(x=>x.startsWith('('))?`<p class="mute">${esc(c.cls)} also trains ${esc(k.skills[0])} — counted above.</p>`:''}${LEGEND}<p class="mute sktip">Click a diamond to set that rank.</p><table class="sk"><tbody>${skillRows}</tbody></table>
      <div class="extrain"><label for="extraTrain">Extra trainings (feats, heritage, etc.)</label>${inp('extraTrain',c.extraTrain,'number')}</div></div>
    </div>
   </div>
@@ -839,7 +839,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-rol
   const max=R.slots[r]||0,used=+c.spells.used[r]||0;if(used>=max)return;c.spells.used[r]=used+1;commit();toast(`Cast <em class="tn">${esc(n)}</em> — ${max-used-1} of ${max} rank ${r} slots left.`);return}
  if(t.dataset.info){modal(infoHTML(t.dataset.info,t.dataset.n,t.dataset.x));return}
  if(t.dataset.skr){const k=t.dataset.skr,v=+t.dataset.v,min=+t.dataset.min,nm=t.dataset.nm,L=c.level;
-  const cur=k.startsWith('skills.')?R.sk[k.slice(7)].r:k==='lore1r'?R.lore1r:(+c.lore2r||0);const nv=v===cur?v-1:v;
+  const nv=v;
   if(nv<min){toast(`<em class="tn">${esc(nm)}</em> is trained automatically by your class or background.`);return}
   if(nv>=4&&L<15){toast('Legendary needs level 15.');return}if(nv>=3&&L<7){toast('Master needs level 7.');return}
   setPath(c,k,nv);commit();return}
