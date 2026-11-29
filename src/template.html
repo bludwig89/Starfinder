@@ -136,7 +136,7 @@ table.sk td{padding:3px 4px;font-size:14px}table.sk td:first-child{width:1%;whit
 @media(max-width:600px){.attrpin{gap:3px;padding:6px;top:var(--tabsh,42px)}.pinat{flex-direction:column;align-items:center;gap:0}.pinat b{font-size:17px}.pinat span{font-size:9.5px}}
 .boostrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}.boostrow .brow{border:1px solid var(--line);border-radius:8px;padding:8px;border-bottom:1px solid var(--line)}.boostrow .g4{grid-template-columns:minmax(0,1fr)!important;gap:6px}.boostrow .blv .mute{font-size:12px}
 @media(max-width:900px){.boostrow{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.boostrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.adjbox{margin-top:10px}.adjbox summary{cursor:pointer}.adjbox .attrs{margin-top:6px}
+.boostcol .brow{padding:6px 0}.adjbox{margin-top:10px}.adjbox summary{cursor:pointer}.adjbox .attrs{margin-top:6px}
 .tmprow{display:flex;gap:16px;align-items:flex-start;margin-top:8px;flex-wrap:wrap}.tmpbox{flex:0 1 170px;min-width:130px}.tmprow .deathrow{margin-top:0;flex:1 1 auto}.deathrow{display:flex;flex-direction:column;gap:6px;margin-top:10px}.deathrow>div{display:flex;align-items:center;gap:12px}.deathrow label{width:72px;margin:0;font-size:13px;color:var(--ink);font-weight:600}
 .ilink{background:none;border:0;padding:0;min-height:0;color:var(--vio);font-weight:700;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-size:inherit}
 .ilink:hover{color:var(--acc)}.ilink.detbtn{font-size:12px;font-weight:600;margin-top:4px;display:inline-block}
@@ -633,6 +633,9 @@ function vBuild(c,R){const an=ANC[c.ancestry],k=CLS[c.cls],bg=byName(BG,c.backgr
   const grp=(t,arr)=>`<div class="langgrp"><h4>${t}</h4><div class="chips">${arr.map(btn).join('')}</div></div>`;
   return`<div class="langpick"><p class="${mine.length>free?'warn':'mute'}">Extra languages chosen: ${mine.length} · You can learn ${free} from Intelligence (plus any from feats). Languages from your ancestry are already known.</p>
   ${grp('Common ancestry languages',LANGS.anc)}${grp('Common regional languages',LANGS.reg)}${grp('Uncommon languages',LANGS.unc)}</div>`})()}</div>
+<div class="card"><h2>Free Attribute Boosts</h2><p class="mute">Four boosts at level 1, then four more at levels 5, 10, 15 and 20. Each set must go to four different attributes. Each boost adds +1 (only +½ once a modifier is +4 or higher).</p>
+ <div class="boostcol">${[1,5,10,15,20].map(boostRow).join('')}</div>
+ <details class="adjbox"><summary class="mute">Manual adjustments for anything the sheet doesn't model</summary><div class="attrs">${ATTRS.map(a=>`<div><label>${a} adj.</label>${inp('adj.'+a,c.adj[a],'number')}</div>`).join('')}</div></details></div>
  </div><div class="bcolR">
  <div class="card"><h2>Ancestry</h2><div class="g2"><div><label>Ancestry</label>${sel('ancestry',Object.keys(ANC),c.ancestry)}</div>
  <div><label>Heritage</label>${sel('heritage',HE.filter(h=>h.anc===c.ancestry.toLowerCase()||h.anc==='versatile').map(h=>h.n),c.heritage,'— choose —')}</div></div>
@@ -647,9 +650,7 @@ function vBuild(c,R){const an=ANC[c.ancestry],k=CLS[c.cls],bg=byName(BG,c.backgr
  ${k.key.length>1?`<div><label>Key attribute</label>${sel('key',k.key,keyAttr(c))}</div>`:`<div><label>Key attribute</label><p>${ANAME[k.key[0]]}</p></div>`}<div><label>Class HP / level</label><p>${k.hp} + Con</p></div></div>
  ${R.trad?`<p class="mute">Spell tradition: ${R.trad}</p>`:''}${subSkill(c)?`<p class="mute">${esc(k.sub.label)} skill: ${esc(subSkill(c))}</p>`:''}</div>
  </div>
- <div class="card span2"><h2>Free Attribute Boosts</h2><p class="mute">Four boosts at level 1, then four more at levels 5, 10, 15 and 20. Each set must go to four different attributes. Each boost adds +1 (only +½ once a modifier is +4 or higher).</p>
- <div class="boostrow">${[1,5,10,15,20].map(boostRow).join('')}</div>
- <details class="adjbox"><summary class="mute">Manual adjustments for anything the sheet doesn't model</summary><div class="attrs">${ATTRS.map(a=>`<div><label>${a} adj.</label>${inp('adj.'+a,c.adj[a],'number')}</div>`).join('')}</div></details></div>
+
 
  </div>`}
 function dupWarn(arr){const a=(arr||[]).filter(Boolean);return new Set(a).size<a.length?'<p class="warn">Boosts in one set must go to different attributes.</p>':''}
