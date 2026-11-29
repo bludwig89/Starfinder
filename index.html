@@ -593,7 +593,7 @@ function setPath(o,p,v){const ks=p.split('.');let a=o;ks.slice(0,-1).forEach((k,
 function renderTop(){const c=ch(),R=calc(c);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  document.getElementById('top').innerHTML=`<div class="row1"><div class="nm">${esc(c.name||'Unnamed')}<div class="idline">${[['Level',c.level],['Ancestry',c.ancestry+(c.heritage&&c.heritage!==c.ancestry?' ('+c.heritage+')':'')],['Class',c.cls+(c.sub?' · '+c.sub:'')],['Background',c.background||'—']].map(([l,v])=>`<span class="idp"><i>${l}</i>${esc(v)}</span>`).join('')}</div><div class="sub"><span id="sync" class="syncpill">${esc(syncMsg)}</span></div></div>
  <select id="charPick" aria-label="Character">${Object.values(store.chars).map(x=>opt(x.id,x.name||'Unnamed',store.cur)).join('')}</select>
- <button id="newChar">New</button><button id="dupChar">Copy</button><button id="ioBtn">Save / Load</button><button id="printBtn">Print</button></div>`;
+ <button id="newChar">New</button><button id="dupChar">Copy</button><button id="ioBtn">Save / Load</button><button id="exportBtn" title="Download a Word (.docx) copy of this character — also opens in Pages">Export</button><button id="printBtn">Print</button></div>`;
  document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px')}
 const TABS=[['build','Build & Gear'],['sheet','Sheet'],['feats','Feats'],['spells','Spells'],['notes','Notes'],['sessions','Sessions'],['comp','Compendium']];
 function renderTabs(){document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}
@@ -840,6 +840,87 @@ function renderPrint(){const c=ch(),R=calc(c),an=ANC[c.ancestry],ar=armorOf(c),s
   <div><h2>Repertoire</h2><table>${ranks.map(r=>(c.spells.rep[r]||[]).filter(Boolean).map(s=>`<tr><td>${r}</td><td>${esc(s)}</td><td>${esc((byName(SP,s)||{}).sum||'')}</td></tr>`).join('')).join('')}</table><h2>Innate</h2><div class="pbox">${esc(c.spells.innate)}</div></div></div></div>`}
  document.getElementById('print').innerHTML=p1+p2+p3+p4}
 
+/* ---------- EXPORT: Word (.docx), plain values, no math ---------- */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC_T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+ files.forEach(([name,txt])=>{const nb=enc.encode(name),data=enc.encode(txt),crc=crc32(data);
+  const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0)]);
+  parts.push(lh,nb,data);
+  cd.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=lh.length+nb.length+data.length});
+ const cdl=cd.reduce((t,a)=>t+a.length,0);
+ const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdl),...u32(off),...u16(0)]);
+ return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=armorOf(c),sh=byName(S,c.shield),bg=byName(BG,c.background),he=byName(HE,c.heritage);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
+ const X=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+ const ACC='5B3FD6',HEAD='1F3A68';
+ const run=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}<w:sz w:val="${o.sz||20}"/></w:rPr><w:t xml:space="preserve">${X(t)}</w:t></w:r>`;
+ const runs=(t,o)=>String(t??'').split('\n').map((l,i)=>(i?'<w:r><w:br/></w:r>':'')+run(l,o)).join('');
+ const P=(t,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.before??0}" w:after="${o.after??60}"/>${o.al?`<w:jc w:val="${o.al}"/>`:''}${o.line?`<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="${ACC}"/></w:pBdr>`:''}</w:pPr>${Array.isArray(t)?t.join(''):runs(t,o)}</w:p>`;
+ const H=t=>P(t,{b:1,sz:26,c:HEAD,before:200,after:80,line:1});
+ const cell=(v,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.shade?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shade}"/>`:''}</w:tcPr>${P(v,{b:o.b,sz:o.sz||(o.b?18:20),c:o.c,al:o.al,after:0})}</w:tc>`;
+ const TB=(head,rows,ws,o={})=>{const W=ws.reduce((a,b)=>a+b,0);const bd=`<w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="B8C0D8"/>`).join('')}</w:tblBorders>`;
+  return`<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>
+  ${head?`<w:tr><w:trPr><w:tblHeader/></w:trPr>${head.map((h,i)=>cell(h,ws[i],{b:1,shade:'E6E9F5',c:HEAD})).join('')}</w:tr>`:''}${rows.map(r=>`<w:tr>${r.map((v,i)=>cell(v,ws[i],o.big&&!head?{al:'center'}:{})).join('')}</w:tr>`).join('')}</w:tbl>`+P('',{after:60})};
+ // label-over-value boxes
+ const BOX=(items,cols)=>{const w=Math.floor(10800/cols),rows=[];for(let i=0;i<items.length;i+=cols)rows.push(items.slice(i,i+cols));
+  return`<w:tbl><w:tblPr><w:tblW w:w="${w*cols}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="B8C0D8"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${Array(cols).fill(`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>
+  ${rows.map(r=>`<w:tr>${Array.from({length:cols},(_,i)=>{const it=r[i];return`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/></w:tcPr>${it?P(it[0],{sz:14,c:'6B7390',after:0})+P(String(it[1]??''),{b:1,sz:it[2]||24,after:40}):P('')}</w:tc>`}).join('')}</w:tr>`).join('')}</w:tbl>`+P('',{after:60})};
+ const box=(n,m)=>'☐'.repeat(Math.max(0,m-n))+'☒'.repeat(Math.max(0,Math.min(n,m)));
+ const marks=(n,m)=>'■'.repeat(Math.max(0,Math.min(n,m)))+'□'.repeat(Math.max(0,m-n));
+ const RKN=r=>RANKS[r]||'';
+ let b='';
+ b+=P(c.name||'Unnamed character',{b:1,sz:44,c:HEAD,after:0});
+ b+=P(`Level ${c.level} ${c.ancestry} ${c.cls}${c.sub?' ('+c.sub+')':''} — Starfinder Second Edition`,{sz:20,c:'6B7390',after:120});
+ b+=BOX([['Player',c.player],['Level',c.level],['XP',c.xp],['Hero Points',marks(+c.hero||0,3)],['Ancestry',c.ancestry],['Heritage',c.heritage],['Background',c.background],['Class',c.cls+(c.sub?' — '+c.sub:'')],['Size',an.size],['Speed',R.speed+' ft'],['Key attribute',ANAME[R.key]||R.key],['Class DC',R.classDC]].map(x=>[x[0],x[1],20]),4);
+ b+=H('Attributes');b+=BOX(ATTRS.map(a=>[ANAME[a],sg(R.at[a]),28]),6);
+ b+=H('Defenses');b+=BOX([['Armor Class',`${R.ac}`,28],['Fortitude',`${sg(R.fort)}  (${RK[R.fortR]})`,24],['Reflex',`${sg(R.ref)}  (${RK[R.refR]})`,24],['Will',`${sg(R.will)}  (${RK[R.willR]})`,24],['Perception / Initiative',`${sg(R.perc)}  (${RK[R.percR]})`,24],['Shield',sh?`${sh.n}: +${sh.ac} AC, Hardness ${R.sh.hard}, HP ${R.sh.hp} (BT ${R.sh.bt})`:'—',18]],3);
+ b+=P(`Armor: ${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''} · ${RKN(R.acRank)} · Dex cap ${ar.dex||'—'} · Check penalty ${ar.chk||'—'} · Speed penalty ${ar.spd||'—'} · Strength ${ar.str||'—'}`,{sz:18});
+ b+=H('Hit Points');b+=BOX([['Maximum',R.hpMax,28],['Current',hpc,28],['Temporary',+c.hp.temp||0,28],['Dying',marks(+c.dying||0,4),22],['Wounded',marks(+c.wounded||0,3),22],['Doomed',marks(+c.doomed||0,3),22],['Resistances & immunities',c.resist||'',18],['Conditions',c.conditions||'',18],['Special movement',c.notes.special||'',18]],3);
+ b+=H('Skills');
+ const skr=SKILLS.map(([s,a])=>[s,a,RKN(R.sk[s].r),sg(R.sk[s].v)]).concat([[(c.lore1||(bg&&bg.lore)||'—')+' Lore','Int',RKN(R.lore1r),sg(R.lore1)]]).concat(c.lore2?[[c.lore2+' Lore','Int',RKN(+c.lore2r||0),sg(R.lore2)]]:[]);
+ b+=TB(['Skill','Attr','Proficiency','Modifier'],skr,[4200,1400,3000,2200]);
+ b+=H('Strikes');b+=TB(['Weapon','Proficiency','Attack (1st / 2nd / 3rd)','Damage','Traits'],c.weapons.map(w=>{const s=strike(c,R,w);return[w.n+(w.grade?' ('+w.grade+')':''),RKN(s.r),`${sg(s.atk)} / ${sg(s.atk-s.map[0])} / ${sg(s.atk-s.map[1])}`,`${s.expr} ${dtype(s.type)}`,(s.d.tr||'')+(s.d.range?` · ${s.d.range} ft`:'')+(s.d.mag?` · mag ${s.d.mag}`:'')]}),[2200,1300,2200,1900,3200]);
+ b+=H('Proficiencies, Languages & Senses');
+ const pr=(n,key)=>{const r=prof(c,key);return r?`${n} (${RKN(r)})`:''};
+ b+=TB(null,[['Weapons',[pr('Unarmed','unarmed'),pr('Simple','simple'),pr('Martial','martial'),pr('Advanced','advanced'),...(k.guns?[pr('Simple guns','simpleGuns'),pr('Martial guns','martialGuns'),pr('Advanced guns','advancedGuns')]:[])].filter(Boolean).join(', ')],['Armor',[pr('Unarmored','unarmored'),pr('Light','light'),pr('Medium','medium'),pr('Heavy','heavy')].filter(Boolean).join(', ')],['Languages',[an.lang,c.langs].filter(Boolean).join(', ')],['Senses',[an.vision,c.notes.senses].filter(Boolean).join(', ')||'Normal vision']],[2400,8400]);
+ b+=H('Features & Feats');
+ const fr=[];if(c.heritage)fr.push(['1','Heritage',c.heritage,he?he.sum:'']);if(bg)fr.push(['1','Background',bg.n,`Trained in ${bg.skill}${bg.lore?' and '+bg.lore+' Lore':''}`]);if(bg&&bg.feat)fr.push(['1','Background feat',bg.feat,dsc(byName(FT,bg.feat))]);if(c.sub)fr.push(['1',k.sub.label,c.sub,'']);
+ featSlots(c).forEach(s=>{const v=c.feats[s.id];fr.push([s.l,s.t,v||'',v?dsc(byName(FT,v)):''])});(c.bonusFeats||[]).filter(Boolean).forEach(v=>fr.push(['','Bonus',v,dsc(byName(FT,v))]));
+ b+=TB(['Lvl','Type','Name','Effect'],fr,[700,1600,2600,5900]);
+ if(k.caster){const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+  b+=H('Spellcasting');b+=BOX([['Tradition',R.trad||'',22],['Spell attack',`${sg(R.spAtk)} (${RK[R.spR]})`,24],['Spell DC',R.spDC,24],['Max rank',R.maxRank,24]],4);
+  const srow=(n,rank)=>{const s=byName(SP,n);if(!s)return[n,'','','','',''];const dk=spellDice(s,rank);return[n,(s.rg||s.range||'—'),s.tg||s.ar||'—',String(s.tm||s.act||''),s.df||'',dk.map(x=>x.f+(x.t&&x.t!=='untyped'?' '+x.t:'')).join(' + ')]};
+  const ws=[2300,1300,2600,1000,1500,2100],hd=['Spell','Range','Targets / Area','Actions','Defense','Damage / Healing'];
+  const fpM=+c.spells.fpMax||1;
+  b+=P([run('Focus Spells  ',{b:1,sz:22,c:HEAD}),run(`Focus Points: ${box(Math.min(+c.spells.fp||0,fpM),fpM)}`,{sz:20})],{before:120});
+  b+=TB(hd,(c.spells.focus||[]).filter(Boolean).map(n=>srow(n,R.maxRank)).concat([['','','','','','']]),ws);
+  b+=P([run('Cantrips  ',{b:1,sz:22,c:HEAD}),run(`heightened to rank ${R.maxRank}, no slot`,{sz:18,c:'6B7390'})],{before:120});
+  b+=TB(hd,c.spells.cantrips.filter(Boolean).map(n=>srow(n,R.maxRank)).concat([['','','','','','']]),ws);
+  ranks.forEach(r=>{const used=+c.spells.used[r]||0;b+=P([run(`${ord(r)} Rank  `,{b:1,sz:22,c:HEAD}),run(`Slots: ${'☐'.repeat(R.slots[r]-used)}${'☒'.repeat(used)}`,{sz:20})],{before:120});
+   const arr=(c.spells.rep[r]||[]).slice(0,R.slots[r]);while(arr.length<R.slots[r])arr.push('');b+=TB(hd,arr.map(n=>n?srow(n,r):['','','','','','']),ws)});
+  b+=TB(null,[['Signature spells',c.spells.sig||''],['Innate spells',c.spells.innate||'']],[2400,8400])}
+ else if(c.spells.innate){b+=H('Innate Spells');b+=P(c.spells.innate)}
+ b+=H('Inventory');
+ b+=TB(['Item','Qty','Bulk','Notes'],[[`${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''} — armor`,'1',ar.bulk||'',''],...(sh?[[`${sh.n}${c.shieldGrade?' ('+c.shieldGrade+')':''} — shield`,'1',sh.bulk||'',`Shield HP now: ${c.shieldHp||R.sh.hp}`]]:[]),...c.weapons.map(w=>[w.n+(w.grade?' ('+w.grade+')':''),'1',wdata(w).bulk||'','weapon']),...c.gear.map(g=>[g.n,String(g.qty??''),String(g.bulk??''),(g.note||'')+(g.inv?' (invested)':'')]),['','','',''],['','','','']],[4600,800,900,4500]);
+ b+=BOX([['Bulk',R.bulk,24],['Encumbered at',R.enc,24],['Maximum',R.maxB,24],['Credits',c.credits,24],['UPBs',c.upb,24]],5);
+ const acts=(c.actions||[]).filter(a=>a.name);if(acts.length){b+=H('Actions & Reactions');b+=TB(['Name','Actions','Traits','Trigger','Effect'],acts.map(a=>[a.name,(ACTI[a.act]||[a.act])[0],a.traits,a.trigger,a.effect]),[2000,1200,1500,2000,4100])}
+ const n=c.notes;b+=H('Background & Notes');
+ b+=TB(null,[['Port of call',n.port],['Homeworld',n.home],['Age',n.age],['Gender & pronouns',n.gender],['Height / weight',[n.height,n.weight].filter(Boolean).join(' / ')],['Appearance',n.appearance],['Attitude',n.attitude],['Deity or philosophy',n.deity],['Edicts',n.edicts],['Anathema',n.anathema],['Likes',n.likes],['Dislikes',n.dislikes],['Catchphrases',n.catch],['Allies',n.allies],['Enemies',n.enemies],['Faction',n.faction],['Campaign notes',n.notes]].map(([a,v])=>[a,v||'']),[2400,8400]);
+ if((c.sessions||[]).length){b+=H('Session Log');c.sessions.forEach(s=>{b+=P(`${s.date||''} — ${s.title||''}`,{b:1,sz:20,before:80,after:20});b+=P(s.notes||'',{sz:20})})}
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720" w:header="360" w:footer="360" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="20"/><w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="252" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+ const files=[['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+  ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`],
+  ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+  ['docProps/core.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${X(c.name||'Character')} — Starfinder 2e character sheet</dc:title><dc:creator>Starfinder 2e Character Sheet</dc:creator></cp:coreProperties>`],
+  ['word/styles.xml',styles],['word/document.xml',doc]];
+ const blob=zipStore(files);const fn=(String(c.name||'character').replace(/[^\w\- ]+/g,'').trim()||'character')+' - Starfinder 2e.docx';
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+ toast(`Exported <em class="tn">${esc(fn)}</em> — opens in Word, Pages or Google Docs. Values are plain text with no calculations.`)}
+
 /* ---------- render / events ---------- */
 let rendering=false,rerender=false;
 function render(){if(rendering){rerender=true;return}rendering=true;try{renderNow()}finally{rendering=false}if(rerender){rerender=false;setTimeout(render,0)}}
@@ -925,6 +1006,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-rol
   persist();renderTop();toast(esc(msg));return}
  if(id==='newChar'){const n=blank();store.chars[n.id]=n;store.cur=n.id;tab='build';commit();return}
  if(id==='dupChar'){const n=JSON.parse(JSON.stringify(c));n.id=uid();n.name=(c.name||'Character')+' (copy)';store.chars[n.id]=n;store.cur=n.id;commit();return}
+ if(id==='exportBtn'){exportDocx();return}
  if(id==='printBtn'){openPrint();return}
  if(id==='ioBtn'){openIO();return}
  if(t.dataset.close!==undefined){document.getElementById('modalRoot').innerHTML='';return}
