@@ -53,7 +53,7 @@ for l in open(D/'origins.txt', encoding='utf-8'):
 SX = json.load(open(D/'spellx.json', encoding='utf-8'))
 for sp in SP:
     x = SX.get(sp['n'])
-    if x: sp.update(tg=x['tg'], ar=x['ar'], rg=x['rg'], tm=x['tm'], co=x['co'], du=x['du'], su=x['su'], dm=x['dm'], hg=x['hg'], dd=x['dd'], bs=x['bs'])
+    if x: sp.update(tg=x['tg'], ar=x['ar'], rg=x['rg'], tm=x['tm'], co=x['co'], du=x['du'], su=x['su'], dm=x['dm'], hg=x['hg'], dd=x['dd'], bs=x['bs'], ld=x.get('ld',''))
 FX = json.load(open(D/'featx.json', encoding='utf-8'))
 for ft in FT:
     x = FX.get(ft['n'])
