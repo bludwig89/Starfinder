@@ -281,6 +281,7 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .skleft{grid-area:left;font-weight:600;font-size:.95rem}.skn{grid-area:n;font-size:.8rem;margin-top:4px}
 .skbox{grid-area:box;justify-self:end;display:flex;align-items:baseline;gap:8px;padding:6px 16px;border-radius:8px;border:2px solid var(--sk);box-shadow:0 0 14px color-mix(in srgb,var(--sk) 45%,transparent);background:color-mix(in srgb,var(--sk) 12%,transparent)}
 .skbox b{font-family:'Exo 2',sans-serif;font-size:1.9rem;line-height:1;color:#fff}.skbox span{color:var(--sk);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
+.cannyp{margin-top:6px}.cannyp select{width:auto;min-width:160px}
 .topbox{height:118px;box-sizing:border-box;justify-content:center;overflow:hidden}
 .pclick{gap:3px!important;padding:0!important}.pipb{background:none!important;border:0!important;box-shadow:none!important;padding:4px 2px!important;min-height:0!important;min-width:0!important;width:auto!important;cursor:pointer;line-height:0;border-radius:4px}
 .pipb:hover i{opacity:1;transform:rotate(45deg) scale(1.2)}.pipb:focus-visible{outline:2px solid var(--cy)}.pipb.lock i{opacity:.22;border-style:dashed}.pipb.lock:hover i{transform:rotate(45deg)}
@@ -432,7 +433,7 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 
 /* ---------- state ---------- */
 function blank(){return{id:uid(),name:'New Character',player:'',level:1,xp:0,hero:1,ancestry:'Human',heritage:'',altBoosts:false,ancFree:[],background:'',bgPick:'',bgFree:'',cls:'Soldier',sub:'',key:'',l1:['','','',''],lv:{5:['','','',''],10:['','','',''],15:['','','',''],20:['','','','']},adj:{Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},
- skills:{},lore1:'',lore1r:0,lore2:'',lore2r:0,itemSk:{},extraTrain:0,langs:'',feats:{},bonusFeats:[],armor:'No Armor',armorPot:0,armorRes:0,shield:'',shieldHp:'',shieldRaised:false,weapons:[{n:'Fist',pot:0,str:0}],gear:[],credits:0,upb:0,
+ canny:'',skills:{},lore1:'',lore1r:0,lore2:'',lore2r:0,itemSk:{},extraTrain:0,langs:'',feats:{},bonusFeats:[],armor:'No Armor',armorPot:0,armorRes:0,shield:'',shieldHp:'',shieldRaised:false,weapons:[{n:'Fist',pot:0,str:0}],gear:[],credits:0,upb:0,
  hp:{cur:null,temp:0,bonus:0},dying:0,wounded:0,doomed:0,conditions:'',resist:'',speedBonus:0,percItem:0,saveItem:0,acItem:0,
  spells:{cantrips:['','','','',''],rep:{},focus:[],innate:'',used:{},fp:0,fpMax:1,sig:''},
  notes:{port:'',home:'',age:'',gender:'',height:'',weight:'',appearance:'',attitude:'',deity:'',edicts:'',anathema:'',likes:'',dislikes:'',catch:'',notes:'',allies:'',enemies:'',faction:'',senses:'',special:''},actions:[],sessions:[],upd:Date.now()}}
@@ -473,7 +474,12 @@ function attrs(c){const v={Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},log=[];
  [5,10,15,20].forEach(L=>{if(c.level>=L)(c.lv[L]||[]).forEach(boost)});
  ATTRS.forEach(a=>v[a]=Math.floor(v[a])+(+c.adj[a]||0));return v}
 function keyAttr(c){const k=CLS[c.cls];if(!k)return'';return k.key.length===1?k.key[0]:(k.key.includes(c.key)?c.key:k.key[0])}
-function prof(c,key){const k=CLS[c.cls];if(!k)return 0;let r=k.init[key]||0;k.prog.forEach(([L,keys,rk])=>{if(c.level>=L&&keys.includes(key))r=Math.max(r,rk)});return r}
+function hasFeat(c,n){return featSlots(c).some(x=>c.feats[x.id]===n)||(c.bonusFeats||[]).includes(n)}
+// feats that raise a save/Perception rank: Canny Acumen (expert, master at 17) and Soldier's Toughness (master Fortitude)
+function featProf(c,key){const out=[];if(c.canny===key&&hasFeat(c,'Canny Acumen'))out.push(['Canny Acumen',c.level>=17?3:2]);if(key==='fort'&&hasFeat(c,"Soldier's Toughness"))out.push(["Soldier's Toughness",3]);return out}
+function profBase(c,key){const k=CLS[c.cls];if(!k)return 0;let r=k.init[key]||0;k.prog.forEach(([L,keys,rk])=>{if(c.level>=L&&keys.includes(key))r=Math.max(r,rk)});return r}
+function prof(c,key){let r=profBase(c,key);if(/^(fort|ref|will|perception)$/.test(key))featProf(c,key).forEach(([,x])=>r=Math.max(r,x));return r}
+function featSrc(c,key){const b=profBase(c,key);return featProf(c,key).filter(([,x])=>x>b).map(([n])=>n)}
 const pb=(r,L)=>r?2*r+L:0;
 function subSkill(c){const k=CLS[c.cls];const o=k&&k.sub.opts[c.sub];return o&&o.sk||''}
 function autoSkills(c){const s=new Set();const k=CLS[c.cls];if(k)k.skills.forEach(x=>{if(!x.startsWith('('))s.add(x)});const ss=subSkill(c);if(ss)s.add(ss);
@@ -623,7 +629,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <div class="abilcol">${ATTRS.map(a=>`<div class="abil"><span class="abn">${ANAME[a]}</span><b>${sg(R.at[a])}</b>${DIE(ANAME[a],R.at[a])}</div>`).join('')}</div>
    <div class="c1right">
     <div class="pillrow"><div class="pill topbox"><b>${c.hero}</b><span>Hero Points</span>${track('hero',c.hero,3,'Hero Points','hero')}</div><div class="pill topbox"><b>${R.classDC}</b><span>Class DC</span><small>${rk(R.cdcR)} ${R.key}</small></div></div>
-    <div class="card tight"><h2>Saving Throws</h2><table class="sk"><tbody>${row('Fortitude','Con',R.fortR,R.fort)}${row('Reflex','Dex',R.refR,R.ref)}${row('Will','Wis',R.willR,R.will)}</tbody></table></div>
+    <div class="card tight"><h2>Saving Throws</h2><table class="sk"><tbody>${[['fort','Fortitude','Con'],['ref','Reflex','Dex'],['will','Will','Wis']].map(([k2,n,a])=>{const fs=featSrc(c,k2);return row(n,a,R[k2+'R'],R[k2]).replace(`<span class="ab">${a}</span>`,`<span class="ab">${a}</span>${fs.map(x=>` <span class="tag" title="Rank raised by ${esc(x)}">${esc(x)}</span>`).join('')}`)}).join('')}</tbody></table></div>
     <div class="card tight"><h2>Skills</h2>${skCount}${k.skills.some(x=>x.startsWith('('))?`<p class="mute">${esc(c.cls)} also trains ${esc(k.skills[0])} — counted above.</p>`:''}${LEGEND}<p class="mute sktip">Click a diamond to set that rank.</p><table class="sk"><tbody>${skillRows}</tbody></table>
      <div class="extrain"><label for="extraTrain">Extra trainings (feats, heritage, etc.)</label>${inp('extraTrain',c.extraTrain,'number')}</div></div>
    </div>
@@ -677,11 +683,12 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
  const byL={};slots.forEach(s=>(byL[s.l]=byL[s.l]||[]).push(s));
  const lists={};slots.forEach(s=>{lists[s.t+s.l]=FT.filter(f=>featFits(f,s,c))});
  const dl=Object.entries(lists).map(([t,arr])=>`<datalist id="dl${t}">${arr.map(f=>`<option value="${esc(f.n)}">Lv ${f.l} · ${esc(f.tr)}</option>`).join('')}</datalist>`).join('')+`<datalist id="dlAll">${FT.map(f=>`<option value="${esc(f.n)}">Lv ${f.l} · ${esc(f.tr)}</option>`).join('')}</datalist>`;
+ const cannyPick=()=>`<div class="cannyp"><label for="canny">Canny Acumen applies to</label>${sel('canny',[['fort','Fortitude'],['ref','Reflex'],['will','Will'],['perception','Perception']],c.canny,'— choose —')}${c.canny?`<span class="mute"> Expert${c.level>=17?' → Master (17th level)':' now, Master at 17th level'}</span>`:'<div class="warn">Choose which save (or Perception) Canny Acumen raises.</div>'}</div>`;
  const fbox=(slot,val)=>{const f=byName(FT,val);const bad=f&&!featFits(f,slot,c);return`<div class="feat"><label>${slot.t} feat (level ${slot.l})</label><input id="feats.${slot.id}" data-k="feats.${slot.id}" list="dl${slot.t}${slot.l}" value="${esc(val||'')}" placeholder="Search level 1–${slot.l} ${slot.t.toLowerCase()} feats">${f?ilink('feat',f.n,'','Details for '+f.n):''}
-  ${f?`<div class="mute" style="margin-top:4px">${f.act?`<span class="tag">${esc(f.act)} action</span>`:''}${f.tr.split(', ').map(t=>`<span class="tag">${esc(t==='GS'?'General, Skill':t)}</span>`).join('')}${f.pre?` Prereq: ${esc(f.pre)}`:''}<br>${esc(dsc(f))}</div>`:''}${f&&/Lineage/.test(f.tr)&&Object.values(c.feats).filter(v=>{const g=byName(FT,v);return g&&/Lineage/.test(g.tr)}).length>1?'<div class="warn">You can have only one lineage feat.</div>':''}${bad?`<div class="warn">${/Lineage/.test(f.tr)&&slot.l>1?'Lineage feats can only be chosen at 1st level.':f.l>slot.l?`This is a level ${f.l} feat — too high for a level ${slot.l} slot.`:`This isn't a ${slot.t.toLowerCase()} feat.`}</div>`:''}</div>`};
+  ${f?`<div class="mute" style="margin-top:4px">${f.act?`<span class="tag">${esc(f.act)} action</span>`:''}${f.tr.split(', ').map(t=>`<span class="tag">${esc(t==='GS'?'General, Skill':t)}</span>`).join('')}${f.pre?` Prereq: ${esc(f.pre)}`:''}<br>${esc(dsc(f))}</div>`:''}${f&&f.n==='Canny Acumen'?cannyPick():''}${f&&/Lineage/.test(f.tr)&&Object.values(c.feats).filter(v=>{const g=byName(FT,v);return g&&/Lineage/.test(g.tr)}).length>1?'<div class="warn">You can have only one lineage feat.</div>':''}${bad?`<div class="warn">${/Lineage/.test(f.tr)&&slot.l>1?'Lineage feats can only be chosen at 1st level.':f.l>slot.l?`This is a level ${f.l} feat — too high for a level ${slot.l} slot.`:`This isn't a ${slot.t.toLowerCase()} feat.`}</div>`:''}</div>`};
  return dl+`<div class="grid"><div class="card"><h2>Ancestry &amp; Heritage Abilities</h2><p><b>${esc(c.heritage||'No heritage chosen')}</b></p><p class="mute">${esc(he?he.sum:'')}</p>
  <h3>Background Skill Feat</h3><p><b>${esc(bg?bg.feat:'—')}</b> <span class="mute">${esc((byName(FT,bg&&bg.feat)||{}).sum||'')}</span></p>
- <h3>Bonus &amp; Custom Feats</h3>${(c.bonusFeats||[]).map((b,i)=>`<div class="row"><input id="bonusFeats.${i}" data-k="bonusFeats.${i}" list="dlAll" value="${esc(b)}"><button class="x" data-delbonus="${i}" aria-label="Remove">✕</button></div>`).join('')}
+ <h3>Bonus &amp; Custom Feats</h3>${(c.bonusFeats||[]).map((b,i)=>`<div class="row"><input id="bonusFeats.${i}" data-k="bonusFeats.${i}" list="dlAll" value="${esc(b)}"><button class="x" data-delbonus="${i}" aria-label="Remove">✕</button></div>${b==='Canny Acumen'?cannyPick():''}`).join('')}
  <button class="ghost sm" id="addBonus" style="margin-top:6px">Add a feat</button></div>
  <div class="card span2"><h2>Feats by Level</h2>${Object.keys(byL).map(l=>`<div style="margin:10px 0"><span class="lvl">${l}</span>${byL[l].map(s=>fbox(s,c.feats[s.id])).join('')}</div>`).join('')}</div></div>`}
 
