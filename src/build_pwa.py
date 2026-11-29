@@ -1,4 +1,4 @@
-"""Build the installable web app (PWA). Run build.py first; this reads src/index.html and writes the site to the repository root."""
+"""Build the installable web app (PWA). Run build.py first; this reads src/index.html and writes the site to the repository root. _config.yml (repo root) limits what GitHub Pages publishes."""
 import hashlib, json, pathlib, shutil
 from PIL import Image, ImageDraw, ImageFont
 import os
@@ -54,5 +54,6 @@ def icon(size, pad=0.0, path=None):
     im.resize((size,size),Image.LANCZOS).save(path)
 icon(192,path=OUT/'icons/icon-192.png'); icon(512,path=OUT/'icons/icon-512.png')
 icon(512,pad=0.08,path=OUT/'icons/icon-maskable-512.png'); icon(180,path=OUT/'icons/apple-touch-icon.png')
-(OUT/'.nojekyll').write_text('')
+# GitHub Pages runs Jekyll so _config.yml can keep README, docs/ and src/ off the site
+if (OUT/'.nojekyll').exists(): (OUT/'.nojekyll').unlink()
 print('built', ver, sorted(p.name for p in OUT.rglob('*') if p.is_file()))

@@ -1,0 +1,7 @@
+# GitHub Pages: publish only the character sheet (index.html, sw.js, manifest.webmanifest, icons/).
+# Everything listed here stays in the repository but is left off the site.
+exclude:
+  - README.md
+  - CLAUDE.md
+  - docs
+  - src

@@ -1,0 +1,49 @@
+# Development guide
+
+How the sheet is built, published and maintained. Read this before changing anything.
+
+## Layout
+```
+index.html, sw.js, manifest.webmanifest, icons/   ← the published web app (generated — don't edit by hand)
+_config.yml                                       ← tells GitHub Pages to publish only the files above
+src/template.html                                 ← the whole app: HTML, CSS and JavaScript
+src/data/                                         ← game data (Player Core) merged in at build time
+src/build.py                                      ← template + data → src/index.html (single-file sheet, not committed)
+src/build_pwa.py                                  ← src/index.html → root index.html, sw.js, manifest, icons
+docs/                                             ← documentation (not published to the site)
+```
+
+## Build and publish
+```
+cd src
+python3 build.py       # writes src/index.html
+python3 build_pwa.py   # writes the site files to the repo root (needs Pillow: pip install pillow)
+```
+1. Edit `src/template.html` or `src/data/`.
+2. Run both build scripts.
+3. Test `src/index.html` in a browser (open the file directly; "Load example" adds Whiskar Silverfang).
+4. Commit and push to `main`. GitHub Pages rebuilds automatically. The service-worker version is a hash of the page, so installed copies update the next time they're opened online.
+5. Also publish `src/index.html` to the Claude page (https://claude.ai/artifact/LYvd4Q73u6kUvAPZXsSC95). Every sheet change goes to both places.
+6. Update the notes in `docs/` for any rule, layout or data decision.
+
+## What GitHub Pages shows
+Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the Pages build, so they stay in the repository but aren't served. If you add a new top-level file or folder that shouldn't be public on the site, add it to the `exclude` list. Files `build_pwa.py` writes (index.html, sw.js, manifest.webmanifest, icons/) have no front matter, so Jekyll copies them unchanged.
+
+## Data sources
+- Rules text, descriptions and stats: Archives of Nethys (Starfinder 2e Player Core), Nov 2026 → `data/*.txt`, `data/desc.json`, `data/grades.json`.
+- Spell and feat details (ranges, damage formulas, roll detection): Foundry VTT sf2e/pf2e packs (ORC license) → `data/spellx.json`, `data/featx.json`.
+- Scope is **Player Core only**.
+
+## Conventions (agreed with Ben)
+- One self-contained web page; tabs on screen, browser Print reproduces the 4-page ShadowR layout. Word export builds a .docx in the browser.
+- Button labels are plain text — **no emojis**. The ⚠️ in encumbrance warnings is the one intentional exception.
+- "Add …" buttons share one style: full-width outlined 40px button in a `.row.invadd`.
+- Explanations go in click-to-open popovers or popups, not extra lines of text.
+- Pick-lists open in a modal with toggle chips styled like the language buttons (+ name / ✓ name).
+- Red marks something untrained or not working; no "Untrained" text labels.
+- Old saved characters must keep loading: new character fields need defaults (see `norm()`).
+- Characters are stored in browser storage on each device; Save / Load → Download/Upload moves them.
+
+## Further reading
+- [sheet-build-notes.md](sheet-build-notes.md) — every feature, rule interpretation and known simplification.
+- [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) — upgrades, gear, augmentations, consumables, ancestry effects.

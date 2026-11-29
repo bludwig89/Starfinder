@@ -1,0 +1,159 @@
+# Starfinder 2e interactive sheet — build notes
+
+Live sheet (Claude page): https://claude.ai/artifact/LYvd4Q73u6kUvAPZXsSC95
+Web app (GitHub Pages): https://bludwig89.github.io/Starfinder/ — repo bludwig89/Starfinder
+
+See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades, gear, ancestry effects) and [development.md](development.md) (how to build and publish).
+
+## Web app (added Nov 28)
+- Same sheet, packaged as an installable web app (PWA): manifest, "SF" icons, and a service worker so it works offline after the first visit. Installs from Chrome/Edge's address-bar icon, Safari "Add to Home Screen", or Android "Install app".
+- Characters save in that device's browser storage (persistent-storage requested) and survive closing the app; no cross-device sync. Save / Load → Download/Upload for backups.
+- Repo layout: site files at the root (index.html, sw.js, manifest.webmanifest, icons/); sources in src/ (template.html, data/, build.py, build_pwa.py); documentation in docs/. `_config.yml` tells the GitHub Pages build to publish only the site files (Nov 29). Rebuild: `cd src && python3 build.py && python3 build_pwa.py`, commit, push. The service-worker version is a hash of the page, so installed copies update on next online open.
+- Every sheet change gets published to both the Claude page and the repo.
+
+## Decisions
+- Format: single interactive web page, not a fillable PDF. Tabs on screen; browser Print reproduces the 4-page ShadowR PDF layout.
+- Scope: Starfinder Player Core only (data from Archives of Nethys, Nov 2026).
+- Automation: ancestry/background/class dropdowns apply boosts, HP, speed, skills, proficiencies; levels 1–20 with class proficiency progression; feat slot pickers filtered by slot level; spell repertoire/slots for Mystic and Witchwarper; d20 roll buttons beside numbers.
+- Tabs: Build, Sheet, Feats, Spells, Notes, Sessions, Compendium. ("Build & Gear" became "Build" on Nov 29 once weapons, armor, shield and gear all moved to the Sheet.)
+- Build layout (Nov 29): a pinned bar of the six attribute modifiers (Str…Cha) stays just under the tabs while scrolling the Build tab (on phones it pins under the tab row, since the header isn't sticky there). Left column: Identity, Languages (click-to-add language buttons), Free Attribute Boosts (half-width; level 1/5/10/15/20 rows of four dropdowns; no Result block; "Manual Adjustments" toggle button opens the six adj. fields, auto-open when any is set). Right column: Ancestry, Background, Class.
+- Sheet: Proficiencies list hides anything untrained. Features & Feats shows an "Effect:" line per entry.
+- Sci-fi dark theme, two-column Sheet in 5e style, color-coded proficiency tiers, checkbox trackers (hero points, dying/wounded/doomed, focus points and focus pool max).
+- Button labels are plain text — no emojis (per Ben, Nov 29). The ⚠️ in encumbrance warnings is intentional (Ben asked for it).
+- "Add …" buttons share one style: full-width outlined 40px button in a .row.invadd (Add Custom Weapon/Armor/Gear, Add Custom Feat on Feats, Add Action on Notes, Add Resistance / Add Condition, Manual Adjustments).
+- Explanations go in click-to-open popovers rather than lines of text: the armor Check value and the Bulk number (when encumbered/overburdened) are dashed-underlined buttons that open a small box; clicking elsewhere closes it.
+- Pick-lists open in a modal with toggle chips styled like the language buttons (+ name / ✓ name).
+
+## Hit Points card (changed Nov 29)
+- Max / Current / Temporary, HP bar, Change HP + Damage/Heal, then one row: "Temporary HP" input on the left, vertically centered on the Wounded row of the Dying / Wounded / Doomed trackers beside it (stays side by side on phones), then dying note and Full rest.
+
+## Conditions, resistances, weaknesses & immunities (added Nov 29)
+- Defenses & Conditions has two groups, each with chips and an "Add …" button:
+  - Resistances & immunities → "Add Resistance" opens a modal with a Resistance / Weakness / Immunity switch and chip buttons for SF2e damage types: Physical (all), Bludgeoning, Piercing, Slashing, Bleed; Energy (all), Acid, Cold, Electricity, Fire, Sonic, Force, Vitality, Void; Mental, Poison, Spirit, Precision, Nonlethal, All damage. Immunity also offers effects/traits/conditions: Critical hits, Death effects, Disease, Emotion, Fear effects, Mental effects, Poison effects, Sleep, Paralyzed, Stunned, Blinded, Deafened, Off-Guard, Radiation. Selected entries appear as chips: "<Type> resistance [N]" (blue), "<Type> weakness [N]" (red) with an editable value (defaults to 5), "<Type> immunity" (green); ✕ removes.
+  - Conditions → "Add Condition" opens a modal of SF2e Player Core conditions grouped: Conditions (Blinded, Clumsy*, Confused, Controlled, Dazzled, Deafened, Drained*, Enfeebled*, Fascinated, Fatigued, Fleeing, Frightened*, Glitching*, Grabbed, Immobilized, Off-Guard, Off-Kilter, Paralyzed, Persistent Damage*, Petrified, Prone, Quickened, Restrained, Sickened*, Slowed*, Stunned*, Stupefied*, Unconscious, Untethered), Detection (Observed, Concealed, Hidden, Undetected, Unnoticed, Invisible), Attitudes (Helpful, Friendly, Indifferent, Unfriendly, Hostile), Equipment & tech (Broken, Compromised*, Inoperable, Malfunctioning, Suppressed, Wrecked*). * = valued; their chips have − value + steppers (min 1). Dying, Wounded, Doomed and Encumbered are left out (tracked automatically).
+- Data: c.resList [{k:'Resistance'|'Weakness'|'Immunity', t, v}], c.condList [{n, v}]. Old free-text c.resist / c.conditions still show as an "Other" field only if they have text. Print and Word export use resLine()/condLine() summaries.
+- Conditions are display-only (no automatic stat penalties yet).
+
+## Encumbrance (added Nov 29)
+- Rule (SF2e Player Core): carry up to 5 + Str modifier Bulk without penalty; more = encumbered; can't hold or carry more than 10 + Str. Encumbered = clumsy 1 and −10 ft to all Speeds (not below 5 ft). Clumsy = status penalty to Dexterity-based rolls and DCs, incl. AC, Reflex saves, ranged attack rolls, and Acrobatics/Stealth/Thievery checks. SF2e has no separate "overburdened" condition (that was SF1e).
+- Sheet: Bulk is computed early in calc(); R.encS = 0 normal, 1 encumbered (Bulk > 5+Str), 2 "overburdened" (Bulk > 10+Str, i.e. over the carry maximum — flagged as such, with the same encumbered penalties; no extra invented penalties).
+- Effects applied when encumbered/overburdened: AC −1, Reflex −1, Dex-based skills −1 (Acrobatics, Piloting, Stealth, Thievery), Strikes using Dex (ranged, or finesse when Dex > Str) −1 to attack, class DC −1 if the key attribute is Dex, Speed −10 ft (min 5).
+- Indicators: "⚠️ Encumbered" (yellow) or "⚠️ Overburdened" (red) chip beside every affected stat (AC box, Speed box, Reflex row, affected skill rows, affected Strikes, Class DC when key is Dex). Inventory: Bulk number and bar turn yellow when encumbered, red when over the max; clicking the Bulk number opens a popover saying what applies and how much Bulk to drop.
+- Gear Bulk edits re-render immediately (gear.N.bulk commits like a number field).
+
+## Armor check penalty (checked Nov 29)
+- Rule (SF2e Player Core): while wearing armor you take its check penalty to Strength- and Dexterity-based skill checks (not actions with the attack trait); if your Strength modifier meets the armor's Strength value you don't take it. Flexible armor doesn't apply it to Acrobatics or Athletics.
+- Sheet: the penalty is included in each affected skill's modifier (and so in skill rolls and feat roll chips), and the skill row shows a small red "−N armor" tag. Clicking the armor's Check value opens a popover naming the affected skills, the Flexible exception, and the Strength value that removes it — or "Strength +N met — no check penalty". Example: Armored Coat (Flexible, check −1, Str 2) → −1 to Piloting, Stealth, Thievery when Str < +2.
+
+## Equipment on the Sheet (Nov 29) — buy, add custom, sell, unequip
+- All equipment management lives on the Sheet; buying happens in the Compendium.
+- Each equipment section ends with two equal single-line buttons: a gradient "Buy …" button and an outlined "Add Custom …" button:
+  - Strikes: "Buy Weapons" (→ Compendium Weapons) + "Add Custom Weapon" (toggles a form: name, melee/ranged, category, damage, traits, range → "Add weapon").
+  - Defenses & Conditions: "Buy Armor" (→ Compendium Armor & Shields) + "Add Custom Armor" (toggles a form: name, tier, AC bonus, Dex cap, check penalty, speed penalty, Strength, Bulk, traits → "Wear this armor"; the previously worn armor goes to Inventory). Custom armor is stored as c.customArmor and armorOf() returns it when c.armor matches its name; it can be unequipped and re-worn from Inventory like normal armor. No grades/Sell for custom armor.
+  - Inventory: "Buy Gear" (→ Compendium Gear) + "Add Custom Gear" (adds a blank gear row).
+- Compendium Purchase deducts credits; armor/shield bought there is worn/equipped immediately and the old one goes to Inventory.
+- Sell: weapons, armor, shield and gear rows have a Sell button. Value = the item's current price (grade price if graded, else list price × quantity for gear); you get half, rounded down. First tap turns the button into "Sell +N cr?" (resets after 4 s); second tap sells. Items with no list price ("varies", e.g. Fist) and custom items have no Sell button.
+- ✕ on weapons and gear drops the item with no refund.
+- Unequip on armor/shield moves it to Inventory (note "armor, not worn" / "shield, not equipped", grade kept). Armor or shield rows in Inventory get a Wear/Equip button that swaps it back on (the currently worn one goes to Inventory).
+- Action rows: for each weapon, the armor and the shield, a full-width row directly under the item holds the grade dropdown + "▲ N cr" upgrade chip on the left and Sell / ✕ (weapons) or Sell / Unequip (armor, shield) on the right, all on one line (stacks naturally on phones).
+
+## Strikes (weapons) (Nov 29)
+- Weapons are managed in Sheet → Strikes. Columns: Weapon | 1st / 2nd / 3rd | Damage. Each weapon row: name (red if untrained) and traits/range/magazine; the three attack values (no per-value 1st/2nd/3rd labels; hover tooltip says which) each with a roll button; the damage roll. Then the action row (grade/upgrade left, Sell/✕ right).
+- Below the table: Buy Weapons / Add Custom Weapon buttons (see Equipment), then the MAP note.
+
+## Inventory on the Sheet (changed Nov 29)
+- The Sheet's "Bulk & Wealth" card is renamed "Inventory" and holds the gear list.
+- Card order: Bulk / Encumbered / Maximum + bulk bar (with encumbrance colors and Bulk popover), Credits and UPBs, then "Gear": one compact row per item — line 1: item name, Qty, Bulk, ✕; line 2: grade control (if the item has grades), Notes, Invested checkbox, Wear/Equip (armor/shield only), Sell; grade effect text under it. Column labels (Item / Qty / Bulk) above the list. Bulk counts quantity.
+- Below the list: Buy Gear / Add Custom Gear buttons.
+
+## Armor & shield on the Sheet (changed Nov 29)
+- Shown in the Sheet's "Defenses & Conditions" card as plain displays (no dropdowns), laid out like Strikes:
+  - Armor table — columns Armor | Tier | AC | Check | Speed | Str | Bulk. The Armor cell: armor name in bold (red if untrained in its tier), traits, "N upgrade slots · resilient +X to saves"; then the action row. Tier = Unarmored / Light / Medium / Heavy (red if untrained). AC shows the grade's AC bonus. No Dex cap shown (still applied in AC). Check value is a popover button, red when the penalty applies.
+  - Shield table — columns Shield | AC | Hardness | HP (BT) | Bulk. Shield cell: name, traits/speed; then the action row; "No shield" when none. HP cell has the current-HP input "/ max (BT)".
+  - Buy Armor / Add Custom Armor buttons, then Resistances & immunities, Conditions (see above), Special movement.
+  - On phones the tables stack into label/value rows.
+- Compendium → Armor marks armor in tiers the character is untrained in with red name and category.
+
+## Grade controls (streamlined Nov 29)
+- One compact row everywhere (weapons, gear, armor, shield): a small grade dropdown (28px tall, auto width) and, on the same row, a chip "▲ N cr" (cost of the next grade; tooltip/aria "Upgrade to <next grade> for N credits") that pays the difference from credits — disabled when credits are short, hidden at top grade. Compendium grade selects use the same compact style.
+
+## Untrained weapons (added Nov 29)
+- A weapon whose category the character is untrained in (proficiency rank 0, per the same rule Strikes use, incl. operative gun proficiencies) shows its name in red — red highlight only, no "Untrained" text — in Sheet → Strikes (attack and damage numbers also red) and Compendium → Weapons (so you can see before buying).
+- Strikes don't show a U/T/E/M/L rank badge next to the weapon name (removed per Ben).
+
+## Export to Word (added Nov 29)
+- "Export" button in the top bar (next to Print) downloads "<name> - Starfinder 2e.docx", built in the browser (no library: hand-written WordprocessingML + store-only zip with CRC32). Opens in Word, Pages and Google Docs.
+- Every calculated number is written as plain text — no formulas or links back to the app — so it's a standard editable character sheet.
+- Sections: header boxes (player, level, XP, hero points, ancestry, heritage, background, class, size, speed, key attribute, class DC), Attributes, Defenses (AC, saves with rank, Perception, Initiative, shield, armor line), Hit Points (max/current/temp, dying/wounded/doomed boxes, resistances, conditions), Skills table, Strikes table, Proficiencies/Languages/Senses, Features & Feats table (level, type, name, effect), Spellcasting (casters: stats, then Focus / Cantrips / each rank table with Spell, Range, Targets/Area, Actions, Defense, Damage/Healing and slot boxes ☐/☒; empty rows for new spells), Inventory table with blank rows + bulk/credits/UPBs, Actions & Reactions, Background & Notes, Session log.
+
+## Skills on the Sheet (changed Nov 29)
+- Skill training happens in the Sheet's Skills section (the Skill Training card on Build was removed).
+- Top of the Skills section: "Free trainings" and "Skill increases" used-of-allowed counters (blue = left to spend, green = all spent, red = over).
+- Each rank diamond (U/T/E/M/L) is a button: clicking a diamond sets exactly that rank (no click-again-to-lower). Auto-trained skills (class/background/subclass) have the Untrained diamond greyed out and can't go below Trained — no "auto" label. Master is blocked below level 7 and Legendary below level 15 (dimmed dashed diamonds, toast explains). Going over the budget is allowed but turns the counter red.
+- Lore 1 / Lore 2 name fields sit in their rows; "Extra trainings" field is at the bottom of the card.
+- Top boxes: Hero Points and Class DC are the same height (118px) as AC, Initiative and Speed, so Saving Throws and Hit Points start on the same line.
+
+## Saving throws (checked Nov 29)
+- Rule: save ranks come only from class features at fixed levels (already modeled per class), not from player-spent increases — so save diamonds are not clickable.
+- Feats that raise saves are auto-applied: Canny Acumen (pick Fortitude/Reflex/Will/Perception in a dropdown under the feat on the Feats tab; expert, master at 17th level) and Soldier's Toughness (master Fortitude). Works from a feat slot or Bonus & Custom Feats. When a feat raises a save above the class rank, the Sheet shows the feat's name as a tag on that save.
+
+## Weapon damage (checked Nov 29)
+- Rule (SF2e Player Core): melee and unarmed damage add Strength; ranged weapons add no attribute except thrown (full Str). Finesse lets Dex replace Str on the attack roll only, never damage. No Dex-to-damage as in 5e. The sheet already does this, plus weapon specialization.
+
+## Spells tab (changed Nov 29)
+- Single column. Top card "Spellcasting" combines spell attack / spell DC / max rank / tradition with a "Slots left today" summary (Focus, Cantrip ∞, each rank left/total).
+- Then one card per category in order: Focus Spells, Cantrips, 1st Rank, 2nd Rank, … Each card's header holds its resource: Focus Points + pool max trackers; "Unlimited — no slot used"; or that rank's slot checkboxes with "N of M left".
+- Each chosen spell shows Range, Targets (or Area), Cost (cast actions · resource spent · material cost if any), Defense (with DC or attack), Damage/Healing dice at the rank it's cast, Duration, then the description. Warns if a spell's rank is above its slot rank.
+- Descriptions on the Spells tab are the longer version (data/spellx.json "ld"): the spell's main text from Foundry, before the Heightened section, inline roll codes turned into plain text (damage formulas evaluated at the spell's base rank), capped at ~560 characters at a sentence end. Displayed clamped to 4 lines on desktop (8 on phones), with the Details link below. Other places (datalists, modals) still use the short AoN one-liners in data/desc.json.
+- Cast button: spends the slot/Focus Point, then rolls on screen like Strikes — spell attack d20 for attack spells; for save spells a notice "targets attempt a (basic) <save> against your spell DC N"; then rolls each damage/healing formula. Cast rank: cantrips and focus spells at max rank (half level, rounded up); repertoire spells at their slot's rank. Heightening: interval spells add dice per step; fixed-heightening spells use the highest listed level ≤ cast rank.
+- Not modeled: spell variants by action count (e.g., Heal's extra healing for the 2-action version) — only the base formula rolls.
+- Spell stats data (range/targets/area/cast time/cost/duration/damage formulas/heightening/defense/long description) come from the Foundry VTT sf2e and pf2e spell packs (github.com/foundryvtt/pf2e, ORC license; sf2e pack preferred), extracted to data/spellx.json and merged by build.py. All 399 spells matched; 109 have damage or healing dice.
+- Sheet's Spellcasting card also shows small info-only dots for remaining Focus Points and slots per rank (cyan for focus, violet for slots); spending happens on the Spells tab.
+
+## Feat rolls (added Nov 29, deepened same day)
+- Feats that involve a roll show small chips with a d20 button, on the Sheet's Features & Feats list and under each feat on the Feats tab:
+  - Skill / Perception / Lore / save checks you roll (button rolls d20 + your current modifier, e.g. "Diplomacy +7").
+  - Flat checks (e.g. "Flat DC 15").
+  - Damage dice, including level-scaled formulas evaluated at the character's level (e.g. Supernova = level d8 fire, Black Hole = half level d8). Alternative damage types are merged into one chip ("acid / cold / fire…").
+  - Saves the target rolls are shown as an info chip "Target Fortitude vs DC <class DC>" (not a roll for you).
+- Detection (tools script → data/featx.json, merged by build.py), from Foundry VTT sf2e/pf2e feat text:
+  - @Check / @Damage inline rolls; "<Skill> check" mentions; "use/using/with/instead of <Skill>" (not "<Skill> DC", which is the opponent's).
+  - Skill actions the feat names, mapped to their skill (Make an Impression/Request/Gather Information → Diplomacy, Demoralize/Coerce → Intimidation, Feint/Lie/Impersonate/Create a Diversion → Deception, Climb/Grapple/Trip… → Athletics, Treat Wounds… → Medicine, Hide/Sneak → Stealth, Hack → Computers, Drive → Piloting, Seek/Sense Motive → Perception, etc.). An inline action's "skill=" override wins (e.g. Meyel's Melody → Performance). Mentions after "can't use … to" are ignored.
+  - "initiative" → Perception (Incredible Initiative chip shows Initiative incl. +2).
+  - Fortitude/Reflex/Will saves: target's save if the sentence says "against your / must attempt / creature / enemy", otherwise your own save roll.
+  - Skill feats also roll the skill in their "trained in <Skill>" prerequisite. Canny Acumen shows only the chosen save. Assurance excluded.
+  - Name matching ignores punctuation/curly apostrophes (fixed the envoy "!" feats). 237 of 669 feats get roll chips (example: Alluring Pheromones → Diplomacy).
+
+## Feat effects auto-applied (Nov 29)
+- Toughness: max HP + level. Fleet: Speed +5 ft. Incredible Initiative: +2 initiative (Initiative box shows "Perception +2"). Canny Acumen / Soldier's Toughness: save ranks (see Saving throws).
+
+## Equipment grades (added Nov 24)
+- Rule (Player Core p. 236): armor, weapons and shields come in seven grades — Commercial, Tactical, Advanced, Superior, Elite, Ultimate, Paragon. Each item has its own grade table (item level, total price, upgrade slots). Weapon grade sets damage dice and the tracking bonus to attack; armor grade sets AC bonus and resilient bonus to saves; shield grade sets Hardness/HP/BT. Other gear only has the grades its entry lists, each with its own level, price and effect. Paizo: an item never has upgrades and runes at the same time.
+- Each weapon, armor, shield and graded gear item has a grade control (see Grade controls); stats come from the grade table.
+- Compendium: each graded row has a grade selector; price, level, dice/AC/Hardness and the grade's effect update; Purchase buys that grade.
+- Data: data/grades.json (70 weapons, 21 armors, 7 shields, 82 gear items with variants). "Weapon Potency" and "Striking" in gear are solarian crystals, not weapon runes.
+
+## Calculations and dice
+- Attribute boosts +1 each (half value at +4 or higher); proficiency = level + 2/4/6/8 by rank (untrained 0); AC = 10 + capped Dex + armor proficiency + armor grade AC (Dex cap still applied, just not displayed) − clumsy; class/spell DC = 10 + key attribute + proficiency; HP = ancestry HP + (class HP + Con) × level (+ level with Toughness); skills include the armor check penalty and clumsy where they apply; Strikes use tracking for attack, grade dice for damage, MAP −5/−10 (agile −4/−8).
+- Rolls use the browser's random number generator; results show as notifications and aren't saved.
+
+## Descriptions
+- One-to-two-sentence descriptions for every spell, feat, weapon, armor, shield and gear item, from each item's AoN page; stored in data/desc.json. (Spells tab uses the longer Foundry text instead — see Spells tab.)
+
+## Feat coverage (checked Nov 24)
+- 669 Player Core feats (29 previously missed ones added: "<Ancestry> Lore", darkvision adaptations, Predatory, Brutal Anatomy, weapon familiarities, etc.).
+- Galactic Ancestries adds 13–19 more feats per core ancestry plus many new ancestries; Demiplane shows those if owned. This sheet is Player Core only.
+- The Feats tab lists only feats at or below each slot's level.
+
+## Known simplifications
+- Most other feat effects (conditional bonuses, new actions, etc.) are not auto-applied: use the manual bonus fields. Auto-applied: Toughness, Fleet, Incredible Initiative, Canny Acumen, Soldier's Toughness.
+- Feat roll chips are text-detected, so a feat whose text names no check won't get one, and a few may get an extra skill chip.
+- Weapon familiarity feats (e.g., ancestry weapon familiarities) aren't applied to proficiency, so those weapons may still show as untrained.
+- Armor check penalty isn't applied to skill DCs (only checks) and isn't removed for attack-trait actions (e.g., Grapple via Athletics) — the sheet shows the skill modifier only.
+- Conditions picked in Defenses & Conditions are display-only; clumsy from encumbrance is the only status penalty applied, so non-stacking isn't checked.
+- Selling always returns half price; GM-specific sale prices aren't modeled (edit Credits directly).
+- Only one custom armor is stored per character (making a new one replaces the old definition).
+- Class features beyond the subclass choice aren't listed on the Sheet.
+- Weapon/armor upgrades are tracked — see [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md).
+- Solarian solar weapon/flare proficiency and focus-spell class filtering are not modeled.
+- Whiskar Silverfang is a legal reconstruction, so HP is 16 rather than 15 on the original PDF.
