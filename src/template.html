@@ -113,7 +113,7 @@ button.buy:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
 .abil{background:var(--card);border:2px solid var(--vio);border-radius:14px 14px 40% 40%/14px 14px 22% 22%;text-align:center;padding:6px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .abn{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);font-weight:600}
 .abil b{font:700 30px/1.05 "Exo 2",system-ui,sans-serif;color:var(--vio)}.abil .die{margin:2px 0 0;width:26px;height:26px}
-.c1right{display:flex;flex-direction:column;gap:10px}
+.c1right{display:flex;flex-direction:column;gap:12px}
 .pillrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pill{background:var(--card);border:2px solid var(--blu);border-radius:12px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
 .pill b{font:700 24px/1.05 "Exo 2",system-ui,sans-serif;color:var(--blu)}.pill span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.pill small{font-size:11px;color:var(--mute)}
@@ -281,6 +281,14 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .skleft{grid-area:left;font-weight:600;font-size:.95rem}.skn{grid-area:n;font-size:.8rem;margin-top:4px}
 .skbox{grid-area:box;justify-self:end;display:flex;align-items:baseline;gap:8px;padding:6px 16px;border-radius:8px;border:2px solid var(--sk);box-shadow:0 0 14px color-mix(in srgb,var(--sk) 45%,transparent);background:color-mix(in srgb,var(--sk) 12%,transparent)}
 .skbox b{font-family:'Exo 2',sans-serif;font-size:1.9rem;line-height:1;color:#fff}.skbox span{color:var(--sk);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
+.topbox{height:118px;box-sizing:border-box;justify-content:center;overflow:hidden}
+.pclick{gap:3px!important;padding:0!important}.pipb{background:none!important;border:0!important;box-shadow:none!important;padding:4px 2px!important;min-height:0!important;min-width:0!important;width:auto!important;cursor:pointer;line-height:0;border-radius:4px}
+.pipb:hover i{opacity:1;transform:rotate(45deg) scale(1.2)}.pipb:focus-visible{outline:2px solid var(--cy)}.pipb.lock i{opacity:.22;border-style:dashed}.pipb.lock:hover i{transform:rotate(45deg)}
+table.sk .pipb i{width:14px;height:14px}
+.lorein input{min-height:28px;padding:2px 6px;font-size:13px;width:130px;display:inline-block}
+.sktip{text-align:center;font-size:11px;margin:-2px 0 4px}.extrain{margin-top:8px;max-width:240px}
+.skcount.compact{gap:8px;margin:2px 0 10px;grid-template-columns:repeat(2,minmax(0,1fr))}.skcount.compact .skc{padding:7px 9px;column-gap:8px}.skcount.compact .skl{font-size:.72rem}.skcount.compact .skbox{padding:4px 9px;gap:5px}.skcount.compact .skbox b{font-size:1.35rem}.skcount.compact .skbox span{font-size:.7rem}.skcount.compact .skleft{font-size:.8rem}.skcount.compact .skn{font-size:.7rem}
+@media(max-width:520px){.skcount.compact{grid-template-columns:1fr}.pclick{gap:0!important}.pipb{padding:4px 1px!important}table.sk .pipb i{width:11px;height:11px}table.sk .pipb i em{font-size:7px}.lorein input{width:92px}table.sk td{padding:3px 2px}}
 .skc.avail{--sk:#38d4ff}.skc.avail .skleft{color:#38d4ff}.skc.done{--sk:#3ddc97}.skc.done .skleft{color:#3ddc97}.skc.over{--sk:#ff5470}.skc.over .skleft{color:#ff5470}
 .gtop{font-size:.8rem;margin-top:4px}.upg{margin-top:6px;font-size:.78rem;padding:5px 9px;background:rgba(56,212,255,.1);border:1px solid rgba(56,212,255,.5);color:#38d4ff;border-radius:6px}.upg:disabled{opacity:.4;cursor:not-allowed}.cgr{display:block;margin-top:5px;font-size:.8rem;padding:3px 6px;min-height:0;height:auto;max-width:190px}.geff{margin-top:5px;font-size:.85rem;color:#cfe9ff}.geff b{color:#38d4ff}
 .bcolL,.bcolR{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -523,6 +531,7 @@ function rollExpr(label,expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l??v)}</option>`;
 const sel=(id,arr,cur,blankLbl)=>`<select id="${id}" data-k="${id}">${blankLbl!==undefined?opt('',blankLbl,cur):''}${arr.map(a=>Array.isArray(a)?opt(a[0],a[1],cur):opt(a,a,cur)).join('')}</select>`;
 const pips=r=>`<span class="pips" title="${RANKS[r]}" aria-label="${RANKS[r]}">${[0,1,2,3,4].map(i=>`<i class="t${i}${i<=r?' f':''}${i===r?' cur':''}"><em>${RK[i]}</em></i>`).join('')}</span>`;
+const pipsBtn=(key,r,min,L,name)=>`<span class="pips pclick" role="group" aria-label="${esc(name)} proficiency: ${RANKS[r]}">${[0,1,2,3,4].map(i=>{const lock=(i===3&&L<7)||(i===4&&L<15)||i<min;return`<button type="button" class="pipb${lock?' lock':''}" data-skr="${esc(key)}" data-v="${i}" data-min="${min}" data-nm="${esc(name)}" aria-label="${esc(name)}: ${RANKS[i]}" aria-pressed="${i===r}" title="${i===r&&i>min?RANKS[i]+' (click to lower)':i<min?'Trained automatically':(i===3&&L<7)?'Master needs level 7':(i===4&&L<15)?'Legendary needs level 15':RANKS[i]}"><i class="t${i}${i<=r?' f':''}${i===r?' cur':''}"><em>${RK[i]}</em></i></button>`}).join('')}</span>`;
 const LEGEND=`<div class="legend">${RANKS.map((n,i)=>`<span><span class="rk r${i}">${RK[i]}</span>${n}</span>`).join('')}</div>`;
 const rk=r=>`<span class="rk r${r}">${RK[r]}</span>`;
 const D20='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><path d="M12 7.2l4.4 7.6H7.6z"/><path d="M12 2v5.2M20.66 7l-4.26 7.8M3.34 7l4.26 7.8M7.6 14.8L3.34 17M16.4 14.8l4.26 2.2M7.6 14.8L12 22l4.4-7.2"/></svg>';
@@ -553,7 +562,7 @@ function vBuild(c,R){const an=ANC[c.ancestry],k=CLS[c.cls],bg=byName(BG,c.backgr
  const bgOpts=bg&&bg.boosts.length?bg.boosts:ATTRS;
  const boostRow=L=>{const on=c.level>=L,arr=L===1?c.l1:c.lv[L],key=L===1?'l1':'lv.'+L;
   return`<div class="brow${on?'':' locked'}"><div class="blv"><span class="lvl">${L}</span><span class="mute">${on?'Level '+L:'Unlocks at level '+L}</span></div><div class="g4">${[0,1,2,3].map(i=>{const h=sel(key+'.'+i,ATTRS,arr[i],'—');return`<div>${on?h:h.replace('<select ','<select disabled ')}</div>`}).join('')}</div>${on?dupWarn(arr):''}</div>`};
- const subOpts=Object.keys(k.sub.opts);const sk=SKILLS.map(([s,a])=>{const auto=autoSkills(c).has(s);const r=R.sk[s].r;return`<tr><td>${esc(s)} <span class="ab">${a}</span>${auto?' <span class="tag">auto</span>':''}</td><td class="rsel t${Math.max(+c.skills[s]||0,auto?1:0)}">${sel('skills.'+s,RANKS.map((x,i)=>[i,x]),Math.max(+c.skills[s]||0,auto?1:0))}</td><td class="num">${R0(s,R.sk[s].v)}</td></tr>`}).join('');
+ const subOpts=Object.keys(k.sub.opts);
  return`<div class="grid twocol">
  <div class="bcolL">
  <div class="card"><h2>Identity</h2><div class="g2"><div><label>Character name</label>${inp('name',c.name)}</div><div><label>Player</label>${inp('player',c.player)}</div>
@@ -583,21 +592,18 @@ function vBuild(c,R){const an=ANC[c.ancestry],k=CLS[c.cls],bg=byName(BG,c.backgr
  <p class="mute">Each boost adds +1 (only +½ once a modifier is +4 or higher). Manual adjustments for anything the sheet doesn't model:</p>
  <div class="attrs">${ATTRS.map(a=>`<div><label>${a} adj.</label>${inp('adj.'+a,c.adj[a],'number')}</div>`).join('')}</div></div></div></div>
 
- <div class="card span2"><h2>Skill Training</h2>${LEGEND}<div class="skcount">${[['Free trainings',R.trainUsed,R.trainAllowed,`class ${k.extra} + Int ${Math.max(0,R.at.Int)}${+c.extraTrain?' + '+c.extraTrain+' extra':''}`],['Skill increases',R.incUsed,R.incAllowed,`by level ${c.level}${c.level<7?' · Master needs level 7':''}${c.level<15?' · Legendary needs level 15':''}`]].map(([l,u,m,n])=>{const left=m-u,st=left<0?'over':left>0?'avail':'done';return`<div class="skc ${st}"><div class="skl">${l}</div><div class="skbox"><b>${u}</b><span>of</span><b>${m}</b></div><div class="skleft">${left>0?left+' left to spend':left<0?(-left)+' over the limit':'All spent'}</div><div class="mute skn">${n}</div></div>`}).join('')}</div>
- ${k.skills.filter(x=>x.startsWith('(')).length?`<p class="mute">${esc(c.cls)} also trains ${esc(k.skills[0])} — included in the count above.</p>`:''}
- <div class="skcols"><div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Rank</th><th class="num">Mod</th></tr></thead><tbody>${sk.split('</tr>').filter(x=>x.trim()).slice(0,9).join('</tr>')+'</tr>'}</tbody></table></div>
- <div class="scroll"><table class="stack"><thead><tr><th>Skill</th><th>Rank</th><th class="num">Mod</th></tr></thead><tbody>${sk.split('</tr>').filter(x=>x.trim()).slice(9).join('</tr>')+'</tr>'}
- <tr><td><div class="lore"><span>Lore 1</span>${inp('lore1',c.lore1||(bg&&bg.lore)||'','text','e.g. Piracy')}</div></td><td>${sel('lore1r',RANKS.map((x,i)=>[i,x]),R.lore1r)}</td><td class="num">${R0((c.lore1||'Lore')+' Lore',R.lore1)}</td></tr>
- <tr><td><div class="lore"><span>Lore 2</span>${inp('lore2',c.lore2,'text','e.g. Drift')}</div></td><td>${sel('lore2r',RANKS.map((x,i)=>[i,x]),c.lore2r)}</td><td class="num">${R0((c.lore2||'Lore')+' Lore',R.lore2)}</td></tr></tbody></table></div></div>
- <div class="g2" style="margin-top:8px"><div><label>Extra trainings (feats, heritage, etc.)</label>${inp('extraTrain',c.extraTrain,'number')}</div></div>
-</div>
  </div>`}
 function dupWarn(arr){const a=(arr||[]).filter(Boolean);return new Set(a).size<a.length?'<p class="warn">Boosts in one set must go to different attributes.</p>':''}
 
 /* ---------- SHEET ---------- */
 function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byName(S,c.shield);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  const row=(name,ab,r,v,lbl)=>`<tr><td>${pips(r)}</td><td>${esc(name)}${ab?` <span class="ab">${ab}</span>`:''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
- const skillRows=SKILLS.map(([s,a])=>row(s,a,R.sk[s].r,R.sk[s].v)).join('')+row((c.lore1||'—')+' Lore','Int',R.lore1r,R.lore1,(c.lore1||'')+' Lore')+(c.lore2?row(c.lore2+' Lore','Int',+c.lore2r||0,R.lore2):'');
+ const auto=autoSkills(c),bgL=byName(BG,c.background),L=c.level,l1n=c.lore1||(bgL&&bgL.lore)||'';
+ const srow=(name,ab,r,v,key,min,lbl,cell)=>`<tr><td>${pipsBtn(key,r,min,L,lbl||name)}</td><td>${cell||esc(name)}${ab?` <span class="ab">${ab}</span>`:''}${min&&!cell?' <span class="tag">auto</span>':''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
+ const skillRows=SKILLS.map(([s,a])=>srow(s,a,R.sk[s].r,R.sk[s].v,'skills.'+s,auto.has(s)?1:0)).join('')
+  +srow('Lore','Int',R.lore1r,R.lore1,'lore1r',bgL&&bgL.lore?1:0,(l1n||'Lore 1')+' Lore',`<span class="lorein">${inp('lore1',l1n,'text','Lore 1, e.g. Piracy')}</span>`)
+  +srow('Lore','Int',+c.lore2r||0,R.lore2,'lore2r',0,(c.lore2||'Lore 2')+' Lore',`<span class="lorein">${inp('lore2',c.lore2,'text','Lore 2, e.g. Drift')}</span>`);
+ const skCount=`<div class="skcount compact">${[['Free trainings',R.trainUsed,R.trainAllowed,`class ${k.extra} + Int ${Math.max(0,R.at.Int)}${+c.extraTrain?' + '+c.extraTrain+' extra':''}`],['Skill increases',R.incUsed,R.incAllowed,`by level ${L}${L<7?' · Master at 7':''}${L<15?' · Legendary at 15':''}`]].map(([l,u,m,n])=>{const left=m-u,st=left<0?'over':left>0?'avail':'done';return`<div class="skc ${st}"><div class="skl">${l}</div><div class="skbox"><b>${u}</b><span>of</span><b>${m}</b></div><div class="skleft">${left>0?left+' left':left<0?(-left)+' over':'All spent'}</div><div class="mute skn">${n}</div></div>`}).join('')}</div>`;
  const strikes=c.weapons.map((w,i)=>{const s=strike(c,R,w);const nm=w.n;return`<tr><td><b>${esc(nm)}</b> ${rk(s.r)}<div class="mute">${esc(s.d.tr||'')}${s.d.range?' · '+esc(s.d.range)+' ft':''}${s.d.mag?' · mag '+esc(s.d.mag):''}</div></td>
   <td class="num" data-l="Attacks"><div class="atks">${[['1st',s.atk,''],['2nd',s.atk-s.map[0],' (2nd attack)'],['3rd',s.atk-s.map[1],' (3rd attack)']].map(([l,v,x])=>`<div class="atk"><span class="atkl">${l}</span>${R0(nm+x,v)}</div>`).join('')}</div></td><td class="num" data-l="Damage">${DMG(nm+' damage',s.expr,dtype(s.type))}</td></tr>`}).join('')||'<tr><td colspan="3" class="mute">No weapons yet — add some on the Gear tab.</td></tr>';
  const bg=byName(BG,c.background),he=byName(HE,c.heritage);
@@ -608,9 +614,10 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   <div class="c1grid">
    <div class="abilcol">${ATTRS.map(a=>`<div class="abil"><span class="abn">${ANAME[a]}</span><b>${sg(R.at[a])}</b>${DIE(ANAME[a],R.at[a])}</div>`).join('')}</div>
    <div class="c1right">
-    <div class="pillrow"><div class="pill"><b>${c.hero}</b><span>Hero Points</span>${track('hero',c.hero,3,'Hero Points','hero')}</div><div class="pill"><b>${R.classDC}</b><span>Class DC</span><small>${rk(R.cdcR)} ${R.key}</small></div></div>
+    <div class="pillrow"><div class="pill topbox"><b>${c.hero}</b><span>Hero Points</span>${track('hero',c.hero,3,'Hero Points','hero')}</div><div class="pill topbox"><b>${R.classDC}</b><span>Class DC</span><small>${rk(R.cdcR)} ${R.key}</small></div></div>
     <div class="card tight"><h2>Saving Throws</h2><table class="sk"><tbody>${row('Fortitude','Con',R.fortR,R.fort)}${row('Reflex','Dex',R.refR,R.ref)}${row('Will','Wis',R.willR,R.will)}</tbody></table></div>
-    <div class="card tight"><h2>Skills</h2>${LEGEND}<table class="sk"><tbody>${skillRows}</tbody></table></div>
+    <div class="card tight"><h2>Skills</h2>${skCount}${k.skills.some(x=>x.startsWith('('))?`<p class="mute">${esc(c.cls)} also trains ${esc(k.skills[0])} — counted above.</p>`:''}${LEGEND}<p class="mute sktip">Click a diamond to set that rank; click the current rank to lower it.</p><table class="sk"><tbody>${skillRows}</tbody></table>
+     <div class="extrain"><label for="extraTrain">Extra trainings (feats, heritage, etc.)</label>${inp('extraTrain',c.extraTrain,'number')}</div></div>
    </div>
   </div>
   <div class="pill wide"><b>${sg(R.perc)}</b><span>Perception ${rk(R.percR)}</span>${DIE('Perception',R.perc)}</div>
@@ -631,9 +638,9 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <label>Resistances &amp; immunities</label>${inp('resist',c.resist)}<label>Conditions</label>${inp('conditions',c.conditions)}<label>Special movement</label>${inp('notes.special',c.notes.special)}</div>
  </section>
  <section class="dcol">
-  <div class="trio"><div class="shieldbox"><b>${R.ac}</b><span>Armor Class</span><small>${rk(R.acRank)}${sh?` +${R.shieldAc} raised`:''}</small></div>
-   <div class="pill"><b>${sg(R.perc)}</b><span>Initiative</span><small>Perception</small>${DIE('Initiative',R.perc)}</div>
-   <div class="pill"><b>${R.speed}</b><span>Speed ft</span>${an.note?`<small>${esc(an.note)}</small>`:''}</div></div>
+  <div class="trio"><div class="shieldbox topbox"><b>${R.ac}</b><span>Armor Class</span><small>${rk(R.acRank)}${sh?` +${R.shieldAc} raised`:''}</small></div>
+   <div class="pill topbox"><b>${sg(R.perc)}</b><span>Initiative</span><small>Perception</small>${DIE('Initiative',R.perc)}</div>
+   <div class="pill topbox"><b>${R.speed}</b><span>Speed ft</span>${an.note?`<small>${esc(an.note)}</small>`:''}</div></div>
   <div class="card tight"><h2>Hit Points</h2><div class="hprow"><div><span class="mute">Maximum</span><b>${R.hpMax}</b></div><div><span class="mute">Current</span><b class="cur">${hpc}</b></div><div><span class="mute">Temporary</span><b>${+c.hp.temp||0}</b></div></div>
    ${(()=>{const pct=Math.max(0,Math.min(100,hpc/R.hpMax*100));const st=pct<25?'low':pct<=75?'mid':'high';return`<div class="hpbar hpmain ${st}" role="meter" aria-label="Hit points" aria-valuemin="0" aria-valuemax="${R.hpMax}" aria-valuenow="${hpc}"><i style="width:${pct}%"></i></div>`})()}
    <div class="hpchg"><div><label for="hpDelta">Change HP by</label><input id="hpDelta" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 7"></div><div class="hpbtns"><button class="dmgbtn" id="hpDmg">Damage</button><button class="healbtn" id="hpHeal">Heal</button></div></div>
@@ -831,6 +838,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-rol
   if(k==='f'){if((+c.spells.fp||0)<=0)return;c.spells.fp=(+c.spells.fp)-1;commit();toast(`Cast <em class="tn">${esc(n)}</em> — ${c.spells.fp} Focus Point${c.spells.fp===1?'':'s'} left.`);return}
   const max=R.slots[r]||0,used=+c.spells.used[r]||0;if(used>=max)return;c.spells.used[r]=used+1;commit();toast(`Cast <em class="tn">${esc(n)}</em> — ${max-used-1} of ${max} rank ${r} slots left.`);return}
  if(t.dataset.info){modal(infoHTML(t.dataset.info,t.dataset.n,t.dataset.x));return}
+ if(t.dataset.skr){const k=t.dataset.skr,v=+t.dataset.v,min=+t.dataset.min,nm=t.dataset.nm,L=c.level;
+  const cur=k.startsWith('skills.')?R.sk[k.slice(7)].r:k==='lore1r'?R.lore1r:(+c.lore2r||0);const nv=v===cur?v-1:v;
+  if(nv<min){toast(`<em class="tn">${esc(nm)}</em> is trained automatically by your class or background.`);return}
+  if(nv>=4&&L<15){toast('Legendary needs level 15.');return}if(nv>=3&&L<7){toast('Master needs level 7.');return}
+  setPath(c,k,nv);commit();return}
  if(t.dataset.track){const k=t.dataset.track,v=+t.dataset.v;setPath(c,k,(+getPath(c,k)||0)===v?v-1:v);
   if(k==='hero'||k==='wounded'){persist();const n=+getPath(c,k);document.querySelectorAll(`[data-track="${k}"]`).forEach(x=>{const on=+x.dataset.v<=n;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.title=`${k==='hero'?'Hero Points':'Wounded'} ${x.dataset.v}${+x.dataset.v===n?' (click to lower)':''}`});
    if(k==='hero'){const pb=t.closest('.pill');if(pb)pb.querySelector('b').textContent=n}renderPrint();return}
