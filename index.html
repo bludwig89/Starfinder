@@ -607,7 +607,7 @@ function dupWarn(arr){const a=(arr||[]).filter(Boolean);return new Set(a).size<a
 function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byName(S,c.shield);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  const row=(name,ab,r,v,lbl)=>`<tr><td>${pips(r)}</td><td>${esc(name)}${ab?` <span class="ab">${ab}</span>`:''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
  const auto=autoSkills(c),bgL=byName(BG,c.background),L=c.level,l1n=c.lore1||(bgL&&bgL.lore)||'';
- const srow=(name,ab,r,v,key,min,lbl,cell)=>`<tr><td>${pipsBtn(key,r,min,L,lbl||name)}</td><td>${cell||esc(name)}${ab?` <span class="ab">${ab}</span>`:''}${min&&!cell?' <span class="tag">auto</span>':''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
+ const srow=(name,ab,r,v,key,min,lbl,cell)=>`<tr><td>${pipsBtn(key,r,min,L,lbl||name)}</td><td>${cell||esc(name)}${ab?` <span class="ab">${ab}</span>`:''}</td><td class="num t${r}"><span class="rkval">${R0(lbl||name,v)}</span></td></tr>`;
  const skillRows=SKILLS.map(([s,a])=>srow(s,a,R.sk[s].r,R.sk[s].v,'skills.'+s,auto.has(s)?1:0)).join('')
   +srow('Lore','Int',R.lore1r,R.lore1,'lore1r',bgL&&bgL.lore?1:0,(l1n||'Lore 1')+' Lore',`<span class="lorein">${inp('lore1',l1n,'text','Lore 1, e.g. Piracy')}</span>`)
   +srow('Lore','Int',+c.lore2r||0,R.lore2,'lore2r',0,(c.lore2||'Lore 2')+' Lore',`<span class="lorein">${inp('lore2',c.lore2,'text','Lore 2, e.g. Drift')}</span>`);
