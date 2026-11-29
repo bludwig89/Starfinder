@@ -1,8 +1,23 @@
 {
 "Absolute Zero": {
 "ar": "30-foot burst",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "10d8",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -10,8 +25,12 @@
 },
 "Accelerate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -19,8 +38,23 @@
 },
 "Acid Grip": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "2d8",
+"h": 0,
+"t": "acid"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d8"
+],
+"iv": 2
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -28,8 +62,12 @@
 },
 "Adhere": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 held or unattended object or a 5-foot- square surface",
@@ -37,8 +75,12 @@
 },
 "Aerial Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -46,8 +88,12 @@
 },
 "Air Bubble": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "the triggering creature",
@@ -55,8 +101,12 @@
 },
 "Akashic Assistant": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 bonded creature",
@@ -64,8 +114,12 @@
 },
 "Akashic Download": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 day",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -73,8 +127,12 @@
 },
 "Akashic Fount": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "1 bonded creature",
@@ -82,8 +140,12 @@
 },
 "Akashic Revival": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 day",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -91,8 +153,12 @@
 },
 "Alarm": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "8 hours",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "",
@@ -100,8 +166,12 @@
 },
 "Alternate Outcome": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "within your quantum field",
 "su": false,
 "tg": "the triggering creature",
@@ -109,8 +179,12 @@
 },
 "Analyze Target": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -118,8 +192,12 @@
 },
 "Animal Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -127,8 +205,12 @@
 },
 "Ant Haul": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "8 hours",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -136,8 +218,12 @@
 },
 "Anthem": {
 "ar": "60-foot emanation",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": true,
 "tg": "",
@@ -145,8 +231,23 @@
 },
 "Arctic Rift": {
 "ar": "120-foot line",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "12d8",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -154,8 +255,23 @@
 },
 "Atomic Blast": {
 "ar": "100-foot burst",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "5d12",
+"h": 0,
+"t": "bludgeoning"
+},
+{
+"f": "5d12",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -163,8 +279,12 @@
 },
 "Augury": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -172,8 +292,12 @@
 },
 "Avatar": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -181,8 +305,12 @@
 },
 "Bane": {
 "ar": "10-foot emanation",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "enemies in the area",
@@ -190,8 +318,12 @@
 },
 "Banishment": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature that isn't on its home plane",
@@ -199,8 +331,23 @@
 },
 "Battle Sonata": {
 "ar": "15-foot cone",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "4d10",
+"h": 0,
+"t": "sonic"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -208,8 +355,12 @@
 },
 "Bind Undead": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 day",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 mindless undead creature with a level no greater than bind undead's spell rank",
@@ -217,8 +368,12 @@
 },
 "Blazing Bolt": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "1 or more creatures",
@@ -226,8 +381,12 @@
 },
 "Bless": {
 "ar": "15-foot emanation",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "you and allies in the area",
@@ -235,8 +394,12 @@
 },
 "Blindness": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -244,8 +407,12 @@
 },
 "Blur": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -253,8 +420,23 @@
 },
 "Breath of Life": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "5d8",
+"h": 1,
+"t": "untyped"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "the triggering creature",
@@ -262,8 +444,23 @@
 },
 "Breathe Fire": {
 "ar": "15-foot cone",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -271,8 +468,12 @@
 },
 "Cairn Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -280,8 +481,30 @@
 },
 "Call Cosmos": {
 "ar": "20-foot cylinder",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "5d12",
+"h": 0,
+"t": "fire"
+},
+{
+"f": "5d12",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "1 minute",
+"hg": {
+"fx": {
+"10": [
+"7d12",
+"7d12"
+]
+}
+},
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -289,8 +512,12 @@
 },
 "Calm": {
 "ar": "10-foot burst",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": true,
 "tg": "",
@@ -298,8 +525,12 @@
 },
 "Carcinization": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -307,8 +538,43 @@
 },
 "Cataclysm": {
 "ar": "60-foot burst",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "3d10",
+"h": 0,
+"t": "acid"
+},
+{
+"f": "3d10",
+"h": 0,
+"t": "bludgeoning"
+},
+{
+"f": "3d10",
+"h": 0,
+"t": "cold"
+},
+{
+"f": "3d10",
+"h": 0,
+"t": "electricity"
+},
+{
+"f": "3d10",
+"h": 0,
+"t": "bludgeoning"
+},
+{
+"f": "3d10",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": null,
 "rg": "1,000 feet",
 "su": false,
 "tg": "",
@@ -316,8 +582,23 @@
 },
 "Caustic Blast": {
 "ar": "5-foot burst",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "1d8",
+"h": 0,
+"t": "acid"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 2
+},
 "rg": "30 feet",
 "su": false,
 "tg": "",
@@ -325,8 +606,29 @@
 },
 "Caustic Conversion": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "3d8",
+"h": 0,
+"t": "acid"
+},
+{
+"f": "1d6",
+"h": 0,
+"t": "acid"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d8",
+"1d6"
+],
+"iv": 2
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -334,8 +636,12 @@
 },
 "Cellular Stimulant": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 round",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 willing living creature that isn't fatigued or quickened",
@@ -343,8 +649,23 @@
 },
 "Chain Lightning": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "8d12",
+"h": 0,
+"t": "electricity"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d12"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "1 creature, plus any number of additional creatures",
@@ -352,8 +673,12 @@
 },
 "Charm": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -361,8 +686,23 @@
 },
 "Chilling Darkness": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "5d6",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -370,8 +710,23 @@
 },
 "Chrono Push": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "7d8",
+"h": 0,
+"t": "force"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "1 creature",
@@ -379,8 +734,12 @@
 },
 "Clairaudience": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -388,8 +747,12 @@
 },
 "Clairvoyance": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -397,8 +760,12 @@
 },
 "Cleanse Affliction": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -406,8 +773,12 @@
 },
 "Cleanse Cuisine": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "10 feet",
 "su": false,
 "tg": "1 cubic foot",
@@ -415,8 +786,12 @@
 },
 "Clear Mind": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -424,8 +799,23 @@
 },
 "Cloying Shadows": {
 "ar": "10-foot burst",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "6d6",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "",
@@ -433,8 +823,12 @@
 },
 "Command": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "until the end of the target's next turn",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -442,8 +836,12 @@
 },
 "Commune With Tech": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "one creature or object with the tech trait",
@@ -451,8 +849,12 @@
 },
 "Confusion": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -460,8 +862,12 @@
 },
 "Contingency": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the next time you make your daily preparations",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -469,8 +875,12 @@
 },
 "Control Machine": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "until the next time you make your daily preparations",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature or hazard with the tech trait",
@@ -478,8 +888,29 @@
 },
 "Corrosive Haze": {
 "ar": "20-foot burst",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "6d8",
+"h": 0,
+"t": "acid"
+},
+{
+"f": "1d6",
+"h": 0,
+"t": "acid"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d8",
+"1d6"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": true,
 "tg": "",
@@ -487,8 +918,12 @@
 },
 "Cozy Crashpad": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "12 hours",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "",
@@ -496,8 +931,12 @@
 },
 "Create Food": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "",
@@ -505,8 +944,12 @@
 },
 "Create Water": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "0 feet",
 "su": false,
 "tg": "",
@@ -514,8 +957,12 @@
 },
 "Creation": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "0 feet",
 "su": false,
 "tg": "",
@@ -523,8 +970,23 @@
 },
 "Crisis of Faith": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "6d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -532,8 +994,12 @@
 },
 "Cursed Metamorphosis": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -541,8 +1007,12 @@
 },
 "Darkness": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -550,8 +1020,12 @@
 },
 "Darkvision": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -559,8 +1033,23 @@
 },
 "Data Drain": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "10d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -568,8 +1057,23 @@
 },
 "Daze": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "1d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 2
+},
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -577,8 +1081,12 @@
 },
 "Deafness": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -586,8 +1094,23 @@
 },
 "Death Sentence": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "11d10",
+"h": 0,
+"t": "spirit"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -595,8 +1118,12 @@
 },
 "Delete": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 dataset or tech item with the tracking trait",
@@ -604,8 +1131,23 @@
 },
 "Desiccate": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "10d10",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "any number of living creatures",
@@ -613,8 +1155,12 @@
 },
 "Detect Magic": {
 "ar": "30-foot emanation",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -622,8 +1168,12 @@
 },
 "Detect Poison": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 object or creature",
@@ -631,8 +1181,12 @@
 },
 "Detect Scrying": {
 "ar": "30-foot emanation",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -640,8 +1194,12 @@
 },
 "Detect Thoughts": {
 "ar": "30-foot emanation",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -649,8 +1207,12 @@
 },
 "Disappearance": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -658,8 +1220,12 @@
 },
 "Discharge": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature or object with the tech trait",
@@ -667,8 +1233,12 @@
 },
 "Disguise Magic": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 item or spell effect",
@@ -676,8 +1246,23 @@
 },
 "Disintegrate": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "12d10",
+"h": 0,
+"t": "untyped"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d10"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature, unattended object, or force construct",
@@ -685,8 +1270,12 @@
 },
 "Dispel Magic": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 spell effect or unattended magic item",
@@ -694,8 +1283,12 @@
 },
 "Dispelling Globe": {
 "ar": "10-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -703,8 +1296,23 @@
 },
 "Divine Immolation": {
 "ar": "20-foot burst",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "6d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -712,8 +1320,12 @@
 },
 "Divine Inspiration": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -721,8 +1333,23 @@
 },
 "Divine Lance": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "2d4",
+"h": 0,
+"t": "spirit"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d4"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -730,8 +1357,23 @@
 },
 "Divine Wrath": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "4d10",
+"h": 0,
+"t": "spirit"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -739,8 +1381,12 @@
 },
 "Dizzying Colors": {
 "ar": "15-foot cone",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 or more rounds (see below)",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -748,8 +1394,12 @@
 },
 "Dominate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "until the next time you make your daily preparations",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -757,8 +1407,12 @@
 },
 "Doom Scroll": {
 "ar": "15-foot burst",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "60 feet",
 "su": true,
 "tg": "",
@@ -766,8 +1420,12 @@
 },
 "Dragon Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -775,8 +1433,12 @@
 },
 "Dream of Home": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "1 creature",
@@ -784,8 +1446,12 @@
 },
 "Dreaming Potential": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "8 hours",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing sleeping creature",
@@ -793,8 +1459,12 @@
 },
 "Earthbind": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 flying creature",
@@ -802,8 +1472,18 @@
 },
 "Earthquake": {
 "ar": "60-foot burst",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "11d6",
+"h": 0,
+"t": "bludgeoning"
+}
+],
 "du": "1 round",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -811,8 +1491,29 @@
 },
 "Eclipse Burst": {
 "ar": "60-foot burst",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "8d10",
+"h": 0,
+"t": "cold"
+},
+{
+"f": "8d4",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10",
+"1d4"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -820,8 +1521,12 @@
 },
 "Eldritch Bond": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -829,8 +1534,23 @@
 },
 "Eldritch Lance": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -838,8 +1558,23 @@
 },
 "Eldritch Wrath": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "3d12",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d12"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -847,8 +1582,23 @@
 },
 "Electric Arc": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "2d4",
+"h": 0,
+"t": "electricity"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d4"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 or 2 creatures",
@@ -856,8 +1606,23 @@
 },
 "Electrotether": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "4d8",
+"h": 0,
+"t": "electricity"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "up to two creatures",
@@ -865,8 +1630,12 @@
 },
 "Elemental Barrier": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "1 bonded creature",
@@ -874,8 +1643,12 @@
 },
 "Elemental Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -883,8 +1656,23 @@
 },
 "Elemental Nova": {
 "ar": "20-foot burst",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "11d6",
+"h": 0,
+"t": "untyped"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "240 feet",
 "su": false,
 "tg": "",
@@ -892,8 +1680,12 @@
 },
 "Elemental Weapon": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 willing bonded creature",
@@ -901,8 +1693,12 @@
 },
 "Embed Message": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "unlimited",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 object or willing creature",
@@ -910,8 +1706,12 @@
 },
 "Energy Aegis": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -919,8 +1719,12 @@
 },
 "Enfeeble": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -928,8 +1732,12 @@
 },
 "Enhance Body": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -937,8 +1745,12 @@
 },
 "Enhance Weapon": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 weapon that is unattended or wielded by a willing creature",
@@ -946,8 +1758,12 @@
 },
 "Enlarge": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "5 minutes",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 willing creature",
@@ -955,8 +1771,12 @@
 },
 "Entangling Flora": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -964,8 +1784,12 @@
 },
 "Enthrall": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": true,
 "tg": "all creatures in range",
@@ -973,8 +1797,15 @@
 },
 "Entropy Strike": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [],
 "du": "",
+"hg": {
+"add": [],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature or unattended object",
@@ -982,8 +1813,12 @@
 },
 "Environmental Endurance": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -991,8 +1826,23 @@
 },
 "Event Horizon": {
 "ar": "50-foot burst",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "6d10",
+"h": 0,
+"t": "bludgeoning"
+},
+{
+"f": "6d10",
+"h": 0,
+"t": "void"
+}
+],
 "du": "1 minute",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -1000,8 +1850,12 @@
 },
 "Everlight": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "unlimited",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "a gemstone worth 60 credits or more",
@@ -1009,8 +1863,23 @@
 },
 "Execute": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "70",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"10"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1018,8 +1887,23 @@
 },
 "Explosion of Rot": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "6d6",
+"h": 0,
+"t": "poison"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 2
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -1027,8 +1911,12 @@
 },
 "Fabricated Truth": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "100 feet",
 "su": false,
 "tg": "up to 5 creatures",
@@ -1036,8 +1924,29 @@
 },
 "Falling Stars": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "6d10",
+"h": 0,
+"t": "bludgeoning"
+},
+{
+"f": "14d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10",
+"2d6"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -1045,8 +1954,12 @@
 },
 "False Vision": {
 "ar": "100-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "",
@@ -1054,8 +1967,12 @@
 },
 "False Vitality": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "8 hours",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1063,8 +1980,12 @@
 },
 "Fear": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1072,8 +1993,12 @@
 },
 "Feline Senses": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1081,8 +2006,27 @@
 },
 "Field of Life": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "1d8",
+"h": 2,
+"t": "vitality"
+}
+],
 "du": "1 minute",
+"hg": {
+"fx": {
+"8": [
+"1d10"
+],
+"9": [
+"1d12"
+]
+}
+},
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -1090,8 +2034,12 @@
 },
 "Figment": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -1099,8 +2047,23 @@
 },
 "Fire Shield": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 2
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -1108,8 +2071,23 @@
 },
 "Fireball": {
 "ar": "20-foot burst",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "6d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -1117,8 +2095,12 @@
 },
 "Fleet Step": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1126,8 +2108,12 @@
 },
 "Flicker": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1135,8 +2121,23 @@
 },
 "Floating Flame": {
 "ar": "5-foot square",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "3d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -1144,8 +2145,12 @@
 },
 "Fly": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "5 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -1153,8 +2158,12 @@
 },
 "Forbidding Ward": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "1 ally and 1 enemy",
@@ -1162,8 +2171,18 @@
 },
 "Force Barrage": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "1d4+1",
+"h": 0,
+"t": "force"
+}
+],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -1171,8 +2190,12 @@
 },
 "Foresight": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -1180,8 +2203,23 @@
 },
 "Forget": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "8d8",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "10 minutes",
+"hg": {
+"add": [
+"2d8"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature or object in your quantum field",
@@ -1189,8 +2227,12 @@
 },
 "Freeze Time": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1198,8 +2240,23 @@
 },
 "Frostbite": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "2d4",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d4"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -1207,8 +2264,12 @@
 },
 "Gate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": true,
 "tg": "",
@@ -1216,8 +2277,12 @@
 },
 "Genetic Regeneration": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": true,
 "tg": "1 willing creature",
@@ -1225,8 +2290,12 @@
 },
 "Gentle Landing": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "1 falling creature",
@@ -1234,8 +2303,12 @@
 },
 "Ghost Killer Weapon": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "5 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 weapon that's either unattended or wielded by you or a willing ally",
@@ -1243,8 +2316,12 @@
 },
 "Ghostly Carrier": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -1252,8 +2329,12 @@
 },
 "Glow Up": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 willing creature",
@@ -1261,8 +2342,29 @@
 },
 "Gouging Claw": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "untyped"
+},
+{
+"f": "2",
+"h": 0,
+"t": "bleed"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d6",
+"1"
+],
+"iv": 1
+},
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -1270,8 +2372,12 @@
 },
 "Gravity Field": {
 "ar": "30-foot cylinder",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "100 feet",
 "su": true,
 "tg": "",
@@ -1279,8 +2385,12 @@
 },
 "Grease": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 object of Bulk 1 or less",
@@ -1288,8 +2398,23 @@
 },
 "Grim Tendrils": {
 "ar": "30-foot line",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "2d4",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d4"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -1297,8 +2422,12 @@
 },
 "Guidance": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the start of your next turn",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1306,8 +2435,18 @@
 },
 "Gust of Wind": {
 "ar": "60-foot line",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "bludgeoning"
+}
+],
 "du": "until the start of your next turn",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1315,8 +2454,12 @@
 },
 "Hallucination": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1324,8 +2467,23 @@
 },
 "Harm": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "1d8",
+"h": 2,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "varies",
 "su": false,
 "tg": "1 living creature or 1 willing undead creature",
@@ -1333,8 +2491,12 @@
 },
 "Haste": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1342,8 +2504,23 @@
 },
 "Heal": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "1d8",
+"h": 2,
+"t": "vitality"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "varies",
 "su": false,
 "tg": "1 willing living creature or 1 undead",
@@ -1351,8 +2528,12 @@
 },
 "Heroism": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -1360,8 +2541,12 @@
 },
 "Holographic Memory": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature or corpse",
@@ -1369,8 +2554,23 @@
 },
 "Holy Light": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "5d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -1378,8 +2578,12 @@
 },
 "Honeyed Words": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1387,8 +2591,23 @@
 },
 "Howl": {
 "ar": "30-foot emanation",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "7d12",
+"h": 0,
+"t": "sonic"
+},
+{
+"f": "1d8",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1396,8 +2615,23 @@
 },
 "Howling Blizzard": {
 "ar": "60-foot cone",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "10d6",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -1405,8 +2639,12 @@
 },
 "Humanoid Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1414,8 +2652,23 @@
 },
 "Hydraulic Push": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "3d6",
+"h": 0,
+"t": "bludgeoning"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature or unattended object",
@@ -1423,8 +2676,23 @@
 },
 "Hydraulic Torrent": {
 "ar": "60-foot line",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "8d6",
+"h": 0,
+"t": "bludgeoning"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -1432,8 +2700,12 @@
 },
 "Hypercognition": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1441,8 +2713,12 @@
 },
 "Hypnotize": {
 "ar": "10-foot burst",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": true,
 "tg": "",
@@ -1450,8 +2726,23 @@
 },
 "Ignition": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "2d4",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d4"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1459,8 +2750,12 @@
 },
 "Ill Omen": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 round",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1468,8 +2763,12 @@
 },
 "Illusory Creature": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "500 feet",
 "su": true,
 "tg": "",
@@ -1477,8 +2776,12 @@
 },
 "Illusory Disguise": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 willing creature",
@@ -1486,8 +2789,12 @@
 },
 "Illusory Object": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -1495,8 +2802,12 @@
 },
 "Illusory Scene": {
 "ar": "30-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -1504,8 +2815,23 @@
 },
 "Impaling Spike": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "8d6",
+"h": 0,
+"t": "piercing"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1513,8 +2839,12 @@
 },
 "Implant Data": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 day",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 computer",
@@ -1522,8 +2852,23 @@
 },
 "Implosion": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "75",
+"h": 0,
+"t": "untyped"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"10"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": true,
 "tg": "1 corporeal creature",
@@ -1531,8 +2876,12 @@
 },
 "Indestructibility": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the start of your next turn",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1540,8 +2889,12 @@
 },
 "Infuse Vitality": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 to 3 willing creatures",
@@ -1549,8 +2902,23 @@
 },
 "Infusion": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "1d6",
+"h": 1,
+"t": "vitality"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 1
+},
 "rg": "varies",
 "su": false,
 "tg": "1 willing bonded creature",
@@ -1558,8 +2926,23 @@
 },
 "Inject Nanobots": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "4d6",
+"h": 0,
+"t": "acid"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -1567,8 +2950,12 @@
 },
 "Injury Echo": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -1576,8 +2963,12 @@
 },
 "Insect Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1585,8 +2976,12 @@
 },
 "Instant Virus": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature with the tech trait",
@@ -1594,8 +2989,12 @@
 },
 "Interplanar Teleport": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "5 feet",
 "su": false,
 "tg": "up to 8 willing creatures",
@@ -1603,8 +3002,12 @@
 },
 "Invisibility": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -1612,8 +3015,12 @@
 },
 "Irradiate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -1621,8 +3028,12 @@
 },
 "Jump": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1630,8 +3041,12 @@
 },
 "Knock": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 door, lock, or container",
@@ -1639,8 +3054,12 @@
 },
 "Laughing Fit": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "1 living creature",
@@ -1648,8 +3067,12 @@
 },
 "Levitate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "5 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 unattended object or willing creature",
@@ -1657,8 +3080,12 @@
 },
 "Life Seal": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "the triggering creature",
@@ -1666,8 +3093,12 @@
 },
 "Light": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -1675,8 +3106,23 @@
 },
 "Lightning Bolt": {
 "ar": "120-foot line",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "4d12",
+"h": 0,
+"t": "electricity"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d12"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -1684,8 +3130,12 @@
 },
 "Locate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "500 feet",
 "su": true,
 "tg": "1 specific object or type of object",
@@ -1693,8 +3143,12 @@
 },
 "Lock": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 lock, or a door or container with a latch",
@@ -1702,8 +3156,23 @@
 },
 "Logic Bomb": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "6d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "until the next time you make your daily preparations",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 computer or item with the tech trait",
@@ -1711,8 +3180,12 @@
 },
 "Magic Passage": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "",
@@ -1720,8 +3193,12 @@
 },
 "Manifestation": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1729,8 +3206,12 @@
 },
 "Mask of Terror": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1738,8 +3219,24 @@
 },
 "Massacre": {
 "ar": "60-foot line",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "9d6",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"fx": {
+"10": [
+"10d6"
+]
+}
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -1747,8 +3244,12 @@
 },
 "Measure": {
 "ar": "200-foot emanation",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": true,
 "tg": "",
@@ -1756,8 +3257,12 @@
 },
 "Mending": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "non-magical object of light Bulk or less",
@@ -1765,8 +3270,12 @@
 },
 "Message": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "see below",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -1774,8 +3283,12 @@
 },
 "Metamorphosis": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1783,8 +3296,12 @@
 },
 "Mind Probe": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "1 creature",
@@ -1792,8 +3309,12 @@
 },
 "Mind Reading": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 round or sustained up to 1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "1 creature",
@@ -1801,8 +3322,23 @@
 },
 "Mind Skewer": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -1810,8 +3346,12 @@
 },
 "Mindlink": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -1819,8 +3359,12 @@
 },
 "Mislead": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": true,
 "tg": "",
@@ -1828,8 +3372,12 @@
 },
 "Mist": {
 "ar": "20-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -1837,8 +3385,12 @@
 },
 "Moment of Renewal": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "up to 6 creatures",
@@ -1846,8 +3398,12 @@
 },
 "Monstrosity Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1855,8 +3411,23 @@
 },
 "Motivating Ringtone": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "1d8+4",
+"h": 1,
+"t": "untyped"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d8+4"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 comm unit",
@@ -1864,8 +3435,12 @@
 },
 "Mountain Resilience": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "20 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -1873,8 +3448,12 @@
 },
 "Mystic Armor": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1882,8 +3461,12 @@
 },
 "Nature Incarnate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1891,8 +3474,12 @@
 },
 "Nature's Pathway": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1900,8 +3487,12 @@
 },
 "Never Mind": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -1909,8 +3500,12 @@
 },
 "New Game": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "varies",
@@ -1918,8 +3513,12 @@
 },
 "Nightmare": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 day",
+"hg": null,
 "rg": "planetary",
 "su": false,
 "tg": "1 creature you know by name",
@@ -1927,8 +3526,23 @@
 },
 "Noise Blast": {
 "ar": "10-foot burst",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "2d10",
+"h": 0,
+"t": "sonic"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "",
@@ -1936,8 +3550,12 @@
 },
 "Oaken Resilience": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -1945,8 +3563,12 @@
 },
 "One with Plants": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes or 8 hours",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1954,8 +3576,12 @@
 },
 "One with Stone": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes or 8 hours",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -1963,8 +3589,12 @@
 },
 "Outcast's Curse": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -1972,8 +3602,23 @@
 },
 "Overheat": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -1981,8 +3626,23 @@
 },
 "Overload Systems": {
 "ar": "60-foot cone",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "7d8",
+"h": 0,
+"t": "electricity"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -1990,8 +3650,12 @@
 },
 "Parallel Forms": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": true,
 "tg": "",
@@ -1999,8 +3663,12 @@
 },
 "Paralyze": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2008,8 +3676,12 @@
 },
 "Paranoia": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2017,8 +3689,12 @@
 },
 "Peaceful Bubble": {
 "ar": "100-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "24 hours",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "",
@@ -2026,8 +3702,12 @@
 },
 "Peaceful Rest": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the next time you make your daily preparations",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 corpse",
@@ -2035,8 +3715,12 @@
 },
 "Personal Gravity": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2044,8 +3728,12 @@
 },
 "Pest Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2053,8 +3741,12 @@
 },
 "Petrify": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature made of organic material",
@@ -2062,8 +3754,18 @@
 },
 "Phantasmagoria": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "16d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "any number of creatures",
@@ -2071,8 +3773,23 @@
 },
 "Phantasmal Calamity": {
 "ar": "30-foot burst",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "11d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -2080,8 +3797,18 @@
 },
 "Phantasmal Fleet": {
 "ar": "60-foot burst",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "10d8",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -2089,8 +3816,12 @@
 },
 "Phantasmal Minion": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "60 feet",
 "su": true,
 "tg": "",
@@ -2098,8 +3829,23 @@
 },
 "Phantom Pain": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "2d4",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"2d4"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2107,8 +3853,12 @@
 },
 "Pinpoint": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "unlimited",
 "su": false,
 "tg": "1 creature or object",
@@ -2116,8 +3866,12 @@
 },
 "Planar Palace": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the next time you make your daily preparations",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "",
@@ -2125,8 +3879,12 @@
 },
 "Planar Seal": {
 "ar": "60-foot burst",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -2134,8 +3892,12 @@
 },
 "Planar Tether": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2143,8 +3905,12 @@
 },
 "Plant Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2152,8 +3918,23 @@
 },
 "Pocket Vacuum": {
 "ar": "20-foot burst",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "5d12",
+"h": 0,
+"t": "bludgeoning"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d12"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -2161,8 +3942,12 @@
 },
 "Possession": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 living creature",
@@ -2170,8 +3955,12 @@
 },
 "Prestidigitation": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "10 feet",
 "su": true,
 "tg": "1 object (cook, lift, or tidy only)",
@@ -2179,8 +3968,12 @@
 },
 "Project Image": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2188,8 +3981,18 @@
 },
 "Promession": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "6d8",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature or unattended object",
@@ -2197,8 +4000,12 @@
 },
 "Protection": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -2206,8 +4013,23 @@
 },
 "Pummeling Rubble": {
 "ar": "15-foot cone",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "2d4",
+"h": 0,
+"t": "bludgeoning"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d4"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -2215,8 +4037,12 @@
 },
 "Punishing Winds": {
 "ar": "30-foot cylinder",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "100 feet",
 "su": true,
 "tg": "",
@@ -2224,8 +4050,12 @@
 },
 "Quantum Analysis": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": true,
 "tg": "",
@@ -2233,8 +4063,18 @@
 },
 "Quantum Negation": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "20d10",
+"h": 0,
+"t": "untyped"
+}
+],
 "du": "",
+"hg": null,
 "rg": "within your quantum field",
 "su": false,
 "tg": "1 creature",
@@ -2242,8 +4082,12 @@
 },
 "Raise Dead": {
 "ar": "",
+"bs": false,
 "co": "gemstones worth a total value of the target's level (minimum 1) × 2,000 credits",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "10 feet",
 "su": false,
 "tg": "1 dead creature of 13th level or lower",
@@ -2251,8 +4095,12 @@
 },
 "Read Aura": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 object",
@@ -2260,8 +4108,12 @@
 },
 "Read Omens": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2269,8 +4121,23 @@
 },
 "Reality Wipe": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "10d6",
+"h": 0,
+"t": "spirit"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -2278,8 +4145,12 @@
 },
 "Recharge Weapon": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 weapon with capacity",
@@ -2287,8 +4158,12 @@
 },
 "Regenerate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing living creature",
@@ -2296,8 +4171,12 @@
 },
 "Remake": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "5 feet",
 "su": false,
 "tg": "",
@@ -2305,8 +4184,12 @@
 },
 "Remix": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "60 feet",
 "su": true,
 "tg": "1 bonded creature",
@@ -2314,8 +4197,12 @@
 },
 "Reorient": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -2323,8 +4210,12 @@
 },
 "Repulsion": {
 "ar": "40-foot emanation",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2332,8 +4223,12 @@
 },
 "Resist Energy": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -2341,8 +4236,12 @@
 },
 "Retrocognition": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": true,
 "tg": "",
@@ -2350,8 +4249,12 @@
 },
 "Revealing Light": {
 "ar": "10-foot burst",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -2359,8 +4262,18 @@
 },
 "Revival": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "10d8+40",
+"h": 1,
+"t": "untyped"
+}
+],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "dead creatures and living creatures of your choice within range",
@@ -2368,8 +4281,12 @@
 },
 "Rewrite Memory": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "unlimited",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2377,8 +4294,12 @@
 },
 "Ricochet": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 or 2 creatures",
@@ -2386,8 +4307,23 @@
 },
 "Rocket Dash": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "6d12",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d12"
+],
+"iv": 2
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -2395,8 +4331,12 @@
 },
 "Root of All Pain": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "",
@@ -2404,8 +4344,12 @@
 },
 "Sanctuary": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -2413,8 +4357,12 @@
 },
 "Scan Environment": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2422,8 +4370,12 @@
 },
 "Scouting Eye": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "see text",
 "su": true,
 "tg": "",
@@ -2431,8 +4383,12 @@
 },
 "Scrying": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "planetary",
 "su": true,
 "tg": "1 creature",
@@ -2440,8 +4396,12 @@
 },
 "See the Unseen": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2449,8 +4409,12 @@
 },
 "Seek the Stars": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2458,8 +4422,12 @@
 },
 "Selective Invisibility": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "500 feet",
 "su": false,
 "tg": "1 willing creature touched and one within range",
@@ -2467,8 +4435,12 @@
 },
 "Sending": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "planetary",
 "su": false,
 "tg": "1 creature you know well",
@@ -2476,8 +4448,12 @@
 },
 "Shadow Blast": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "varies",
 "su": false,
 "tg": "",
@@ -2485,8 +4461,12 @@
 },
 "Shadow Prison": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -2494,8 +4474,23 @@
 },
 "Shadow Snap": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "1d10",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": true,
 "tg": "1 creature",
@@ -2503,8 +4498,12 @@
 },
 "Shape Stone": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "cube of stone 10 feet across or smaller",
@@ -2512,8 +4511,12 @@
 },
 "Shape Wood": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "an unworked piece of wood up to 20 cubic feet in volume",
@@ -2521,8 +4524,12 @@
 },
 "Share Life": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2530,8 +4537,24 @@
 },
 "Share Pain": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "3d12",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"fx": {
+"6": [
+"6d12"
+]
+}
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2539,8 +4562,23 @@
 },
 "Shatter": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "2d10",
+"h": 0,
+"t": "sonic"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 unattended object",
@@ -2548,8 +4586,12 @@
 },
 "Shield": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the start of your next turn",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2557,8 +4599,12 @@
 },
 "Shifting Surge": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute or until discharged",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "one weapon held by you or a willing ally that deals acid, cold, electricity, fire, or sonic damage",
@@ -2566,8 +4612,12 @@
 },
 "Shrink": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "5 minutes",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 willing creature",
@@ -2575,8 +4625,12 @@
 },
 "Shuffle Repeat": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "60 feet",
 "su": true,
 "tg": "1 bonded creature",
@@ -2584,8 +4638,12 @@
 },
 "Sift the Sphere": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2593,8 +4651,12 @@
 },
 "Sigil": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "unlimited",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature or object",
@@ -2602,8 +4664,12 @@
 },
 "Silence": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -2611,8 +4677,18 @@
 },
 "Singularity Seed": {
 "ar": "5-foot square",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "10d10",
+"h": 0,
+"t": "bludgeoning"
+}
+],
 "du": "1 minute",
+"hg": null,
 "rg": "100 feet",
 "su": false,
 "tg": "",
@@ -2620,8 +4696,12 @@
 },
 "Skim Data": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "one dataset contained within a touched object",
@@ -2629,8 +4709,12 @@
 },
 "Skyfire Wings": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2638,8 +4722,12 @@
 },
 "Sleep": {
 "ar": "5-foot burst",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "",
@@ -2647,8 +4735,23 @@
 },
 "Slice Reality": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "7d8",
+"h": 0,
+"t": "void"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -2656,8 +4759,12 @@
 },
 "Slow": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2665,8 +4772,23 @@
 },
 "Sonic Scream": {
 "ar": "15-foot cone",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "1d8",
+"h": 0,
+"t": "sonic"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -2674,8 +4796,23 @@
 },
 "Soothe": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "1d10+4",
+"h": 1,
+"t": "untyped"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d10+4"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 willing creature",
@@ -2683,8 +4820,23 @@
 },
 "Soul Surge": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "6d6",
+"h": 0,
+"t": "spirit"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -2692,8 +4844,12 @@
 },
 "Sound Body": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -2701,8 +4857,12 @@
 },
 "Speak with Animals": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2710,8 +4870,12 @@
 },
 "Speak with Computers": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2719,8 +4883,12 @@
 },
 "Speak with Plants": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2728,8 +4896,12 @@
 },
 "Speak with Stones": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2737,8 +4909,23 @@
 },
 "Spirit Blast": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "16d6",
+"h": 0,
+"t": "spirit"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2746,8 +4933,23 @@
 },
 "Spirit Link": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "2",
+"h": 1,
+"t": "untyped"
+}
+],
 "du": "10 minutes",
+"hg": {
+"add": [
+"2"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 willing creature",
@@ -2755,8 +4957,23 @@
 },
 "Spiritual Armament": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "2d8",
+"h": 0,
+"t": "untyped"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 2
+},
 "rg": "120 feet",
 "su": true,
 "tg": "1 creature",
@@ -2764,8 +4981,12 @@
 },
 "Stabilize": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 dying creature",
@@ -2773,8 +4994,12 @@
 },
 "Status": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the next time you make your daily preparations",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing living creature",
@@ -2782,8 +5007,12 @@
 },
 "Stumble": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "100 feet",
 "su": false,
 "tg": "1 creature",
@@ -2791,8 +5020,12 @@
 },
 "Stupefy": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2800,8 +5033,12 @@
 },
 "Subconscious Suggestion": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2809,8 +5046,12 @@
 },
 "Subjective Reality": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "500 feet",
 "su": true,
 "tg": "1 creature or object",
@@ -2818,8 +5059,12 @@
 },
 "Suggestion": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -2827,8 +5072,12 @@
 },
 "Summon Animal": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2836,8 +5085,12 @@
 },
 "Summon Celestial": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2845,8 +5098,12 @@
 },
 "Summon Construct": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2854,8 +5111,12 @@
 },
 "Summon Dragon": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2863,8 +5124,12 @@
 },
 "Summon Elemental": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2872,8 +5137,12 @@
 },
 "Summon Entity": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2881,8 +5150,12 @@
 },
 "Summon Fey": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2890,8 +5163,12 @@
 },
 "Summon Fiend": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2899,8 +5176,12 @@
 },
 "Summon Giant": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2908,8 +5189,12 @@
 },
 "Summon Instrument": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2917,8 +5202,12 @@
 },
 "Summon Monitor": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2926,8 +5215,12 @@
 },
 "Summon Plant or Fungus": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2935,8 +5228,12 @@
 },
 "Summon Robot": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2944,8 +5241,12 @@
 },
 "Summon Undead": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "",
@@ -2953,8 +5254,23 @@
 },
 "Sunburst": {
 "ar": "60-foot burst",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "8d10",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -2962,8 +5278,12 @@
 },
 "Supercharge Weapon": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute or until discharged",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 weapon held by you or a willing ally",
@@ -2971,8 +5291,12 @@
 },
 "Sure Footing": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -2980,8 +5304,12 @@
 },
 "Sure Strike": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the end of your turn",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2989,8 +5317,12 @@
 },
 "Synaptic Pulse": {
 "ar": "30-foot emanation",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 round",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -2998,8 +5330,12 @@
 },
 "Tailwind": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3007,8 +5343,12 @@
 },
 "Talking Corpse": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 corpse",
@@ -3016,8 +5356,12 @@
 },
 "Tangle Vine": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -3025,8 +5369,12 @@
 },
 "Tech Intuition": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3034,8 +5382,12 @@
 },
 "Telekinetic Hand": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": true,
 "tg": "1 unattended object of light Bulk or less",
@@ -3043,8 +5395,12 @@
 },
 "Telekinetic Haul": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": true,
 "tg": "1 unattended object of up to 80 Bulk with no dimension longer than 20 feet",
@@ -3052,8 +5408,12 @@
 },
 "Telekinetic Maneuver": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -3061,8 +5421,23 @@
 },
 "Telekinetic Projectile": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "untyped"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -3070,8 +5445,18 @@
 },
 "Telekinetic Strangulation": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [
+{
+"f": "6d12",
+"h": 0,
+"t": "bludgeoning"
+}
+],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -3079,8 +5464,12 @@
 },
 "Telekinetic Tantrum": {
 "ar": "100-foot burst",
+"bs": false,
 "co": "",
+"dd": "ac",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "500 feet",
 "su": true,
 "tg": "",
@@ -3088,8 +5477,12 @@
 },
 "Telepathy": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3097,8 +5490,12 @@
 },
 "Teleport": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "100 miles",
 "su": false,
 "tg": "you and up to 4 targets touched, either willing creatures or objects roughly the size of a creature.",
@@ -3106,8 +5503,12 @@
 },
 "Temporal Bullets": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3115,8 +5516,29 @@
 },
 "Thunderstrike": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "1d12",
+"h": 0,
+"t": "electricity"
+},
+{
+"f": "1d4",
+"h": 0,
+"t": "sonic"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d12",
+"1d4"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -3124,8 +5546,12 @@
 },
 "Time Loop": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "within your quantum field",
 "su": false,
 "tg": "up to 5 creatures",
@@ -3133,8 +5559,23 @@
 },
 "Time's Edge": {
 "ar": "60-foot line",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "5d6",
+"h": 0,
+"t": "slashing"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -3142,8 +5583,23 @@
 },
 "Toxic Cloud": {
 "ar": "20-foot burst",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "6d8",
+"h": 0,
+"t": "poison"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d8"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -3151,8 +5607,12 @@
 },
 "Translate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -3160,8 +5620,12 @@
 },
 "Translocate": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -3169,8 +5633,12 @@
 },
 "True Target": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until the start of your next turn",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "4 creatures",
@@ -3178,8 +5646,12 @@
 },
 "Truesight": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3187,8 +5659,12 @@
 },
 "Truespeech": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -3196,8 +5672,12 @@
 },
 "Uncontrollable Dance": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -3205,8 +5685,12 @@
 },
 "Unfettered Movement": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature touched",
@@ -3214,8 +5698,12 @@
 },
 "Unfettered Pack": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "up to 10 creatures",
@@ -3223,8 +5711,23 @@
 },
 "Vampiric Exsanguination": {
 "ar": "30-foot cone",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "12d6",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -3232,8 +5735,23 @@
 },
 "Vampiric Feast": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "6d6",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "touch",
 "su": false,
 "tg": "1 living creature",
@@ -3241,8 +5759,12 @@
 },
 "Vapor Form": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "5 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 willing creature",
@@ -3250,8 +5772,12 @@
 },
 "Veil of Privacy": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "8 hours",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature or object",
@@ -3259,8 +5785,18 @@
 },
 "Verdant Code": {
 "ar": "20-foot burst",
+"bs": true,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "piercing"
+}
+],
 "du": "",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 unattended object with the tech trait",
@@ -3268,8 +5804,12 @@
 },
 "Vibe Check": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 round",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "1 creature",
@@ -3277,8 +5817,12 @@
 },
 "Vibrant Pattern": {
 "ar": "10-foot burst",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": true,
 "tg": "",
@@ -3286,8 +5830,23 @@
 },
 "Vision of Death": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "8d6",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d6"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 living creature",
@@ -3295,8 +5854,12 @@
 },
 "Vital Beacon": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "until your next daily preparations",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3304,8 +5867,12 @@
 },
 "Vital Rebirth": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "60 feet",
 "su": false,
 "tg": "the triggering creature",
@@ -3313,8 +5880,23 @@
 },
 "Vitality Lash": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "vitality"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature that is undead or otherwise has void healing",
@@ -3322,8 +5904,12 @@
 },
 "Vitality Nova": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3331,8 +5917,12 @@
 },
 "Vitality Web": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": true,
 "tg": "2 bonded creatures",
@@ -3340,8 +5930,23 @@
 },
 "Void Scour": {
 "ar": "60-foot burst",
+"bs": false,
 "co": "",
+"dd": "reflex",
+"dm": [
+{
+"f": "10d10",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d10"
+],
+"iv": 1
+},
 "rg": "500 feet",
 "su": false,
 "tg": "",
@@ -3349,8 +5954,12 @@
 },
 "Void Seed": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 living creature",
@@ -3358,8 +5967,12 @@
 },
 "Void Vessel": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "8 hours",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "you and up to 10 willing creatures",
@@ -3367,8 +5980,23 @@
 },
 "Void Warp": {
 "ar": "",
+"bs": true,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "2d4",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d4"
+],
+"iv": 1
+},
 "rg": "30 feet",
 "su": false,
 "tg": "1 living creature",
@@ -3376,8 +6004,12 @@
 },
 "Void Whispers": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "1 creature",
@@ -3385,8 +6017,18 @@
 },
 "Wails of the Damned": {
 "ar": "40-foot emanation",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "8d10",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3394,8 +6036,23 @@
 },
 "Wall of Fire": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "4d6",
+"h": 0,
+"t": "fire"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -3403,8 +6060,12 @@
 },
 "Wall of Force": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "",
@@ -3412,8 +6073,23 @@
 },
 "Wall of Ice": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "2d6",
+"h": 0,
+"t": "cold"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d6"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -3421,8 +6097,29 @@
 },
 "Wall of Plasma": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "4d6",
+"h": 0,
+"t": "fire"
+},
+{
+"f": "2d6",
+"h": 0,
+"t": "electricity"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"0",
+"1d6"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -3430,8 +6127,12 @@
 },
 "Wall of Steel": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -3439,8 +6140,12 @@
 },
 "Wall of Stone": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -3448,8 +6153,23 @@
 },
 "Wall of Thorns": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [
+{
+"f": "3d4",
+"h": 0,
+"t": "piercing"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"1d4"
+],
+"iv": 1
+},
 "rg": "60 feet",
 "su": false,
 "tg": "",
@@ -3457,8 +6177,12 @@
 },
 "Wall of Wind": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "",
@@ -3466,8 +6190,12 @@
 },
 "Warp Mind": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -3475,8 +6203,12 @@
 },
 "Warp Presence": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "varies",
+"hg": null,
 "rg": "120 feet",
 "su": false,
 "tg": "the triggering enemy",
@@ -3484,8 +6216,12 @@
 },
 "Warp Probability": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3493,8 +6229,12 @@
 },
 "Warp Terrain": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3502,8 +6242,23 @@
 },
 "Warp Time": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [
+{
+"f": "1d10",
+"h": 0,
+"t": "void"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"1d10"
+],
+"iv": 2
+},
 "rg": "",
 "su": false,
 "tg": "",
@@ -3511,8 +6266,12 @@
 },
 "Warp World": {
 "ar": "10-foot burst",
+"bs": false,
 "co": "",
+"dd": "fortitude",
+"dm": [],
 "du": "1 round",
+"hg": null,
 "rg": "within your quantum field",
 "su": false,
 "tg": "",
@@ -3520,8 +6279,12 @@
 },
 "Water Breathing": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "1 hour",
+"hg": null,
 "rg": "30 feet",
 "su": false,
 "tg": "up to 5 creatures",
@@ -3529,8 +6292,12 @@
 },
 "Water Walk": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "touch",
 "su": false,
 "tg": "1 creature",
@@ -3538,8 +6305,12 @@
 },
 "Wave of Despair": {
 "ar": "30-foot cone",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 or more rounds",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3547,8 +6318,23 @@
 },
 "Wave of Warning": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "7d8",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "",
+"hg": {
+"add": [
+"2d8"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature, plus any number of additional creatures",
@@ -3556,8 +6342,29 @@
 },
 "Weight of Ages": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [
+{
+"f": "3d8",
+"h": 0,
+"t": "bludgeoning"
+},
+{
+"f": "3d8",
+"h": 0,
+"t": "mental"
+}
+],
 "du": "1 minute",
+"hg": {
+"add": [
+"0",
+"2d8"
+],
+"iv": 1
+},
 "rg": "120 feet",
 "su": false,
 "tg": "1 creature",
@@ -3565,8 +6372,12 @@
 },
 "Wild Bond": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",
@@ -3574,8 +6385,12 @@
 },
 "Wisp Ally": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "will",
+"dm": [],
 "du": "1 minute",
+"hg": null,
 "rg": "120 feet",
 "su": true,
 "tg": "one creature",
@@ -3583,8 +6398,12 @@
 },
 "X-Ray Vision": {
 "ar": "",
+"bs": false,
 "co": "",
+"dd": "",
+"dm": [],
 "du": "10 minutes",
+"hg": null,
 "rg": "",
 "su": false,
 "tg": "",

@@ -536,6 +536,16 @@ function featFits(f,slot,c){if(f.l>slot.l)return false;const tr=f.tr.toLowerCase
 /* ---------- dice ---------- */
 function d(n){return 1+Math.floor(Math.random()*n)}
 function toast(html,cls){const t=document.getElementById('toast');const el=document.createElement('div');if(cls)el.className=cls;el.innerHTML=html;t.append(el);while(t.children.length>4)t.firstChild.remove();setTimeout(()=>el.remove(),9000)}
+// spell dice at a given cast rank, from base formulas + heightening (interval adds dice; fixed replaces)
+function addDice(base,add,n){const T={},k=[];let con=0;const eat=(f,m)=>String(f||'').replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const x=p.match(/^([+-]?)(\d*)d(\d+)$/);if(x){const sz=x[3];if(!(sz in T)){T[sz]=0;k.push(sz)}T[sz]+=(x[1]==='-'?-1:1)*(+(x[2]||1))*m}else if(p&&!isNaN(+p))con+=(+p)*m});eat(base,1);if(add&&n>0)eat(add,n);
+ return k.filter(z=>T[z]>0).map(z=>T[z]+'d'+z).join('+')+(con?sg(con):'')}
+function spellDice(s,rank){if(!s||!s.dm||!s.dm.length)return[];const b=s.r||1,h=s.hg;
+ return s.dm.map((x,i)=>{let f=x.f.replace(/R/g,rank);if(h&&h.iv)f=addDice(f,h.add[i],Math.floor((rank-b)/h.iv));else if(h&&h.fx){const lv=Object.keys(h.fx).map(Number).filter(l=>l<=rank).sort((a,c)=>c-a)[0];if(lv&&h.fx[lv][i])f=h.fx[lv][i]}else f=addDice(f,'',0);return{f,t:x.t,h:x.h}}).filter(x=>x.f)}
+const SAVEN={fortitude:'Fortitude',reflex:'Reflex',will:'Will'};
+function castRolls(s,rank,R){if(!s)return;const nm=s.n;
+ if(s.dd==='ac')rollCheck(nm+' — spell attack',R.spAtk);
+ else if(SAVEN[s.dd])toast(`<em class="tn">${esc(nm)}</em>: targets attempt a ${s.bs?'basic ':''}${SAVEN[s.dd]} save against your spell DC <b>${R.spDC}</b>`);
+ spellDice(s,rank).forEach(x=>rollExpr(`${nm} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}`,x.f))}
 function rollCheck(label,mod){const r=d(20),tot=r+mod;toast(`${esc(label)}: d20 ${r} ${sg(mod)} = <b>${tot}</b>`,r===20?'nat20':r===1?'nat1':'')}
 function rollExpr(label,expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const m=p.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=+(m[2]||1),sgn=m[1]==='-'?-1:1;const rs=[];for(let i=0;i<n;i++){const x=d(+m[3]);rs.push(x);tot+=sgn*x}parts.push('['+rs.join(',')+']')}else if(p){tot+=+p;parts.push(p)}});
  toast(`${esc(label)}: ${esc(parts.join(' '))} = <b>${tot}</b>`)}
@@ -726,7 +736,7 @@ function vSpells(c,R){const k=CLS[c.cls];const tl=R.trad?R.trad[0]:'';
  const rng=s=>{const v=s.rg||s.range||'';return v?(/^\d+$/.test(v)?v+' feet':v):'—'};
  const sline=(id,val,kind,r)=>{const s=byName(SP,val);const res=kind==='c'?'no slot':kind==='f'?'1 Focus Point':`1 ${ord(r)}-rank slot`;
   return`<div class="feat spl"><div class="spellrow"><input id="${id}" data-k="${id}" list="${kind==='c'?'dlC':kind==='f'?'dlF':'dlS'+r}" value="${esc(val||'')}" placeholder="Search spells">${castBtn(id,s)}</div>
-  ${s?`<div class="spstats"><div><span>Range</span><b>${esc(rng(s))}</b></div><div><span>${s.tg?'Targets':'Area'}</span><b>${esc(s.tg||s.ar||'—')}</b></div><div><span>Cost</span><b>${esc(acts(s.tm||s.act))} · ${res}${s.co?' · '+esc(s.co):''}</b></div>${s.df?`<div><span>Defense</span><b>${esc(s.df)}${/Fort|Ref|Will/.test(s.df)?` · DC ${R.spDC}`:s.df==='AC'?` · ${R0(s.n,R.spAtk,'atk '+sg(R.spAtk))}`:''}</b></div>`:''}${s.du?`<div><span>Duration</span><b>${s.su?'Sustained, ':''}${esc(s.du)}</b></div>`:''}</div>
+  ${s?`<div class="spstats"><div><span>Range</span><b>${esc(rng(s))}</b></div><div><span>${s.tg?'Targets':'Area'}</span><b>${esc(s.tg||s.ar||'—')}</b></div><div><span>Cost</span><b>${esc(acts(s.tm||s.act))} · ${res}${s.co?' · '+esc(s.co):''}</b></div>${s.df?`<div><span>Defense</span><b>${esc(s.df)}${/Fort|Ref|Will/.test(s.df)?` · DC ${R.spDC}`:s.df==='AC'?` · ${R0(s.n,R.spAtk,'atk '+sg(R.spAtk))}`:''}</b></div>`:''}${(()=>{const dk=spellDice(s,kind==='r'?r:R.maxRank);return dk.length?`<div><span>${dk.every(x=>x.h===1)?'Healing':dk.some(x=>x.h===2)?'Healing / damage':'Damage'}</span><b>${dk.map(x=>esc(x.f)+(x.t&&x.t!=='untyped'?' '+esc(x.t):'')).join(' + ')}</b></div>`:''})()}${s.du?`<div><span>Duration</span><b>${s.su?'Sustained, ':''}${esc(s.du)}</b></div>`:''}</div>
   <div class="mute spdesc">${s.r&&kind!=='c'?`<span class="tag">Rank ${s.r}</span>`:''}${esc(dsc(s))} ${ilink('spell',s.n,'','Details for '+s.n)}</div>${kind==='r'&&s.r>r?`<div class="warn">${esc(s.n)} is a rank ${s.r} spell — too high for a ${ord(r)}-rank slot.</div>`:kind==='c'&&s.t!=='C'?'<div class="warn">This isn\'t a cantrip.</div>':''}`:''}</div>`};
  if(!k.caster)return dls+`<div class="spcol"><div class="card"><h2>Spells</h2><p class="mute">${esc(c.cls)}s don't cast spells from a repertoire. Track innate spells or archetype spells below.</p><label>Innate &amp; other spells</label>${ta('spells.innate',c.spells.innate)}</div></div>`;
  const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);
@@ -858,9 +868,10 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,[data-rol
  if(t.dataset.delsess!==undefined){if(t.dataset.arm){c.sessions.splice(+t.dataset.delsess,1);commit()}else{t.dataset.arm=1;t.textContent='Tap again to delete'}return}
  if(t.dataset.lang){const l=t.dataset.lang;let mine=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean);mine=mine.includes(l)?mine.filter(x=>x!==l):[...mine,l];c.langs=mine.join(', ');commit();return}
  if(t.dataset.cast){const n=t.dataset.n,k=t.dataset.cast,r=+t.dataset.r;
-  if(k==='c'){toast(`Cast <em class="tn">${esc(n)}</em> — cantrips don't use a slot.`);return}
-  if(k==='f'){if((+c.spells.fp||0)<=0)return;c.spells.fp=(+c.spells.fp)-1;commit();toast(`Cast <em class="tn">${esc(n)}</em> — ${c.spells.fp} Focus Point${c.spells.fp===1?'':'s'} left.`);return}
-  const max=R.slots[r]||0,used=+c.spells.used[r]||0;if(used>=max)return;c.spells.used[r]=used+1;commit();toast(`Cast <em class="tn">${esc(n)}</em> — ${max-used-1} of ${max} rank ${r} slots left.`);return}
+  const sp=byName(SP,n);
+  if(k==='c'){toast(`Cast <em class="tn">${esc(n)}</em> at rank ${R.maxRank} — cantrips don't use a slot.`);castRolls(sp,R.maxRank,R);return}
+  if(k==='f'){if((+c.spells.fp||0)<=0)return;c.spells.fp=(+c.spells.fp)-1;commit();toast(`Cast <em class="tn">${esc(n)}</em> at rank ${R.maxRank} — ${c.spells.fp} Focus Point${c.spells.fp===1?'':'s'} left.`);castRolls(sp,R.maxRank,R);return}
+  const max=R.slots[r]||0,used=+c.spells.used[r]||0;if(used>=max)return;c.spells.used[r]=used+1;commit();toast(`Cast <em class="tn">${esc(n)}</em> at rank ${r} — ${max-used-1} of ${max} rank ${r} slots left.`);castRolls(sp,r,R);return}
  if(t.dataset.info){modal(infoHTML(t.dataset.info,t.dataset.n,t.dataset.x));return}
  if(t.dataset.skr){const k=t.dataset.skr,v=+t.dataset.v,min=+t.dataset.min,nm=t.dataset.nm,L=c.level;
   const nv=v;
