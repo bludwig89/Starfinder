@@ -635,7 +635,7 @@ function vBuild(c,R){const an=ANC[c.ancestry],k=CLS[c.cls],bg=byName(BG,c.backgr
   ${grp('Common ancestry languages',LANGS.anc)}${grp('Common regional languages',LANGS.reg)}${grp('Uncommon languages',LANGS.unc)}</div>`})()}</div>
 <div class="card"><h2>Free Attribute Boosts</h2><p class="mute">Four boosts at level 1, then four more at levels 5, 10, 15 and 20. Each set must go to four different attributes. Each boost adds +1 (only +½ once a modifier is +4 or higher).</p>
  <div class="boostcol">${[1,5,10,15,20].map(boostRow).join('')}</div>
- <details class="adjbox"><summary class="mute">Manual adjustments for anything the sheet doesn't model</summary><div class="attrs">${ATTRS.map(a=>`<div><label>${a} adj.</label>${inp('adj.'+a,c.adj[a],'number')}</div>`).join('')}</div></details></div>
+ ${(()=>{const any=ATTRS.some(a=>+c.adj[a]);return`<div class="row invadd"><button type="button" class="ghost" data-toggle="adjform" aria-expanded="${any}">Manual Adjustments</button></div><div id="adjform" class="customform"${any?'':' hidden'}><p class="mute" style="margin:0 0 6px">For anything the sheet doesn't model.</p><div class="attrs">${ATTRS.map(a=>`<div><label for="adj.${a}">${a} adj.</label>${inp('adj.'+a,c.adj[a],'number')}</div>`).join('')}</div></div>`})()}</div>
  </div><div class="bcolR">
  <div class="card"><h2>Ancestry</h2><div class="g2"><div><label>Ancestry</label>${sel('ancestry',Object.keys(ANC),c.ancestry)}</div>
  <div><label>Heritage</label>${sel('heritage',HE.filter(h=>h.anc===c.ancestry.toLowerCase()||h.anc==='versatile').map(h=>h.n),c.heritage,'— choose —')}</div></div>
