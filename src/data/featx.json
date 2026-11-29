@@ -23,11 +23,35 @@
 ],
 "sv": []
 },
+"Alluring Pheromones": {
+"dm": [],
+"fl": [],
+"sk": [
+"Diplomacy"
+],
+"sv": []
+},
+"Always on Alert": {
+"dm": [],
+"fl": [],
+"sk": [
+"Stealth"
+],
+"sv": []
+},
 "Arcane Sense": {
 "dm": [],
 "fl": [],
 "sk": [
 "Arcana"
+],
+"sv": []
+},
+"Armor Ace": {
+"dm": [],
+"fl": [],
+"sk": [
+"Reflex"
 ],
 "sv": []
 },
@@ -54,7 +78,8 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Intimidation"
+"Intimidation",
+"Perception"
 ],
 "sv": []
 },
@@ -140,6 +165,14 @@
 ],
 "sv": []
 },
+"Bullet Fever": {
+"dm": [],
+"fl": [],
+"sk": [
+"Will"
+],
+"sv": []
+},
 "Bullet Hell": {
 "dm": [],
 "fl": [],
@@ -159,6 +192,16 @@
 ],
 "sv": []
 },
+"Canny Acumen": {
+"dm": [],
+"fl": [],
+"sk": [
+"Fortitude",
+"Reflex",
+"Will"
+],
+"sv": []
+},
 "Cat Fall": {
 "dm": [],
 "fl": [],
@@ -171,7 +214,16 @@
 "dm": [],
 "fl": [],
 "sk": [
+"Diplomacy",
 "Deception"
+],
+"sv": []
+},
+"Clinging Bite": {
+"dm": [],
+"fl": [],
+"sk": [
+"Athletics"
 ],
 "sv": []
 },
@@ -180,6 +232,14 @@
 "fl": [],
 "sk": [
 "Athletics"
+],
+"sv": []
+},
+"Collateral Witness": {
+"dm": [],
+"fl": [],
+"sk": [
+"Intimidation"
 ],
 "sv": []
 },
@@ -199,10 +259,19 @@
 ],
 "sv": []
 },
+"Commanding Pheromones": {
+"dm": [],
+"fl": [],
+"sk": [
+"Intimidation"
+],
+"sv": []
+},
 "Communal Crafting": {
 "dm": [],
 "fl": [],
 "sk": [
+"Religion",
 "Crafting"
 ],
 "sv": []
@@ -234,7 +303,12 @@
 "Diplomacy",
 "Perception"
 ],
-"sv": []
+"sv": [
+{
+"b": false,
+"s": "will"
+}
+]
 },
 "Constellation Vortex": {
 "dm": [
@@ -304,6 +378,22 @@
 ],
 "sv": []
 },
+"Cut 'Em Deep": {
+"dm": [],
+"fl": [],
+"sk": [
+"Intimidation"
+],
+"sv": []
+},
+"Dance!": {
+"dm": [],
+"fl": [],
+"sk": [
+"Reflex"
+],
+"sv": []
+},
 "Danger Awareness": {
 "dm": [],
 "fl": [],
@@ -351,11 +441,46 @@
 "sk": [],
 "sv": []
 },
+"Data Bond": {
+"dm": [],
+"fl": [],
+"sk": [
+"Computers"
+],
+"sv": []
+},
+"Dauntless": {
+"dm": [],
+"fl": [],
+"sk": [
+"Intimidation"
+],
+"sv": []
+},
 "Deadlift": {
 "dm": [],
 "fl": [],
 "sk": [
 "Athletics"
+],
+"sv": []
+},
+"Death Blossom": {
+"dm": [],
+"fl": [],
+"sk": [],
+"sv": [
+{
+"b": false,
+"s": "reflex"
+}
+]
+},
+"Deathly Constitution": {
+"dm": [],
+"fl": [],
+"sk": [
+"Fortitude"
 ],
 "sv": []
 },
@@ -390,7 +515,8 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Computers"
+"Computers",
+"Deception"
 ],
 "sv": []
 },
@@ -399,6 +525,14 @@
 "fl": [],
 "sk": [
 "Athletics"
+],
+"sv": []
+},
+"Distant Feint": {
+"dm": [],
+"fl": [],
+"sk": [
+"Deception"
 ],
 "sv": []
 },
@@ -414,7 +548,8 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Religion"
+"Religion",
+"Society"
 ],
 "sv": []
 },
@@ -429,11 +564,43 @@
 }
 ]
 },
+"Eager Combatant": {
+"dm": [],
+"fl": [],
+"sk": [
+"Athletics"
+],
+"sv": []
+},
+"Effortless Influencer": {
+"dm": [],
+"fl": [],
+"sk": [
+"Deception"
+],
+"sv": []
+},
 "Electrical Engineer": {
 "dm": [],
 "fl": [],
 "sk": [
 "Crafting"
+],
+"sv": []
+},
+"Electromagnetic Whiskers": {
+"dm": [],
+"fl": [],
+"sk": [
+"Perception"
+],
+"sv": []
+},
+"Encode Presence": {
+"dm": [],
+"fl": [],
+"sk": [
+"Stealth"
 ],
 "sv": []
 },
@@ -451,6 +618,14 @@
 "fl": [],
 "sk": [
 "Survival"
+],
+"sv": []
+},
+"Explosive Deflection": {
+"dm": [],
+"fl": [],
+"sk": [
+"Reflex"
 ],
 "sv": []
 },
@@ -479,6 +654,14 @@
 ],
 "sv": []
 },
+"Fast Recovery": {
+"dm": [],
+"fl": [],
+"sk": [
+"Fortitude"
+],
+"sv": []
+},
 "Favored Disguise": {
 "dm": [],
 "fl": [],
@@ -499,7 +682,9 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Piloting"
+"Piloting",
+"Crafting",
+"Computers"
 ],
 "sv": []
 },
@@ -525,6 +710,7 @@
 "dm": [],
 "fl": [],
 "sk": [
+"Stealth",
 "Computers"
 ],
 "sv": []
@@ -566,6 +752,14 @@
 "fl": [],
 "sk": [
 "Performance"
+],
+"sv": []
+},
+"Headstrong": {
+"dm": [],
+"fl": [],
+"sk": [
+"Intimidation"
 ],
 "sv": []
 },
@@ -613,7 +807,16 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Performance"
+"Performance",
+"Diplomacy"
+],
+"sv": []
+},
+"Incredible Initiative": {
+"dm": [],
+"fl": [],
+"sk": [
+"Perception"
 ],
 "sv": []
 },
@@ -621,7 +824,17 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Intimidation"
+"Intimidation",
+"Deception"
+],
+"sv": []
+},
+"Internal Compartment": {
+"dm": [],
+"fl": [],
+"sk": [
+"Thievery",
+"Perception"
 ],
 "sv": []
 },
@@ -669,7 +882,9 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Performance"
+"Performance",
+"Intimidation",
+"Diplomacy"
 ],
 "sv": []
 },
@@ -685,7 +900,8 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Deception"
+"Deception",
+"Medicine"
 ],
 "sv": []
 },
@@ -793,12 +1009,28 @@
 ],
 "sv": []
 },
+"Load-Bearing Hero": {
+"dm": [],
+"fl": [],
+"sk": [
+"Fortitude"
+],
+"sv": []
+},
 "Long Whiskered": {
 "dm": [],
 "fl": [
 15
 ],
 "sk": [],
+"sv": []
+},
+"Look Alive": {
+"dm": [],
+"fl": [],
+"sk": [
+"Reflex"
+],
 "sv": []
 },
 "Magical Crafting": {
@@ -813,6 +1045,8 @@
 "dm": [],
 "fl": [],
 "sk": [
+"Diplomacy",
+"Deception",
 "Society"
 ],
 "sv": []
@@ -821,7 +1055,9 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Perception"
+"Perception",
+"Diplomacy",
+"Deception"
 ],
 "sv": []
 },
@@ -830,7 +1066,9 @@
 "fl": [
 5
 ],
-"sk": [],
+"sk": [
+"Will"
+],
 "sv": []
 },
 "Menacing Laughter": {
@@ -841,6 +1079,19 @@
 ],
 "sv": []
 },
+"Mental Interference": {
+"dm": [],
+"fl": [],
+"sk": [
+"Will"
+],
+"sv": [
+{
+"b": false,
+"s": "will"
+}
+]
+},
 "Meyel's Melody": {
 "dm": [],
 "fl": [],
@@ -849,11 +1100,20 @@
 ],
 "sv": []
 },
+"Mindward Shield": {
+"dm": [],
+"fl": [],
+"sk": [
+"Will"
+],
+"sv": []
+},
 "Monster Crafting": {
 "dm": [],
 "fl": [],
 "sk": [
-"Survival"
+"Survival",
+"Crafting"
 ],
 "sv": []
 },
@@ -862,6 +1122,14 @@
 "fl": [],
 "sk": [
 "Society"
+],
+"sv": []
+},
+"Nanite Form": {
+"dm": [],
+"fl": [],
+"sk": [
+"Reflex"
 ],
 "sv": []
 },
@@ -937,7 +1205,8 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Intimidation"
+"Intimidation",
+"Stealth"
 ],
 "sv": []
 },
@@ -968,7 +1237,16 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Deception"
+"Deception",
+"Acrobatics"
+],
+"sv": []
+},
+"Parkour": {
+"dm": [],
+"fl": [],
+"sk": [
+"Athletics"
 ],
 "sv": []
 },
@@ -986,6 +1264,7 @@
 "dm": [],
 "fl": [],
 "sk": [
+"Society",
 "Computers"
 ],
 "sv": []
@@ -994,7 +1273,9 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Computers"
+"Computers",
+"Deception",
+"Thievery"
 ],
 "sv": []
 },
@@ -1029,6 +1310,7 @@
 "dm": [],
 "fl": [],
 "sk": [
+"Deception",
 "Society"
 ],
 "sv": []
@@ -1069,12 +1351,28 @@
 ],
 "sv": []
 },
+"Practiced Escape": {
+"dm": [],
+"fl": [],
+"sk": [
+"Athletics"
+],
+"sv": []
+},
 "Predator's Eye": {
 "dm": [],
 "fl": [],
 "sk": [
 "Perception",
 "Nature"
+],
+"sv": []
+},
+"Propulsive Shield": {
+"dm": [],
+"fl": [],
+"sk": [
+"Athletics"
 ],
 "sv": []
 },
@@ -1190,7 +1488,16 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Stealth"
+"Stealth",
+"Perception"
+],
+"sv": []
+},
+"Quip": {
+"dm": [],
+"fl": [],
+"sk": [
+"Intimidation"
 ],
 "sv": []
 },
@@ -1209,7 +1516,8 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Athletics"
+"Athletics",
+"Reflex"
 ],
 "sv": []
 },
@@ -1218,6 +1526,14 @@
 "fl": [],
 "sk": [
 "Society"
+],
+"sv": []
+},
+"Ready to Roll": {
+"dm": [],
+"fl": [],
+"sk": [
+"Perception"
 ],
 "sv": []
 },
@@ -1247,11 +1563,43 @@
 ],
 "sv": []
 },
+"Repair Module": {
+"dm": [],
+"fl": [],
+"sk": [
+"Crafting"
+],
+"sv": []
+},
+"Revitalized by the Drift": {
+"dm": [],
+"fl": [],
+"sk": [
+"Medicine"
+],
+"sv": []
+},
+"Ride": {
+"dm": [],
+"fl": [],
+"sk": [
+"Nature"
+],
+"sv": []
+},
 "Robust Recovery": {
 "dm": [],
 "fl": [],
 "sk": [
 "Medicine"
+],
+"sv": []
+},
+"Saw it Coming": {
+"dm": [],
+"fl": [],
+"sk": [
+"Perception"
 ],
 "sv": []
 },
@@ -1268,11 +1616,30 @@
 }
 ]
 },
+"Scattering Fire": {
+"dm": [],
+"fl": [],
+"sk": [],
+"sv": [
+{
+"b": false,
+"s": "fortitude"
+}
+]
+},
 "Schooled in Secrets": {
 "dm": [],
 "fl": [],
 "sk": [
 "Occultism"
+],
+"sv": []
+},
+"Scrupulous Stalker": {
+"dm": [],
+"fl": [],
+"sk": [
+"Perception"
 ],
 "sv": []
 },
@@ -1294,6 +1661,14 @@
 "s": "fortitude"
 }
 ]
+},
+"Sense Abnormalities": {
+"dm": [],
+"fl": [],
+"sk": [
+"Perception"
+],
+"sv": []
 },
 "Serum Crafting": {
 "dm": [],
@@ -1358,11 +1733,28 @@
 ],
 "sv": []
 },
+"Slip From Sight": {
+"dm": [],
+"fl": [],
+"sk": [
+"Stealth"
+],
+"sv": []
+},
 "Slippery Secrets": {
 "dm": [],
 "fl": [],
 "sk": [
 "Deception"
+],
+"sv": []
+},
+"Smooth Diversions": {
+"dm": [],
+"fl": [],
+"sk": [
+"Deception",
+"Stealth"
 ],
 "sv": []
 },
@@ -1376,6 +1768,22 @@
 "s": "fortitude"
 }
 ]
+},
+"Solarian Dedication": {
+"dm": [],
+"fl": [],
+"sk": [
+"Perception"
+],
+"sv": []
+},
+"Soldier's Toughness": {
+"dm": [],
+"fl": [],
+"sk": [
+"Fortitude"
+],
+"sv": []
 },
 "Specialty Crafting": {
 "dm": [],
@@ -1404,11 +1812,20 @@
 }
 ]
 },
+"Stop Them In Their Tracks": {
+"dm": [],
+"fl": [],
+"sk": [
+"Intimidation"
+],
+"sv": []
+},
 "Streetwise": {
 "dm": [],
 "fl": [],
 "sk": [
-"Society"
+"Society",
+"Diplomacy"
 ],
 "sv": []
 },
@@ -1424,7 +1841,8 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Religion"
+"Religion",
+"Society"
 ],
 "sv": []
 },
@@ -1440,6 +1858,7 @@
 "dm": [],
 "fl": [],
 "sk": [
+"Deception",
 "Thievery"
 ],
 "sv": []
@@ -1472,6 +1891,14 @@
 ],
 "sv": []
 },
+"Swift Reposition": {
+"dm": [],
+"fl": [],
+"sk": [
+"Reflex"
+],
+"sv": []
+},
 "Swift Sneak": {
 "dm": [],
 "fl": [],
@@ -1479,6 +1906,25 @@
 "Stealth"
 ],
 "sv": []
+},
+"Synthetic Speech": {
+"dm": [],
+"fl": [],
+"sk": [
+"Computers"
+],
+"sv": []
+},
+"Tag Team": {
+"dm": [],
+"fl": [],
+"sk": [],
+"sv": [
+{
+"b": false,
+"s": "reflex"
+}
+]
 },
 "Take the Wheel": {
 "dm": [],
@@ -1579,6 +2025,14 @@
 ],
 "sv": []
 },
+"Underfoot": {
+"dm": [],
+"fl": [],
+"sk": [
+"Acrobatics"
+],
+"sv": []
+},
 "Unified Theory": {
 "dm": [],
 "fl": [],
@@ -1596,7 +2050,9 @@
 }
 ],
 "fl": [],
-"sk": [],
+"sk": [
+"Reflex"
+],
 "sv": []
 },
 "Unusual Treatment": {
@@ -1611,7 +2067,9 @@
 "dm": [],
 "fl": [],
 "sk": [
-"Survival"
+"Survival",
+"Perception",
+"Thievery"
 ],
 "sv": []
 },
@@ -1620,6 +2078,14 @@
 "fl": [],
 "sk": [
 "Athletics"
+],
+"sv": []
+},
+"Veteran Trap Finder": {
+"dm": [],
+"fl": [],
+"sk": [
+"Computers"
 ],
 "sv": []
 },
@@ -1671,6 +2137,7 @@
 "fl": [],
 "sk": [
 "Perception",
+"Survival",
 "Deception"
 ],
 "sv": []

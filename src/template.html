@@ -384,7 +384,7 @@ function lvlFormula(f,L){f=String(f).replace(/L/g,'('+L+')');const ev=e=>{if(!/^
   const n=Math.floor(ev(f.slice(j,i)));if(!(n>0))return'';f=f.slice(0,j)+n+'d'+m[1]+f.slice(i+m[0].length)}
  if(/d/.test(f))return f.replace(/[()\s]/g,'');const v=Math.floor(ev(f));return v>0?String(v):''}
 function featRolls(c,R,name){const f=byName(FT,name);const x=f&&f.rl;if(!x)return'';const sv={fortitude:['Fortitude',R.fort],reflex:['Reflex',R.ref],will:['Will',R.will]};const out=[];
- x.sk.forEach(s=>{let lbl=s,v;if(s==='Perception')v=R.perc;else if(s==='Lore'){lbl=(c.lore1||'Lore')+(c.lore1?' Lore':'');v=R.lore1}else if(sv[s.toLowerCase()]){v=sv[s.toLowerCase()][1]}else if(R.sk[s])v=R.sk[s].v;else return;out.push(`<span class="frl"><span>${esc(lbl)} ${sg(v)}</span>${DIE(name+' — '+lbl,v)}</span>`)});
+ (f.n==='Canny Acumen'?x.sk.filter(s=>c.canny&&s.toLowerCase()===c.canny).concat(c.canny==='perception'?['Perception']:[]):x.sk).forEach(s=>{let lbl=s,v;if(s==='Perception'&&f.n==='Incredible Initiative'){lbl='Initiative';v=R.init}else if(s==='Perception')v=R.perc;else if(s==='Lore'){lbl=(c.lore1||'Lore')+(c.lore1?' Lore':'');v=R.lore1}else if(sv[s.toLowerCase()]){v=sv[s.toLowerCase()][1]}else if(R.sk[s])v=R.sk[s].v;else return;out.push(`<span class="frl"><span>${esc(lbl)} ${sg(v)}</span>${DIE(name+' — '+lbl,v)}</span>`)});
  x.fl.forEach(dc=>out.push(`<span class="frl"><span>Flat DC ${dc}</span>${DIE(name+' — flat check (DC '+dc+')',0)}</span>`));
  const seen={};x.dm.forEach(d=>{const ex=lvlFormula(d.f,c.level);if(!ex)return;(seen[ex]=seen[ex]||[]).push(d.t)});
  Object.entries(seen).forEach(([ex,ts])=>{const t=[...new Set(ts.filter(Boolean).map(z=>z.replace('persistent,','persistent ')))].join(' / ');out.push(`<span class="frl"><span>${esc(ex)}${t?' '+esc(t):''}</span><button class="die" data-dmg="${esc(ex)}" data-lbl="${esc(name+' damage'+(t?' ('+t+')':''))}" aria-label="Roll ${esc(name)} damage" title="Roll ${esc(name)} damage (${esc(ex)})">${D20}</button></span>`)});
@@ -502,17 +502,17 @@ function armorRank(c,cat){return prof(c,(cat||'unarmored').toLowerCase())}
 function checkPen(c,at){const ar=armorOf(c);const pen=+(ar.chk||0);if(!pen)return 0;if(ar.str&&at.Str>=+ar.str)return 0;return pen}
 function calc(c){const at=attrs(c),L=c.level,k=CLS[c.cls]||CLS.Soldier,an=ANC[c.ancestry]||ANC.Human,key=keyAttr(c);
  const R={at,key,L};const ar=armorOf(c);
- R.hpMax=an.hp+(k.hp+at.Con)*L+(+c.hp.bonus||0);
+ R.hpMax=an.hp+(k.hp+at.Con)*L+(+c.hp.bonus||0)+(hasFeat(c,'Toughness')?L:0);
  const dexCap=ar.dex===''?99:parseInt(ar.dex);R.ac=10+Math.min(at.Dex,dexCap)+pb(armorRank(c,ar.cat),L)+(gRow('a',ar.n,c.armorGrade)||[0,0,0,0,ar.ac])[4]+(+c.acItem||0);
  R.acRank=armorRank(c,ar.cat);
  const sh=byName(S,c.shield);R.shieldAc=sh?sh.ac:0;R.sh=shStats(c);
  R.fortR=prof(c,'fort');R.refR=prof(c,'ref');R.willR=prof(c,'will');R.percR=prof(c,'perception');
  const si=(gRow('a',ar.n,c.armorGrade)||[0,0,0,0,0,0])[5]+(+c.saveItem||0);R.resil=si-(+c.saveItem||0);
  R.fort=at.Con+pb(R.fortR,L)+si;R.ref=at.Dex+pb(R.refR,L)+si;R.will=at.Wis+pb(R.willR,L)+si;
- R.perc=at.Wis+pb(R.percR,L)+(+c.percItem||0);
+ R.perc=at.Wis+pb(R.percR,L)+(+c.percItem||0);R.init=R.perc+(hasFeat(c,'Incredible Initiative')?2:0);
  R.cdcR=prof(c,'classdc');R.classDC=10+(at[key]||0)+pb(R.cdcR,L);
  R.spR=prof(c,'spell');R.spAtk=(at[key]||0)+pb(R.spR,L);R.spDC=10+R.spAtk;
- let spd=an.speed+(+c.speedBonus||0);const sp=parseInt(ar.spd)||0;if(sp){spd+=(ar.str&&at.Str>=+ar.str)?Math.min(0,sp+5):sp}if(sh&&sh.spd)spd+=parseInt(sh.spd)||0;R.speed=spd;
+ let spd=an.speed+(+c.speedBonus||0);const sp=parseInt(ar.spd)||0;if(sp){spd+=(ar.str&&at.Str>=+ar.str)?Math.min(0,sp+5):sp}if(sh&&sh.spd)spd+=parseInt(sh.spd)||0;R.speed=spd+(hasFeat(c,'Fleet')?5:0);
  const cp=checkPen(c,at);R.cp=cp;const flex=/Flexible/.test(ar.tr);
  R.sk={};SKILLS.forEach(([s,a])=>{const r=skillRank(c,s);let v=at[a]+pb(r,L)+(+(c.itemSk[s])||0);if(cp&&(a==='Str'||a==='Dex')&&!(flex&&(s==='Acrobatics'||s==='Athletics')))v+=cp;R.sk[s]={r,v,a}});
  R.lore1=at.Int+pb(Math.max(+c.lore1r||0,byName(BG,c.background)?.lore?1:0),L);R.lore1r=Math.max(+c.lore1r||0,byName(BG,c.background)?.lore?1:0);
@@ -675,7 +675,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
  </section>
  <section class="dcol">
   <div class="trio"><div class="shieldbox topbox"><b>${R.ac}</b><span>Armor Class</span><small>${rk(R.acRank)}${sh?` +${R.shieldAc} raised`:''}</small></div>
-   <div class="pill topbox"><b>${sg(R.perc)}</b><span>Initiative</span><small>Perception</small>${DIE('Initiative',R.perc)}</div>
+   <div class="pill topbox"><b>${sg(R.init)}</b><span>Initiative</span><small>Perception${R.init!==R.perc?' +2':''}</small>${DIE('Initiative',R.init)}</div>
    <div class="pill topbox"><b>${R.speed}</b><span>Speed ft</span>${an.note?`<small>${esc(an.note)}</small>`:''}</div></div>
   <div class="card tight"><h2>Hit Points</h2><div class="hprow"><div><span class="mute">Maximum</span><b>${R.hpMax}</b></div><div><span class="mute">Current</span><b class="cur">${hpc}</b></div><div><span class="mute">Temporary</span><b>${+c.hp.temp||0}</b></div></div>
    ${(()=>{const pct=Math.max(0,Math.min(100,hpc/R.hpMax*100));const st=pct<25?'low':pct<=75?'mid':'high';return`<div class="hpbar hpmain ${st}" role="meter" aria-label="Hit points" aria-valuemin="0" aria-valuemax="${R.hpMax}" aria-valuenow="${hpc}"><i style="width:${pct}%"></i></div>`})()}
@@ -868,7 +868,7 @@ function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=
  b+=P(`Level ${c.level} ${c.ancestry} ${c.cls}${c.sub?' ('+c.sub+')':''} — Starfinder Second Edition`,{sz:20,c:'6B7390',after:120});
  b+=BOX([['Player',c.player],['Level',c.level],['XP',c.xp],['Hero Points',marks(+c.hero||0,3)],['Ancestry',c.ancestry],['Heritage',c.heritage],['Background',c.background],['Class',c.cls+(c.sub?' — '+c.sub:'')],['Size',an.size],['Speed',R.speed+' ft'],['Key attribute',ANAME[R.key]||R.key],['Class DC',R.classDC]].map(x=>[x[0],x[1],20]),4);
  b+=H('Attributes');b+=BOX(ATTRS.map(a=>[ANAME[a],sg(R.at[a]),28]),6);
- b+=H('Defenses');b+=BOX([['Armor Class',`${R.ac}`,28],['Fortitude',`${sg(R.fort)}  (${RK[R.fortR]})`,24],['Reflex',`${sg(R.ref)}  (${RK[R.refR]})`,24],['Will',`${sg(R.will)}  (${RK[R.willR]})`,24],['Perception / Initiative',`${sg(R.perc)}  (${RK[R.percR]})`,24],['Shield',sh?`${sh.n}: +${sh.ac} AC, Hardness ${R.sh.hard}, HP ${R.sh.hp} (BT ${R.sh.bt})`:'—',18]],3);
+ b+=H('Defenses');b+=BOX([['Armor Class',`${R.ac}`,28],['Fortitude',`${sg(R.fort)}  (${RK[R.fortR]})`,24],['Reflex',`${sg(R.ref)}  (${RK[R.refR]})`,24],['Will',`${sg(R.will)}  (${RK[R.willR]})`,24],['Perception',`${sg(R.perc)}  (${RK[R.percR]})`,24],['Initiative',sg(R.init),24],['Shield',sh?`${sh.n}: +${sh.ac} AC, Hardness ${R.sh.hard}, HP ${R.sh.hp} (BT ${R.sh.bt})`:'—',18]],3);
  b+=P(`Armor: ${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''} · ${RKN(R.acRank)} · Dex cap ${ar.dex||'—'} · Check penalty ${ar.chk||'—'} · Speed penalty ${ar.spd||'—'} · Strength ${ar.str||'—'}`,{sz:18});
  b+=H('Hit Points');b+=BOX([['Maximum',R.hpMax,28],['Current',hpc,28],['Temporary',+c.hp.temp||0,28],['Dying',marks(+c.dying||0,4),22],['Wounded',marks(+c.wounded||0,3),22],['Doomed',marks(+c.doomed||0,3),22],['Resistances & immunities',c.resist||'',18],['Conditions',c.conditions||'',18],['Special movement',c.notes.special||'',18]],3);
  b+=H('Skills');
