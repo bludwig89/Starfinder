@@ -769,11 +769,11 @@ function itemFx(c){const F={sk:{},sit:[],res:[],sense:[],move:[],notes:[],acts:[
   if(o.spdAdd)F.spdAdd+=o.spdAdd;if(o.land)F.land=Math.max(F.land,o.land);if(o.size)F.size=o.size;if(o.hp)F.hpA=o.hp};
  ancList(c).forEach(([src,o])=>add(o,src,'anc:'+src,0));
  // worn armor upgrades (only those within the slot count work)
- const ha=holder(c,'a');if(ha)ha.up.forEach((u,j)=>{if(j>=ha.slots)return;const x=UPG[u.n];if(!x||x.k!=='a')return;const i=GI('g',u.n,u.g);add(x.fx(i,u.opt),u.n+(u.g?' ('+u.g+')':''),'a:'+j,i)});
- const hb=holder(c,'b');if(hb)hb.up.forEach((u,j)=>{if(j>=hb.slots)return;const x=UPG[u.n];if(!x||x.k!=='a')return;const i=GI('g',u.n,u.g);add(x.fx(i,u.opt),u.n+(u.g?' ('+u.g+')':'')+' — personal slot','b:'+j,i)});
+ const ha=holder(c,'a');if(ha)ha.up.forEach((u,j)=>{if(j>=ha.slots)return;const x=UPG[u.n];if(!x||x.k!=='a')return;const i=GI('g',u.n,u.g);add(x.fx(i,u.opt),u.n,'a:'+j,i)});
+ const hb=holder(c,'b');if(hb)hb.up.forEach((u,j)=>{if(j>=hb.slots)return;const x=UPG[u.n];if(!x||x.k!=='a')return;const i=GI('g',u.n,u.g);add(x.fx(i,u.opt),u.n+' — personal slot','b:'+j,i)});
  // weapon upgrades: only their skill notes and actions here (damage is applied per Strike)
  const wh=[...c.weapons.map((w,i)=>holder(c,'w:'+i))];c.gear.forEach((g,i)=>{if(g.n==='Hardlight Handwraps'&&(g.inv||!GFX[g.n].inv))wh.push(holder(c,'g:'+i))});
- wh.forEach(h=>{if(!h)return;h.up.forEach((u,j)=>{if(j>=h.slots)return;const x=UPG[u.n];if(!x||x.k!=='w')return;const i=GI('g',u.n,u.g);const o=x.fx(i,u.opt);add({sit:o.sit,act:o.act&&Object.assign({},o.act,{t:o.act.t+' ('+h.n+')'})},u.n+(u.g?' ('+u.g+')':''),h.key+':'+j,i)})});
+ wh.forEach(h=>{if(!h)return;h.up.forEach((u,j)=>{if(j>=h.slots)return;const x=UPG[u.n];if(!x||x.k!=='w')return;const i=GI('g',u.n,u.g);const o=x.fx(i,u.opt);add({sit:o.sit,act:o.act&&Object.assign({},o.act,{t:o.act.t+' ('+h.n+')'})},u.n,h.key+':'+j,i)})});
  // gear
  gearOn(c).forEach(([g,ix])=>{const x=GFX[g.n];const i=GI('g',g.n,g.grade);if(x)add(x.fx(i,g.opt,g.grade),g.n+(g.grade&&grades('g',g.n)&&grades('g',g.n).length>1?' ('+g.grade+')':''),'g:'+ix,i);
   if(isAug(g.n)&&!isApex(g.n)&&!AUGX.has(g.n))F.impl+=Math.max(1,+g.qty||1)});
