@@ -134,6 +134,11 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
   - Skill feats also roll the skill in their "trained in <Skill>" prerequisite. Canny Acumen shows only the chosen save. Assurance excluded.
   - Name matching ignores punctuation/curly apostrophes (fixed the envoy "!" feats). 237 of 669 feats get roll chips (example: Alluring Pheromones → Diplomacy).
 
+## Feat picker and prerequisites (Nov 30, per Ben)
+- Each feat slot on the Feats tab is a button that opens a picker (search box + list of every feat that fits the slot, by level then name, with action count, description and prerequisite). Feats whose prerequisites the character doesn't meet are shown greyed out and can't be clicked; the missing part of the prerequisite is shown in red. "Clear slot" empties the slot. Applies to every slot type (ancestry, class, skill, general). Bonus & Custom Feats still take free text.
+- Checker (preMissing): the prerequisite text is split on ";" (all parts needed) and " or " (any option will do; a bare skill after "or" takes the rank before it). Checked: skill/Lore/Perception ranks (incl. "a skill", "a magic skill", "a Recall Knowledge skill", slash lists, named Lore like cooking Lore), attribute minimums (Str +2), feats you have (slots, bonus feats, background feat), heritages, backgrounds, subclass ("divine connection", "analyst paradox"), spellcasting class feature. Anything it can't judge (e.g. "Starfinder Society member", "another connection skill", "follower") doesn't block.
+- A chosen feat whose prerequisite stops being met (e.g. a skill rank lowered) shows "Prerequisite not met: …" under the slot.
+
 ## Feat effects auto-applied (Nov 29)
 - Toughness: max HP + level. Fleet: Speed +5 ft. Incredible Initiative: +2 initiative (Initiative box shows "Perception +2"). Canny Acumen / Soldier's Toughness: save ranks (see Saving throws).
 

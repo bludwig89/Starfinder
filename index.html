@@ -76,6 +76,11 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 .rkval{color:var(--tc)!important}
 .mute{color:var(--mute);font-size:13px}.warn{color:var(--bad);font-size:13px}.good{color:var(--ok);font-size:13px}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin:1px 2px 1px 0;color:var(--mute)}
+.fpick{display:flex;gap:6px;align-items:center}.fpbtn{flex:1;min-width:0;text-align:start;justify-content:flex-start;font-weight:600;background:var(--field);border:1px solid var(--line);color:#e8f0ff;min-height:36px;padding:4px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fpbtn.empty{color:var(--mute);font-weight:400;border-style:dashed}.fpbtn:hover{border-color:#38d4ff}
+.fplist{display:flex;flex-direction:column;gap:4px;max-height:60vh;overflow:auto;margin-top:8px;padding-right:2px}
+.fprow[hidden]{display:none!important}.fprow{display:flex;flex:none;gap:10px;align-items:flex-start;text-align:start;justify-content:flex-start;width:100%;min-height:0;height:auto!important;line-height:1.35;text-transform:none;letter-spacing:0;font-size:14px;padding:7px 10px;background:rgba(56,212,255,.04);border:1px solid var(--line);border-radius:6px;color:#e8f0ff;font-weight:400;white-space:normal}.fprow:hover:not(:disabled){border-color:#38d4ff;background:rgba(56,212,255,.1)}.fprow.fpcur{border-color:#38d4ff;background:rgba(56,212,255,.12)}
+.fprow.fpno{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}.fprow.fpno em{color:#ff8a8a;font-style:normal;font-weight:600}
+.fpl{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);font-size:12px;font-weight:700;color:#9fc3ef}.fpb{display:flex;flex-direction:column;gap:2px;min-width:0}.fpd{font-size:12.5px;color:#b9c8e4}.fpp{font-size:12px;color:var(--mute)}.fpsel{font-size:11px;font-weight:700;color:#38d4ff}.fpsel.tk{color:#f5c542}
 .feat{border-left:3px solid var(--vio);padding:6px 8px;margin:6px 0;background:var(--field);border-radius:0 6px 6px 0}
 .lvl{font:700 13px "Exo 2",system-ui,sans-serif;background:var(--vio);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center;margin-right:6px}
 .card>h2{font-size:21px;text-align:center;padding-bottom:5px;margin-bottom:10px}
@@ -995,6 +1000,25 @@ function strike(c,R,w,wi){const d=wdata(w),at=R.at,L=c.level,k=CLS[c.cls];const 
 function spellSlots(c){const L=c.level,o={};for(let r=1;r<=9;r++){const u=2*r-1;o[r]=L>=u?(L===u?3:4):0}o[10]=L>=19?1:0;return o}
 function featSlots(c){const k=CLS[c.cls]||CLS.Soldier,L=c.level,out=[];
  for(let l=1;l<=L;l++){if([1,5,9,13,17].includes(l))out.push({id:'anc'+l,l,t:'Ancestry'});if(k.feats.includes(l))out.push({id:'cls'+l,l,t:'Class'});if(l%2===0)out.push({id:'skl'+l,l,t:'Skill'});if([3,7,11,15,19].includes(l))out.push({id:'gen'+l,l,t:'General'})}return out}
+// feat prerequisites: each ';' part must hold; within a part any ' or ' option will do. Unknown requirements don't block.
+const PRK={trained:1,expert:2,master:3,legendary:4},PMAGIC=['Arcana','Nature','Occultism','Religion'],PRKS=['Arcana','Computers','Crafting','Lore','Medicine','Nature','Occultism','Religion','Society'];
+function preSk(c,R,s){if(/^lore$/i.test(s))return Math.max(R.lore1r||0,+c.lore2r||0);if(/^perception$/i.test(s))return R.percR||0;const k=Object.keys(R.sk).find(x=>x.toLowerCase()===s.toLowerCase());return k?R.sk[k].r:null}
+function preAtom(c,R,a,lr){a=a.trim();const lo=a.toLowerCase();let m;
+ if((m=a.match(/^(trained|expert|master|legendary) in (.+)$/i))||(lr&&(m=[0,lr,a])&&preSk(c,R,a)!==null)){const rn=String(m[1]).toLowerCase(),r=PRK[rn],t=m[2];const any=l=>l.some(x=>(preSk(c,R,x)||0)>=r);let ok=null;
+  if(/^a skill$/i.test(t))ok=Object.values(R.sk).some(x=>x.r>=r)||preSk(c,R,'Lore')>=r;else if(/^a magic skill$/i.test(t))ok=any(PMAGIC);else if(/recall knowledge skill/i.test(t))ok=any(PRKS);
+  else if(t.includes('/'))ok=any(t.split('/'));else if(/connection skill|paradox skill/i.test(t))ok=null;
+  else if((m=t.match(/^(\w+) Lore$/))&&m[1]!==m[1].toUpperCase()[0]+m[1].slice(1)){const nm=m[1].toLowerCase();ok=[[c.lore1,R.lore1r],[c.lore2,+c.lore2r]].some(([n,v])=>String(n||'').toLowerCase().includes(nm)&&(v||0)>=r)}
+  else{const v=preSk(c,R,t);ok=v===null?null:v>=r}
+  return{ok,r:rn}}
+ if((m=a.match(/^(Str|Dex|Con|Int|Wis|Cha) \+(\d)$/)))return{ok:(R.at[m[1]]||0)>=+m[2]};
+ const f=FT.find(x=>x.n.toLowerCase()===lo);if(f){const bg=byName(BG,c.background);return{ok:hasFeat(c,f.n)||!!(bg&&bg.feat===f.n)}}
+ if((m=lo.match(/^(\w+) (connection|paradox|thesis)$/))){const k=CLS[c.cls];if(k&&k.sub.label.toLowerCase().includes(m[2]))return{ok:String(c.sub||'').toLowerCase().startsWith(m[1])};return{ok:k&&HE?false:null}}
+ const hn=lo.replace(/ heritage$/,'');if(HE.some(h=>h.n.toLowerCase().includes(hn)))return{ok:!!c.heritage&&c.heritage.toLowerCase().includes(hn)};
+ if(BG.some(b=>b.n.toLowerCase()===lo))return{ok:String(c.background||'').toLowerCase()===lo};
+ if(lo==='spellcasting class feature')return{ok:['Mystic','Witchwarper'].includes(c.cls)||null};
+ if(lo==='focus pool')return{ok:(c.spells.focus||[]).some(Boolean)||null};
+ return{ok:null}}
+function preMissing(c,R,f){if(!f||!f.pre)return[];return f.pre.split(/;\s*/).filter(part=>{let lr='';const res=part.split(/ or /i).map(a=>{const x=preAtom(c,R,a,lr);if(x.r)lr=x.r;return x.ok});return res.every(v=>v===false)})}
 function featFits(f,slot,c){if(f.l>slot.l)return false;const tr=f.tr.toLowerCase();if(/\blineage\b/.test(tr)&&slot.l>1)return false;
  if(slot.t==='Ancestry'){const vh=['Borai','Prismeni'].find(h=>c.heritage===h);return tr.includes(c.ancestry.toLowerCase())||(vh?tr.split(', ').includes(vh.toLowerCase()):false)}
  if(slot.t==='Class')return tr.includes(c.cls.toLowerCase())||tr.includes('archetype')||tr.includes('dedication');
@@ -1209,7 +1233,7 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
  const lists={};slots.forEach(s=>{lists[s.t+s.l]=FT.filter(f=>featFits(f,s,c))});
  const dl=Object.entries(lists).map(([t,arr])=>`<datalist id="dl${t}">${arr.map(f=>`<option value="${esc(f.n)}">Lv ${f.l} · ${esc(f.tr)}</option>`).join('')}</datalist>`).join('')+`<datalist id="dlAll">${FT.map(f=>`<option value="${esc(f.n)}">Lv ${f.l} · ${esc(f.tr)}</option>`).join('')}</datalist>`;
  const cannyPick=()=>`<div class="cannyp"><label for="canny">Canny Acumen applies to</label>${sel('canny',[['fort','Fortitude'],['ref','Reflex'],['will','Will'],['perception','Perception']],c.canny,'— choose —')}${c.canny?`<span class="mute"> Expert${c.level>=17?' → Master (17th level)':' now, Master at 17th level'}</span>`:'<div class="warn">Choose which save (or Perception) Canny Acumen raises.</div>'}</div>`;
- const fbox=(slot,val)=>{const f=byName(FT,val);const bad=f&&!featFits(f,slot,c);return`<div class="feat"><label>${slot.t} feat (level ${slot.l})</label><input id="feats.${slot.id}" data-k="feats.${slot.id}" list="dl${slot.t}${slot.l}" value="${esc(val||'')}" placeholder="Search level 1–${slot.l} ${slot.t.toLowerCase()} feats">${f?ilink('feat',f.n,'','Details for '+f.n):''}
+ const fbox=(slot,val)=>{const f=byName(FT,val);const bad=f&&!featFits(f,slot,c);const miss=f?preMissing(c,R,f):[];return`<div class="feat"><label for="fp.${slot.id}">${slot.t} feat (level ${slot.l})</label><div class="fpick"><button type="button" class="fpbtn${val?'':' empty'}" id="fp.${slot.id}" data-fpick="${slot.id}">${val?esc(val):`Choose a level 1–${slot.l} ${slot.t.toLowerCase()} feat`}</button>${f?ilink('feat',f.n,'','Details for '+f.n):''}</div>${miss.length?`<div class="warn">Prerequisite not met: ${esc(miss.join('; '))}</div>`:''}
   ${f?`<div class="mute" style="margin-top:4px">${f.act?`<span class="tag">${esc(f.act)} action</span>`:''}${f.tr.split(', ').map(t=>`<span class="tag">${esc(t==='GS'?'General, Skill':t)}</span>`).join('')}${f.pre?` Prereq: ${esc(f.pre)}`:''}<br>${esc(dsc(f))}</div>`:''}${f?featRolls(c,R,f.n):''}${f&&f.n==='Canny Acumen'?cannyPick():''}${f&&/Lineage/.test(f.tr)&&Object.values(c.feats).filter(v=>{const g=byName(FT,v);return g&&/Lineage/.test(g.tr)}).length>1?'<div class="warn">You can have only one lineage feat.</div>':''}${bad?`<div class="warn">${/Lineage/.test(f.tr)&&slot.l>1?'Lineage feats can only be chosen at 1st level.':f.l>slot.l?`This is a level ${f.l} feat — too high for a level ${slot.l} slot.`:`This isn't a ${slot.t.toLowerCase()} feat.`}</div>`:''}</div>`};
  return dl+`<div class="grid"><div class="card"><h2>Ancestry &amp; Heritage Abilities</h2><p><b>${esc(c.heritage||'No heritage chosen')}</b></p><p class="mute">${esc(he?he.sum:'')}</p>
  <h3>Background Skill Feat</h3><p><b>${esc(bg?bg.feat:'—')}</b> <span class="mute">${esc((byName(FT,bg&&bg.feat)||{}).sum||'')}</span></p>
@@ -1217,6 +1241,16 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
  <div class="row invadd"><button type="button" class="ghost" id="addBonus">Add Custom Feat</button></div></div>
  <div class="card span2"><h2>Feats by Level</h2>${Object.keys(byL).map(l=>`<div style="margin:10px 0"><span class="lvl">${l}</span>${byL[l].map(s=>fbox(s,c.feats[s.id])).join('')}</div>`).join('')}</div></div>`}
 
+// feat picker for one slot: every feat that fits the slot; ones without the prerequisites are greyed and can't be picked
+function featPickHTML(c,id){const slot=featSlots(c).find(s=>s.id===id);if(!slot)return'<h2>Feat</h2><p class="mute">That slot is gone.</p>';const R=calc(c),cur=c.feats[id]||'';
+ const list=FT.filter(f=>featFits(f,slot,c)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n));let nOk=0;
+ const rows=list.map(f=>{const miss=preMissing(c,R,f),ok=!miss.length,taken=f.n!==cur&&hasFeat(c,f.n)&&!/can select this feat more than once/i.test(f.sum||'');if(ok)nOk++;
+  return`<button type="button" class="fprow${ok?'':' fpno'}${f.n===cur?' fpcur':''}" data-s="${esc((f.n+' '+f.tr+' '+(f.pre||'')).toLowerCase())}"${ok?` data-fset="${id}|${esc(f.n)}"`:' disabled aria-disabled="true"'} title="${ok?'Choose '+esc(f.n):'Missing: '+esc(miss.join('; '))}">
+   <span class="fpl">${f.l}</span><span class="fpb"><b>${esc(f.n)}</b>${f.act?` <span class="tag">${esc(f.act)} action${/^\d$/.test(f.act)&&f.act!=='1'?'s':''}</span>`:''}${f.n===cur?' <span class="fpsel">Selected</span>':taken?' <span class="fpsel tk">Already taken</span>':''}
+   <span class="fpd">${esc(dsc(f))}</span>${f.pre?`<span class="fpp">Prerequisite: ${f.pre.split(/;\s*/).map(p=>miss.includes(p)?`<em>${esc(p)}</em>`:esc(p)).join('; ')}</span>`:''}</span></button>`}).join('');
+ return`<h2>${slot.t} feat · level ${slot.l}</h2><p class="mute">${nOk} of ${list.length} available. Greyed feats need a prerequisite you don't have yet (shown in red).</p>
+ <div class="row"><input id="fpq" type="search" placeholder="Search feats, traits or prerequisites" aria-label="Search feats" autocomplete="off">${cur?`<button type="button" class="ghost sm" data-fset="${id}|">Clear slot</button>`:''}</div>
+ <div class="fplist upscroll">${rows||'<p class="mute">No feats fit this slot.</p>'}</div>`}
 /* ---------- GEAR ---------- */
 function vGear(c,R){const ar=armorOf(c);
  const wRows=c.weapons.map((w,i)=>{const s=strike(c,R,w);return`<tr><td><b${s.r?'':' class="untr" title="Untrained in this weapon type — no proficiency bonus"'}>${esc(w.n)}</b>${w.custom?' <span class="tag">custom</span>':''}<div class="mute">${esc(s.d.tr||'')}</div></td><td>${esc(s.expr+' '+dtype((s.d.dmg||'').split(' ').slice(1).join(' ')))}</td><td>${s.d.bulk||'—'}</td>
@@ -1467,6 +1501,8 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   if(isA){if(c.armor&&c.armor!=='No Armor')c.gear.push({n:c.armor,qty:1,bulk:armorOf(c).bulk||'',note:'armor, not worn',grade:c.armorGrade||'',up:c.armorUp||[]});c.armor=g.n;c.armorGrade=g.grade||'';c.armorUp=g.up||[]}
   else{if(c.shield){const x=byName(S,c.shield);c.gear.push({n:c.shield,qty:1,bulk:(x&&x.bulk)||'',note:'shield, not equipped',grade:c.shieldGrade||''})}c.shield=g.n;c.shieldGrade=g.grade||'';c.shieldHp=''}
   commit();toast((isA?'Now wearing ':'Equipped ')+esc(g.n)+'.');return}
+ if(t.dataset.fpick){window.__mod={t:'fp',id:t.dataset.fpick};reModal();setTimeout(()=>{const q=document.getElementById('fpq');if(q)q.focus()},0);return}
+ if(t.dataset.fset!==undefined){const i=t.dataset.fset.indexOf('|');const id=t.dataset.fset.slice(0,i),n=t.dataset.fset.slice(i+1);c.feats[id]=n;closeModal();commit();if(n)toast(`${esc(n)} chosen.`);return}
  if(t.dataset.upd){const [key,j]=t.dataset.upd.split('|');window.__mod={t:'upd',key,j:+j};reModal();return}
  if(t.dataset.upgr){const [key,j,ng]=t.dataset.upgr.split('|');const h=holder(c,key);const u=h&&h.up[+j];if(!u)return;const why=upFit(h,u.n,ng,+j);if(why){toast(esc(why));return}
   const diff=((gRow('g',u.n,ng)||[])[2]||0)-((gRow('g',u.n,u.g)||[])[2]||0);const cr=+c.credits||0;if(diff>cr){toast('Not enough credits to upgrade '+esc(u.n)+'.');return}
@@ -1564,7 +1600,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  if(t.dataset.close!==undefined){closeModal();return}
 });
 function closeModal(){window.__mod=null;document.getElementById('modalRoot').innerHTML=''}
-function reModal(){const m=window.__mod,c=ch();if(!m)return;const sc=document.querySelector('.modal .upscroll');const top=sc?sc.scrollTop:0;modal(m.t==='inst'?installHTML(c,m.key):m.t==='upd'?upDetailHTML(c,m.key,m.j):targetHTML(c,m.n,m.gi));const s2=document.querySelector('.modal .upscroll');if(s2)s2.scrollTop=top}
+function reModal(){const m=window.__mod,c=ch();if(!m)return;const sc=document.querySelector('.modal .upscroll');const top=sc?sc.scrollTop:0;modal(m.t==='inst'?installHTML(c,m.key):m.t==='fp'?featPickHTML(c,m.id):m.t==='upd'?upDetailHTML(c,m.key,m.j):targetHTML(c,m.n,m.gi));const s2=document.querySelector('.modal .upscroll');if(s2)s2.scrollTop=top}
 // Use / Cast a consumable from Inventory
 function useItem(c,R,i){const g=c.gear[i];if(!g)return;const k=CONS[g.n];if(!k)return;const r=gRow('g',g.n,g.grade)||['','','',''];const nm=g.n+(g.grade&&grades('g',g.n)&&grades('g',g.n).length>1?' ('+g.grade+')':'');let keep=!!k.keep;
  if(k.spell){const sp=byName(SP,String(g.note||'').trim());if(!sp){toast(`Type the stored spell's name in the Notes box of ${esc(g.n)} first.`);return}const rank=sp.t==='C'?R.maxRank:sp.r;toast(`Cast <em class="tn">${esc(sp.n)}</em> from ${esc(nm)} at rank ${rank} — uses your spell attack and DC.${keep?'':' The '+esc(g.n.toLowerCase())+' is used up.'}`);castRolls(sp,rank,R)}
@@ -1594,6 +1630,7 @@ async function openIO(){const c=ch();const json=JSON.stringify(c,null,1);
  const del=document.getElementById('delChar');del.onclick=()=>{if(del.dataset.arm){const id=store.cur;delete store.chars[id];dirtyIds.add(id);if(!Object.keys(store.chars).length){const n=blank();store.chars[n.id]=n}store.cur=Object.keys(store.chars)[0];document.getElementById('modalRoot').innerHTML='';persist();render()}else{del.dataset.arm=1;del.textContent='Tap again to delete permanently'}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('modalRoot').addEventListener('click',e=>{if(e.target.matches('[data-close-bg]'))closeModal()});
+document.getElementById('modalRoot').addEventListener('input',e=>{if(e.target.id!=='fpq')return;const q=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);document.querySelectorAll('.fprow').forEach(r=>{r.hidden=!q.every(w=>r.dataset.s.includes(w))})});
 window.addEventListener('resize',()=>{document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')});
 document.documentElement.classList.add('booting');render();setTimeout(()=>document.documentElement.classList.remove('booting'),700);
 
