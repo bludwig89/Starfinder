@@ -278,6 +278,7 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .val{font-size:16px}.toast b{font-size:26px}
 .toast div.critS{background:linear-gradient(135deg,rgba(18,92,52,.97),rgba(10,60,34,.97))!important;border-color:#3fd27b!important;box-shadow:0 0 22px rgba(63,210,123,.45)!important}.toast div.critS b{color:#b9ffd6!important;text-shadow:0 0 10px rgba(63,210,123,.9)!important}
 .toast div.critF{background:linear-gradient(135deg,rgba(120,20,36,.97),rgba(78,10,22,.97))!important;border-color:#ff5470!important;box-shadow:0 0 22px rgba(255,84,112,.45)!important}.toast div.critF b{color:#ffd0d8!important;text-shadow:0 0 10px rgba(255,84,112,.9)!important}
+.toast .rollf{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid rgba(56,212,255,.45);border-radius:4px;font-size:12px;font-weight:700;color:#bfeeff;letter-spacing:.02em}.toast .rolla{display:block;margin-top:3px;font-size:12.5px;color:#cfe9ff}
 .toast .tn{font-style:normal;font-weight:700;color:#bfeeff}
 .sesstop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.pagetitle{margin:0;font-size:22px!important;background:none!important;padding:0}
 .sesslist{display:flex;flex-direction:column;gap:14px}.sesshead{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:8px}.sesshead>div:first-child{width:180px}.sesshead .grow{flex:1 1 260px}
@@ -1085,8 +1086,10 @@ function castRolls(s,rank,R){if(!s)return;const nm=s.n;
  else if(SAVEN[s.dd])toast(`<em class="tn">${esc(nm)}</em>: targets attempt a ${s.bs?'basic ':''}${SAVEN[s.dd]} save against your spell DC <b>${R.spDC}</b>`);
  spellDice(s,rank).forEach(x=>rollExpr(`${nm} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}`,x.f))}
 function rollCheck(label,mod){const r=d(20),tot=r+mod;toast(`${esc(label)}: d20 ${r} ${sg(mod)} = <b>${tot}</b>`,r===20?'nat20 critS':r===1?'nat1 critF':'')}
-function rollExpr(label,expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const m=p.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=+(m[2]||1),sgn=m[1]==='-'?-1:1;const rs=[];for(let i=0;i<n;i++){const x=d(+m[3]);rs.push(x);tot+=sgn*x}parts.push('['+rs.join(',')+']')}else if(p){tot+=+p;parts.push(p)}});
- toast(`${esc(label)}: ${esc(parts.join(' '))} = <b>${tot}</b>`);return tot}
+function rollPreview(expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const m=p.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=+(m[2]||1),sgn=m[1]==='-'?-1:1;const rs=[];for(let i=0;i<n;i++){const x=d(+m[3]);rs.push(x);tot+=sgn*x}parts.push((sgn<0?'- ':parts.length?'+ ':'')+'['+rs.join(',')+']')}else if(p){tot+=+p;parts.push((+p<0?'- ':parts.length?'+ ':'')+Math.abs(+p))}});return{tot,parts}}
+// o.f: show the formula; o.fixed: a roll already made with rollPreview; o.after: extra line (HTML)
+function rollExpr(label,expr,o){o=o||{};const r=o.fixed||rollPreview(expr);
+ toast(`${esc(label)}${o.f?` <span class="rollf">${esc(String(expr).replace(/\s/g,'').replace(/(?!^)([+-])/g,' $1 '))}</span>`:''}: ${esc(r.parts.join(' '))} = <b>${r.tot}</b>${o.after?`<span class="rolla">${o.after}</span>`:''}`);return r.tot}
 
 /* ---------- UI helpers ---------- */
 const opt=(v,l,sel)=>`<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l??v)}</option>`;
@@ -1758,9 +1761,9 @@ function reModal(){const m=window.__mod,c=ch();if(!m)return;const sc=document.qu
 function useItem(c,R,i){const g=c.gear[i];if(!g)return;const k=CONS[g.n];if(!k)return;const r=gRow('g',g.n,g.grade)||['','','',''];const nm=g.n+(g.grade&&grades('g',g.n)&&grades('g',g.n).length>1?' ('+g.grade+')':'');let keep=!!k.keep;
  if(k.spell){const sp=byName(SP,String(g.note||'').trim());if(!sp){toast(`Type the stored spell's name in the Notes box of ${esc(g.n)} first.`);return}const rank=sp.t==='C'?R.maxRank:sp.r;toast(`Cast <em class="tn">${esc(sp.n)}</em> from ${esc(nm)} at rank ${rank} — uses your spell attack and DC.${keep?'':' The '+esc(g.n.toLowerCase())+' is used up.'}`);castRolls(sp,rank,R)}
  else if(k.save!==undefined||/Grenade/.test(g.n)){const dm=(r[3].match(/(\d+d\d+)/)||[])[1];const rad=(r[3].match(/radius is (\d+) feet|Radius (\d+) feet/)||[]);const ft=rad[1]||rad[2];
-  toast(`Throw <em class="tn">${esc(nm)}</em>${ft?' — '+ft+'-foot burst':''}${k.save?`: creatures attempt a ${k.basic?'basic ':''}${k.save} save against your class DC <b>${R.classDC}</b>`:''}. ${esc(r[3].replace(/The (burst )?radius is \d+ feet,? (and )?/,'').replace(/^Radius \d+ feet/,''))}`);if(dm)rollExpr(nm+' damage ('+k.dmgT+')',dm)}
- else if(k.heal){const f=(r[3].match(/heals (\S+) Hit Points/)||[])[1]||'1d6';const tot=rollExpr(nm+' healing',f);const R2=calc(c);const cur=c.hp.cur==null?R2.hpMax:c.hp.cur;c.hp.cur=Math.min(R2.hpMax,cur+tot)}
- else if(k.temp){const tot=rollExpr(nm+' temporary HP',k.temp);c.hp.temp=Math.max(+c.hp.temp||0,tot)}
+  toast(`Throw <em class="tn">${esc(nm)}</em>${ft?' — '+ft+'-foot burst':''}${k.save?`: creatures attempt a ${k.basic?'basic ':''}${k.save} save against your class DC <b>${R.classDC}</b>`:''}. ${esc(r[3].replace(/The (burst )?radius is \d+ feet,? (and )?/,'').replace(/^Radius \d+ feet/,''))}`);if(dm)rollExpr(nm+' damage ('+k.dmgT+')',dm,{f:1})}
+ else if(k.heal){const f=(r[3].match(/heals (\S+) Hit Points/)||[])[1]||'1d6';const R2=calc(c);const cur=c.hp.cur==null?R2.hpMax:+c.hp.cur;const pre=rollPreview(f);const nw=Math.min(R2.hpMax,cur+pre.tot);rollExpr(nm+' healing',f,{f:1,fixed:pre,after:`HP ${cur} → ${nw} of ${R2.hpMax}`});c.hp.cur=nw}
+ else if(k.temp){const pre=rollPreview(k.temp),old=+c.hp.temp||0;rollExpr(nm+' temporary HP',k.temp,{f:1,fixed:pre,after:pre.tot>old?`Temporary HP ${old} → ${pre.tot}`:`You keep your ${old} temporary HP (they don't stack).`});c.hp.temp=Math.max(old,pre.tot)}
  else if(k.msg)toast(`<em class="tn">${esc(nm)}</em>: ${esc(r[3]||dsc(byName(G,g.n)))}`);
  if(k.timed){c.fxOn=(c.fxOn||[]).filter(e=>e.n!==g.n);c.fxOn.push({n:g.n,g:g.grade||''});if(!k.heal&&!k.temp)toast(`<em class="tn">${esc(nm)}</em> active for ${esc(k.timed[0])} — see Item Effects. Remove it there when it ends.`)}
  if(!keep){if((+g.qty||1)>1)g.qty=(+g.qty)-1;else c.gear.splice(i,1)}commit()}
