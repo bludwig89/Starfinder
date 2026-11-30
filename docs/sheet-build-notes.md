@@ -66,7 +66,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 ## Equipment on the Sheet (Nov 29) — buy, add custom, sell, unequip
 - All equipment management lives on the Sheet; buying happens in the Compendium.
 - Each equipment section ends with two equal single-line buttons: a gradient "Buy …" button and an outlined "Add Custom …" button:
-  - Strikes: "Buy Weapons" (→ Compendium Weapons) + "Add Custom Weapon" (toggles a form: name, melee/ranged, category, damage, traits, range, upgrade slots, and a "Uses ammo" checkbox that reveals an "Ammo capacity" field (Nov 30) → "Add weapon"). With ammo, the weapon is stored with custom.mag = "N rounds", so it gets the same ammo dots and Shoot/Reload as a normal magazine weapon; capacity must be 1 or more.
+  - Strikes: "Buy Weapons" (→ Compendium Weapons) + "Add Custom Weapon" (toggles a form: name, melee/ranged, category, damage, traits, range, upgrade slots, Bulk (L, 1, 2…; Nov 30 — counts toward encumbrance), and a "Uses ammo" checkbox that reveals an "Ammo capacity" field (Nov 30) → "Add weapon"). With ammo, the weapon is stored with custom.mag = "N rounds", so it gets the same ammo dots and Shoot/Reload as a normal magazine weapon; capacity must be 1 or more.
   - Defenses & Conditions: "Buy Armor" (→ Compendium Armor & Shields) + "Add Custom Armor" (toggles a form: name, tier, AC bonus, Dex cap, check penalty, speed penalty, Strength, Bulk, traits → "Wear this armor"; the previously worn armor goes to Inventory). Custom armor is stored as c.customArmor and armorOf() returns it when c.armor matches its name; it can be unequipped and re-worn from Inventory like normal armor. No grades/Sell for custom armor.
   - Inventory: "Buy Gear" (→ Compendium Gear) + "Add Custom Gear" (adds a blank gear row).
 - Compendium Purchase deducts credits; armor/shield bought there is worn/equipped immediately and the old one goes to Inventory.
@@ -76,7 +76,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Action rows: for each weapon, the armor and the shield, a full-width row directly under the item holds the grade dropdown + "▲ N cr" upgrade chip on the left and Sell / ✕ (weapons) or Sell / Unequip (armor, shield) on the right, all on one line (stacks naturally on phones).
 
 ## Strikes (weapons) (changed Nov 30)
-- Weapons are managed in Sheet → Strikes (full width). Columns: Weapon | 1st / 2nd / 3rd | Damage | Range | Hands | Reload | Ammo.
+- Weapons are managed in Sheet → Strikes (full width). Columns: Weapon | 1st / 2nd / 3rd | Damage | Range | Hands | Reload | Ammo | Bulk (Bulk added Nov 30, like the armor table; shows the weapon's Bulk or —, and counts toward encumbrance as before).
   - Weapon: name (red if untrained) + upgrade slot diamonds; type line (Ranged/Melee · category · group · magazine, "N per shot"); trait tags; crit/upgrade notes; installed upgrades.
   - Range shows "N ft", "N ft thrown", "N ft reach" or Melee. Reload shows actions (Free / 1 action / 2 actions).
   - Ammo (weapons with a magazine): one clickable dot per round/charge — click a filled dot to spend down to it, an empty one to load up to it; weapons that use more than 1 per shot group the dots per shot. Shows shots left ("Empty" in red), a Shoot button (spends one shot) and Reload (refills). Stored as w.ammo (missing = full). Attack rolls don't spend ammo automatically.
