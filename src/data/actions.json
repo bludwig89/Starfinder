@@ -1,0 +1,929 @@
+[
+{
+"n": "Aid",
+"a": "R",
+"tr": "",
+"g": "Basic",
+"sk": "",
+"trig": "An ally is about to use an action that requires a skill check or attack roll.",
+"d": "Requirements: The ally is willing to accept your aid, and you have prepared to help (see below). You try to help your ally with a task. To use this reaction, you must first prepare to help, usually by using an action during your turn. You must explain to the GM exactly how you're trying to help, and they determine whether you can Aid your ally."
+},
+{
+"n": "Crawl",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: You are prone and your Speed is at least 10 feet. You move 5 feet by crawling and continue to stay Prone."
+},
+{
+"n": "Delay",
+"a": "F",
+"tr": "",
+"g": "Basic",
+"sk": "",
+"trig": "Your turn begins.",
+"d": "You wait for the right moment to act. The rest of your turn doesn't happen yet. Instead, you're removed from the initiative order. You can return to the initiative order as a free action triggered by the end of any other creature's turn. This permanently changes your initiative to the new position. You can't use reactions until you return to the initiative order."
+},
+{
+"n": "Drop Prone",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You fall Prone."
+},
+{
+"n": "Escape",
+"a": "1",
+"tr": "Attack",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You attempt to escape from being Grabbed, Immobilized, or Restrained. Choose one creature, object, spell effect, hazard, or other impediment imposing any of those conditions on you. Attempt a check using your unarmed attack modifier against the DC of the effect."
+},
+{
+"n": "Interact",
+"a": "1",
+"tr": "Manipulate",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You use your hand or hands to manipulate an object or the terrain. You can grab an unattended or stored object, draw a weapon, swap a held item for another, open a door, or achieve a similar effect. On rare occasions, you might have to attempt a skill check to determine if your Interact action was successful."
+},
+{
+"n": "Leap",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You take a short horizontal or vertical jump. Jumping a greater distance requires using the Athletics skill for a High Jump or Long Jump. Horizontal Jump up to 10 feet horizontally if your Speed is at least 15 feet, or up to 15 feet horizontally if your speed is at least 30 feet."
+},
+{
+"n": "Ready",
+"a": "2",
+"tr": "Concentrate",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You prepare to use an action that will occur outside your turn. Choose a single action or free action you can use, and designate a trigger. Your turn then ends. If the trigger you designated occurs before the start of your next turn, you can use the chosen action as a reaction (provided you still meet the requirements to use it). You can't Ready a free action that already has a trigger."
+},
+{
+"n": "Release",
+"a": "F",
+"tr": "Manipulate",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You release something you're holding in your hand or hands. This might mean dropping an item, removing one hand from your weapon while continuing to hold it in another hand, releasing a rope suspending a chandelier, or performing a similar action. Unlike most manipulate actions, Release does not trigger reactions that can be triggered by actions with the manipulate trait (such as Reactive Strike)."
+},
+{
+"n": "Seek",
+"a": "1",
+"tr": "Concentrate, Secret",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You scan an area for signs of creatures or objects, possibly including secret doors or hazards. Choose an area to scan. The GM determines the area you can scan with one Seek action—almost always 30 feet or less in any dimension. The GM might impose a penalty if you search far away from you or adjust the number of actions it takes to Seek a particularly cluttered area."
+},
+{
+"n": "Sense Motive",
+"a": "1",
+"tr": "Concentrate, Secret",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You try to tell whether a creature's behavior is abnormal. Choose one creature and assess it for odd body language, signs of nervousness, and other indicators that it might be trying to deceive someone."
+},
+{
+"n": "Stand",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You stand up from Prone."
+},
+{
+"n": "Step",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: Your Speed is at least 10 feet. You carefully move 5 feet. Unlike most types of movement, Stepping doesn't trigger reactions, such as Reactive Strike, that can be triggered by move actions or upon leaving or entering a square. You can't Step into difficult terrain, and you can't Step using a Speed other than your land Speed."
+},
+{
+"n": "Stride",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You move up to your Speed."
+},
+{
+"n": "Strike",
+"a": "1",
+"tr": "Attack",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You attack with a weapon you're wielding or with an unarmed attack, targeting one creature within your reach (for a melee attack) or within range (for a ranged attack). Roll an attack roll using the attack modifier for the weapon or unarmed attack you're using, and compare the result to the target creature's AC to determine the effect."
+},
+{
+"n": "Take Cover",
+"a": "1",
+"tr": "",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: You are benefiting from standard cover, are near a feature that allows you to take cover, or are Prone. You press yourself against a wall or duck behind an obstacle to take better advantage of cover."
+},
+{
+"n": "Area Fire",
+"a": "2",
+"tr": "Attack",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You attempt to hit each creature in a designated area, which has a range equal to the weapon's range increment (for cone or line) or a designated radius of the explosion (for burst). For burst, you can position the center point anywhere within your first range increment."
+},
+{
+"n": "Arrest a Fall",
+"a": "R",
+"tr": "",
+"g": "Basic",
+"sk": "",
+"trig": "You fall.",
+"d": "Requirements: You have a fly Speed. You attempt an Acrobatics check or Reflex save to slow your fall. The DC is typically 15, but it might be higher due to air turbulence or other circumstances."
+},
+{
+"n": "Auto-Fire",
+"a": "2",
+"tr": "Attack",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You attempt to hit each creature in a cone with a range equal to half the weapon's range increment without making an attack roll. Any creature in the area takes weapon damage (reflex save against your class DC plus the tracking value of the weapon). This damage is area damage."
+},
+{
+"n": "Avert Gaze",
+"a": "1",
+"tr": "",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You avert your gaze from danger. You gain a +2 circumstance bonus to saves against visual abilities that require you to look at a creature or object, such as the radiant gaze of a solar nymph. Your gaze remains averted until the start of your next turn."
+},
+{
+"n": "Burrow",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: You have a burrow Speed. You dig your way through dirt, sand, or a similar loose material at a rate up to your burrow Speed. You can't burrow through rock or other substances denser than dirt unless you have an ability that allows you to do so."
+},
+{
+"n": "Dismiss",
+"a": "1",
+"tr": "Concentrate",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You end an effect that states you can Dismiss it. Dismissing ends the entire effect unless noted otherwise."
+},
+{
+"n": "Fly",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: You have a fly Speed. You move through the air up to your fly Speed. Moving upward (straight up or diagonally) uses the rules for moving through difficult terrain. You can move straight down 10 feet for every 5 feet of movement you spend. If you Fly to the ground, you don't take falling damage. You can use an action to Fly 0 feet to hover in place."
+},
+{
+"n": "Grab an Edge",
+"a": "R",
+"tr": "Manipulate",
+"g": "Basic",
+"sk": "",
+"trig": "You fall from or past an edge or handhold.",
+"d": "Requirements: Your hands are not tied behind your back or otherwise restrained. When you fall off or past an edge or other handhold, you can try to grab it, potentially stopping your fall. You must succeed at your choice of an Acrobatics check or a Reflex save, usually at the Climb DC. If you grab the edge or handhold, you can then Climb up using Athletics."
+},
+{
+"n": "Mount",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: You are adjacent to a creature that is at least one size larger than you and is willing to be your mount. You move onto the creature and ride it. If you're already mounted, you can instead use this action to dismount, moving off the mount into a space adjacent to it."
+},
+{
+"n": "Point Out",
+"a": "1",
+"tr": "Auditory, Manipulate, Visual",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: A creature is undetected by one or more of your allies but isn't undetected by you. You indicate a creature that you can see to one or more allies, gesturing in a direction and describing the distance verbally. That creature is Hidden to your allies, rather than Undetected. This works only for allies who can see you and are in a position where they could potentially detect the target."
+},
+{
+"n": "Raise a Shield",
+"a": "1",
+"tr": "",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: You are wielding a shield. You position your shield to protect yourself. When you have Raised a Shield, you gain its listed circumstance bonus to AC. Your shield remains raised until the start of your next turn."
+},
+{
+"n": "Sustain",
+"a": "1",
+"tr": "Concentrate",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Choose one of your effects that has a sustained duration or lists a special benefit when you Sustain it. Most such effects come from spells or magic item activations. If the effect has a sustained duration, its duration extends until the end of your next turn."
+},
+{
+"n": "Switch Hands",
+"a": "1",
+"tr": "",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "You designate a pair of limbs as your active hands. You can only have one pair of hands designated as your active hands at a time."
+},
+{
+"n": "Balance",
+"a": "1",
+"tr": "Move",
+"g": "Skill",
+"sk": "Acrobatics",
+"trig": "",
+"d": "Requirements: You are in a square that contains a narrow surface, uneven ground, or another similar feature. You move across a narrow surface or uneven ground, attempting an Acrobatics check against its Balance DC. You are Off-Guard while on a narrow surface or uneven ground."
+},
+{
+"n": "Tumble Through",
+"a": "1",
+"tr": "Move",
+"g": "Skill",
+"sk": "Acrobatics",
+"trig": "",
+"d": "You Stride up to your Speed. During this movement, you can try to move through the space of one enemy. Attempt an Acrobatics check against the enemy's Reflex DC as soon as you try to enter its space. You can Tumble Through using Climb, Fly, Swim, or another action instead of Stride in the appropriate environment."
+},
+{
+"n": "Maneuver in Flight",
+"a": "1",
+"tr": "Move",
+"g": "Skill",
+"sk": "Acrobatics",
+"trig": "",
+"d": "Requirements: You have a fly Speed. You try a difficult maneuver while flying. Attempt an Acrobatics check. The GM determines what maneuvers are possible, but they rarely allow you to move farther than your fly Speed."
+},
+{
+"n": "Climb",
+"a": "1",
+"tr": "Move",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "Requirements: You have both hands free You attempt an Athletics check to move a maximum distance of 5 feet up, down, or across an incline. You're Off-Guard while climbing unless you have a climb Speed. The GM determines the DC based on the nature of the incline and environmental circumstances; you might get an automatic critical success on an incline that's trivial to climb."
+},
+{
+"n": "Force Open",
+"a": "1",
+"tr": "Attack",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "Using your body, a lever, or some other tool, you attempt to forcefully open a door, window, container or heavy gate. With a high enough result, you can even smash through walls. Without a crowbar, prying something open takes a –2 item penalty to the Athletics check to Force Open."
+},
+{
+"n": "Grapple",
+"a": "1",
+"tr": "Attack",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "Requirements: You have at least one free hand and your target is no more than one size larger than you. You attempt to grab a creature or object with your free hand. Attempt an Athletics check against the target's Fortitude DC. You can grapple a target you already have Grabbed or Restrained without having a hand free."
+},
+{
+"n": "High Jump",
+"a": "2",
+"tr": "Move",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "You Stride, then attempt a DC 30 Athletics check to jump vertically. If you didn't Stride at least 10 feet, you automatically fail. This DC might be increased or decreased due to the situation, as determined by the GM."
+},
+{
+"n": "Long Jump",
+"a": "2",
+"tr": "Move",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "You Stride, then attempt a DC 15 Athletics check to make a long jump in the direction you were Striding. If you didn't Stride at least 10 feet, you automatically fail your check. The GM might increase or decrease this DC depending on the situation."
+},
+{
+"n": "Reposition",
+"a": "1",
+"tr": "Attack",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "Requirements: You either have at least one hand free, or you're grabbing or restraining the target. The target can't be more than one size larger than you. You muscle a creature or object around. Attempt an Athletics check against the target's Fortitude DC."
+},
+{
+"n": "Shove",
+"a": "1",
+"tr": "Attack",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "Requirements: You have at least one hand free. The target can't be more than one size larger than you. You push a creature away from you. Attempt an Athletics check against your target's Fortitude DC."
+},
+{
+"n": "Swim",
+"a": "1",
+"tr": "Move",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "You attempt an Athletics check to move a maximum distance of 10 feet through water. The GM determines the DC based on the turbulence or danger of the water; in most instances of calm water, you get an automatic critical success. If your land Speed is 40 feet or higher, increase the maximum possible distance by 5 feet for every 20 feet of Speed above 20 feet."
+},
+{
+"n": "Trip",
+"a": "1",
+"tr": "Attack",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "Requirements: You have at least one hand free. Your target can't be more than one size larger than you. You try to knock a creature to the ground. Attempt an Athletics check against the target's Reflex DC."
+},
+{
+"n": "Disarm",
+"a": "1",
+"tr": "Attack",
+"g": "Skill",
+"sk": "Athletics",
+"trig": "",
+"d": "Requirements: You have at least one hand free. The target can't be more than one size larger than you. You try to knock an item out of a creature's grasp. Attempt an Athletics check against the target's Reflex DC."
+},
+{
+"n": "Disable a Device",
+"a": "2",
+"tr": "Manipulate",
+"g": "Skill",
+"sk": "Computers or Thievery",
+"trig": "",
+"d": "This action allows you to disarm a trap or another complex device. Often, a device requires numerous successes before becoming disabled, depending on its construction and complexity. An infiltrator's toolkit is helpful and sometimes even required to Disable a Device, as determined by the GM, and sometimes a device requires a higher proficiency rank in Thievery to disable it."
+},
+{
+"n": "Create a Diversion",
+"a": "1",
+"tr": "Mental",
+"g": "Skill",
+"sk": "Deception",
+"trig": "",
+"d": "With a gesture, a trick, or some distracting words, you can create a diversion that draws creatures' attention elsewhere. If you use a gesture or trick, this action gains the manipulate trait. If you use distracting words, it gains the auditory and linguistic traits. Attempt a single Deception check and compare it to the Perception DCs of the creatures whose attention you're trying to divert."
+},
+{
+"n": "Feint",
+"a": "1",
+"tr": "Mental",
+"g": "Skill",
+"sk": "Deception",
+"trig": "",
+"d": "Requirements: You are within melee reach of the target you attempt to Feint. With a misleading flourish, you leave an opponent unprepared for your real attack. Attempt a Deception check against your target's Perception DC."
+},
+{
+"n": "Request",
+"a": "1",
+"tr": "Auditory, Concentrate, Linguistic, Mental",
+"g": "Skill",
+"sk": "Diplomacy",
+"trig": "",
+"d": "You can make a request of a creature that's friendly or helpful to you. You must couch the request in terms that the target would accept given their current attitude toward you. The GM sets the DC of the Diplomacy check based on the difficulty of the request. Some requests are unsavory or impossible, and even a helpful NPC would never agree to them."
+},
+{
+"n": "Demoralize",
+"a": "1",
+"tr": "Auditory, Concentrate, Emotion, Fear, Mental",
+"g": "Skill",
+"sk": "Intimidation",
+"trig": "",
+"d": "With a sudden shout, a well-timed taunt, or a cutting put-down, you can shake an enemy's resolve. Choose a creature within 30 feet of you who you're aware of. Attempt an Intimidation check against that target's Will DC. If the target doesn't understand the language you are speaking, or you're not speaking a language, you take a –4 circumstance penalty to the check."
+},
+{
+"n": "Administer First Aid",
+"a": "2",
+"tr": "Manipulate",
+"g": "Skill",
+"sk": "Medicine",
+"trig": "",
+"d": "Requirements: You're wearing or holding a medkit. You perform first aid on an adjacent creature that is Dying or Bleeding. If a creature is both dying and bleeding, choose which ailment you're trying to treat before you roll. You can Administer First Aid again to attempt to remedy the other effect. Stabilize Attempt a Medicine check on a creature that has 0 Hit Points and the dying condition."
+},
+{
+"n": "Treat Poison",
+"a": "1",
+"tr": "Manipulate",
+"g": "Skill",
+"sk": "Medicine",
+"trig": "",
+"d": "Requirements: You're wearing or holding a medkit You treat a patient to prevent the spread of poison. Attempt a Medicine check against the poison's DC. After you attempt to Treat a Poison for a creature, you can't try again until after the next time that creature attempts a save against the poison."
+},
+{
+"n": "Command an Animal",
+"a": "1",
+"tr": "Auditory, Concentrate",
+"g": "Skill",
+"sk": "Nature",
+"trig": "",
+"d": "You issue an order to an animal. Attempt a Nature check against the animal's Will DC. The GM might adjust the DC if the animal has a good attitude toward you, you suggest a course of action it was predisposed toward, or you offer it a treat. You automatically fail if the animal is hostile or unfriendly to you. If the animal is helpful to you, increase your degree of success by one step."
+},
+{
+"n": "Perform",
+"a": "1",
+"tr": "Concentrate",
+"g": "Skill",
+"sk": "Performance",
+"trig": "",
+"d": "When making a brief performance-one song, a quick dance, or a few jokes-you use the Perform action. This action is most useful when you want to prove your capability or impress someone quickly. Performing rarely has an impact on its own, but it might influence the DCs of subsequent Diplomacy checks against the observers, or even change their attitudes if the GM sees fit."
+},
+{
+"n": "Drive",
+"a": "1",
+"tr": "Move",
+"g": "Skill",
+"sk": "Piloting",
+"trig": "",
+"d": "Requirements You are piloting a vehicle. You pilot your vehicle to move. Decide how many actions you intend to spend before you begin Driving. The effects depend on the number of actions you spend. You can't Drive through spaces occupied by creatures, even if they are allies. 1 Attempt a piloting check. On a success, the vehicle moves up to its Speed and can turn normally."
+},
+{
+"n": "Run Over",
+"a": "3",
+"tr": "Move",
+"g": "Skill",
+"sk": "Piloting",
+"trig": "",
+"d": "Requirements You are piloting a vehicle. (reckless) You try to run over creatures with your vehicle, possibly also ramming one larger creature or object. If you maintain control of your vehicle, the vehicle moves up to twice its Speed in a straight line at the vehicle's current heading."
+},
+{
+"n": "Stop",
+"a": "1",
+"tr": "Manipulate",
+"g": "Skill",
+"sk": "Piloting",
+"trig": "",
+"d": "Requirements You are piloting a vehicle in motion. You bring the vehicle to a stop."
+},
+{
+"n": "Stunt",
+"a": "1",
+"tr": "Manipulate, Move, Reckless",
+"g": "Skill",
+"sk": "Piloting",
+"trig": "",
+"d": "You perform a stunt while Driving your vehicle, temporarily improving its effective capabilities at the risk of losing control. Drive your vehicle and choose a stunt. All Piloting checks attempted as part of your Stunt receive the listed penalty, including Piloting checks made to take a reckless action."
+},
+{
+"n": "Take Control",
+"a": "1",
+"tr": "Manipulate",
+"g": "Skill",
+"sk": "Piloting",
+"trig": "",
+"d": "Requirements You are aboard the vehicle and adjacent to its controls. You grab the reins, the wheel, or some other mechanism to control the vehicle. Attempt a piloting check; on a success, you become the vehicle's pilot, or regain control of the vehicle if it was uncontrolled. Some vehicles have complicated controls that cause this action to become a multi-action activity."
+},
+{
+"n": "Conceal an Object",
+"a": "1",
+"tr": "Manipulate, Secret",
+"g": "Skill",
+"sk": "Stealth",
+"trig": "",
+"d": "You hide a small object on your person (such as a weapon of light Bulk). When you try to sneak a concealed object past someone who might notice it, the GM rolls your Stealth check and compares it to this passive observer's Perception DC. Once the GM rolls your check for a concealed object, that same result is used no matter how many passive observers you try to sneak it past."
+},
+{
+"n": "Hide",
+"a": "1",
+"tr": "Secret",
+"g": "Skill",
+"sk": "Stealth",
+"trig": "",
+"d": "You huddle behind cover or greater cover or deeper into concealment to become Hidden, rather than Observed. The GM rolls your Stealth check in secret and compares the result to the Perception DC of each creature you're observed by but that you have cover or greater cover against or are Concealed from. You get a +2 circumstance bonus to your check if you have standard cover (or +4 from greater cover)."
+},
+{
+"n": "Sneak",
+"a": "1",
+"tr": "Move, Secret",
+"g": "Skill",
+"sk": "Stealth",
+"trig": "",
+"d": "You attempt to move to another place while becoming or staying undetected. Stride up to half your Speed. (You can use Sneak while Burrowing, Climbing, Flying, or Swimming instead of Striding if you have the corresponding movement type; you must move at half that Speed.) At the end of your movement, the GM rolls your [[/act sneak]] check in secret and compares the result to the Perception DC of each creature you were…"
+},
+{
+"n": "Palm an Object",
+"a": "1",
+"tr": "Manipulate",
+"g": "Skill",
+"sk": "Thievery",
+"trig": "",
+"d": "You pick up a small, unattended object and try not to be noticed. Roll a single Thievery check against the Perception DCs of all creatures who are currently observing you. You can typically only Palm Objects of negligible Bulk, though the GM might determine otherwise depending on the situation."
+},
+{
+"n": "Steal",
+"a": "1",
+"tr": "Manipulate",
+"g": "Skill",
+"sk": "Thievery",
+"trig": "",
+"d": "You try to take a small object from another creature without being noticed. Typically, you can Steal only an object of negligible Bulk, you must have a free hand, and you automatically fail if the creature who has the object is in combat or on guard. Attempt a Thievery check to determine if you successfully Steal the object. The DC is usually the Perception DC of the creature wearing the object."
+},
+{
+"n": "Pick a Lock",
+"a": "2",
+"tr": "Manipulate",
+"g": "Skill",
+"sk": "Thievery",
+"trig": "",
+"d": "Requirements: You're holding or wearing an infiltrator's toolkit. Opening a lock without a key is very similar to Disabling a Device, but the DC of the check is determined by the complexity and construction of the lock you are attempting to pick. Locks of higher quality might require multiple successes to unlock."
+},
+{
+"n": "Recall Knowledge",
+"a": "1",
+"tr": "Concentrate, Secret",
+"g": "Skill",
+"sk": "Any",
+"trig": "",
+"d": "You attempt a skill check to try to remember a bit of knowledge regarding a topic related to that skill. Suggest which skill you'd like to use and ask the GM one question. The GM determines the DC. You might need to collaborate with the GM to narrow down the question or skills, and you can decide not to Recall Knowledge before committing to the action if you don't like your options."
+},
+{
+"n": "Adaptive Locomotion",
+"a": "1",
+"tr": "Morph",
+"g": "Ancestry:Barathu",
+"sk": "",
+"trig": "",
+"d": "You transform your limbs into either flippers or hooked pseudopods, to better traverse the surrounding environment. If you select flippers, you gain a swim Speed of 20 feet. If you select hooked pseudopods, you gain a climb Speed of 20 feet. This transformation lasts for 10 minutes."
+},
+{
+"n": "Aim",
+"a": "1",
+"tr": "Concentrate, Operative",
+"g": "Class:Operative",
+"sk": "",
+"trig": "",
+"d": "Requirements: You're wielding a ranged weapon that doesn't have the area trait. You take careful aim at a single creature that you're aware of, designating it as your mark until your next turn. Your ranged Strikes against your mark using the required ranged weapon deal an additional 1d4 precision damage and reduce the circumstance bonus to AC your mark gains from cover by 1."
+},
+{
+"n": "Attune",
+"a": "1",
+"tr": "Concentrate, Solarian",
+"g": "Class:Solarian",
+"sk": "",
+"trig": "",
+"d": "You steady your body and mind and attune yourself to the stellar aspect of your choice. You become attuned to photon or graviton. You can also manifest any of your solar manifestations if they're currently dormant and if you have the free hands to use them."
+},
+{
+"n": "Beginner's Luck",
+"a": "F",
+"tr": "Fortune",
+"g": "Ancestry:Skittermander",
+"sk": "",
+"trig": "You fail a skill check using a skill that you're untrained in",
+"d": "Reroll the triggering check and use the better result."
+},
+{
+"n": "Coordinated Ambush!",
+"a": "1",
+"tr": "Directive, Envoy",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "",
+"d": "With perfect timing, you call on hidden allies to take down an unsuspecting target. Designate an enemy creature within 60 feet and an ally within 60 feet. If the ally is Hidden, Undetected, or Unnoticed to the target at the start of their turn, they treat the target as Off-Guard until the end of their turn instead of when they become visible to the target. Lead by Example If you used two actions, Hide or Sneak."
+},
+{
+"n": "Cosmic Blast",
+"a": "2",
+"tr": "Concentrate, Fire, Light, Manipulate",
+"g": "Ancestry:Prismeni",
+"sk": "",
+"trig": "",
+"d": "You fire a powerful laser blast in a line, dealing 7d12[fire|options:area-damage] damage (reflex save using your class DC or spell DC, whichever is higher)."
+},
+{
+"n": "Dance Partner!",
+"a": "1",
+"tr": "Directive, Envoy, Traversal",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "",
+"d": "Every good performer needs an accompanying act. Nominate yourself and an ally within 10 feet. Stride or Step, then your ally can Stride or Step as a reaction as long as they end the same distance or closer to you than they started. Lead by Example If you used two actions, enemies are Off-Guard to your Strikes if within reach of your selected ally, and vice-versa, until the start of your next turn."
+},
+{
+"n": "Deny Failure",
+"a": "R",
+"tr": "Fortune",
+"g": "Ancestry:Borai",
+"sk": "",
+"trig": "You fail or critically fail a saving throw",
+"d": "You refuse to accept your failure! Reroll the triggering saving throw. If your result is a critical failure, this use of Deny Failure doesn't count toward its frequency."
+},
+{
+"n": "Digital Assessment!",
+"a": "1",
+"tr": "Directive, Envoy",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "",
+"d": "A quick check of your records and local infospheres lets you quickly disseminate information to your allies. Choose a creature within 100 feet and Recall Knowledge about the target. When you succeed at identifying your target with Recall Knowledge, you note a resistance or immunity in the creature's defenses in addition to any other benefits. Lead by Example If you used two actions, you Strike the target."
+},
+{
+"n": "Get 'Em!",
+"a": "1",
+"tr": "Directive, Envoy",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "",
+"d": "You single out an enemy for you and your allies to focus your attacks on. Select an enemy within 60 feet that you can see. You and your allies gain a +1 status bonus to attacks against that target until the beginning of your next turn. Lead by Example If you used two actions, Strike the target. You gain a status bonus to the damage roll equal to your Charisma modifier."
+},
+{
+"n": "Ghost Tap",
+"a": "F",
+"tr": "Operative",
+"g": "Class:Operative",
+"sk": "",
+"trig": "",
+"d": "Requirements: Your last action this round was a successful Strike against a target you were Hidden from or Undetected by. You throw an object, activate a hidden flare, or take some other action while your target is still disoriented from your attack. Attempt a deception check against the Will DC of the target of your last Strike; on a success, you're hidden from the target or undetected on a critical success."
+},
+{
+"n": "Improvised Mastery",
+"a": "F",
+"tr": "",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "You're about to attempt a skill check using a skill that you don't have master proficiency in, and you haven't rolled yet.",
+"d": "You trust your instincts to see you through. You gain master proficiency with the triggering skill for the skill check."
+},
+{
+"n": "Into Position!",
+"a": "1",
+"tr": "Directive, Envoy, Traversal",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "",
+"d": "You call on allies to get out of a threat's area or close on a threat. Select an enemy within 60 feet. Allies within the target's reach can Step as a reaction. Allies within 30 feet of you and not adjacent to the target can Stride as a reaction but must end closer to the target. Lead by Example If you used two actions, Strike the target to focus their attention on you."
+},
+{
+"n": "Isolated Spell Matrix",
+"a": "1",
+"tr": "Anchoring, Spellshape",
+"g": "Class:Witchwarper",
+"sk": "",
+"trig": "",
+"d": "If the next action you use is to Cast a Spell that has a range, increase the spell's range to 100 feet. That spell only affects targets inside your quantum field, and the area of the spell doesn't extend beyond your quantum field."
+},
+{
+"n": "Keep on Keeping On!",
+"a": "1",
+"tr": "Directive, Envoy",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "",
+"d": "You push your allies to continue fighting despite their injuries. Select an ally within 30 feet. Until the start of your next turn, that ally increases the next healing they receive by an amount equal to your Charisma modifier plus half your level."
+},
+{
+"n": "Living Shield",
+"a": "R",
+"tr": "",
+"g": "Class:Soldier",
+"sk": "",
+"trig": "An ally you're providing cover to or adjacent to is damaged by an enemy",
+"d": "Reduce the triggering damage by an amount equal to your level plus your Constitution modifier. You take an amount of damage equal to the damage negated."
+},
+{
+"n": "Nanite Form Strike",
+"a": "2",
+"tr": "",
+"g": "Ancestry:Android",
+"sk": "",
+"trig": "",
+"d": "You deal 10d6[acid] damage to all creatures sharing your space (reflex save with a DC equal to your class DC or spell DC, whichever is higher)."
+},
+{
+"n": "Network Spell",
+"a": "1",
+"tr": "Concentrate, Mystic, Spellshape",
+"g": "Class:Mystic",
+"sk": "",
+"trig": "",
+"d": "You channel your spell to manifest from one of your allies instead of yourself. If the next action you use is to Cast a Spell with an area, range, or target, the spell manifests from one of your bonded allies instead of yourself. Use the ally's space to determine the spell's source, range, and area of effect, but line of sight and line of effect must be met from both you and your ally when the spell is cast."
+},
+{
+"n": "New Plan",
+"a": "R",
+"tr": "Fortune, Linguistic",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "An ally you reviewed stratagems with is about to attempt an attack roll or skill check",
+"d": "The ally rolls the triggering check twice and takes the better of the two results. That ally then becomes temporarily immune to your New Plan until your next daily preparations."
+},
+{
+"n": "Nimbus Surge",
+"a": "R",
+"tr": "Attuned, Solarian",
+"g": "Class:Solarian",
+"sk": "",
+"trig": "A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using.",
+"d": "Your nimbus surges with energy, forcing an opening in your foe's defenses. Make a melee Strike against the triggering creature. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
+},
+{
+"n": "Oppressive Presence",
+"a": "1",
+"tr": "",
+"g": "Class:Soldier",
+"sk": "",
+"trig": "",
+"d": "You unnerve foes with a look, or similarly unsettle them with subtle mannerisms or veiled threats. One enemy creature of your choice within 60 feet becomes Suppressed until the start of your next turn. If the creature targets you with a Strike or other offensive action, it loses the suppressed condition from this effect."
+},
+{
+"n": "Overwhelming Strike",
+"a": "F",
+"tr": "Operative",
+"g": "Class:Operative",
+"sk": "",
+"trig": "Your Strike hits a creature you've designated as your mark and deals damage.",
+"d": "The target becomes your choice of Enfeebled 1, Off-Guard, or Suppressed until the end of your next turn. That creature becomes immune to Overwhelming Strike until the end of your next turn."
+},
+{
+"n": "Piercing Spikes",
+"a": "R",
+"tr": "",
+"g": "Ancestry:Barathu",
+"sk": "",
+"trig": "You become Grabbed by a creature",
+"d": "You twist and thrash your body around, dealing 1d4 plus your Strength modifier piercing damage ((ceil(@actor.level/4) + @actor.abilities.str.mod)d4[piercing]) to the triggering creature. This damage increases by 1d4 at 5th level and every four levels thereafter."
+},
+{
+"n": "Plate Deflection",
+"a": "R",
+"tr": "",
+"g": "Ancestry:Vesk",
+"sk": "",
+"trig": "You're struck by a critical hit",
+"d": "You deflect the attack to a heavily armored part of your body. You don't take double damage from the critical hit but still take other effects."
+},
+{
+"n": "Quantum Pulse",
+"a": "F",
+"tr": "Witchwarper",
+"g": "Class:Witchwarper",
+"sk": "",
+"trig": "You roll initiative.",
+"d": "You're always ready to let loose with your paradoxical abilities, and when imperiled, you instinctively release a pulse of quantum energy. As combat begins, you Warp Reality."
+},
+{
+"n": "Reactive Step",
+"a": "R",
+"tr": "Move, Operative",
+"g": "Class:Operative",
+"sk": "",
+"trig": "A creature within your reach leaves a square during a move action it's using.",
+"d": "You're able to move deftly around your foes, getting out of tricky situations or managing to put yourself into a place where you hold the advantage. You Step up to twice directly toward the triggering creature."
+},
+{
+"n": "Ready Arms!",
+"a": "1",
+"tr": "Directive, Envoy",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "",
+"d": "With quick commands, you get your allies to ready their equipment. You and all allies within 30 feet can Interact to draw, Switch Hands, or swap weapons as a free action. Lead by Example If you used two actions, you can Strike, Area Fire, or Auto-Fire with a weapon you drew or swapped to (including by changing active set of hands)."
+},
+{
+"n": "Rebellious Defiance",
+"a": "1",
+"tr": "Mental",
+"g": "Ancestry:Shirren",
+"sk": "",
+"trig": "",
+"d": "You decry one foe within 100 feet that you can see as a tyrant or villain and prepare yourself to defy them, even until death. You gain a +1 circumstance bonus on your attack rolls against this foe, and you gain a +1 circumstance bonus to saving throws against the attacks, spells, and effects of this foe. These benefits last for 1 minute."
+},
+{
+"n": "Redirect Current",
+"a": "R",
+"tr": "Electricity",
+"g": "Ancestry:Prismeni",
+"sk": "",
+"trig": "You take electricity damage, and your electricity resistance doesn't reduce this damage to 0",
+"d": "After being shocked, you seize the electricity coursing through your body and redirect it at another creature within 30 feet. That creature can't have already taken damage from the effect that damaged you. That creature takes electricity damage equal to the amount of Hit Points you lost from the triggering electricity damage (reflex save using your class DC or spell DC, whichever is higher)."
+},
+{
+"n": "Redirect Energy",
+"a": "R",
+"tr": "",
+"g": "Ancestry:Kasatha",
+"sk": "",
+"trig": "You take cold damage or fire damage and are holding a melee weapon",
+"d": "You tap into the harmful energy directed at you and redirect its essence into a melee weapon you're holding. Until the end of your next turn, the selected weapon deals an additional 1d4 damage of the triggering damage type. During this time, you lose any resistance to the triggering damage type granted to you by Perfectly Balanced."
+},
+{
+"n": "Sabotage",
+"a": "1",
+"tr": "Concentrate, Manipulate, Operative",
+"g": "Class:Operative",
+"sk": "",
+"trig": "",
+"d": "You disrupt enemy tech to cover your tracks or gain a tactical advantage. Select a single tech creature or tech item within 15 feet that you can detect. If your target is a tech creature, attempt a computers check against the creature's Fortitude DC."
+},
+{
+"n": "Shimmering Dazzle",
+"a": "1",
+"tr": "Mental, Visual",
+"g": "Ancestry:Shirren",
+"sk": "",
+"trig": "",
+"d": "Your chitin flares and shimmers in a hypnotic display of shifting color and soothing motion. Pick a creature within 30 feet. That creature must succeed at a fortitude save against your class DC or become Dazzled for 1 round."
+},
+{
+"n": "Silver Tongue",
+"a": "F",
+"tr": "Envoy, Fortune",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "You roll a skill check for any of the following skills you're legendary in: Deception, Diplomacy, Intimidation, or your leadership skill.",
+"d": "You can reroll the triggering skill check and use the better result."
+},
+{
+"n": "Soul Shield",
+"a": "R",
+"tr": "Void",
+"g": "Ancestry:Borai",
+"sk": "",
+"trig": "You would take void damage",
+"d": "You push your soul out of your body and use it as a shield to protect your living form from the ravages of the void. You gain void healing until the beginning of your next turn, meaning you're damaged by vitality damage and healed by void effects that heal undead."
+},
+{
+"n": "Steel Yourselves!",
+"a": "1",
+"tr": "Directive, Envoy, Healing",
+"g": "Class:Envoy",
+"sk": "",
+"trig": "",
+"d": "You encourage your allies to brace for impact or otherwise prepare for incoming damage. Allies within 60 feet who can sense you can spend 1 action on their turn to Brace For Impact. This action has the concentrate trait. Creatures that Brace for Impact gain temporary Hit Points equal to your Charisma modifier + your half your level for 1 minute. Lead by Example If you spends two actions, you Brace For Impact."
+},
+{
+"n": "Targeted Immunization",
+"a": "F",
+"tr": "Concentrate",
+"g": "Ancestry:Barathu",
+"sk": "",
+"trig": "You recover from a disease or poison",
+"d": "You instinctively synthesize antigens that make you immune to the triggering disease or poison. This immunity lasts for the next day or until you next use Targeted Immunization."
+},
+{
+"n": "Transfer Vitality",
+"a": "1",
+"tr": "Concentrate, Healing, Mystic",
+"g": "Class:Mystic",
+"sk": "",
+"trig": "",
+"d": "You can transfer up to 10 Hit Points (minimum 1) from your vitality network into yourself or a bonded creature you can sense within 60 feet. This works on creatures with void healing as though this action had the void trait. The amount you can transfer increases by 10 at 5th, 10th, 15th and 20th level."
+},
+{
+"n": "Umbral Stride",
+"a": "1",
+"tr": "Divine, Shadow, Teleportation",
+"g": "Class:Mystic",
+"sk": "",
+"trig": "",
+"d": "Requirements: You're in dim light or darkness. You can move between shadows as though you were taking a normal step. You teleport up to 30 feet. The destination must be in dim light or darkness and must be within your line of sight and line of effect."
+},
+{
+"n": "Unbound Mind",
+"a": "R",
+"tr": "",
+"g": "Ancestry:Lashunta",
+"sk": "",
+"trig": "You attempt a saving throw against a mental effect, but you haven't rolled yet",
+"d": "You refuse to conform to the will of others, shaking off their attempts to control you with sheer determination. You gain a +1 circumstance bonus to the triggering saving throw and other saves against mental effects until the start of your next turn."
+},
+{
+"n": "Warp Reality",
+"a": "1",
+"tr": "Concentrate, Witchwarper",
+"g": "Class:Witchwarper",
+"sk": "",
+"trig": "",
+"d": "Requirements: Your quantum field isn't active. Your quantum field activates and lasts as long as you Sustain it (up to 10 minutes) or until the end of your next turn. Your quantum field is a burst centered on a point you choose within 100 feet. While your quantum field is active, you can use actions that have the anchoring trait. Your quantum field's other specific effects are determined by your paradox."
+}
+]

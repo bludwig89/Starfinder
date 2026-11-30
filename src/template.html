@@ -340,6 +340,7 @@ select.gsel,select.cgr{width:auto!important;min-height:28px!important;height:28p
 .innrow{padding:8px 10px}.innhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.innnm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600}.innuse{display:flex;align-items:center;gap:8px}.innsrc{font-size:12.5px;margin-top:3px}select.innpick,input.innpick{width:auto;min-width:200px;max-width:100%}
 .sigbtn{flex:none;min-height:38px;padding:4px 10px;font-size:12px;border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:6px}.sigbtn.on{border-style:solid;border-color:#f5c542;color:#f5c542;background:rgba(245,197,66,.1)}
 .cqwrap{position:relative;display:block}.cqwrap input{padding-right:40px!important}.cqclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:0;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink,#e6ecff);font-size:13px;line-height:1}.cqclr:hover{border-color:var(--cy);color:var(--cy)}
+.aprow .aico{display:grid;place-items:center;color:var(--cy)}.aprow .aico svg{width:22px;height:16px}.aprow .aptr{font-size:12px}.aph{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.aph .tag{width:auto}.apg{margin:12px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--vio)}
 .customform{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(10,20,40,.4)}.invadd>button{flex:1 1 0;white-space:nowrap;min-width:0;height:40px;margin:0}.invadd{align-items:center}.shopbtn{background:linear-gradient(135deg,#1e6fd9,#38d4ff);color:#04101f;font-weight:700}.hpbtns>button{height:40px;min-height:40px;margin:0;border:0;font-weight:700;letter-spacing:normal;text-transform:none}.hpbtns .dmgbtn{background:linear-gradient(135deg,#b3203c,#ff6b81);color:#1a0408}.hpbtns .dmgbtn:hover{background:linear-gradient(135deg,#c92b48,#ff8597)}.hpbtns .healbtn{background:linear-gradient(135deg,#0f9b6e,#4bf0b5);color:#02170f}.hpbtns .healbtn:hover{background:linear-gradient(135deg,#13b07e,#6ff5c6)}
 .deft td{vertical-align:top}.scroll:has(.deft){overflow:visible}.bulkbtn{display:block;margin:0 auto;background:none;border:0;padding:0;min-height:0;cursor:pointer;font:700 30px/1.1 'Exo 2',system-ui,sans-serif;border-bottom:2px dashed currentColor}.hprow .popwrap{display:block}.hprow .popover{text-transform:none!important;letter-spacing:normal!important;font-weight:500}.bulkpop{left:0;right:auto;top:calc(100% + 6px);width:260px;font-size:12.5px;color:#f5c542}.bulkpop.over{color:var(--bad)}.bulkpop .encw{margin-right:4px}.popwrap{position:relative;display:inline-block}.chkbtn{background:none;border:0;border-bottom:1px dashed currentColor;padding:0 2px;min-height:0;font:inherit;color:inherit;cursor:pointer}.scroll:has(#mappop){overflow:visible}.mapth .popover{left:auto;right:0}.mapth .popover{text-transform:none!important;letter-spacing:normal!important;font-weight:500!important;font-size:12.5px!important;color:var(--ink,#e6ecff)!important}
 @media(max-width:600px){.stack thead.mapthead{display:block}.mapthead tr{display:block}.mapthead th:not(.mapth){display:none}.mapthead .mapth{display:block;text-align:left;border:0;padding:0 0 6px}.mapth .popover{left:0;right:auto}}
@@ -458,7 +459,7 @@ const W=DATA.W,A=DATA.A,S=DATA.S,G=DATA.G,SP=DATA.SP,FT=DATA.FT,BG=DATA.BG,HE=DA
 const dsc=o=>o?(o.desc||o.sum||''):'';
 const INVN=new Set(G.filter(o=>/\bInvested\b/.test(o.tr||'')).map(o=>o.n)),KNOWNN=new Set([...W,...A,...S,...G].map(o=>o.n));
 const canInv=g=>!!g.inv||INVN.has(g.n)||!!(typeof GFX!=='undefined'&&GFX[g.n]&&GFX[g.n].inv)||!KNOWNN.has(g.n);
-const GRD=DATA.GRADES||{w:{},a:{},s:{},g:{}};
+const GRD=DATA.GRADES,ACTS=DATA.ACTS||[]||{w:{},a:{},s:{},g:{}};
 const grades=(ty,n)=>(GRD[ty]||{})[n]||null;
 const gRow=(ty,n,g)=>{const t=grades(ty,n);return t?(t.find(r=>r[0]===g)||t[0]):null};
 const gNext=(ty,n,g)=>{const t=grades(ty,n);if(!t)return null;const i=t.indexOf(gRow(ty,n,g));return t[i+1]||null};
@@ -1172,6 +1173,25 @@ function innateCard(c,R){const L=innateList(c);const at=R.at.Cha||0,rk=Math.max(
    <div class="mute innsrc">From ${esc(e.src)}${sp?' · '+esc(dsc(sp)):''}${e.note?`<div>${esc(e.note)}</div>`:''}</div></div>`}).join('');
  return`<div class="card"><h2>Innate Spells</h2>${L.length?`<p class="mute">Innate spell attack ${R0('Innate spell attack',atk,'atk '+sg(atk))} · DC ${dc} (Charisma; trained, or your spellcasting proficiency if higher). Daily uses reset when you take a Full rest.</p>${rows}`:'<p class="mute">None yet — innate spells appear here automatically when your heritage or a feat grants them (e.g. Venomthought Vesk, Psychic Talent, Arcane Sense).</p>'}
   <label style="margin-top:8px" for="spells.innate">Other innate spells</label>${ta('spells.innate',c.spells.innate)}${c.spells.sig?`<label style="margin-top:6px" for="spells.sig">Signature spell notes</label>${inp('spells.sig',c.spells.sig)}`:''}</div>`}
+// Actions picker (Notes tab): Player Core basic and skill actions, your class's and ancestry's actions, and your feats that cost actions
+const actCode=a=>{a=String(a||'');if(/^[123FR]$/.test(a))return a;if(/^R/.test(a))return'R';const m=a.match(/\d/);return m?m[0]:'1'};
+function actPickList(c){const cls=c.cls||'',anc=c.ancestry||'';const out=[];
+ ACTS.forEach(a=>{let g=a.g;if(g.startsWith('Class:')){if(g.slice(6)!==cls)return;g='Your class'}else if(g.startsWith('Ancestry:')){if(g.slice(9)!==anc)return;g='Your ancestry'}else g=g==='Basic'?'Basic actions':'Skill actions';out.push(Object.assign({},a,{grp:g}))});
+ const fs=new Set(featSlots(c).map(x=>c.feats[x.id]).filter(Boolean).concat((c.bonusFeats||[]).filter(Boolean)));
+ fs.forEach(n=>{const f=byName(FT,n);if(f&&f.act)out.push({n:f.n,a:actCode(f.act),tr:f.tr||'',grp:'Your feats',sk:'',trig:'',d:dsc(f)})});
+ return out}
+function actPickHTML(c){const L=actPickList(c),have=new Set((c.actions||[]).map(a=>a.name));const order=['Your class','Your ancestry','Your feats','Basic actions','Skill actions'];
+ const lbl={'1':'1 action','2':'2 actions','3':'3 actions','F':'Free action','R':'Reaction'};
+ const rows=g=>L.filter(a=>a.grp===g).sort((x,y)=>g==='Skill actions'?x.sk.localeCompare(y.sk)||x.n.localeCompare(y.n):x.n.localeCompare(y.n)).map(a=>{const on=have.has(a.n);
+  return`<button type="button" class="fprow aprow${on?' fpcur':''}" data-s="${esc((a.n+' '+a.tr+' '+a.sk+' '+lbl[a.a]).toLowerCase())}" data-apick="${esc(a.grp)}|${esc(a.n)}" aria-pressed="${on}" title="${on?'Remove '+esc(a.n)+' from your list':'Add '+esc(a.n)+' to your list'}">
+   <span class="fpl aico" title="${lbl[a.a]}">${ACTI[a.a]?ACTI[a.a][1]:''}</span><span class="fpb"><span class="aph"><b>${on?'✓ ':'+ '}${esc(a.n)}</b><span class="tag">${lbl[a.a]}</span>${a.sk?`<span class="tag">${esc(a.sk)}</span>`:''}${a.tr?`<span class="mute aptr">${esc(a.tr)}</span>`:''}</span>
+   ${a.trig?`<span class="fpp"><b>Trigger</b> ${esc(a.trig)}</span>`:''}<span class="fpd">${esc(a.d)}</span></span></button>`}).join('');
+ const sec=order.map(g=>{const r=rows(g);return r?`<div class="apgrp"><h3 class="apg">${g}</h3>${r}</div>`:''}).join('');
+ return`<h2>Add actions</h2><p class="mute">Player Core actions, free actions and reactions. Tap one to add it to your list; tap ✓ to remove it.</p>
+ <div class="row"><input id="apq" type="search" placeholder="Search actions, traits or skills" aria-label="Search actions" autocomplete="off"></div>
+ <div class="fplist upscroll">${sec}</div>`}
+function actPickOpen(c,keep){const q=keep?(($('apq')||{}).value||''):'';const sc=document.querySelector('.modal .upscroll');const top=keep&&sc?sc.scrollTop:0;
+ modal(actPickHTML(c));const i=$('apq');if(i&&q){i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}))}const s2=document.querySelector('.modal .upscroll');if(s2)s2.scrollTop=top;if(i&&!keep)i.focus()}
 let resKind='Resistance';
 function resModal(){const c=ch(),has=(k,t)=>(c.resList||[]).some(r=>r.k===k&&r.t===t);const btn=t=>`<button type="button" class="langbtn${has(resKind,t)?' on':''}" data-res="${esc(t)}" aria-pressed="${has(resKind,t)}">${has(resKind,t)?'✓ ':'+ '}${esc(t)}</button>`;
  const grp=(t,a)=>`<div class="langgrp"><h4>${t}</h4><div class="chips">${a.map(btn).join('')}</div></div>`;
@@ -1419,7 +1439,7 @@ function vNotes(c){const n=c.notes;const f=(k,l)=>`<div><label>${l}</label>${inp
  return`<div class="grid"><div class="card"><h2>Origin &amp; Appearance</h2><div class="g3">${f('port','Port of call')}${f('home','Homeworld')}${f('age','Age')}${f('gender','Gender &amp; pronouns')}${f('height','Height')}${f('weight','Weight')}</div>${t('appearance','Appearance')}</div>
  <div class="card"><h2>Personality</h2><div class="g2">${f('attitude','Attitude')}${f('deity','Deity or philosophy')}</div>${t('edicts','Edicts')}${t('anathema','Anathema')}<div class="g2">${f('likes','Likes')}${f('dislikes','Dislikes')}</div>${f('catch','Catchphrases')}</div>
  <div class="card"><h2>Campaign</h2>${t('notes','Notes')}${t('allies','Allies')}${t('enemies','Enemies')}${f('faction','Faction')}</div>
- <div class="card span2"><h2>Actions, Free Actions &amp; Reactions</h2>${acts||'<p class="mute">None recorded.</p>'}<div class="row invadd"><button type="button" class="ghost" id="addAct">Add Action</button></div></div></div>`}
+ <div class="card span2"><h2>Actions, Free Actions &amp; Reactions</h2>${acts||'<p class="mute">None recorded.</p>'}<div class="row invadd"><button type="button" class="shopbtn" id="pickAct">Add from List</button><button type="button" class="ghost" id="addAct">Add Custom Action</button></div></div></div>`}
 
 /* ---------- SESSIONS ---------- */
 function vSessions(c){const list=c.sessions||[];
@@ -1681,6 +1701,8 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  if(id==='addGBtn'){const v=document.getElementById('addG').value;const g=byName(G,v);if(g){c.gear.push({n:g.n,qty:1,bulk:g.bulk||'',note:''});commit()}return}
  if(id==='addGCustom'){c.gear.push({n:'',qty:1,bulk:'',note:''});commit();return}
  if(t.dataset.delg){const g=c.gear[+t.dataset.delg];c.gear.splice(+t.dataset.delg,1);if(g)spillUps(c,g.up,g.n||'item');commit();return}
+ if(id==='pickAct'){actPickOpen(c,false);return}
+ if(t.dataset.apick){const [g,n]=t.dataset.apick.split('|');const i=(c.actions||[]).findIndex(a=>a.name===n);if(i>=0){c.actions.splice(i,1)}else{const a=actPickList(c).find(x=>x.grp===g&&x.n===n);if(a)c.actions.push({name:a.n,act:a.a,traits:[a.tr,a.sk?a.sk+' skill action':''].filter(Boolean).join(', '),trigger:a.trig||'',effect:a.d||''})}persist();render();actPickOpen(c,true);return}
  if(id==='addAct'){c.actions.push({name:'',act:'1',traits:'',trigger:'',effect:''});commit();return}
  if(id==='addSess'){const d=new Date();const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');(c.sessions=c.sessions||[]).unshift({date:iso,title:'Session '+(c.sessions.length+1),notes:''});commit();setTimeout(()=>{const el=$('sessions.0.notes');if(el)el.focus()},0);return}
  if(t.dataset.delsess!==undefined){if(t.dataset.arm){c.sessions.splice(+t.dataset.delsess,1);commit()}else{t.dataset.arm=1;t.textContent='Tap again to delete'}return}
@@ -1761,7 +1783,7 @@ async function openIO(){const c=ch();const json=JSON.stringify(c,null,1);
  const del=document.getElementById('delChar');del.onclick=()=>{if(del.dataset.arm){const id=store.cur;delete store.chars[id];dirtyIds.add(id);if(!Object.keys(store.chars).length){const n=blank();store.chars[n.id]=n}store.cur=Object.keys(store.chars)[0];document.getElementById('modalRoot').innerHTML='';persist();render()}else{del.dataset.arm=1;del.textContent='Tap again to delete permanently'}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 document.getElementById('modalRoot').addEventListener('click',e=>{if(e.target.matches('[data-close-bg]'))closeModal()});
-document.getElementById('modalRoot').addEventListener('input',e=>{if(e.target.id!=='fpq')return;const q=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);document.querySelectorAll('.fprow').forEach(r=>{r.hidden=!q.every(w=>r.dataset.s.includes(w))})});
+document.getElementById('modalRoot').addEventListener('input',e=>{if(e.target.id!=='fpq'&&e.target.id!=='apq')return;const q=e.target.value.trim().toLowerCase().split(/\s+/).filter(Boolean);document.querySelectorAll('.fprow').forEach(r=>{r.hidden=!q.every(w=>r.dataset.s.includes(w))});document.querySelectorAll('.apgrp').forEach(g=>{g.hidden=!g.querySelector('.fprow:not([hidden])')})});
 window.addEventListener('resize',()=>{document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')});
 document.documentElement.classList.add('booting');render();setTimeout(()=>document.documentElement.classList.remove('booting'),700);
 
