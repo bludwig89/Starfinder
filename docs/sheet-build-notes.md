@@ -234,7 +234,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Feats tab: each chosen feat shows its longer rules text (clamped like spells) with "Details for …" below the description, as on the Spells tab.
 
 ## Actions card (Nov 30, per Ben)
-- Feats & Actions → Actions, Free Actions & Reactions shows each action like a spell card: action icon, name, cost and trait tags, Trigger, description (clamped), "Details for …", then Use (only when it has options), Edit and Remove. No text boxes on the card.
+- Feats & Actions → Actions, Free Actions & Reactions shows each action like a spell card: action icon, name, cost and trait tags, Trigger, description (clamped), "Details for …", then Use (only when it has options), Edit and Remove — all the same 36px-tall outlined buttons sized to their text (the general `.row>.x` rule makes ✕ buttons 40×40 icons, so `.actbtns` overrides it; Nov 30). No text boxes on the card.
 - Description: your own Effect text if you wrote one; otherwise the action's rules text (Player Core action or a feat with an action cost). Text the list filled in when the action was added counts as "not your own", so older characters pick up the corrected rules text (actOwn()). The same text is used on the Sheet's Actions & Reactions list, Print and Word export.
 - Edit opens a popup (name, traits, action type, trigger, Effect — "Your notes" for list actions). "Add Custom Action" opens the same popup empty; nothing is added until you save. Data is unchanged (c.actions [{name, act, traits, trigger, effect}]).
 
