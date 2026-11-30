@@ -1188,6 +1188,19 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    </div>
   </div>
   <div class="pill wide"><b>${sg(R.perc)}</b><span>Perception ${rk(R.percR)}</span>${DIE('Perception',R.perc)}</div>
+  <div class="card tight"><h2>Proficiencies &amp; Languages</h2>
+   ${(()=>{const pr=(n,key)=>{const r=prof(c,key);if(!r)return'';return`<div class="pitem t${r}"><span>${n}</span><span class="rk r${r}">${RANKS[r]}</span></div>`};
+    const pg=(t,h)=>h?`<div class="pgroup"><h4>${t}</h4><div class="pgrid2">${h}</div></div>`:'';
+    const langs=[...an.lang.split(', '),...String(c.langs||'').split(',').map(x=>x.trim())].filter(Boolean);
+    const senses=sensesOf(c,R);
+    const ancL=an.lang.split(', ').filter(Boolean),myL=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean),freeL=Math.max(0,R.at.Int);
+    return`<div class="pgroup"><h4>Languages</h4><div class="dchips">${ancL.map(l=>`<span class="dchip fixed" title="Known from your ancestry"><b>${esc(l)}</b></span>`).join('')}${myL.map(l=>`<span class="dchip"><b>${esc(l)}</b></span>`).join('')}</div>
+    <p class="${myL.length>freeL?'warn':'mute'} langnote">Extra languages: ${myL.length} · ${freeL} from Intelligence (plus any from feats)</p><div class="row invadd"><button type="button" class="ghost" data-openmodal="lang">Add Language</button></div></div>
+    <div class="pgroup prow2"><div><h4>Senses</h4><p>${esc(senses.join(', ')||'Normal vision')}</p></div><div><h4>Size</h4><p>${esc(R.size)}</p></div></div>
+    ${pg('Weapons',pr('Unarmed','unarmed')+pr('Simple','simple')+pr('Martial','martial')+pr('Advanced','advanced'))}
+    ${k.guns?pg('Guns',pr('Simple guns','simpleGuns')+pr('Martial guns','martialGuns')+pr('Advanced guns','advancedGuns')):''}
+    ${pg('Armor',pr('Unarmored','unarmored')+pr('Light','light')+pr('Medium','medium')+pr('Heavy','heavy'))}`})()}
+   <label>Extra senses &amp; notes</label>${inp('notes.senses',c.notes.senses)}</div>
  </section>
  <section class="dcol">
   <div class="trio"><div class="shieldbox topbox"><b>${R.ac}</b><span>Armor Class</span><small>${rk(R.acRank)}${sh?` +${R.shieldAc} raised`:''}</small>${ENCW(R)}</div>
@@ -1239,19 +1252,6 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
 </div>
 <div class="dnd">
  <section class="dcol">
-  <div class="card tight"><h2>Proficiencies &amp; Languages</h2>
-   ${(()=>{const pr=(n,key)=>{const r=prof(c,key);if(!r)return'';return`<div class="pitem t${r}"><span>${n}</span><span class="rk r${r}">${RANKS[r]}</span></div>`};
-    const pg=(t,h)=>h?`<div class="pgroup"><h4>${t}</h4><div class="pgrid2">${h}</div></div>`:'';
-    const langs=[...an.lang.split(', '),...String(c.langs||'').split(',').map(x=>x.trim())].filter(Boolean);
-    const senses=sensesOf(c,R);
-    const ancL=an.lang.split(', ').filter(Boolean),myL=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean),freeL=Math.max(0,R.at.Int);
-    return`<div class="pgroup"><h4>Languages</h4><div class="dchips">${ancL.map(l=>`<span class="dchip fixed" title="Known from your ancestry"><b>${esc(l)}</b></span>`).join('')}${myL.map(l=>`<span class="dchip"><b>${esc(l)}</b></span>`).join('')}</div>
-    <p class="${myL.length>freeL?'warn':'mute'} langnote">Extra languages: ${myL.length} · ${freeL} from Intelligence (plus any from feats)</p><div class="row invadd"><button type="button" class="ghost" data-openmodal="lang">Add Language</button></div></div>
-    <div class="pgroup prow2"><div><h4>Senses</h4><p>${esc(senses.join(', ')||'Normal vision')}</p></div><div><h4>Size</h4><p>${esc(R.size)}</p></div></div>
-    ${pg('Weapons',pr('Unarmed','unarmed')+pr('Simple','simple')+pr('Martial','martial')+pr('Advanced','advanced'))}
-    ${k.guns?pg('Guns',pr('Simple guns','simpleGuns')+pr('Martial guns','martialGuns')+pr('Advanced guns','advancedGuns')):''}
-    ${pg('Armor',pr('Unarmored','unarmored')+pr('Light','light')+pr('Medium','medium')+pr('Heavy','heavy'))}`})()}
-   <label>Extra senses &amp; notes</label>${inp('notes.senses',c.notes.senses)}</div>
   ${fxCard(c,R)}
  </section>
  <section class="dcol">

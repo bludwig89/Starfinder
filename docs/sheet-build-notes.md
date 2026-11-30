@@ -34,9 +34,9 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - The Invested checkbox appears only for gear with the Invested trait in the data (8 Player Core items: Hardlight Handwraps, Akashic Lens, Duo-Enhancers, Programmer's Plushie, Diva's Microphone, Aeon Stone, Antigrav Harness, Pain Journal), custom items not in the data, and any item already ticked (so it can be unticked). Hidden for everything else (e.g. Medpatch). Same rule in the print inventory "inv." column. Helper: canInv(g).
 
 ## Sheet layout (Nov 30, per Ben)
-- Top, two columns: left = attribute column + Skills (with Perception under it); right = Hero Points / Class DC / AC / Initiative / Speed boxes, Saving Throws, Hit Points, Spellcasting (casters), Inventory.
+- Top, two columns: left = attribute column + Skills (with Perception under it), then Proficiencies & Languages (moved up Nov 30); right = Hero Points / Class DC / AC / Initiative / Speed boxes, Saving Throws, Hit Points, Spellcasting (casters), Inventory.
 - Middle, full width: Strikes, then Defenses & Conditions — wide enough for their columns.
-- Bottom, two columns: left = Proficiencies & Languages, Effects; right = Features & Feats, Actions & Reactions.
+- Bottom, two columns: left = Effects; right = Features & Feats, Actions & Reactions.
 - Phones: one column in the same order.
 
 ## Traits as tags (Nov 30)
