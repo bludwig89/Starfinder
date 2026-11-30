@@ -90,12 +90,13 @@ Shown as entries with their own roll button in the Effects card, not added to th
 ### 2.4 Activated / limited-use items (Item actions in the Effects card)
 Cardiac Accelerator, Cloaking Skin, Psychoactive Eyes, Regenerative Rune Splice, Dragon Gland (damage roll + basic Reflex DC), Artificial Immortalizer (50 temp HP button), Cognition Accelerator, Cosmic Connector, Hypernerves, Muscle Invigorator, Presence Intensifier, Akashic Lens, Antigrav Harness, Pain Journal, Diva's Microphone, Programmer's Plushie, Reusable Grenade Shell, Nano-Optics Node, Fire Extinguisher.
 
-### 2.5 Consumables ("Use" button spends one)
-- **Grenades** (Electromag, Flash, Frag, Incendiary, Smoke): damage roll; targets save against your **class DC**.
-- **Medpatch**: rolls healing and adds it to HP, plus a timed save bonus. **Commando Serum**: 1d10+5 temp HP, +5 ft Speed for 1 min.
-- **Timed buffs** (Active effects chips): Celebrity, Infiltrator, Shimmerstone, Sharpshooter and Bone Serum.
+### 2.5 Consumables ("Use" button spends one) — rules pass Nov 30, per Ben
+- **Grenades** (Electromag, Flash, Frag, Incendiary, Smoke): damage roll; targets save against your **class DC**. Flash shows its failure effect; Smoke says what the cloud does. Each grade's "Critical …" text is the grenade's critical specialization effect (it applies only to creatures that critically fail, and only if you have grenade critical specialization), so the notice says that in a separate line: Electromag → tech creatures/items become glitching N; Frag → persistent bleed; Incendiary → knocked N feet away from the grenade; Flash → the listed condition.
+- **Medpatch**: rolls only the grade's healing dice (e.g. Commercial 1d6, Tactical 3d6+6) and adds it to HP. The grade's "bonus is +N" is **not** added to healing: it's an item bonus to saving throws against diseases and poisons for 10 minutes. The healing notice says so, and the bonus appears in Effects → Situational bonuses with Fortitude/Reflex/Will roll buttons (doesn't stack with armor resilient — the higher item bonus counts).
+- **Commando Serum**: 1d10+5 temp HP and +5 ft Speed for 1 minute (both in the notice).
+- **Timed buffs** (Active effects chips): Celebrity, Infiltrator, Shimmerstone (+2 Recall Knowledge picker, +1 to saves against mental effects with save roll buttons), Sharpshooter and Bone Serum.
 - **Hypopen, Sprayflesh**: show the effect (they affect a target).
-- **Spell Gem / Spell Ampoule / Spell Chip**: "Cast" (spell name typed in Notes); Gem and Ampoule are spent, a Chip isn't.
+- **Spell Gem / Spell Ampoule / Spell Chip**: "Cast" uses the spell named in the item's Notes box; add the rank after a comma when it's higher than the spell's lowest rank ("Heal, rank 2", also "Heal (rank 2)" or "2nd-rank Heal"). Spell Gem and Chip use your spell attack and DC (the spell must be on your list and tradition). A Spell Ampoule is injected and uses the amp's own DC, so it rolls only the spell's dice. Gem and Ampoule are used up; a Chip isn't.
 
 ### 2.6 Later (needs its own design)
 - **Precious materials** (Cold Iron, Silver, Abysium, Adamantine, Aucturnite, Siccatite, Djezet, Noqual, Shimmerstone, Orichalcum) are gear rows, but in the rules they're a property of a weapon/armor/shield. Proposal: a "Material" dropdown on each weapon/armor/shield, including Orichalcum's +1 weapon upgrade slot.
