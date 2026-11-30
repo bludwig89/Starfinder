@@ -181,6 +181,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 ## Calculations and dice
 - Attribute boosts +1 each (half value at +4 or higher); proficiency = level + 2/4/6/8 by rank (untrained 0); AC = 10 + capped Dex + armor proficiency + armor grade AC (Dex cap still applied, just not displayed) − clumsy; class/spell DC = 10 + key attribute + proficiency; HP = ancestry HP + (class HP + Con) × level (+ level with Toughness); skills include the armor check penalty and clumsy where they apply; Strikes use tracking for attack, grade dice for damage, MAP −5/−10 (agile −4/−8).
 - Rolls use the browser's random number generator; results show as notifications and aren't saved.
+- Roll notifications (Nov 30, per Ben): a natural 20 on a d20 check turns the whole box green, a natural 1 the whole box red (the sheet doesn't know the DC, so nat 20/1 stand in for critical success/failure). Recovery checks, where the DC is known, color the box green on a critical success and red on a critical failure; plain successes/failures keep only the colored left edge.
 
 ## Descriptions
 - One-to-two-sentence descriptions for every spell, feat, weapon, armor, shield and gear item, from each item's AoN page; stored in data/desc.json. (Spells tab uses the longer Foundry text instead — see Spells tab.)

@@ -276,6 +276,8 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .chip b,.abil b,.shieldbox b,.plate b,.pill b,.hprow b,.stat b,.val,.toast b,.lvl,.potbtn span,.tbox,.slotgrid b{font-family:"Exo 2",Inter,system-ui,sans-serif!important;font-weight:700;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.01em}
 .abil b,.shieldbox b{font-size:34px}.pill b{font-size:27px}.hprow b{font-size:30px}.hprow b.cur{font-size:36px}.chip b{font-size:21px}
 .val{font-size:16px}.toast b{font-size:26px}
+.toast div.critS{background:linear-gradient(135deg,rgba(18,92,52,.97),rgba(10,60,34,.97))!important;border-color:#3fd27b!important;box-shadow:0 0 22px rgba(63,210,123,.45)!important}.toast div.critS b{color:#b9ffd6!important;text-shadow:0 0 10px rgba(63,210,123,.9)!important}
+.toast div.critF{background:linear-gradient(135deg,rgba(120,20,36,.97),rgba(78,10,22,.97))!important;border-color:#ff5470!important;box-shadow:0 0 22px rgba(255,84,112,.45)!important}.toast div.critF b{color:#ffd0d8!important;text-shadow:0 0 10px rgba(255,84,112,.9)!important}
 .toast .tn{font-style:normal;font-weight:700;color:#bfeeff}
 .sesstop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.pagetitle{margin:0;font-size:22px!important;background:none!important;padding:0}
 .sesslist{display:flex;flex-direction:column;gap:14px}.sesshead{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:8px}.sesshead>div:first-child{width:180px}.sesshead .grow{flex:1 1 260px}
@@ -1076,7 +1078,7 @@ function castRolls(s,rank,R){if(!s)return;const nm=s.n;
  if(s.dd==='ac')rollCheck(nm+' — spell attack',R.spAtk);
  else if(SAVEN[s.dd])toast(`<em class="tn">${esc(nm)}</em>: targets attempt a ${s.bs?'basic ':''}${SAVEN[s.dd]} save against your spell DC <b>${R.spDC}</b>`);
  spellDice(s,rank).forEach(x=>rollExpr(`${nm} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}`,x.f))}
-function rollCheck(label,mod){const r=d(20),tot=r+mod;toast(`${esc(label)}: d20 ${r} ${sg(mod)} = <b>${tot}</b>`,r===20?'nat20':r===1?'nat1':'')}
+function rollCheck(label,mod){const r=d(20),tot=r+mod;toast(`${esc(label)}: d20 ${r} ${sg(mod)} = <b>${tot}</b>`,r===20?'nat20 critS':r===1?'nat1 critF':'')}
 function rollExpr(label,expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const m=p.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=+(m[2]||1),sgn=m[1]==='-'?-1:1;const rs=[];for(let i=0;i<n;i++){const x=d(+m[3]);rs.push(x);tot+=sgn*x}parts.push('['+rs.join(',')+']')}else if(p){tot+=+p;parts.push(p)}});
  toast(`${esc(label)}: ${esc(parts.join(' '))} = <b>${tot}</b>`);return tot}
 
@@ -1586,7 +1588,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   if(nd<=0){c.dying=0;c.wounded=Math.min(3,(+c.wounded||0)+1);msg+=`No longer dying (still unconscious at 0 HP); wounded ${c.wounded}.`}
   else if(nd>=dead){c.dying=dead;msg+=`<b>Dying ${dead} — you die.</b>`}
   else{c.dying=nd;msg+=`Dying ${nd}.`}
-  commit();toast(msg,deg>=2?'nat20':'nat1');return}
+  commit();toast(msg,deg===3?'nat20 critS':deg===0?'nat1 critF':deg>=2?'nat20':'nat1');return}
  if(id==='heroRecov'){if(!(+c.dying)||!(+c.hero))return;const h=+c.hero;c.hero=0;c.dying=0;commit();toast(`Heroic Recovery: spent ${h} Hero Point${h>1?'s':''}. No longer dying, and wounded doesn't increase.`);return}
  if(id==='restBtn'){c.hp.cur=R.hpMax;c.hp.temp=0;c.spells.used={};c.spells.fp=c.spells.fpMax;c.dying=0;c.wounded=0;c.doomed=Math.max(0,(+c.doomed||0)-1);c.itemUse={};c.ff={on:false,hp:0,used:0};c.fxOn=[];commit();toast('Rested: HP, spell slots and Focus Points restored; wounded cleared; doomed reduced by 1; daily item uses reset.');return}
  if(id==='addBonus'){(c.bonusFeats=c.bonusFeats||[]).push('');commit();return}
