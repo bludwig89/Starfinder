@@ -33,6 +33,15 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Rule: items with the Invested trait give benefits only while invested (during daily preparations); limit 10 invested at a time.
 - The Invested checkbox appears only for gear with the Invested trait in the data (8 Player Core items: Hardlight Handwraps, Akashic Lens, Duo-Enhancers, Programmer's Plushie, Diva's Microphone, Aeon Stone, Antigrav Harness, Pain Journal), custom items not in the data, and any item already ticked (so it can be unticked). Hidden for everything else (e.g. Medpatch). Same rule in the print inventory "inv." column. Helper: canInv(g).
 
+## Sheet layout (Nov 30, per Ben)
+- Top, two columns: left = attribute column + Skills (with Perception under it); right = Hero Points / Class DC / AC / Initiative / Speed boxes, Saving Throws, Hit Points, Spellcasting (casters), Inventory.
+- Middle, full width: Strikes, then Defenses & Conditions — wide enough for their columns.
+- Bottom, two columns: left = Proficiencies & Languages, Effects; right = Features & Feats, Actions & Reactions.
+- Phones: one column in the same order.
+
+## Traits as tags (Nov 30)
+- Weapon, armor, shield and gear traits show as small tags; a trait added by an upgrade is green. Trait lists are split only on top-level commas (splitTr), so a Modular trait like "Modular (C and Shove, V)" stays one tag. Strike math tests only top-level traits, ignoring what a Modular (…) list mentions.
+
 ## Hit Points card (changed Nov 29)
 - Max / Current / Temporary, HP bar, Change HP + Damage/Heal, then one row: "Temporary HP" input on the left, vertically centered on the Wounded row of the Dying / Wounded / Doomed trackers beside it (stays side by side on phones), then dying note and Full rest.
 
@@ -66,8 +75,13 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Unequip on armor/shield moves it to Inventory (note "armor, not worn" / "shield, not equipped", grade kept). Armor or shield rows in Inventory get a Wear/Equip button that swaps it back on (the currently worn one goes to Inventory).
 - Action rows: for each weapon, the armor and the shield, a full-width row directly under the item holds the grade dropdown + "▲ N cr" upgrade chip on the left and Sell / ✕ (weapons) or Sell / Unequip (armor, shield) on the right, all on one line (stacks naturally on phones).
 
-## Strikes (weapons) (Nov 29)
-- Weapons are managed in Sheet → Strikes. Columns: Weapon | 1st / 2nd / 3rd | Damage. Each weapon row: name (red if untrained) and traits/range/magazine; the three attack values (no per-value 1st/2nd/3rd labels; hover tooltip says which) each with a roll button; the damage roll. Then the action row (grade/upgrade left, Sell/✕ right).
+## Strikes (weapons) (changed Nov 30)
+- Weapons are managed in Sheet → Strikes (full width). Columns: Weapon | 1st / 2nd / 3rd | Damage | Range | Hands | Reload | Ammo.
+  - Weapon: name (red if untrained) + upgrade slot diamonds; type line (Ranged/Melee · category · group · magazine, "N per shot"); trait tags; crit/upgrade notes; installed upgrades.
+  - Range shows "N ft", "N ft thrown", "N ft reach" or Melee. Reload shows actions (Free / 1 action / 2 actions).
+  - Ammo (weapons with a magazine): one clickable dot per round/charge — click a filled dot to spend down to it, an empty one to load up to it; weapons that use more than 1 per shot group the dots per shot. Shows shots left ("Empty" in red), a Shoot button (spends one shot) and Reload (refills). Stored as w.ammo (missing = full). Attack rolls don't spend ammo automatically.
+- Then the action row (grade/upgrade left, Sell/✕ right). On phones each weapon stacks into labeled rows.
+- Inventory gear rows show Lvl and Usage columns after the name, and the item's traits as tags.
 - Below the table: Buy Weapons / Add Custom Weapon buttons (see Equipment), then "Weapon specialization active." when it applies.
 - The "1st / 2nd / 3rd" column header is a dashed-underlined popover button (#mappop) explaining the multiple attack penalty (−5/−10, agile −4/−8); the old MAP text line is gone. On phones, where table headers are hidden, that header alone still shows above the weapon rows.
 
