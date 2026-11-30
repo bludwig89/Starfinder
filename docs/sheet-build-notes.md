@@ -16,13 +16,21 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Scope: Starfinder Player Core only (data from Archives of Nethys, Nov 2026).
 - Automation: ancestry/background/class dropdowns apply boosts, HP, speed, skills, proficiencies; levels 1–20 with class proficiency progression; feat slot pickers filtered by slot level; spell repertoire/slots for Mystic and Witchwarper; d20 roll buttons beside numbers.
 - Tabs: Build, Sheet, Feats, Spells, Notes, Sessions, Compendium. ("Build & Gear" became "Build" on Nov 29 once weapons, armor, shield and gear all moved to the Sheet.)
-- Build layout (Nov 29): a pinned bar of the six attribute modifiers (Str…Cha) stays just under the tabs while scrolling the Build tab (on phones it pins under the tab row, since the header isn't sticky there). Left column: Identity, Languages (click-to-add language buttons), Free Attribute Boosts (half-width; level 1/5/10/15/20 rows of four dropdowns; no Result block; "Manual Adjustments" toggle button opens the six adj. fields, auto-open when any is set). Right column: Ancestry, Background, Class.
+- Build layout (Nov 29): a pinned bar of the six attribute modifiers (Str…Cha) stays just under the tabs while scrolling the Build tab (on phones it pins under the tab row, since the header isn't sticky there). Left column: Identity, Free Attribute Boosts (half-width; level 1/5/10/15/20 rows of four dropdowns; no Result block; "Manual Adjustments" toggle button opens the six adj. fields, auto-open when any is set). Right column: Ancestry, Background, Class. (Languages moved to the Sheet on Nov 29 — see Languages.)
 - Sheet: Proficiencies list hides anything untrained. Features & Feats shows an "Effect:" line per entry.
 - Sci-fi dark theme, two-column Sheet in 5e style, color-coded proficiency tiers, checkbox trackers (hero points, dying/wounded/doomed, focus points and focus pool max).
 - Button labels are plain text — no emojis (per Ben, Nov 29). The ⚠️ in encumbrance warnings is intentional (Ben asked for it).
-- "Add …" buttons share one style: full-width outlined 40px button in a .row.invadd (Add Custom Weapon/Armor/Gear, Add Custom Feat on Feats, Add Action on Notes, Add Resistance / Add Condition, Manual Adjustments).
-- Explanations go in click-to-open popovers rather than lines of text: the armor Check value and the Bulk number (when encumbered/overburdened) are dashed-underlined buttons that open a small box; clicking elsewhere closes it.
+- "Add …" buttons share one style: full-width outlined 40px button in a .row.invadd (Add Custom Weapon/Armor/Gear, Add Custom Feat on Feats, Add Action on Notes, Add Resistance / Add Condition / Add Language, Manual Adjustments).
+- Explanations go in click-to-open popovers rather than lines of text: the armor Check value, the Bulk number (when encumbered/overburdened) and the Strikes "1st / 2nd / 3rd" header are dashed-underlined buttons that open a small box; clicking elsewhere closes it.
 - Pick-lists open in a modal with toggle chips styled like the language buttons (+ name / ✓ name).
+
+## Languages (moved to Sheet Nov 29)
+- Sheet → Proficiencies → Languages works like Resistances & immunities: chips for each known language — ancestry languages as plain chips (no ✕, tooltip "Known from your ancestry"), chosen extra languages with ✕ to remove — then a small note "Extra languages: N · M from Intelligence (plus any from feats)" (red if over), then an "Add Language" button.
+- "Add Language" opens a modal of toggle chips grouped Common ancestry / Common regional / Uncommon languages; ancestry languages show ✓ and are disabled. Stored in c.langs (comma-separated) as before.
+
+## Invested items (Nov 29)
+- Rule: items with the Invested trait give benefits only while invested (during daily preparations); limit 10 invested at a time.
+- The Invested checkbox appears only for gear with the Invested trait in the data (8 Player Core items: Hardlight Handwraps, Akashic Lens, Duo-Enhancers, Programmer's Plushie, Diva's Microphone, Aeon Stone, Antigrav Harness, Pain Journal), custom items not in the data, and any item already ticked (so it can be unticked). Hidden for everything else (e.g. Medpatch). Same rule in the print inventory "inv." column. Helper: canInv(g).
 
 ## Hit Points card (changed Nov 29)
 - Max / Current / Temporary, HP bar, Change HP + Damage/Heal, then one row: "Temporary HP" input on the left, vertically centered on the Wounded row of the Dying / Wounded / Doomed trackers beside it (stays side by side on phones), then dying note and Full rest.
@@ -59,7 +67,8 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Strikes (weapons) (Nov 29)
 - Weapons are managed in Sheet → Strikes. Columns: Weapon | 1st / 2nd / 3rd | Damage. Each weapon row: name (red if untrained) and traits/range/magazine; the three attack values (no per-value 1st/2nd/3rd labels; hover tooltip says which) each with a roll button; the damage roll. Then the action row (grade/upgrade left, Sell/✕ right).
-- Below the table: Buy Weapons / Add Custom Weapon buttons (see Equipment), then the MAP note.
+- Below the table: Buy Weapons / Add Custom Weapon buttons (see Equipment), then "Weapon specialization active." when it applies.
+- The "1st / 2nd / 3rd" column header is a dashed-underlined popover button (#mappop) explaining the multiple attack penalty (−5/−10, agile −4/−8); the old MAP text line is gone. On phones, where table headers are hidden, that header alone still shows above the weapon rows.
 
 ## Inventory on the Sheet (changed Nov 29)
 - The Sheet's "Bulk & Wealth" card is renamed "Inventory" and holds the gear list.
@@ -88,7 +97,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Skills on the Sheet (changed Nov 29)
 - Skill training happens in the Sheet's Skills section (the Skill Training card on Build was removed).
-- Top of the Skills section: "Free trainings" and "Skill increases" used-of-allowed counters (blue = left to spend, green = all spent, red = over).
+- Top of the Skills section: "Free trainings" and "Skill increases" used-of-allowed counters (box color: blue = left to spend, green = all spent, red = over). No "N left" / "All spent" text under them (removed per Ben, Nov 29).
 - Each rank diamond (U/T/E/M/L) is a button: clicking a diamond sets exactly that rank (no click-again-to-lower). Auto-trained skills (class/background/subclass) have the Untrained diamond greyed out and can't go below Trained — no "auto" label. Master is blocked below level 7 and Legendary below level 15 (dimmed dashed diamonds, toast explains). Going over the budget is allowed but turns the counter red.
 - Lore 1 / Lore 2 name fields sit in their rows; "Extra trainings" field is at the bottom of the card.
 - Top boxes: Hero Points and Class DC are the same height (118px) as AC, Initiative and Speed, so Saving Throws and Hit Points start on the same line.
@@ -153,6 +162,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Conditions picked in Defenses & Conditions are display-only; clumsy from encumbrance is the only status penalty applied, so non-stacking isn't checked.
 - Selling always returns half price; GM-specific sale prices aren't modeled (edit Credits directly).
 - Only one custom armor is stored per character (making a new one replaces the old definition).
+- Typing a name into a custom gear row doesn't re-render the row right away, so its Invested/Equipped boxes update on the next re-render (e.g. switching tabs).
 - Class features beyond the subclass choice aren't listed on the Sheet.
 - Weapon/armor upgrades are tracked — see [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md).
 - Solarian solar weapon/flare proficiency and focus-spell class filtering are not modeled.
