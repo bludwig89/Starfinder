@@ -35,7 +35,7 @@ Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the 
 ## Data sources
 - Rules text, descriptions and stats: Archives of Nethys (Starfinder 2e Player Core), Nov 2026 → `data/*.txt`, `data/desc.json`, `data/grades.json`.
 - Spell and feat details (ranges, damage formulas, roll detection): Foundry VTT sf2e/pf2e packs (ORC license) → `data/spellx.json`, `data/featx.json`.
-- Actions for the Feats & Actions picker: Foundry VTT sf2e/pf2e action packs, list checked against Archives of Nethys → `data/actions.json` (`src/tools/actions.py`). Innate spells come from the Foundry sf2e heritage/feat packs and are written into `INNATE` in template.html.
+- Actions for the Sheet's "Add from List" picker: Foundry VTT sf2e/pf2e action packs, list checked against Archives of Nethys → `data/actions.json` (`src/tools/actions.py`). Innate spells come from the Foundry sf2e heritage/feat packs and are written into `INNATE` in template.html.
 - Full rules text for Details popups and the effect-choice popup: Foundry VTT sf2e/pf2e spells, feats, actions, heritages, backgrounds and class features (ORC) → `data/rules.json` (`src/tools/rules_text.py`).
 - Scope is **Player Core only**.
 

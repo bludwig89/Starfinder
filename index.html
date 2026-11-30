@@ -1267,7 +1267,7 @@ function renderTop(){const c=ch(),R=calc(c);const hpc=c.hp.cur==null?R.hpMax:c.h
  <select id="charPick" aria-label="Character">${Object.values(store.chars).map(x=>opt(x.id,x.name||'Unnamed',store.cur)).join('')}</select>
  <button id="newChar">New</button><button id="dupChar">Copy</button>${FB_ON?`<button id="acctBtn">${fbUser?'Account':'Sign in'}</button>`:''}<button id="ioBtn">Save / Load</button><button id="exportBtn" title="Download a Word (.docx) copy of this character — also opens in Pages">Export</button><button id="printBtn">Print</button></div>`;
  document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');{const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')}}
-const TABS=[['build','Build'],['sheet','Sheet'],['feats','Feats & Actions'],['spells','Spells'],['sessions','Sessions'],['comp','Compendium']];
+const TABS=[['build','Build'],['sheet','Sheet'],['feats','Feats'],['spells','Spells'],['sessions','Sessions'],['comp','Compendium']];
 function renderTabs(){document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}
 
 /* ---------- BUILD ---------- */
@@ -1333,7 +1333,6 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   <td class="num" data-l="1st / 2nd / 3rd">${s.gl?`<div class="mute glnote">Area Fire — no attack roll. Targets save against the grenade (your class DC ${R.classDC}).</div>`:`<div class="atks">${[['1st',s.atk,''],['2nd',s.atk-s.map[0],' (2nd attack)'],['3rd',s.atk-s.map[1],' (3rd attack)']].map(([l,v,x])=>`<div class="atk" title="${l} attack">${R0(nm+x,v)}</div>`).join('')}</div>`}</td><td class="num" data-l="Damage">${s.gl?'<span class="mute">by grenade</span>':`<span class="val">${esc(s.expr)} <span class="mute">${esc(dtype(s.type))}</span></span><button class="die" data-dmg="${esc(s.roll)}" data-lbl="${esc(nm+' damage'+(exTxt?' ('+dtype(s.type)+exTxt+')':''))}" aria-label="Roll ${esc(nm)} damage" title="Roll ${esc(nm)} damage (${esc(s.roll)})">${D20}</button>${s.ex.length?`<span class="dmgx">${s.ex.map(e=>`+ ${esc(e.d)} ${esc(e.t)}`).join('<br>')}</span>`:''}`}</td><td class="num" data-l="Range">${wc.range}</td><td class="num" data-l="Hands">${wc.hands}</td><td class="num" data-l="Reload">${wc.reload}</td><td data-l="Ammo">${wc.ammo}</td><td class="num" data-l="Bulk">${esc((s.d&&s.d.bulk)||'—')}</td></tr>${virt?'':`<tr class="actrow"><td colspan="8"><div class="actline"><div class="actl">${!w.custom&&grades('w',w.n)?gradeCtl('w','weapons.'+i+'.grade',w.n,s.gr[0]):''}</div><div class="actr">${w.custom?`<button type="button" class="sm ghost" data-editcw="${i}" title="Change this custom weapon's stats">Edit</button>`:sellBtn('w:'+i,'w',w.n,s.gr&&s.gr[0])}<button class="x sm" data-delw="${i}" aria-label="Remove ${esc(nm)}" title="Drop (no refund)">✕</button></div></div></td></tr>`}`}).join('')||'<tr><td colspan="8" class="mute">No weapons yet — add some on the Gear tab.</td></tr>';
  const bg=byName(BG,c.background),he=byName(HE,c.heritage);
  const featList=featSlots(c).filter(x=>c.feats[x.id]).map(x=>{const f=byName(FT,c.feats[x.id]);return`<li>${ilink('feat',c.feats[x.id])} <span class="ab">${x.t} ${x.l}</span>${f?eff(dsc(f)):''}${featRolls(c,R,c.feats[x.id])}</li>`}).join('')+(c.bonusFeats||[]).filter(Boolean).map(b=>`<li>${ilink('feat',b)} <span class="ab">bonus</span>${byName(FT,b)?eff(dsc(byName(FT,b))):''}${featRolls(c,R,b)}</li>`).join('');
- const actList=(c.actions||[]).map((a,i)=>[a,i]).filter(([a])=>a.name).map(([a,i])=>`<li>${ilink('action',a.name,i)} ${actIcon(a.act)}${(P=>actHeadHTML(P.H,'acttrig')+`<div class="mute spld">${esc(P.body)}</div>`)(actParts(a))}</li>`).join('');
  return`<div class="dnd">
  <section class="dcol">
   <div class="c1grid">
@@ -1411,6 +1410,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
 <div class="dnd">
  <section class="dcol">
   ${fxCard(c,R)}
+  ${actsCard(c)}
  </section>
  <section class="dcol">
   <div class="card tight"><h2>Features &amp; Feats</h2><ul class="flist">
@@ -1418,7 +1418,6 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    ${bg?`<li>${ilink('bg',bg.n)} <span class="ab">background</span>${eff(`Trained in ${bg.skill}${bg.lore?' and '+bg.lore+' Lore':''}${bg.feat?'; gain the '+bg.feat+' skill feat':''}.`)}</li>`:''}${bg&&bg.feat?`<li>${ilink('feat',bg.feat)} <span class="ab">background feat</span>${eff(dsc(byName(FT,bg.feat)))}${featRolls(c,R,bg.feat)}</li>`:''}
    ${c.sub?`<li>${ilink('sub',c.sub)} <span class="ab">${esc(k.sub.label.toLowerCase())}</span>${(o=>o.sk||o.trad?eff([o.sk?'Trained in '+o.sk:'',o.trad?'casts '+o.trad.toLowerCase()+' spells':''].filter(Boolean).join('; ')+'.'):'')(k.sub.opts[c.sub]||{})}</li>`:''}${featList}</ul>
    <p class="mute">Choose feats on the Feats tab.</p></div>
-  <div class="card tight"><h2>Actions &amp; Reactions</h2>${actList?`<ul class="flist">${actList}</ul>`:'<p class="mute">None yet — add them on the Feats &amp; Actions tab.</p>'}</div>
  </section></div>`}
 
 /* ---------- FEATS ---------- */
@@ -1433,7 +1432,7 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
  <h3>Background Skill Feat</h3><p><b>${esc(bg?bg.feat:'—')}</b> <span class="mute">${esc((byName(FT,bg&&bg.feat)||{}).sum||'')}</span></p>
  <h3>Bonus &amp; Custom Feats</h3>${(c.bonusFeats||[]).map((b,i)=>`<div class="row"><input id="bonusFeats.${i}" data-k="bonusFeats.${i}" list="dlAll" value="${esc(b)}"><button class="x" data-delbonus="${i}" aria-label="Remove">✕</button></div>${b==='Canny Acumen'?cannyPick():''}`).join('')}
  <div class="row invadd"><button type="button" class="ghost" id="addBonus">Add Custom Feat</button></div></div>
- <div class="card span2"><h2>Feats by Level</h2>${Object.keys(byL).map(l=>`<div style="margin:10px 0"><span class="lvl">${l}</span>${byL[l].map(s=>fbox(s,c.feats[s.id])).join('')}</div>`).join('')}</div>${actsCard(c)}</div>`}
+ <div class="card span2"><h2>Feats by Level</h2>${Object.keys(byL).map(l=>`<div style="margin:10px 0"><span class="lvl">${l}</span>${byL[l].map(s=>fbox(s,c.feats[s.id])).join('')}</div>`).join('')}</div></div>`}
 
 // feat picker for one slot: every feat that fits the slot; ones without the prerequisites are greyed and can't be picked
 function featPickHTML(c,id){const slot=featSlots(c).find(s=>s.id===id);if(!slot)return'<h2>Feat</h2><p class="mute">That slot is gone.</p>';const R=calc(c),cur=c.feats[id]||'';
