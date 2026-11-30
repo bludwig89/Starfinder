@@ -1220,7 +1220,7 @@ function renderTop(){const c=ch(),R=calc(c);const hpc=c.hp.cur==null?R.hpMax:c.h
  <select id="charPick" aria-label="Character">${Object.values(store.chars).map(x=>opt(x.id,x.name||'Unnamed',store.cur)).join('')}</select>
  <button id="newChar">New</button><button id="dupChar">Copy</button>${FB_ON?`<button id="acctBtn">${fbUser?'Account':'Sign in'}</button>`:''}<button id="ioBtn">Save / Load</button><button id="exportBtn" title="Download a Word (.docx) copy of this character — also opens in Pages">Export</button><button id="printBtn">Print</button></div>`;
  document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');{const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')}}
-const TABS=[['build','Build'],['sheet','Sheet'],['feats','Feats'],['spells','Spells'],['sessions','Sessions'],['comp','Compendium']];
+const TABS=[['build','Build'],['sheet','Sheet'],['feats','Feats & Actions'],['spells','Spells'],['sessions','Sessions'],['comp','Compendium']];
 function renderTabs(){document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}
 
 /* ---------- BUILD ---------- */
@@ -1361,7 +1361,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    ${bg?`<li>${ilink('bg',bg.n)} <span class="ab">background</span>${eff(`Trained in ${bg.skill}${bg.lore?' and '+bg.lore+' Lore':''}${bg.feat?'; gain the '+bg.feat+' skill feat':''}.`)}</li>`:''}${bg&&bg.feat?`<li>${ilink('feat',bg.feat)} <span class="ab">background feat</span>${eff(dsc(byName(FT,bg.feat)))}${featRolls(c,R,bg.feat)}</li>`:''}
    ${c.sub?`<li>${ilink('sub',c.sub)} <span class="ab">${esc(k.sub.label.toLowerCase())}</span>${(o=>o.sk||o.trad?eff([o.sk?'Trained in '+o.sk:'',o.trad?'casts '+o.trad.toLowerCase()+' spells':''].filter(Boolean).join('; ')+'.'):'')(k.sub.opts[c.sub]||{})}</li>`:''}${featList}</ul>
    <p class="mute">Choose feats on the Feats tab.</p></div>
-  <div class="card tight"><h2>Actions &amp; Reactions</h2>${actList?`<ul class="flist">${actList}</ul>`:'<p class="mute">None yet — add them on the Feats tab.</p>'}</div>
+  <div class="card tight"><h2>Actions &amp; Reactions</h2>${actList?`<ul class="flist">${actList}</ul>`:'<p class="mute">None yet — add them on the Feats &amp; Actions tab.</p>'}</div>
  </section></div>`}
 
 /* ---------- FEATS ---------- */
