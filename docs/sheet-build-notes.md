@@ -142,6 +142,16 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Spell cards use class "feat spl"; a later label rule `.spl` (small uppercase labels) also matched them and turned all spell text uppercase and tiny. Fixed Nov 30 with `.feat.spl{font-size:inherit;text-transform:none;…}` — keep that override if `.spl` is reused.
 - Sheet's Spellcasting card also shows small info-only dots for remaining Focus Points and slots per rank (cyan for focus, violet for slots); spending happens on the Spells tab.
 
+## Signature and innate spells (added Nov 30)
+- Signature spells (Player Core class feature, Mystic and Witchwarper from level 3): for each rank, choose one repertoire spell you can heighten freely. Each spell in a rank card has a "Make signature" button; the chosen one shows a gold "Signature" button (tap again to clear). One per rank (picking another replaces it). Stored as c.spells.sigR {rank: name}. Feats that add extra signature spells (Xenodruid/Divine/Life/Data Bond, Multiverse Magic) aren't tracked separately. Casting still spends a slot of the rank card the spell sits in (casting a signature spell from a higher slot isn't automated).
+- Innate spells: an "Innate Spells" card on the Spells tab (casters and non-casters) is built automatically from the character's heritage and feats (slots and bonus feats), using INNATE in template.html — every Player Core heritage/feat that grants an innate spell, from the Foundry VTT sf2e packs (heritages: Dreamer Barathu, Venomthought Vesk; feats: Psychic Talent, Death-Touched Caster, Data Jockey, Living Battery, Arcane Sense, Battleblessed, Tech Caster, Psychic Scholar, Psychic Bully, Deific Obedience, Expansive Verse, Psychic Master, Psychic Mastery, History Buff, Linguistic Master, Remix World's Rhythm, Disciple of the Cycle, Chattermander, Scramble Tech, Synthetic Speech, Psychic Investigator, Cleanse Spirit, Swarm Evolution, Song of My People, Grandmother's Favorite, Battle Saint, Psychic Paragon).
+  - Each row: spell (details link), rank tag (cantrips heightened to half level rounded up; Arcane Sense 1/3/4 by Arcana rank; Deific Obedience 3, or 4 if legendary in Religion), tradition tag, source, description, note; daily-use boxes (e.g. Scramble Tech 2/day) or "At will".
+  - "Choose" entries get a dropdown of matching spells from the data (cantrips or the stated rank of that tradition; Death-Touched Caster: Vitality Lash or Void Warp); Deific Obedience takes a typed name. Stored in c.spells.inn {"<source>#<i>": {p: picked name, u: uses spent}}.
+  - Header line: innate spell attack (roll button) and DC — Charisma + trained, or your spellcasting proficiency if higher.
+  - Full rest resets innate uses. Print and Word export list signature and innate spells.
+  - The old free-text fields stay: "Other innate spells" (c.spells.innate), and "Signature spell notes" (c.spells.sig) only if it has text.
+  - Divine Decree (Grandmother's Favorite) isn't in the sheet's Player Core spell data, so it shows without a details link.
+
 ## Feat rolls (added Nov 29; re-checked Nov 30, per Ben)
 - Feats that call for a roll show small chips with a d20 button, on the Sheet's Features & Feats list and under each feat on the Feats tab:
   - Skill / Perception / Lore / save checks you make (button rolls d20 + your current modifier, e.g. "Deception +7").
