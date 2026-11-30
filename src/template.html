@@ -339,6 +339,7 @@ select.gsel,select.cgr{width:auto!important;min-height:28px!important;height:28p
 .cqw{display:inline-block;margin-right:6px;vertical-align:middle}.cqty{width:52px!important;min-height:28px!important;height:28px;padding:2px 6px!important;text-align:center;font-size:13px!important}
 .innrow{padding:8px 10px}.innhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.innnm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600}.innuse{display:flex;align-items:center;gap:8px}.innsrc{font-size:12.5px;margin-top:3px}select.innpick,input.innpick{width:auto;min-width:200px;max-width:100%}
 .sigbtn{flex:none;min-height:38px;padding:4px 10px;font-size:12px;border:1px dashed var(--line);background:transparent;color:var(--mute);border-radius:6px}.sigbtn.on{border-style:solid;border-color:#f5c542;color:#f5c542;background:rgba(245,197,66,.1)}
+.cqwrap{position:relative;display:block}.cqwrap input{padding-right:40px!important}.cqclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:0;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink,#e6ecff);font-size:13px;line-height:1}.cqclr:hover{border-color:var(--cy);color:var(--cy)}
 .customform{margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(10,20,40,.4)}.invadd>button{flex:1 1 0;white-space:nowrap;min-width:0;height:40px;margin:0}.invadd{align-items:center}.shopbtn{background:linear-gradient(135deg,#1e6fd9,#38d4ff);color:#04101f;font-weight:700}.hpbtns>button{height:40px;min-height:40px;margin:0;border:0;font-weight:700;letter-spacing:normal;text-transform:none}.hpbtns .dmgbtn{background:linear-gradient(135deg,#b3203c,#ff6b81);color:#1a0408}.hpbtns .dmgbtn:hover{background:linear-gradient(135deg,#c92b48,#ff8597)}.hpbtns .healbtn{background:linear-gradient(135deg,#0f9b6e,#4bf0b5);color:#02170f}.hpbtns .healbtn:hover{background:linear-gradient(135deg,#13b07e,#6ff5c6)}
 .deft td{vertical-align:top}.scroll:has(.deft){overflow:visible}.bulkbtn{display:block;margin:0 auto;background:none;border:0;padding:0;min-height:0;cursor:pointer;font:700 30px/1.1 'Exo 2',system-ui,sans-serif;border-bottom:2px dashed currentColor}.hprow .popwrap{display:block}.hprow .popover{text-transform:none!important;letter-spacing:normal!important;font-weight:500}.bulkpop{left:0;right:auto;top:calc(100% + 6px);width:260px;font-size:12.5px;color:#f5c542}.bulkpop.over{color:var(--bad)}.bulkpop .encw{margin-right:4px}.popwrap{position:relative;display:inline-block}.chkbtn{background:none;border:0;border-bottom:1px dashed currentColor;padding:0 2px;min-height:0;font:inherit;color:inherit;cursor:pointer}.scroll:has(#mappop){overflow:visible}.mapth .popover{left:auto;right:0}.mapth .popover{text-transform:none!important;letter-spacing:normal!important;font-weight:500!important;font-size:12.5px!important;color:var(--ink,#e6ecff)!important}
 @media(max-width:600px){.stack thead.mapthead{display:block}.mapthead tr{display:block}.mapthead th:not(.mapth){display:none}.mapthead .mapth{display:block;text-align:left;border:0;padding:0 0 6px}.mapth .popover{left:0;right:auto}}
@@ -1431,7 +1432,7 @@ function vSessions(c){const list=c.sessions||[];
 /* ---------- COMPENDIUM ---------- */
 function vComp(c){const subs=[['weapons','Weapons'],['armor','Armor & Shields'],['gear','Gear'],['spells','Spells'],['feats','Feats']];
  return`<div class="subtabs">${subs.map(([k,l])=>`<button data-ctab="${k}" class="${ctab===k?'on':''}">${esc(l)}</button>`).join('')}</div>
- <div class="row"><div><label>Search</label><input id="cq" value="${esc(cq)}" placeholder="Name, trait, or text"></div><div><label>Filter</label>${compFilter()}</div></div>
+ <div class="row"><div><label>Search</label><span class="cqwrap"><input id="cq" value="${esc(cq)}" placeholder="Name, trait, or text"><button type="button" id="cqClr" class="cqclr" aria-label="Clear search" title="Clear search"${cq?'':' hidden'}>✕</button></span></div><div><label>Filter</label>${compFilter()}</div></div>
  <div id="compOut" style="margin-top:10px"></div><p class="mute">Source: Starfinder Player Core via Archives of Nethys. Summaries are shortened — check the book for full rules.</p>`}
 function compFilter(){const f={weapons:[['','All'],['M','Melee'],['R','Ranged'],['S','Simple'],['Ma','Martial'],['A','Advanced']],armor:[['','All'],['Light','Light'],['Medium','Medium'],['Heavy','Heavy'],['Unarmored','Unarmored'],['Shield','Shields']],
  gear:[['',"All"],...[...new Set(G.map(g=>g.cat))].map(x=>[x,x])],spells:[['','All'],['C','Cantrips'],['F','Focus'],['A','Arcane'],['D','Divine'],['O','Occult'],['P','Primal'],...[1,2,3,4,5,6,7,8,9,10].map(r=>['r'+r,'Rank '+r])],
@@ -1570,7 +1571,7 @@ function renderNow(){const c=ch(),R=calc(c);const ae=document.activeElement,fid=
  if(tab==='comp')renderComp();renderPrint();
  if(fid){const el=document.getElementById(fid);if(el){el.focus();try{if(ss!=null&&el.setSelectionRange)el.setSelectionRange(ss,ss)}catch(e){}}}}
 function commit(){persist();render()}
-document.addEventListener('input',e=>{const t=e.target;if(t.id==='cq'){cq=t.value;renderComp();return}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='cq'){cq=t.value;const x=$('cqClr');if(x)x.hidden=!cq;renderComp();return}
  if(t.classList.contains('cqty')){const b=t.parentNode.parentNode.querySelector('[data-cadd]');if(b&&b.dataset.p){const q=Math.max(1,Math.floor(+t.value)||1),tot=q*+b.dataset.p,cr=+ch().credits||0;b.disabled=tot>cr;b.title=tot>cr?'Not enough credits':(q>1?`${q} for ${tot.toLocaleString()} cr`:'')}return}
  const k=t.dataset.k;if(!k||t.tagName==='SELECT'||t.type==='checkbox')return;clampNum(t);if(t.dataset.lazy)return;const c=ch();let v=t.value;if(t.type==='number')v=v===''?0:+v;setPath(c,k,v);persist();
  if(t.type==='number'){clearTimeout(window.__rt);window.__rt=setTimeout(render,500)}else if(k==='name')renderTop()});
@@ -1642,6 +1643,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   if(a==='on'){if((+st.used||0)>=3)return;st.on=true;st.hp=f.hp;st.used=(+st.used||0)+1;toast(`Force field up: ${f.hp} HP for 1 minute.`)}
   if(a==='regen'&&st.on){st.hp=Math.min(f.hp,(+st.hp||0)+f.rg)}if(a==='off'){st.on=false;st.hp=0}commit();return}
  if(t.dataset.gocomp){tab='comp';ctab=t.dataset.gocomp;cf='';cq='';render();window.scrollTo({top:0});return}
+ if(t.id==='cqClr'){cq='';const i=$('cq');if(i){i.value='';i.focus()}t.hidden=true;renderComp();return}
  if(t.dataset.ctab){ctab=t.dataset.ctab;cf='';render();return}
  const id=t.id;
  if(id==='hpDmg'||id==='hpHeal'){const n=Math.max(0,+document.getElementById('hpDelta').value||0);let cur=c.hp.cur==null?R.hpMax:c.hp.cur;
