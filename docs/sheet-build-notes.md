@@ -244,3 +244,5 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Dice per option: the option's own dice (heightened like the spell's base dice when the damage type matches, e.g. Warp Time Fast Forward, Earthquake Collapse); an option without dice rolls nothing when another option has dice (Warp Time Rewind shows its temporary HP, +5 per heightening); otherwise the spell's base dice, plus a flat bonus the option names (Heal/Harm 2-action +8 healing, +8 per rank above 1st; Infusion +6) labeled "for healing only".
 - Abilities: action cards and Feats-tab feats with options get a "Use" button that opens the same popup and rolls any dice the option lists.
 
+## Sessions heading (Nov 30, per Ben)
+- "Session Notes" on the Sessions tab is centered with the same glowing line under it as the card headings; "+ New session" sits right-aligned just below the line.
