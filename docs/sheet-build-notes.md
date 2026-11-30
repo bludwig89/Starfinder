@@ -226,3 +226,21 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Weapon/armor upgrades are tracked — see [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md).
 - Solarian solar weapon/flare proficiency and focus-spell class filtering are not modeled.
 - Whiskar Silverfang is a legal reconstruction, so HP is 16 rather than 15 on the original PDF.
+
+## Full rules text in Details (Nov 30, per Ben)
+- Every "Details for …" popup (spells, feats, actions, heritages, backgrounds, class choices like paradoxes/connections) shows the entry's full rules text instead of a one-line summary — including action-count versions, degrees of success and Heightened entries, with action icons. Spells also show Cast / Range / Area / Targets / Defense / Duration. The Archives of Nethys link stays at the bottom.
+- Data: src/data/rules.json from src/tools/rules_text.py (Foundry VTT sf2e packs preferred, pf2e for shared entries; ORC). Foundry markup is turned into words at build time (@Damage → "2d6 fire", @Check → "basic Reflex save", @Template → "20-foot burst"), and only simple tags are kept (p, strong, em, lists, hr, tables). Coverage: all 399 spells, 669 feats, 103 actions, 45 heritages, 39 backgrounds, 27 class choices. The page grew from ~1.0 MB to ~1.8 MB.
+- data/actions.json (the "Add from List" text) now uses the same conversion. Before, area sizes were dropped — e.g. Warp Reality read "a burst" instead of "a 20-foot burst", Cosmic Blast lost "120-foot" and its damage type, and some saves read "check save" (13 actions fixed).
+- Feats tab: each chosen feat shows its longer rules text (clamped like spells) with "Details for …" below the description, as on the Spells tab.
+
+## Actions card (Nov 30, per Ben)
+- Feats & Actions → Actions, Free Actions & Reactions shows each action like a spell card: action icon, name, cost and trait tags, Trigger, description (clamped), "Details for …", then Use (only when it has options), Edit and Remove. No text boxes on the card.
+- Description: your own Effect text if you wrote one; otherwise the action's rules text (Player Core action or a feat with an action cost). Text the list filled in when the action was added counts as "not your own", so older characters pick up the corrected rules text (actOwn()). The same text is used on the Sheet's Actions & Reactions list, Print and Word export.
+- Edit opens a popup (name, traits, action type, trigger, Effect — "Your notes" for list actions). "Add Custom Action" opens the same popup empty; nothing is added until you save. Data is unchanged (c.actions [{name, act, traits, trigger, effect}]).
+
+## Choosing between effects (Nov 30, per Ben)
+- When a spell or ability has more than one effect, Cast / Use opens a popup with one button per effect (name + its text); the roll follows the choice. For slot and Focus spells the choice comes before the slot or Focus Point is spent; closing the popup spends nothing.
+- Detected at build time (rules.json "o"): action-count versions (⟦1⟧⟦2⟧⟦3⟧ paragraphs — Heal, Harm, Infusion, Drive) and named options (<strong>Name</strong> paragraphs or list items — Warp Time, Earthquake, Telekinetic Tantrum, Vibe Check, Sift the Sphere, Prestidigitation, Commune With Tech, Discharge, One with Plants/Stone, Leap, Administer First Aid, Telepathic Conduit and the solarian Graviton-/Photon-Attuned feats and Nimbus Surge). Battle-form spells, proficiency-rank tables, affliction stages and counteract tiers are left out.
+- Dice per option: the option's own dice (heightened like the spell's base dice when the damage type matches, e.g. Warp Time Fast Forward, Earthquake Collapse); an option without dice rolls nothing when another option has dice (Warp Time Rewind shows its temporary HP, +5 per heightening); otherwise the spell's base dice, plus a flat bonus the option names (Heal/Harm 2-action +8 healing, +8 per rank above 1st; Infusion +6) labeled "for healing only".
+- Abilities: action cards and Feats-tab feats with options get a "Use" button that opens the same popup and rolls any dice the option lists.
+

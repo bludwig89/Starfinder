@@ -48,10 +48,12 @@ def load(pack):
     return out
 SF, PF = load('sf2e'), load('pf2e')
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from rules_text import markup  # same conversion as the Details text: keeps burst sizes, damage, DCs
+
 def clean(t):
-    t = re.sub(r'@UUID\[[^\]]*?\.([^.\]]+)\](\{([^}]*)\})?', lambda m: m.group(3) or m.group(1), t)
-    t = re.sub(r'@(Check|Damage|Template)\[([^\]]*)\](\{([^}]*)\})?', lambda m: m.group(4) or m.group(2).split('|')[0].replace('type:', ''), t)
-    t = re.sub(r'\[\[/[^\]]*\]\]\{([^}]*)\}', r'\1', t)
+    t = markup(t)
+    t = re.sub(r'⟦([123FR])⟧', lambda m: {'1': '[one action]', '2': '[two actions]', '3': '[three actions]', 'F': '[free action]', 'R': '[reaction]'}[m.group(1)], t)
     t = re.sub(r'</(p|li|h\d)>', ' ', t)
     t = html.unescape(re.sub(r'<[^>]+>', '', t))
     return re.sub(r'\s+', ' ', t).strip()

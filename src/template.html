@@ -399,7 +399,7 @@ h2,.card>h2{font-size:19px!important;font-weight:800!important;letter-spacing:.0
 .glnote{font-size:12px;text-align:left;white-space:normal;min-width:150px;max-width:230px}
 .dmgx{display:block;font-size:11.5px;color:var(--mute);white-space:normal}
 @media print{.upadd,.upx,.sitb{display:none}}
-.actscard{grid-column:1/-1}.grid+.sesstop{margin-top:22px}</style>
+.actscard{grid-column:1/-1}.grid+.sesstop{margin-top:22px}.actcard .acthead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.actcard .aico{display:grid;place-items:center;color:var(--cy)}.actcard .aico svg{width:22px;height:16px}.actnm{font-size:15px}.acttrig{margin:6px 0 0;font-size:13px}.actbtns{margin-top:6px;gap:8px}.actbtns button{flex:none;min-height:36px;padding:4px 14px}.rules p{margin:0 0 8px;line-height:1.5}.rules hr{border:0;border-top:1px solid var(--line);margin:8px 0}.rules ul{margin:0 0 8px;padding-left:20px}.rules table{border-collapse:collapse;margin:6px 0;font-size:13px}.rules td,.rules th{border:1px solid var(--line);padding:3px 6px}.rules h4{margin:10px 0 4px}.rules .acti svg{width:18px;height:13px;vertical-align:-2px}.rstat{display:flex;flex-wrap:wrap;gap:4px 14px}.optlist{display:flex;flex-direction:column;gap:8px}.optbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;min-height:44px;height:auto;white-space:normal;width:100%}.optn{display:flex;align-items:center;gap:8px;color:var(--cy)}.optn b{font-size:15px;text-transform:none;letter-spacing:normal}.optn .acti svg{width:22px;height:16px}.optbtn .mute{font-size:13px;font-weight:400;text-transform:none;letter-spacing:normal;line-height:1.4;color:var(--ink,#e6ecff);opacity:.8}.actbtns .x{border:1px solid rgba(255,90,110,.45);border-radius:6px;background:transparent}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -497,6 +497,13 @@ const ACTI={
  '3':['Three actions','<svg viewBox="0 0 48 24"><path d="M10 3l9 9-9 9-9-9z" fill="currentColor"/><path d="M22 3l9 9-9 9-4-4 5-5-5-5z" fill="currentColor"/><path d="M34 3l9 9-9 9-4-4 5-5-5-5z" fill="currentColor"/></svg>'],
  'F':['Free action','<svg viewBox="0 0 24 24"><path d="M12 3.5l8.5 8.5-8.5 8.5L3.5 12z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>'],
  'R':['Reaction','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 15a7 7 0 1 1-2.1-8.9"/><path d="M17.5 2.5l.2 4.6-4.6.4"/></svg>']};
+// full rules text (data/rules.json, built by src/tools/rules_text.py — already reduced to safe tags at build time)
+const RULES=DATA.RULES||{};const RK2={spell:'s',feat:'f',action:'a',heritage:'h',bg:'b',sub:'c'};
+const rulesOf=(kind,n)=>{const k=RK2[kind]||kind;return (RULES[k]||{})[n]||''};
+const rulesHTML=t=>String(t||'').replace(/⟦([123FR])⟧/g,(m,a)=>actIcon(a));
+const ACTW={'1':'[one action]','2':'[two actions]','3':'[three actions]','F':'[free action]','R':'[reaction]'};
+const rulesTxt=t=>{const d=document.createElement('div');d.innerHTML=String(t||'').replace(/⟦([123FR])⟧/g,(m,a)=>ACTW[a]).replace(/<\/(p|li|h4|tr)>|<br>|<hr>/g,' $&');return d.textContent.replace(/\s+/g,' ').trim()};
+const fullRules=(kind,n,fb)=>{const t=rulesOf(kind,n);return t?`<div class="rules">${rulesHTML(t)}</div>`:fb?`<p>${esc(fb)}</p>`:''};
 const actIcon=v=>ACTI[v]?`<span class="acti" title="${ACTI[v][0]}" aria-label="${ACTI[v][0]}">${ACTI[v][1]}</span>`:esc(v||'');
 const potPick=(key,cur,lbl)=>`<div class="potpick" role="group" aria-label="${lbl}">${[1,2,3].map(v=>`<button type="button" class="potbtn${+cur===v?' on':''}" data-pot="${key}" data-v="${v}" aria-pressed="${+cur===v}" title="${+cur===v?'Click again to remove':lbl+' +'+v}"><span>+${v}</span></button>`).join('')}</div>`;
 const cost=x=>{const n=parseFloat(String(x||'').replace(/[^\d.]/g,''));return isNaN(n)?null:n};
@@ -514,16 +521,17 @@ function infoHTML(kind,n,x){const c=ch(),R=calc(c);const tags=t=>splitTr(t).map(
  const aon=`<p class="mute"><a href="https://2e.aonsrd.com/search?q=${encodeURIComponent(n)}" target="_blank" rel="noopener">Full rules on Archives of Nethys ↗</a></p>`;
  const actTxt=a=>ACTI[a]?actIcon(a)+' '+ACTI[a][0]:a?esc(a)+' actions':'';
  if(kind==='feat'){const f=byName(FT,n);if(!f)return`<h2>${esc(n)}</h2><p class="mute">This is a custom feat, so there are no details in the database.</p>`;
-  return`<h2>${esc(f.n)}</h2><p class="ilead">Feat ${f.l}${f.act?' · '+actTxt(f.act):''}</p><div>${tags(f.tr)}</div>${f.pre?`<p><b>Prerequisites:</b> ${esc(f.pre)}</p>`:''}<p>${esc(dsc(f))}</p>${aon}`}
+  return`<h2>${esc(f.n)}</h2><p class="ilead">Feat ${f.l}${f.act?' · '+actTxt(f.act):''}</p><div>${tags(f.tr)}</div>${f.pre?`<p><b>Prerequisites:</b> ${esc(f.pre)}</p>`:''}${fullRules('feat',f.n,dsc(f))}${aon}`}
  if(kind==='spell'){const sp=byName(SP,n);if(!sp)return`<h2>${esc(n)}</h2><p class="mute">No details in the database.</p>`;
   const trad=sp.trad.split('').map(t=>({A:'Arcane',D:'Divine',O:'Occult',P:'Primal'})[t]).join(', ');
   return`<h2>${esc(sp.n)}</h2><p class="ilead">${sp.t==='C'?'Cantrip':sp.t==='F'?'Focus spell, rank '+sp.r:'Spell, rank '+sp.r}${sp.act?' · '+actTxt(sp.act):''}</p>${trad?`<p><b>Traditions:</b> ${trad}</p>`:''}
-  <p>${sp.range?`<b>Range:</b> ${esc(sp.range)}${/^\d/.test(sp.range)?' ft':''} `:''}${sp.area?` <b>Area:</b> ${esc(sp.area)}`:''}${sp.df?` <b>Defense:</b> ${esc(sp.df)}`:''}</p><p>${esc(dsc(sp))}</p>
+  <p class="rstat">${[sp.tm||sp.act?['Cast',sp.tm&&!/^\d$|^[FR]$/.test(sp.tm)?esc(sp.tm):actTxt(sp.act)]:null,sp.rg||sp.range?['Range',esc(sp.rg||sp.range)+(/^\d+$/.test(sp.rg||sp.range)?' ft':'')]:null,sp.ar||sp.area?['Area',esc(sp.ar||sp.area)]:null,sp.tg?['Targets',esc(sp.tg)]:null,sp.df?['Defense',esc(sp.df)]:null,sp.du?['Duration',(sp.su?'sustained, ':'')+esc(sp.du)]:null].filter(Boolean).map(([k,v])=>`<span><b>${k}</b> ${v}</span>`).join('')}</p>${fullRules('spell',sp.n,dsc(sp))}
   ${CLS[c.cls].caster&&sp.df?`<p class="mute">Your ${/AC/.test(sp.df)?'spell attack is '+sg(R.spAtk):'spell DC is '+R.spDC}.</p>`:''}${aon}`}
- if(kind==='heritage'){const h=byName(HE,n);return`<h2>${esc(n)}</h2><p class="ilead">Heritage${h&&h.anc!=='versatile'?' · '+esc(h.anc[0].toUpperCase()+h.anc.slice(1)):' · versatile'}</p><p>${esc(h?h.sum:'')}</p>${aon}`}
- if(kind==='bg'){const b=byName(BG,n);return`<h2>${esc(n)}</h2><p class="ilead">Background</p>${b?`<p><b>Boosts:</b> ${b.boosts.length?b.boosts.join(' or ')+', plus one free':'two free'}</p><p><b>Trained skills:</b> ${esc(b.skill)}${b.lore?', '+esc(b.lore)+' Lore':''}</p><p><b>Skill feat:</b> ${esc(b.feat||'—')}</p>`:''}${aon}`}
- if(kind==='sub'){const k=CLS[c.cls],o=k.sub.opts[n]||{};return`<h2>${esc(n)}</h2><p class="ilead">${esc(c.cls)} ${esc(k.sub.label.toLowerCase())}</p>${o.sk?`<p><b>Trained skill:</b> ${esc(o.sk)}</p>`:''}${o.trad?`<p><b>Spell tradition:</b> ${esc(o.trad)}</p>`:''}<p class="mute">The full ability text is in the ${esc(c.cls)} class entry.</p>${aon}`}
- if(kind==='action'){const a=c.actions[+x]||{};return`<h2>${esc(a.name)}</h2><p class="ilead">${actTxt(a.act)}</p><div>${tags(a.traits)}</div>${a.trigger?`<p><b>Trigger:</b> ${esc(a.trigger)}</p>`:''}<p>${esc(a.effect||'')}</p>`}
+ if(kind==='heritage'){const h=byName(HE,n);return`<h2>${esc(n)}</h2><p class="ilead">Heritage${h&&h.anc!=='versatile'?' · '+esc(h.anc[0].toUpperCase()+h.anc.slice(1)):' · versatile'}</p>${fullRules('heritage',n,h?h.sum:'')}${aon}`}
+ if(kind==='bg'){const b=byName(BG,n);return`<h2>${esc(n)}</h2><p class="ilead">Background</p>${b?`<p><b>Boosts:</b> ${b.boosts.length?b.boosts.join(' or ')+', plus one free':'two free'}</p><p><b>Trained skills:</b> ${esc(b.skill)}${b.lore?', '+esc(b.lore)+' Lore':''}</p><p><b>Skill feat:</b> ${esc(b.feat||'—')}</p>`:''}${fullRules('bg',n,'')}${aon}`}
+ if(kind==='sub'){const k=CLS[c.cls],o=k.sub.opts[n]||{};return`<h2>${esc(n)}</h2><p class="ilead">${esc(c.cls)} ${esc(k.sub.label.toLowerCase())}</p>${o.sk?`<p><b>Trained skill:</b> ${esc(o.sk)}</p>`:''}${o.trad?`<p><b>Spell tradition:</b> ${esc(o.trad)}</p>`:''}${fullRules('sub',n,'')||`<p class="mute">The full ability text is in the ${esc(c.cls)} class entry.</p>`}${aon}`}
+ if(kind==='action'){const a=c.actions[+x]||{};const ru=actRules(a.name),own=actOwn(a);
+  return`<h2>${esc(a.name)}</h2><p class="ilead">${actTxt(a.act)}</p><div>${tags(a.traits)}</div>${a.trigger&&!/<strong>Trigger/.test(ru)?`<p><b>Trigger:</b> ${esc(a.trigger)}</p>`:''}${ru?`<div class="rules">${rulesHTML(ru)}</div>`:''}${own?`${ru?'<h4>Your notes</h4>':''}<p>${esc(a.effect)}</p>`:''}${ru?aon:''}`}
  return''}
 function wdesc(w){const tr=(w.tr||'').toLowerCase(),has=t=>tr.includes(t);const dt=dtype((w.dmg||'').split(' ').slice(1).join(' ')).toLowerCase();
  const cat={U:'unarmed',S:'simple',M:'martial',A:'advanced'}[w.cat]||'';const hands=w.hands==='2'?'two-handed':w.hands==='1'?'one-handed':'';
@@ -1086,10 +1094,22 @@ function addDice(base,add,n){const T={},k=[];let con=0;const eat=(f,m)=>String(f
 function spellDice(s,rank){if(!s||!s.dm||!s.dm.length)return[];const b=s.r||1,h=s.hg;
  return s.dm.map((x,i)=>{let f=x.f.replace(/R/g,rank);if(h&&h.iv)f=addDice(f,h.add[i],Math.floor((rank-b)/h.iv));else if(h&&h.fx){const lv=Object.keys(h.fx).map(Number).filter(l=>l<=rank).sort((a,c)=>c-a)[0];if(lv&&h.fx[lv][i])f=h.fx[lv][i]}else f=addDice(f,'',0);return{f,t:x.t,h:x.h}}).filter(x=>x.f)}
 const SAVEN={fortitude:'Fortitude',reflex:'Reflex',will:'Will'};
-function castRolls(s,rank,R){if(!s)return;const nm=s.n;
- if(s.dd==='ac')rollCheck(nm+' — spell attack',R.spAtk);
- else if(SAVEN[s.dd])toast(`<em class="tn">${esc(nm)}</em>: targets attempt a ${s.bs?'basic ':''}${SAVEN[s.dd]} save against your spell DC <b>${R.spDC}</b>`);
- spellDice(s,rank).forEach(x=>rollExpr(`${nm} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}`,x.f))}
+// effects to choose between (rules.json "o", built by src/tools/rules_text.py): action-count versions or named options
+const optsOf=(k,n)=>((RULES.o||{})[k]||{})[n]||null;
+// choice popup: each button repeats the trigger's data (data-cast…, data-useopt…) plus data-opt=i
+function optModal(title,list,attrs){modal(`<h2>${esc(title)}</h2><p class="mute">This has more than one effect. Choose the one you're using.</p><div class="optlist">${list.map((o,i)=>`<button type="button" class="ghost optbtn" ${attrs} data-opt="${i}"><span class="optn">${o.a?actIcon(o.a):''}<b>${esc(o.n)}</b></span><span class="mute">${esc(o.t)}</span></button>`).join('')}</div>`)}
+function castRolls(s,rank,R,oi){if(!s)return;const nm=s.n;const L=optsOf('s',nm);
+ if(L&&oi===undefined){optModal(nm,L,`data-castroll="${esc(nm)}" data-rank="${rank}"`);return}
+ const o=L?L[+oi]:null;const base=spellDice(s,rank);let rolls=base;
+ if(o){const steps=s.hg&&s.hg.iv?Math.floor((rank-(s.r||1))/s.hg.iv):Math.max(0,rank-(s.r||1));
+  if(o.d&&o.d.length)rolls=o.d.map(x=>base.find(b=>b.t===x.t)||{f:x.f,t:x.t,h:0});else if(L.some(x=>x.d&&x.d.length))rolls=[];
+  const add=(o.add||0)+(o.hx||0)*(rank-(s.r||1));if(add)rolls=rolls.map(x=>x.h?Object.assign({},x,{f:x.f+'+'+add,extra:add}):x);
+  const thp=o.thp?o.thp+(o.thx||0)*steps:0;
+  toast(`<em class="tn">${esc(nm)}</em> — ${o.a?actIcon(o.a)+' ':''}<b>${esc(o.n)}</b>: ${esc(o.t)}${thp?`<br>You gain <b>${thp}</b> temporary Hit Points.`:''}`)}
+ const hasRoll=!o||rolls.length||!L.some(x=>x.d&&x.d.length);
+ if(s.dd==='ac'&&hasRoll)rollCheck(nm+' — spell attack',R.spAtk);
+ else if(SAVEN[s.dd]&&hasRoll&&(!o||rolls.length))toast(`<em class="tn">${esc(nm)}</em>: targets attempt a ${s.bs?'basic ':''}${SAVEN[s.dd]} save against your spell DC <b>${R.spDC}</b>`);
+ rolls.forEach(x=>rollExpr(`${nm} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}${x.extra&&x.h===2?` (the +${x.extra} is for healing only)`:''}`,x.f,{f:1}))}
 function rollCheck(label,mod){const r=d(20),tot=r+mod;toast(`${esc(label)}: d20 ${r} ${sg(mod)} = <b>${tot}</b>`,r===20?'nat20 critS':r===1?'nat1 critF':'')}
 function rollPreview(expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const m=p.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=+(m[2]||1),sgn=m[1]==='-'?-1:1;const rs=[];for(let i=0;i<n;i++){const x=d(+m[3]);rs.push(x);tot+=sgn*x}parts.push((sgn<0?'- ':parts.length?'+ ':'')+'['+rs.join(',')+']')}else if(p){tot+=+p;parts.push((+p<0?'- ':parts.length?'+ ':'')+Math.abs(+p))}});return{tot,parts}}
 // o.f: show the formula; o.fixed: a roll already made with rollPreview; o.after: extra line (HTML)
@@ -1281,7 +1301,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   <td class="num" data-l="1st / 2nd / 3rd">${s.gl?`<div class="mute glnote">Area Fire — no attack roll. Targets save against the grenade (your class DC ${R.classDC}).</div>`:`<div class="atks">${[['1st',s.atk,''],['2nd',s.atk-s.map[0],' (2nd attack)'],['3rd',s.atk-s.map[1],' (3rd attack)']].map(([l,v,x])=>`<div class="atk" title="${l} attack">${R0(nm+x,v)}</div>`).join('')}</div>`}</td><td class="num" data-l="Damage">${s.gl?'<span class="mute">by grenade</span>':`<span class="val">${esc(s.expr)} <span class="mute">${esc(dtype(s.type))}</span></span><button class="die" data-dmg="${esc(s.roll)}" data-lbl="${esc(nm+' damage'+(exTxt?' ('+dtype(s.type)+exTxt+')':''))}" aria-label="Roll ${esc(nm)} damage" title="Roll ${esc(nm)} damage (${esc(s.roll)})">${D20}</button>${s.ex.length?`<span class="dmgx">${s.ex.map(e=>`+ ${esc(e.d)} ${esc(e.t)}`).join('<br>')}</span>`:''}`}</td><td class="num" data-l="Range">${wc.range}</td><td class="num" data-l="Hands">${wc.hands}</td><td class="num" data-l="Reload">${wc.reload}</td><td data-l="Ammo">${wc.ammo}</td><td class="num" data-l="Bulk">${esc((s.d&&s.d.bulk)||'—')}</td></tr>${virt?'':`<tr class="actrow"><td colspan="8"><div class="actline"><div class="actl">${!w.custom&&grades('w',w.n)?gradeCtl('w','weapons.'+i+'.grade',w.n,s.gr[0]):''}</div><div class="actr">${w.custom?`<button type="button" class="sm ghost" data-editcw="${i}" title="Change this custom weapon's stats">Edit</button>`:sellBtn('w:'+i,'w',w.n,s.gr&&s.gr[0])}<button class="x sm" data-delw="${i}" aria-label="Remove ${esc(nm)}" title="Drop (no refund)">✕</button></div></div></td></tr>`}`}).join('')||'<tr><td colspan="8" class="mute">No weapons yet — add some on the Gear tab.</td></tr>';
  const bg=byName(BG,c.background),he=byName(HE,c.heritage);
  const featList=featSlots(c).filter(x=>c.feats[x.id]).map(x=>{const f=byName(FT,c.feats[x.id]);return`<li>${ilink('feat',c.feats[x.id])} <span class="ab">${x.t} ${x.l}</span>${f?eff(dsc(f)):''}${featRolls(c,R,c.feats[x.id])}</li>`}).join('')+(c.bonusFeats||[]).filter(Boolean).map(b=>`<li>${ilink('feat',b)} <span class="ab">bonus</span>${byName(FT,b)?eff(dsc(byName(FT,b))):''}${featRolls(c,R,b)}</li>`).join('');
- const actList=(c.actions||[]).map((a,i)=>[a,i]).filter(([a])=>a.name).map(([a,i])=>`<li>${ilink('action',a.name,i)} ${actIcon(a.act)}${a.trigger?`<div class="mute">Trigger: ${esc(a.trigger)}</div>`:''}<div class="mute">${esc(a.effect)}</div></li>`).join('');
+ const actList=(c.actions||[]).map((a,i)=>[a,i]).filter(([a])=>a.name).map(([a,i])=>`<li>${ilink('action',a.name,i)} ${actIcon(a.act)}${a.trigger?`<div class="mute">Trigger: ${esc(a.trigger)}</div>`:''}<div class="mute spld">${esc(actSum(a))}</div></li>`).join('');
  return`<div class="dnd">
  <section class="dcol">
   <div class="c1grid">
@@ -1375,8 +1395,8 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
  const lists={};slots.forEach(s=>{lists[s.t+s.l]=FT.filter(f=>featFits(f,s,c))});
  const dl=Object.entries(lists).map(([t,arr])=>`<datalist id="dl${t}">${arr.map(f=>`<option value="${esc(f.n)}">Lv ${f.l} · ${esc(f.tr)}</option>`).join('')}</datalist>`).join('')+`<datalist id="dlAll">${FT.map(f=>`<option value="${esc(f.n)}">Lv ${f.l} · ${esc(f.tr)}</option>`).join('')}</datalist>`;
  const cannyPick=()=>`<div class="cannyp"><label for="canny">Canny Acumen applies to</label>${sel('canny',[['fort','Fortitude'],['ref','Reflex'],['will','Will'],['perception','Perception']],c.canny,'— choose —')}${c.canny?`<span class="mute"> Expert${c.level>=17?' → Master (17th level)':' now, Master at 17th level'}</span>`:'<div class="warn">Choose which save (or Perception) Canny Acumen raises.</div>'}</div>`;
- const fbox=(slot,val)=>{const f=byName(FT,val);const bad=f&&!featFits(f,slot,c);const miss=f?preMissing(c,R,f):[];return`<div class="feat"><label for="fp.${slot.id}">${slot.t} feat (level ${slot.l})</label><div class="fpick"><button type="button" class="fpbtn${val?'':' empty'}" id="fp.${slot.id}" data-fpick="${slot.id}">${val?esc(val):`Choose a level 1–${slot.l} ${slot.t.toLowerCase()} feat`}</button>${f?ilink('feat',f.n,'','Details for '+f.n):''}</div>${miss.length?`<div class="warn">Prerequisite not met: ${esc(miss.join('; '))}</div>`:''}
-  ${f?`<div class="mute" style="margin-top:4px">${f.act?`<span class="tag">${esc(f.act)} action</span>`:''}${f.tr.split(', ').map(t=>`<span class="tag">${esc(t==='GS'?'General, Skill':t)}</span>`).join('')}${f.pre?` Prereq: ${esc(f.pre)}`:''}<br>${esc(dsc(f))}</div>`:''}${f?featRolls(c,R,f.n):''}${f&&f.n==='Canny Acumen'?cannyPick():''}${f&&/Lineage/.test(f.tr)&&Object.values(c.feats).filter(v=>{const g=byName(FT,v);return g&&/Lineage/.test(g.tr)}).length>1?'<div class="warn">You can have only one lineage feat.</div>':''}${bad?`<div class="warn">${/Lineage/.test(f.tr)&&slot.l>1?'Lineage feats can only be chosen at 1st level.':f.l>slot.l?`This is a level ${f.l} feat — too high for a level ${slot.l} slot.`:`This isn't a ${slot.t.toLowerCase()} feat.`}</div>`:''}</div>`};
+ const fbox=(slot,val)=>{const f=byName(FT,val);const bad=f&&!featFits(f,slot,c);const miss=f?preMissing(c,R,f):[];return`<div class="feat"><label for="fp.${slot.id}">${slot.t} feat (level ${slot.l})</label><div class="fpick"><button type="button" class="fpbtn${val?'':' empty'}" id="fp.${slot.id}" data-fpick="${slot.id}">${val?esc(val):`Choose a level 1–${slot.l} ${slot.t.toLowerCase()} feat`}</button></div>${miss.length?`<div class="warn">Prerequisite not met: ${esc(miss.join('; '))}</div>`:''}
+  ${f?`<div class="mute" style="margin-top:4px">${f.act?`<span class="tag">${esc(f.act)} action</span>`:''}${f.tr.split(', ').map(t=>`<span class="tag">${esc(t==='GS'?'General, Skill':t)}</span>`).join('')}${f.pre?` Prereq: ${esc(f.pre)}`:''}</div><div class="mute spdesc"><p class="spld">${esc(rulesTxt(rulesOf('feat',f.n))||dsc(f))}</p>${ilink('feat',f.n,'','Details for '+f.n)}${optsOf('f',f.n)?`<div class="row actbtns"><button type="button" data-useopt="f|${esc(f.n)}" title="Choose which effect you're using">Use</button></div>`:''}</div>`:''}${f?featRolls(c,R,f.n):''}${f&&f.n==='Canny Acumen'?cannyPick():''}${f&&/Lineage/.test(f.tr)&&Object.values(c.feats).filter(v=>{const g=byName(FT,v);return g&&/Lineage/.test(g.tr)}).length>1?'<div class="warn">You can have only one lineage feat.</div>':''}${bad?`<div class="warn">${/Lineage/.test(f.tr)&&slot.l>1?'Lineage feats can only be chosen at 1st level.':f.l>slot.l?`This is a level ${f.l} feat — too high for a level ${slot.l} slot.`:`This isn't a ${slot.t.toLowerCase()} feat.`}</div>`:''}</div>`};
  return dl+`<div class="grid"><div class="card"><h2>Ancestry &amp; Heritage Abilities</h2><p><b>${esc(c.heritage||'No heritage chosen')}</b></p><p class="mute">${esc(he?he.sum:'')}</p>
  <h3>Background Skill Feat</h3><p><b>${esc(bg?bg.feat:'—')}</b> <span class="mute">${esc((byName(FT,bg&&bg.feat)||{}).sum||'')}</span></p>
  <h3>Bonus &amp; Custom Feats</h3>${(c.bonusFeats||[]).map((b,i)=>`<div class="row"><input id="bonusFeats.${i}" data-k="bonusFeats.${i}" list="dlAll" value="${esc(b)}"><button class="x" data-delbonus="${i}" aria-label="Remove">✕</button></div>${b==='Canny Acumen'?cannyPick():''}`).join('')}
@@ -1444,11 +1464,28 @@ function notesCards(c){const n=c.notes;const f=(k,l)=>`<div><label>${l}</label>$
  return`<div class="grid"><div class="card"><h2>Origin &amp; Appearance</h2><div class="g3">${f('port','Port of call')}${f('home','Homeworld')}${f('age','Age')}${f('gender','Gender &amp; pronouns')}${f('height','Height')}${f('weight','Weight')}</div>${t('appearance','Appearance')}</div>
  <div class="card"><h2>Personality</h2><div class="g2">${f('attitude','Attitude')}${f('deity','Deity or philosophy')}</div>${t('edicts','Edicts')}${t('anathema','Anathema')}<div class="g2">${f('likes','Likes')}${f('dislikes','Dislikes')}</div>${f('catch','Catchphrases')}</div>
  <div class="card"><h2>Campaign</h2>${t('notes','Notes')}${t('allies','Allies')}${t('enemies','Enemies')}${f('faction','Faction')}</div></div>`}
-function actsCard(c){
- const acts=c.actions.map((a,i)=>`<div class="feat"><div class="g2"><div><label>Name</label>${inp('actions.'+i+'.name',a.name)}</div><div><label>Traits</label>${inp('actions.'+i+'.traits',a.traits)}</div></div>
- <label style="margin-top:6px">Action type</label><div class="actpick" role="group" aria-label="Action type">${Object.entries(ACTI).map(([v,[l,svg]])=>`<button type="button" class="actbtn${a.act===v?' on':''}" data-acti="${i}" data-v="${v}" aria-pressed="${a.act===v}" title="${l}">${svg}<span>${l}</span></button>`).join('')}</div>
- <label>Trigger</label>${inp('actions.'+i+'.trigger',a.trigger)}<label>Effect</label>${ta('actions.'+i+'.effect',a.effect)}<button class="x" data-dela="${i}" style="margin-top:4px">Remove</button></div>`).join('');
+// rules text for an action on the list (Player Core action, or a feat with an action cost)
+const actRules=n=>rulesOf('action',n)||(byName(FT,n)&&byName(FT,n).act?rulesOf('feat',n):'');
+// the action's own Effect text, unless it's just the text the list filled in when it was added
+const ltr=t=>String(t||'').toLowerCase().replace(/[^a-z]/g,'');
+function actOwn(a){const e=String(a.effect||'').trim();if(!e)return false;const ru=actRules(a.name);if(!ru)return true;
+ const L=(ACTS.find(x=>x.n===a.name)||{}).d||dsc(byName(FT,a.name)||{});const k=ltr(e).slice(0,40);
+ return !(k&&(ltr(L).startsWith(k)||ltr(rulesTxt(ru)).includes(k)))}
+// one-line text for an action: your own Effect, else its rules text
+const actSum=a=>{const ru=actRules(a.name);return actOwn(a)?a.effect:ru?rulesTxt(ru).replace(/^Requirements? /,'Requirements: '):a.effect||''};
+function actsCard(c){const LBL={'1':'1 action','2':'2 actions','3':'3 actions','F':'Free action','R':'Reaction'};
+ const acts=(c.actions||[]).map((a,i)=>{const txt=actSum(a);
+  const trs=String(a.traits||'').split(',').map(t=>t.trim()).filter(Boolean);
+  return`<div class="feat spl actcard"><div class="acthead"><span class="aico" title="${esc((ACTI[a.act]||[''])[0])}">${ACTI[a.act]?ACTI[a.act][1]:''}</span><b class="actnm">${esc(a.name||'Unnamed action')}</b><span class="tag">${LBL[a.act]||esc(a.act||'')}</span>${trs.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  ${a.trigger?`<p class="acttrig"><b>Trigger</b> ${esc(a.trigger)}</p>`:''}<div class="mute spdesc">${txt?`<p class="spld">${esc(txt)}</p>`:'<p class="spld"><i>No description yet — tap Edit to add one.</i></p>'}${ilink('action',a.name||'Unnamed action',i,'Details for '+(a.name||'this action'))}</div>
+  <div class="row actbtns">${(k=>k?`<button type="button" data-useopt="${k}|${esc(a.name)}" title="Choose which effect you're using">Use</button>`:'')(optsOf('a',a.name)?'a':optsOf('f',a.name)?'f':'')}<button type="button" class="ghost" data-editact="${i}">Edit</button><button type="button" class="x" data-dela="${i}">Remove</button></div></div>`}).join('');
  return`<div class="card span2 actscard"><h2>Actions, Free Actions &amp; Reactions</h2>${acts||'<p class="mute">None recorded.</p>'}<div class="row invadd"><button type="button" class="shopbtn" id="pickAct">Add from List</button><button type="button" class="ghost" id="addAct">Add Custom Action</button></div></div>`}
+// edit (or create, i = -1) one action in a popup
+function actEditHTML(c,i){const a=i>=0?c.actions[i]:{name:'',act:'1',traits:'',trigger:'',effect:''};if(!a)return'<h2>Edit action</h2><p class="mute">That action is gone.</p>';const ru=i>=0?actRules(a.name):'';
+ return`<h2>${i>=0?'Edit action':'New custom action'}</h2><div class="customform" style="margin-top:0"><div class="g2"><div><label for="eaxN">Name</label><input id="eaxN" value="${esc(a.name)}"></div><div><label for="eaxT">Traits</label><input id="eaxT" value="${esc(a.traits)}" placeholder="Concentrate, Manipulate"></div></div>
+ <label style="margin-top:6px">Action type</label><div class="actpick" role="group" aria-label="Action type">${Object.entries(ACTI).map(([v,[l,svg]])=>`<button type="button" class="actbtn${a.act===v?' on':''}" data-actx="${v}" aria-pressed="${a.act===v}" title="${l}">${svg}<span>${l}</span></button>`).join('')}</div>
+ <label for="eaxG">Trigger</label><input id="eaxG" value="${esc(a.trigger)}" placeholder="Only for reactions and some free actions"><label for="eaxE">${ru?'Your notes':'Effect'}</label><textarea id="eaxE" rows="5" placeholder="${ru?'Optional — the rules text is shown unless you write your own here.':'What it does.'}">${esc(actOwn(a)?a.effect:'')}</textarea>
+ <div class="row" style="margin-top:10px"><button type="button" class="buy" data-saveact="${i}">${i>=0?'Save changes':'Add action'}</button></div></div>`}
 
 /* ---------- SESSIONS ---------- */
 function vSessions(c){const list=c.sessions||[];
@@ -1498,7 +1535,7 @@ function renderPrint(){const c=ch(),R=calc(c),an=ANC[c.ancestry],ar=armorOf(c),s
  const n=c.notes;const p3=`<div class="pp">${head('Page 3 — Notes and actions')}<div class="pgrid"><div><h2>Origin &amp; Appearance</h2><div class="pbox">Port of call: ${esc(n.port)} · Homeworld: ${esc(n.home)} · Age ${esc(n.age)} · ${esc(n.gender)} · ${esc(n.height)} · ${esc(n.weight)}<br>${esc(n.appearance)}</div>
  <h2>Personality</h2><div class="pbox">Attitude: ${esc(n.attitude)}<br>Deity: ${esc(n.deity)}<br>Edicts: ${esc(n.edicts)}<br>Anathema: ${esc(n.anathema)}<br>Likes: ${esc(n.likes)} · Dislikes: ${esc(n.dislikes)}<br>Catchphrases: ${esc(n.catch)}</div>
  <h2>Campaign</h2><div class="pbox">${esc(n.notes)}<br>Allies: ${esc(n.allies)}<br>Enemies: ${esc(n.enemies)}<br>Faction: ${esc(n.faction)}</div></div>
- <div><h2>Actions &amp; Reactions</h2>${c.actions.map(a=>`<div class="pbox"><b>${esc(a.name)}</b> ${actIcon(a.act)} ${esc(a.traits)}${a.trigger?'<br>Trigger: '+esc(a.trigger):''}<br>${esc(a.effect)}</div>`).join('')}${R.F.acts.map(a=>`<div class="pbox"><b>${esc(a.src)}</b> ${actIcon(a.a)} ${esc(a.f||'')}${a.uses?' ☐'.repeat(a.uses):''}<br>${esc(a.t)}</div>`).join('')}</div></div></div>`;
+ <div><h2>Actions &amp; Reactions</h2>${c.actions.map(a=>`<div class="pbox"><b>${esc(a.name)}</b> ${actIcon(a.act)} ${esc(a.traits)}${a.trigger?'<br>Trigger: '+esc(a.trigger):''}<br>${esc(actSum(a))}</div>`).join('')}${R.F.acts.map(a=>`<div class="pbox"><b>${esc(a.src)}</b> ${actIcon(a.a)} ${esc(a.f||'')}${a.uses?' ☐'.repeat(a.uses):''}<br>${esc(a.t)}</div>`).join('')}</div></div></div>`;
  const k=CLS[c.cls];let p4='';if(k.caster){const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);
   p4=`<div class="pp">${head('Page 4 — Spells')}<div class="pbox">Tradition ${esc(R.trad)} · Spell attack ${sg(R.spAtk)} (${RK[R.spR]}) · Spell DC ${R.spDC} · Slots: ${ranks.map(r=>r+': '+R.slots[r]).join(', ')} · Focus ${c.spells.fp}/${c.spells.fpMax}</div>
   <div class="pgrid"><div><h2>Cantrips</h2><table>${c.spells.cantrips.filter(Boolean).map(s=>`<tr><td>${esc(s)}</td><td>${esc((byName(SP,s)||{}).sum||'')}</td></tr>`).join('')}</table><h2>Focus Spells</h2><table>${c.spells.focus.filter(Boolean).map(s=>`<tr><td>${esc(s)}</td></tr>`).join('')}</table></div>
@@ -1571,7 +1608,7 @@ function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=
  b+=H('Inventory');
  b+=TB(['Item','Qty','Bulk','Notes'],[[`${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''} — armor`,'1',ar.bulk||'',''],...(sh?[[`${sh.n}${c.shieldGrade?' ('+c.shieldGrade+')':''} — shield`,'1',sh.bulk||'',`Shield HP now: ${c.shieldHp||R.sh.hp}`]]:[]),...c.weapons.map(w=>[w.n+(w.grade?' ('+w.grade+')':''),'1',wdata(w).bulk||'','weapon']),...c.gear.map(g=>[g.n,String(g.qty??''),String(g.bulk??''),(g.note||'')+(g.inv?' (invested)':'')]),['','','',''],['','','','']],[4600,800,900,4500]);
  b+=BOX([['Bulk',R.bulk,24],['Encumbered at',R.enc,24],['Maximum',R.maxB,24],['Credits',c.credits,24],['UPBs',c.upb,24]],5);
- const acts=(c.actions||[]).filter(a=>a.name);const ia=R.F.acts;if(acts.length||ia.length){b+=H('Actions & Reactions');b+=TB(['Name','Actions','Traits','Trigger','Effect'],acts.map(a=>[a.name,(ACTI[a.act]||[a.act])[0],a.traits,a.trigger,a.effect]).concat(ia.map(a=>[a.src,(ACTI[a.a]||[a.a])[0],'item',a.f||'',a.t+(a.uses?' Uses: '+'☐'.repeat(a.uses):'')])),[2000,1200,1500,2000,4100])}
+ const acts=(c.actions||[]).filter(a=>a.name);const ia=R.F.acts;if(acts.length||ia.length){b+=H('Actions & Reactions');b+=TB(['Name','Actions','Traits','Trigger','Effect'],acts.map(a=>[a.name,(ACTI[a.act]||[a.act])[0],a.traits,a.trigger,actSum(a)]).concat(ia.map(a=>[a.src,(ACTI[a.a]||[a.a])[0],'item',a.f||'',a.t+(a.uses?' Uses: '+'☐'.repeat(a.uses):'')])),[2000,1200,1500,2000,4100])}
  {const F=R.F,L=[];if(F.apex)L.push(`${ANAME[F.apex.a]} raised (${F.apex.src})`);Object.entries(F.sk).forEach(([k2,[v,src]])=>L.push(`+${v} item bonus to ${k2} (${src})`));if(F.save)L.push(`+${F.save[0]} item bonus to saves (${F.save[1]})`);if(F.spd)L.push(`+${F.spd[0]} ft Speed (${F.spd[1]})`);F.res.forEach(r=>L.push(`Resistance ${r.v} to ${r.t} (${r.src})`));F.sense.forEach(x=>L.push(`${x.t} (${x.src})`));F.move.forEach(x=>L.push(`${x.t} (${x.src})`));F.sit.filter((x,j,a)=>a.findIndex(y=>y.t===x.t&&y.src===x.src)===j).forEach(x=>L.push(`+${x.v} situational: ${x.t} (${x.src})`));F.notes.forEach(x=>L.push(`${x.t} (${x.src})`));if(L.length){b+=H('Item Effects');L.forEach(t=>b+=P(t,{sz:18}))}}
  const n=c.notes;b+=H('Background & Notes');
  b+=TB(null,[['Port of call',n.port],['Homeworld',n.home],['Age',n.age],['Gender & pronouns',n.gender],['Height / weight',[n.height,n.weight].filter(Boolean).join(' / ')],['Appearance',n.appearance],['Attitude',n.attitude],['Deity or philosophy',n.deity],['Edicts',n.edicts],['Anathema',n.anathema],['Likes',n.likes],['Dislikes',n.dislikes],['Catchphrases',n.catch],['Allies',n.allies],['Enemies',n.enemies],['Faction',n.faction],['Campaign notes',n.notes]].map(([a,v])=>[a,v||'']),[2400,8400]);
@@ -1712,15 +1749,18 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  if(t.dataset.delg){const g=c.gear[+t.dataset.delg];c.gear.splice(+t.dataset.delg,1);if(g)spillUps(c,g.up,g.n||'item');commit();return}
  if(id==='pickAct'){actPickOpen(c,false);return}
  if(t.dataset.apick){const [g,n]=t.dataset.apick.split('|');const i=(c.actions||[]).findIndex(a=>a.name===n);if(i>=0){c.actions.splice(i,1)}else{const a=actPickList(c).find(x=>x.grp===g&&x.n===n);if(a)c.actions.push({name:a.n,act:a.a,traits:[a.tr,a.sk?a.sk+' skill action':''].filter(Boolean).join(', '),trigger:a.trig||'',effect:a.d||''})}persist();render();actPickOpen(c,true);return}
- if(id==='addAct'){c.actions.push({name:'',act:'1',traits:'',trigger:'',effect:''});commit();return}
+ if(id==='addAct'){modal(actEditHTML(c,-1));return}
  if(id==='addSess'){const d=new Date();const iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');(c.sessions=c.sessions||[]).unshift({date:iso,title:'Session '+(c.sessions.length+1),notes:''});commit();setTimeout(()=>{const el=$('sessions.0.notes');if(el)el.focus()},0);return}
  if(t.dataset.delsess!==undefined){if(t.dataset.arm){c.sessions.splice(+t.dataset.delsess,1);commit()}else{t.dataset.arm=1;t.textContent='Tap again to delete'}return}
  if(t.dataset.lang){const l=t.dataset.lang;let mine=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean);mine=mine.includes(l)?mine.filter(x=>x!==l):[...mine,l];c.langs=mine.join(', ');commit();langModal();return}
+ if(t.dataset.castroll){closeModal();castRolls(byName(SP,t.dataset.castroll),+t.dataset.rank,R,+t.dataset.opt);return}
  if(t.dataset.cast){const n=t.dataset.n,k=t.dataset.cast,r=+t.dataset.r;
-  const sp=byName(SP,n);
-  if(k==='c'){toast(`Cast <em class="tn">${esc(n)}</em> at rank ${R.maxRank} — cantrips don't use a slot.`);castRolls(sp,R.maxRank,R);return}
-  if(k==='f'){if((+c.spells.fp||0)<=0)return;c.spells.fp=(+c.spells.fp)-1;commit();toast(`Cast <em class="tn">${esc(n)}</em> at rank ${R.maxRank} — ${c.spells.fp} Focus Point${c.spells.fp===1?'':'s'} left.`);castRolls(sp,R.maxRank,R);return}
-  const max=R.slots[r]||0,used=+c.spells.used[r]||0;if(used>=max)return;c.spells.used[r]=used+1;commit();toast(`Cast <em class="tn">${esc(n)}</em> at rank ${r} — ${max-used-1} of ${max} rank ${r} slots left.`);castRolls(sp,r,R);return}
+  const sp=byName(SP,n);const L=optsOf('s',n),oi=t.dataset.opt;
+  if(L&&oi===undefined){optModal(n,L,`data-cast="${k}" data-r="${r}" data-n="${esc(n)}"`);return}if(L)closeModal();
+  const cr=(a,b,c2)=>castRolls(a,b,c2,L?+oi:undefined);
+  if(k==='c'){toast(`Cast <em class="tn">${esc(n)}</em> at rank ${R.maxRank} — cantrips don't use a slot.`);cr(sp,R.maxRank,R);return}
+  if(k==='f'){if((+c.spells.fp||0)<=0)return;c.spells.fp=(+c.spells.fp)-1;commit();toast(`Cast <em class="tn">${esc(n)}</em> at rank ${R.maxRank} — ${c.spells.fp} Focus Point${c.spells.fp===1?'':'s'} left.`);cr(sp,R.maxRank,R);return}
+  const max=R.slots[r]||0,used=+c.spells.used[r]||0;if(used>=max)return;c.spells.used[r]=used+1;commit();toast(`Cast <em class="tn">${esc(n)}</em> at rank ${r} — ${max-used-1} of ${max} rank ${r} slots left.`);cr(sp,r,R);return}
  if(t.dataset.sig){const [r,n]=t.dataset.sig.split('|');c.spells.sigR=c.spells.sigR||{};c.spells.sigR[r]=c.spells.sigR[r]===n?'':n;commit();return}
  if(t.dataset.innu){const k=t.dataset.innu,v=+t.dataset.v;c.spells.inn=c.spells.inn||{};const st=c.spells.inn[k]=c.spells.inn[k]||{};st.u=(+st.u||0)===v?v-1:v;commit();return}
  if(t.dataset.info){modal(infoHTML(t.dataset.info,t.dataset.n,t.dataset.x));return}
@@ -1736,6 +1776,13 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   if(k==='doomed')c.dying=Math.min(+c.dying||0,Math.max(1,4-c.doomed));commit();return}
  if(t.dataset.pot){const k=t.dataset.pot,v=+t.dataset.v;setPath(c,k,+getPath(c,k)===v?0:v);commit();return}
  if(t.dataset.acti!==undefined){c.actions[+t.dataset.acti].act=t.dataset.v;commit();return}
+ if(t.dataset.useopt){const [k,n]=t.dataset.useopt.split('|');const L=optsOf(k,n);if(!L)return;if(t.dataset.opt===undefined){optModal(n,L,`data-useopt="${esc(k+'|'+n)}"`);return}
+  closeModal();const o=L[+t.dataset.opt];toast(`<em class="tn">${esc(n)}</em> — ${o.a?actIcon(o.a)+' ':''}<b>${esc(o.n)}</b>: ${esc(o.t)}`);(o.d||[]).forEach(x=>rollExpr(`${n} — ${o.n} damage${x.t?' ('+x.t+')':''}`,x.f,{f:1}));return}
+ if(t.dataset.editact!==undefined){modal(actEditHTML(c,+t.dataset.editact));return}
+ if(t.dataset.actx!==undefined){document.querySelectorAll('[data-actx]').forEach(b=>{const on=b===t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});return}
+ if(t.dataset.saveact!==undefined){const i=+t.dataset.saveact;const n=$('eaxN').value.trim();if(!n){$('eaxN').focus();return}const on=document.querySelector('[data-actx].on');
+  const a=i>=0?c.actions[i]:{};if(!a)return;const ru=actRules(n);const e=$('eaxE').value.trim();
+  Object.assign(a,{name:n,traits:$('eaxT').value.trim(),act:on?on.dataset.actx:(a.act||'1'),trigger:$('eaxG').value.trim(),effect:e});if(i<0)c.actions.push(a);closeModal();commit();toast((i<0?'Added ':'Updated ')+esc(n)+'.');return}
  if(t.dataset.dela){c.actions.splice(+t.dataset.dela,1);commit();return}
  if(t.dataset.upg){const ty=t.dataset.upg,k=t.dataset.key,n=t.dataset.n;const cur=gRow(ty,n,getPath(c,k)),nx=gNext(ty,n,getPath(c,k));if(!cur||!nx)return;const diff=nx[2]-cur[2],cr=+c.credits||0;if(diff>cr){toast('Not enough credits to upgrade '+esc(n)+'.');return}
   c.credits=cr-diff;setPath(c,k,nx[0]);commit();toast(`Upgraded ${esc(n)} to <em class="tn">${nx[0]}</em> for ${diff.toLocaleString()} credits — ${(+c.credits).toLocaleString()} left.`);return}

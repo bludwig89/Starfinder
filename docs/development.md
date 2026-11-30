@@ -11,6 +11,8 @@ src/data/                                         ← game data (Player Core) me
 src/build.py                                      ← template + data → src/index.html (single-file sheet, not committed)
 src/build_pwa.py                                  ← src/index.html → root index.html, sw.js, manifest, icons
 src/tools/feat_rolls.py                           ← rebuilds data/featx.json (feat roll chips) from the Foundry feat packs
+src/tools/rules_text.py                           ← rebuilds data/rules.json (full rules text for Details, effect options)
+src/tools/actions.py                              ← rebuilds data/actions.json (Add from List actions); uses rules_text.markup
 docs/                                             ← documentation (not published to the site)
 ```
 
@@ -34,6 +36,7 @@ Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the 
 - Rules text, descriptions and stats: Archives of Nethys (Starfinder 2e Player Core), Nov 2026 → `data/*.txt`, `data/desc.json`, `data/grades.json`.
 - Spell and feat details (ranges, damage formulas, roll detection): Foundry VTT sf2e/pf2e packs (ORC license) → `data/spellx.json`, `data/featx.json`.
 - Actions for the Feats & Actions picker: Foundry VTT sf2e/pf2e action packs, list checked against Archives of Nethys → `data/actions.json` (`src/tools/actions.py`). Innate spells come from the Foundry sf2e heritage/feat packs and are written into `INNATE` in template.html.
+- Full rules text for Details popups and the effect-choice popup: Foundry VTT sf2e/pf2e spells, feats, actions, heritages, backgrounds and class features (ORC) → `data/rules.json` (`src/tools/rules_text.py`).
 - Scope is **Player Core only**.
 
 ## Conventions (agreed with Ben)

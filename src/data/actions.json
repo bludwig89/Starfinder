@@ -168,7 +168,7 @@
 "g": "Basic",
 "sk": "",
 "trig": "",
-"d": "You attempt to hit each creature in a cone with a range equal to half the weapon's range increment without making an attack roll. Any creature in the area takes weapon damage (reflex save against your class DC plus the tracking value of the weapon). This damage is area damage."
+"d": "You attempt to hit each creature in a cone with a range equal to half the weapon's range increment without making an attack roll. Any creature in the area takes weapon damage (basic Reflex save against your class DC plus the tracking value of the weapon). This damage is area damage."
 },
 {
 "n": "Avert Gaze",
@@ -465,7 +465,7 @@
 "g": "Skill",
 "sk": "Piloting",
 "trig": "",
-"d": "Requirements You are piloting a vehicle. You pilot your vehicle to move. Decide how many actions you intend to spend before you begin Driving. The effects depend on the number of actions you spend. You can't Drive through spaces occupied by creatures, even if they are allies. 1 Attempt a piloting check. On a success, the vehicle moves up to its Speed and can turn normally."
+"d": "Requirements You are piloting a vehicle. You pilot your vehicle to move. Decide how many actions you intend to spend before you begin Driving. The effects depend on the number of actions you spend. You can't Drive through spaces occupied by creatures, even if they are allies. [one action] Attempt a piloting check. On a success, the vehicle moves up to its Speed and can turn normally."
 },
 {
 "n": "Run Over",
@@ -528,7 +528,7 @@
 "g": "Skill",
 "sk": "Stealth",
 "trig": "",
-"d": "You attempt to move to another place while becoming or staying undetected. Stride up to half your Speed. (You can use Sneak while Burrowing, Climbing, Flying, or Swimming instead of Striding if you have the corresponding movement type; you must move at half that Speed.) At the end of your movement, the GM rolls your [[/act sneak]] check in secret and compares the result to the Perception DC of each creature you were…"
+"d": "You attempt to move to another place while becoming or staying undetected. Stride up to half your Speed. (You can use Sneak while Burrowing, Climbing, Flying, or Swimming instead of Striding if you have the corresponding movement type; you must move at half that Speed.) At the end of your movement, the GM rolls your Sneak check in secret and compares the result to the Perception DC of each creature you were Hidden fr…"
 },
 {
 "n": "Palm an Object",
@@ -618,7 +618,7 @@
 "g": "Ancestry:Prismeni",
 "sk": "",
 "trig": "",
-"d": "You fire a powerful laser blast in a line, dealing 7d12[fire|options:area-damage] damage (reflex save using your class DC or spell DC, whichever is higher)."
+"d": "You fire a powerful laser blast in a 120-foot line, dealing 7d12 fire damage (basic Reflex save using your class DC or spell DC, whichever is higher)."
 },
 {
 "n": "Dance Partner!",
@@ -663,7 +663,7 @@
 "g": "Class:Operative",
 "sk": "",
 "trig": "",
-"d": "Requirements: Your last action this round was a successful Strike against a target you were Hidden from or Undetected by. You throw an object, activate a hidden flare, or take some other action while your target is still disoriented from your attack. Attempt a deception check against the Will DC of the target of your last Strike; on a success, you're hidden from the target or undetected on a critical success."
+"d": "Requirements: Your last action this round was a successful Strike against a target you were Hidden from or Undetected by. You throw an object, activate a hidden flare, or take some other action while your target is still disoriented from your attack. Attempt a Deception check against the Will DC of the target of your last Strike; on a success, you're hidden from the target or undetected on a critical success."
 },
 {
 "n": "Improvised Mastery",
@@ -717,7 +717,7 @@
 "g": "Ancestry:Android",
 "sk": "",
 "trig": "",
-"d": "You deal 10d6[acid] damage to all creatures sharing your space (reflex save with a DC equal to your class DC or spell DC, whichever is higher)."
+"d": "You deal 10d6 acid damage to all creatures sharing your space (basic Reflex save with a DC equal to your class DC or spell DC, whichever is higher)."
 },
 {
 "n": "Network Spell",
@@ -771,7 +771,7 @@
 "g": "Ancestry:Barathu",
 "sk": "",
 "trig": "You become Grabbed by a creature",
-"d": "You twist and thrash your body around, dealing 1d4 plus your Strength modifier piercing damage ((ceil(@actor.level/4) + @actor.abilities.str.mod)d4[piercing]) to the triggering creature. This damage increases by 1d4 at 5th level and every four levels thereafter."
+"d": "You twist and thrash your body around, dealing 1d4 plus your Strength modifier piercing damage ((your level ÷ 4 (rounded up) + your Strength modifier)d4 piercing) to the triggering creature. This damage increases by 1d4 at 5th level and every four levels thereafter."
 },
 {
 "n": "Plate Deflection",
@@ -825,7 +825,7 @@
 "g": "Ancestry:Prismeni",
 "sk": "",
 "trig": "You take electricity damage, and your electricity resistance doesn't reduce this damage to 0",
-"d": "After being shocked, you seize the electricity coursing through your body and redirect it at another creature within 30 feet. That creature can't have already taken damage from the effect that damaged you. That creature takes electricity damage equal to the amount of Hit Points you lost from the triggering electricity damage (reflex save using your class DC or spell DC, whichever is higher)."
+"d": "After being shocked, you seize the electricity coursing through your body and redirect it at another creature within 30 feet. That creature can't have already taken damage from the effect that damaged you. That creature takes electricity damage equal to the amount of Hit Points you lost from the triggering electricity damage (basic Reflex save using your class DC or spell DC, whichever is higher)."
 },
 {
 "n": "Redirect Energy",
@@ -843,7 +843,7 @@
 "g": "Class:Operative",
 "sk": "",
 "trig": "",
-"d": "You disrupt enemy tech to cover your tracks or gain a tactical advantage. Select a single tech creature or tech item within 15 feet that you can detect. If your target is a tech creature, attempt a computers check against the creature's Fortitude DC."
+"d": "You disrupt enemy tech to cover your tracks or gain a tactical advantage. Select a single tech creature or tech item within 15 feet that you can detect. If your target is a tech creature, attempt a Computers check against the creature's Fortitude DC."
 },
 {
 "n": "Shimmering Dazzle",
@@ -852,7 +852,7 @@
 "g": "Ancestry:Shirren",
 "sk": "",
 "trig": "",
-"d": "Your chitin flares and shimmers in a hypnotic display of shifting color and soothing motion. Pick a creature within 30 feet. That creature must succeed at a fortitude save against your class DC or become Dazzled for 1 round."
+"d": "Your chitin flares and shimmers in a hypnotic display of shifting color and soothing motion. Pick a creature within 30 feet. That creature must succeed at a Fortitude save against your class DC or become Dazzled for 1 round."
 },
 {
 "n": "Silver Tongue",
@@ -924,6 +924,6 @@
 "g": "Class:Witchwarper",
 "sk": "",
 "trig": "",
-"d": "Requirements: Your quantum field isn't active. Your quantum field activates and lasts as long as you Sustain it (up to 10 minutes) or until the end of your next turn. Your quantum field is a burst centered on a point you choose within 100 feet. While your quantum field is active, you can use actions that have the anchoring trait. Your quantum field's other specific effects are determined by your paradox."
+"d": "Requirements: Your quantum field isn't active. Your quantum field activates and lasts as long as you Sustain it (up to 10 minutes) or until the end of your next turn. Your quantum field is a 20-foot burst centered on a point you choose within 100 feet. While your quantum field is active, you can use actions that have the anchoring trait. Your quantum field's other specific effects are determined by your paradox."
 }
 ]
