@@ -234,6 +234,15 @@
 "d": "Requirements: A creature is undetected by one or more of your allies but isn't undetected by you. You indicate a creature that you can see to one or more allies, gesturing in a direction and describing the distance verbally. That creature is Hidden to your allies, rather than Undetected. This works only for allies who can see you and are in a position where they could potentially detect the target."
 },
 {
+"n": "Push Off",
+"a": "1",
+"tr": "Move",
+"g": "Basic",
+"sk": "",
+"trig": "",
+"d": "Requirements: You have at least one hand or leg (or suitable appendage) free, and you're untethered. You use as leverage an object or creature of the same size as you or larger to change the direction you're floating in. Float up to half your Speed in your chosen direction. The distance you move at the end of your turn while untethered changes to the amount you moved during this action."
+},
+{
 "n": "Raise a Shield",
 "a": "1",
 "tr": "",
@@ -699,7 +708,7 @@
 "g": "Class:Envoy",
 "sk": "",
 "trig": "",
-"d": "You push your allies to continue fighting despite their injuries. Select an ally within 30 feet. Until the start of your next turn, that ally increases the next healing they receive by an amount equal to your Charisma modifier plus half your level."
+"d": "You push your allies to continue fighting despite their injuries. Select an ally within 30 feet. Until the start of your next turn, that ally increases the next healing they receive by an amount equal to your Charisma modifier plus half your level. Lead by Example If you used two actions, you Battle Medicine the target, and the target only becomes immune to Battle Medicine for the next 10 minutes instead of 1 day."
 },
 {
 "n": "Living Shield",

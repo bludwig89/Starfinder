@@ -63,7 +63,11 @@ def short(t, n=420):
     cut = t[:n]; i = cut.rfind('. ')
     return (cut[:i + 1] if i > 120 else cut.rstrip() + '…')
 
-def cost(sy):
+# Foundry marks a few actions "passive" that cost actions in the rules (Archives of Nethys, Player Core)
+COST_FIX = {'Push Off': '1'}
+
+def cost(sy, name=''):
+    if name in COST_FIX: return COST_FIX[name]
     at = (sy.get('actionType') or {}).get('value')
     if at == 'reaction': return 'R'
     if at == 'free': return 'F'
@@ -71,7 +75,7 @@ def cost(sy):
     return None
 
 def entry(d, group, sk=''):
-    sy = d['system']; a = cost(sy)
+    sy = d['system']; a = cost(sy, d['name'])
     if not a: return None
     tr = ', '.join(x.replace('-', ' ').title() for x in (sy.get('traits') or {}).get('value', []))
     raw = (sy.get('description') or {}).get('value', '')

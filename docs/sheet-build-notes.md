@@ -257,3 +257,12 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Spells that grant Strikes rather than dealing damage when cast (battle forms, Skyfire Wings, Wild/Eldritch Bond, Elemental Weapon, Infuse Vitality, Illusory Creature, Carcinization) still roll nothing on Cast.
 - Spell cards: cantrips' Cost shows just the actions (the "no slot" note was removed).
 
+## Consumable bonuses on saves and skills (Nov 30, per Ben)
+- Situational bonuses from consumables in use (Medpatch, Infiltrator/Shimmerstone serums — the Active effects chips) show as green tags on the saving throws or skills they help, e.g. "Medpatch (+2)" on Fortitude, Reflex and Will; "Shimmerstone Serum (+2)" on every skill for Recall Knowledge. The tag's tooltip says what the bonus is for; tapping it rolls that save or skill with the bonus (item bonuses don't stack with armor resilient or other item bonuses — the higher counts). The row's own number stays the normal modifier, since the bonus is situational.
+- Effects card: those entries are descriptions only ("Shown in green on your saving throws — tap it there to roll with the bonus"); no roll buttons. Situational bonuses from worn gear and toolkits keep their roll buttons in Effects.
+- Code: consName(), isConsSit(), sitModG(), sitTags().
+
+## Action list check (Nov 30)
+- Checked against Archives of Nethys (basic actions, Player Core pg. 408–411) and every Player Core action, class feature and ancestry feature with an action cost in the Foundry sf2e packs. Added Push Off (Foundry marks it passive; it's 1 action — COST_FIX in actions.py). Now 104 actions; all six classes' and every ancestry's actions are in.
+- Not in the list on purpose: Cast a Spell (variable cost — spells are cast from the Spells tab), focus spells such as Warp Time (Spells tab → Focus Spells), and actions a spell grants while it lasts (Phasic Flurry, Burrowing Charge, Dragon Breath).
+
