@@ -43,7 +43,7 @@ Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the 
 - Pick-lists open in a modal with toggle chips styled like the language buttons (+ name / ✓ name).
 - Red marks something untrained or not working; no "Untrained" text labels.
 - Old saved characters must keep loading: new character fields need defaults (see `norm()`).
-- Characters are stored in browser storage on each device; Save / Load → Download/Upload moves them.
+- Characters are stored in browser storage on each device; Save / Load → Download/Upload moves them. On the web app, signing in syncs them through Firebase (see "Accounts and cloud sync" in sheet-build-notes.md). The Firebase config in template.html is public by design; Firestore security rules protect the data.
 
 ## Further reading
 - [sheet-build-notes.md](sheet-build-notes.md) — every feature, rule interpretation and known simplification.

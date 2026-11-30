@@ -921,19 +921,32 @@ function whiskar(){const c=blank();Object.assign(c,{name:'Whiskar Silverfang',pl
 const HOSTED=!!(window.claude&&window.claude.use);
 function norm(o){const b=blank();const n=Object.assign(b,o);['notes','spells','hp','adj','lv','skills','itemSk','feats'].forEach(k=>n[k]=Object.assign(blank()[k],o[k]||{}));['weapons','gear','actions','bonusFeats','l1','sessions','resList','condList'].forEach(k=>{if(!Array.isArray(n[k]))n[k]=blank()[k]||[]});return n}
 let store={chars:{},cur:null};let tab='sheet',ctab='weapons',cq='',cf='',dbRef=null,userId=null,saveTimer=null,saving=false,dirtyIds=new Set();
-try{const raw=localStorage.getItem('sf2e-sheet');if(raw)store=JSON.parse(raw)}catch(e){}
-if(!store.chars||!Object.keys(store.chars).length){const w=blank();w.seed=true;store={chars:{[w.id]:w},cur:w.id}}
-Object.keys(store.chars).forEach(k=>store.chars[k]=norm(store.chars[k]));
-if(!store.chars[store.cur])store.cur=Object.keys(store.chars)[0];
+// Firebase accounts run only on the hosted web app (GitHub Pages), never inside the Claude page.
+const FB_ON=!HOSTED&&/^https?:$/.test(location.protocol);
+// Each signed-in account keeps its own copy in this browser (sf2e-sheet:<uid>); signed-out characters stay in sf2e-sheet.
+const GUEST_KEY='sf2e-sheet';let LSK=GUEST_KEY;
+try{const u=localStorage.getItem('sf2e-lastuid');if(u&&FB_ON)LSK=GUEST_KEY+':'+u}catch(e){}
+function saveLocal(){try{localStorage.setItem(LSK,JSON.stringify(store))}catch(e){}}
+function loadStore(key){let s=null;try{const raw=localStorage.getItem(key);if(raw)s=JSON.parse(raw)}catch(e){}
+ if(!s||!s.chars||!Object.keys(s.chars).length){const w=blank();w.seed=true;s={chars:{[w.id]:w},cur:w.id}}
+ Object.keys(s.chars).forEach(k=>s.chars[k]=norm(s.chars[k]));if(!s.chars[s.cur])s.cur=Object.keys(s.chars)[0];return s}
+store=loadStore(LSK);
 const ch=()=>store.chars[store.cur];
 if(ch().seed)tab='build';
 
-function persist(){delete ch().seed;ch().upd=Date.now();dirtyIds.add(store.cur);try{localStorage.setItem('sf2e-sheet',JSON.stringify(store))}catch(e){}
- clearTimeout(saveTimer);saveTimer=setTimeout(flush,1200)}
-async function flush(){if(!dbRef||saving)return;saving=true;try{for(const id of [...dirtyIds]){dirtyIds.delete(id);const c=store.chars[id];if(c&&c.seed)continue;
- try{if(c)await dbRef.collection('data/users/'+userId).doc(id).set({json:JSON.stringify(c),upd:c.upd});else await dbRef.collection('data/users/'+userId).doc(id).delete()}catch(e){dirtyIds.add(id);if(e&&e.code==='invalid_argument'){dbRef=null;setSync('Saved in this browser only')}break}}}finally{saving=false}
- setSync(dbRef?'Saved to your Claude account':'Saved in this browser only')}
-let syncMsg=HOSTED?'Checking your Claude account…':'Saved in this browser';function setSync(m){syncMsg=m;const el=document.getElementById('sync');if(el)el.textContent=m}
+function persist(){delete ch().seed;ch().upd=Date.now();dirtyIds.add(store.cur);saveLocal()
+ clearTimeout(saveTimer);saveTimer=setTimeout(flush,fbUser?5000:1200)}
+// Firebase: one write per changed character, at most every 15 s (keeps a busy session far under the free daily quota)
+let fbUser=null,lastFlush=0,lastPull=0;
+async function flush(){if(!dbRef||saving)return;
+ if(fbUser){const w=15000-(Date.now()-lastFlush);if(w>0){clearTimeout(saveTimer);saveTimer=setTimeout(flush,w+50);return}if(!dirtyIds.size)return;lastFlush=Date.now();setSync('Saving…')}
+ saving=true;let err=null;
+ try{for(const id of [...dirtyIds]){dirtyIds.delete(id);const c=store.chars[id];if(c&&c.seed)continue;
+ try{if(c)await dbRef.collection('data/users/'+userId).doc(id).set({json:JSON.stringify(c),upd:c.upd});else await dbRef.collection('data/users/'+userId).doc(id).delete()}catch(e){dirtyIds.add(id);err=e;if(e&&e.code==='invalid_argument')dbRef=null;break}}}finally{saving=false}
+ if(!dbRef)setSync('Saved in this browser only');
+ else if(err&&fbUser){setSync(navigator.onLine===false?'Offline — saved on this device':'Not synced — saved on this device');clearTimeout(saveTimer);saveTimer=setTimeout(()=>{lastFlush=0;flush()},60000)}
+ else setSync(fbUser?'Saved to your account':'Saved to your Claude account')}
+let syncMsg=HOSTED?'Checking your Claude account…':FB_ON?(LSK===GUEST_KEY?'Saved in this browser':'Connecting…'):'Saved in this browser';function setSync(m){syncMsg=m;const el=document.getElementById('sync');if(el)el.textContent=m}
 
 /* ---------- rules engine ---------- */
 function attrs(c){const v={Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},log=[];
@@ -1114,7 +1127,7 @@ function setPath(o,p,v){const ks=p.split('.');let a=o;ks.slice(0,-1).forEach((k,
 function renderTop(){const c=ch(),R=calc(c);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  document.getElementById('top').innerHTML=`<div class="row1"><div class="nm">${esc(c.name||'Unnamed')}<div class="idline">${[['Level',c.level],['Ancestry',c.ancestry+(c.heritage&&c.heritage!==c.ancestry?' ('+c.heritage+')':'')],['Class',c.cls+(c.sub?' · '+c.sub:'')],['Background',c.background||'—']].map(([l,v])=>`<span class="idp"><i>${l}</i>${esc(v)}</span>`).join('')}</div><div class="sub"><span id="sync" class="syncpill">${esc(syncMsg)}</span></div></div>
  <select id="charPick" aria-label="Character">${Object.values(store.chars).map(x=>opt(x.id,x.name||'Unnamed',store.cur)).join('')}</select>
- <button id="newChar">New</button><button id="dupChar">Copy</button><button id="ioBtn">Save / Load</button><button id="exportBtn" title="Download a Word (.docx) copy of this character — also opens in Pages">Export</button><button id="printBtn">Print</button></div>`;
+ <button id="newChar">New</button><button id="dupChar">Copy</button>${FB_ON?`<button id="acctBtn">${fbUser?'Account':'Sign in'}</button>`:''}<button id="ioBtn">Save / Load</button><button id="exportBtn" title="Download a Word (.docx) copy of this character — also opens in Pages">Export</button><button id="printBtn">Print</button></div>`;
  document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');{const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')}}
 const TABS=[['build','Build'],['sheet','Sheet'],['feats','Feats'],['spells','Spells'],['notes','Notes'],['sessions','Sessions'],['comp','Compendium']];
 function renderTabs(){document.getElementById('tabs').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}
@@ -1495,7 +1508,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.id==='cq'){cq=t.valu
  const k=t.dataset.k;if(!k||t.tagName==='SELECT'||t.type==='checkbox')return;clampNum(t);const c=ch();let v=t.value;if(t.type==='number')v=v===''?0:+v;setPath(c,k,v);persist();
  if(t.type==='number'){clearTimeout(window.__rt);window.__rt=setTimeout(render,500)}else if(k==='name')renderTop()});
 document.addEventListener('change',e=>{const t=e.target,c=ch();clampNum(t);
- if(t.id==='charPick'){store.cur=t.value;try{localStorage.setItem('sf2e-sheet',JSON.stringify(store))}catch(e){}render();return}
+ if(t.id==='charPick'){store.cur=t.value;saveLocal();render();return}
  if(t.id==='cf'){cf=t.value;renderComp();return}
  if(t.dataset.cgr){compGr[t.dataset.cgr]=t.value;renderComp();return}
  if(t.classList.contains('sitsel')){const b=t.parentNode.querySelector('.die');if(b){b.dataset.mod=t.value;b.dataset.roll=t.selectedOptions[0].dataset.l;b.title='Roll '+t.selectedOptions[0].dataset.l}return}
@@ -1633,6 +1646,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  if(id==='exportBtn'){exportDocx();return}
  if(id==='printBtn'){openPrint();return}
  if(id==='ioBtn'){openIO();return}
+ if(id==='acctBtn'){openAccount();return}
  if(t.dataset.close!==undefined){closeModal();return}
 });
 function closeModal(){window.__mod=null;document.getElementById('modalRoot').innerHTML=''}
@@ -1651,7 +1665,7 @@ function modal(html){document.getElementById('modalRoot').innerHTML=`<div class=
 function openPrint(){renderPrint();if(!HOSTED){window.print();return}
  modal(`<h2>Print or Save as PDF</h2><p>The sheet is laid out like your 4-page PDF when printed. If no print dialog opened, open this page on its own (full screen) and press <b>Ctrl+P</b> (Windows) or <b>⌘P</b> (Mac), then choose “Save as PDF”.</p>`)}
 async function openIO(){const c=ch();const json=JSON.stringify(c,null,1);
- modal(`<h2>Save / Load</h2><p><b>${esc(syncMsg)}.</b> Characters save automatically as you edit.</p><p class="mute">${dbRef?'You are signed in to Claude, so your characters follow you to any device where you open this sheet. Nobody else can see them.':HOSTED?'Sign in to Claude (with edit access to this sheet) to keep characters in your account. Until then they live in this browser only — download a copy to keep it safe or move it to another device.':'This copy of the sheet keeps characters in this browser only. Download a copy to back it up or move it to another device.'}</p>
+ modal(`<h2>Save / Load</h2><p><b>${esc(syncMsg)}.</b> Characters save automatically as you edit.</p><p class="mute">${fbUser?'You are signed in as '+esc(fbUser.email||'your account')+', so your characters follow you to any device where you sign in. Nobody else can see them.':FB_ON?'Sign in (the Sign in button at the top) to keep characters in your account and open them on any device. Until then they live in this browser only — download a copy to keep it safe or move it to another device.':dbRef?'You are signed in to Claude, so your characters follow you to any device where you open this sheet. Nobody else can see them.':HOSTED?'Sign in to Claude (with edit access to this sheet) to keep characters in your account. Until then they live in this browser only — download a copy to keep it safe or move it to another device.':'This copy of the sheet keeps characters in this browser only. Download a copy to back it up or move it to another device.'}</p>
  <h3>Export This Character</h3><div class="row"><button id="dlJson">Download .json</button><button class="ghost" id="copyJson">Copy JSON</button></div>
  <h3>Import a Character</h3><input type="file" id="impFile" accept=".json,application/json"><label style="margin-top:6px">…or paste JSON</label><textarea id="impText" placeholder='{"name": ...}'></textarea><button class="ghost" id="impGo" style="margin-top:6px">Import pasted JSON</button>
  <h3>Example Character</h3><button class="ghost" id="loadEx">Add Whiskar Silverfang (level 1 Pahtra Witchwarper)</button>
@@ -1670,13 +1684,74 @@ document.getElementById('modalRoot').addEventListener('input',e=>{if(e.target.id
 window.addEventListener('resize',()=>{document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')});
 document.documentElement.classList.add('booting');render();setTimeout(()=>document.documentElement.classList.remove('booting'),700);
 
+/* ---------- Firebase accounts (GitHub Pages web app) ---------- */
+// This config is public by design: it names the Firebase project. Firestore security rules keep each account's characters private.
+const FB_CFG={apiKey:"AIzaSyBxCTUFOsW1ZVo44yHRyYCg2PBiVwkZyHI",authDomain:"starfinder-sheet-8d20d.firebaseapp.com",projectId:"starfinder-sheet-8d20d",storageBucket:"starfinder-sheet-8d20d.firebasestorage.app",messagingSenderId:"731006359218",appId:"1:731006359218:web:3e5b02858997f595c51bab"};
+const FB_URL='https://www.gstatic.com/firebasejs/13.4.0/';
+let fb=null;
+// Cloud layout: users/{uid}/characters/{charId} = {json, upd, name}; a deleted character becomes {deleted:true, upd} so other devices remove it too.
+function fbAdapter(uidv){const m=fb.fs,col=()=>m.collection(fb.db,'users',uidv,'characters');
+ return{collection:()=>({doc:id=>({set:o=>m.setDoc(m.doc(col(),id),{json:o.json,upd:o.upd,name:String((store.chars[id]&&store.chars[id].name)||'')}),
+  delete:()=>m.setDoc(m.doc(col(),id),{deleted:true,upd:Date.now()})}),get:()=>m.getDocs(col())})}}
+async function fbPull(){if(!fbUser||!dbRef)return;lastPull=Date.now();let snap;
+ try{snap=await dbRef.collection().get()}catch(e){setSync(navigator.onLine===false?'Offline — saved on this device':'Not synced — saved on this device');return}
+ let changed=false;const remote={};snap.docs.forEach(d=>remote[d.id]=d.data()||{});
+ if(snap.docs.some(d=>!(d.data()||{}).deleted))Object.keys(store.chars).forEach(k=>{if(store.chars[k].seed){delete store.chars[k];changed=true}});
+ Object.entries(remote).forEach(([id,b])=>{const local=store.chars[id];
+  if(b.deleted){if(local&&(local.upd||0)<=(b.upd||0)){delete store.chars[id];changed=true}return}
+  if(!b.json)return;try{const o=norm(JSON.parse(b.json));o.id=id;if(!local||(o.upd||0)>(local.upd||0)){store.chars[id]=o;changed=true}}catch(e){}});
+ Object.keys(store.chars).forEach(k=>{const c=store.chars[k],b=remote[k];if(c.seed)return;if(!b||(c.upd||0)>(b.upd||0))dirtyIds.add(k)});
+ if(!Object.keys(store.chars).length){const w=blank();w.seed=true;store.chars[w.id]=w;changed=true}
+ if(changed){if(!store.chars[store.cur])store.cur=Object.keys(store.chars)[0];saveLocal();render()}
+ if(dirtyIds.size){lastFlush=0;await flush()}else setSync('Saved to your account')}
+function guestChars(){const g=loadStore(GUEST_KEY);return Object.values(g.chars).filter(c=>!c.seed)}
+function copyGuest(){const add=guestChars();let n=0;add.forEach(c=>{if(!store.chars[c.id]){store.chars[c.id]=norm(JSON.parse(JSON.stringify(c)));dirtyIds.add(c.id);n++}});
+ if(n){Object.keys(store.chars).forEach(k=>{if(store.chars[k].seed)delete store.chars[k]});if(!store.chars[store.cur])store.cur=Object.keys(store.chars)[0];saveLocal();render();lastFlush=0;flush()}return n}
+function offerGuestCopy(){if(!fbUser)return;const k='sf2e-offered:'+fbUser.uid;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){return}
+ const g=guestChars().filter(c=>!store.chars[c.id]);if(!g.length)return;
+ modal(`<h2>Copy Characters to Your Account?</h2><p>This browser has ${g.length} character${g.length>1?'s':''} saved from before you signed in:</p><p><b>${g.map(c=>esc(c.name||'Unnamed')).join(', ')}</b></p><p class="mute">Copying puts them in your account so you can open them on any device. The originals stay in this browser for when nobody is signed in. You can do this later from the Account button.</p><div class="row"><button id="cpGuest">Copy to my account</button><button class="ghost" data-close>Not now</button></div>`);
+ document.getElementById('cpGuest').onclick=()=>{const n=copyGuest();closeModal();toast(`Copied ${n} character${n===1?'':'s'} to your account.`)}}
+async function fbSwitch(u){
+ if(u){if(fbUser&&fbUser.uid===u.uid)return;fbUser=u;try{localStorage.setItem('sf2e-lastuid',u.uid)}catch(e){}
+  const key=GUEST_KEY+':'+u.uid;if(LSK!==key){LSK=key;store=loadStore(key);dirtyIds=new Set()}
+  dbRef=fbAdapter(u.uid);userId=u.uid;setSync('Syncing…');render();await fbPull();offerGuestCopy()}
+ else{const was=fbUser||LSK!==GUEST_KEY;fbUser=null;dbRef=null;userId=null;try{localStorage.removeItem('sf2e-lastuid')}catch(e){}
+  if(was){LSK=GUEST_KEY;store=loadStore(GUEST_KEY);dirtyIds=new Set()}setSync('Saved in this browser');render()}}
+async function fbInit(){if(!FB_ON)return;
+ try{const [a,au,fs]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore-lite.js'].map(f=>import(FB_URL+f)));
+  const app=a.initializeApp(FB_CFG);fb={au,fs,auth:au.getAuth(app),db:fs.getFirestore(app)};au.onAuthStateChanged(fb.auth,u=>{fbSwitch(u)})}
+ catch(e){fb=null;setSync(LSK===GUEST_KEY?'Saved in this browser':'Offline — saved on this device')}}
+const AUTH_ERR={'auth/invalid-credential':'Email or password is wrong.','auth/wrong-password':'Email or password is wrong.','auth/user-not-found':'No account with that email — use Create account.','auth/invalid-email':'That email address doesn\'t look right.','auth/missing-password':'Enter a password.','auth/email-already-in-use':'There\'s already an account with that email — sign in instead.','auth/weak-password':'Use a password of at least 6 characters.','auth/network-request-failed':'No connection — try again when you\'re online.','auth/too-many-requests':'Too many tries — wait a few minutes and try again.','auth/popup-blocked':'The Google window was blocked. Allow pop-ups for this site, or use email and password.','auth/operation-not-supported-in-this-environment':'Google sign-in doesn\'t work in this installed app — use email and password, or open the sheet in your browser.','auth/operation-not-allowed':'That sign-in method is turned off in Firebase.','auth/unauthorized-domain':'This site isn\'t on Firebase\'s authorized domains list.'};
+function openAccount(){
+ if(!fb){modal(`<h2>Account</h2><p>Sign-in isn't available right now — you may be offline. Your characters are still saved on this device.</p>`);return}
+ if(fbUser){const g=guestChars().filter(c=>!store.chars[c.id]);
+  modal(`<h2>Account</h2><p>Signed in as <b>${esc(fbUser.email||fbUser.displayName||'your account')}</b>.</p><p class="mute">${esc(syncMsg)}. Your characters follow you to any device where you sign in, and nobody else can see them.</p>${g.length?`<h3>Characters in This Browser</h3><p class="mute">${g.length} character${g.length>1?'s were':' was'} saved here before you signed in (${g.map(c=>esc(c.name||'Unnamed')).join(', ')}).</p><button class="ghost" id="cpGuest">Copy to my account</button>`:''}<h3>Sign Out</h3><button class="x" id="signOut">Sign out</button><p class="mute" id="acMsg"></p>`);
+  const cp=document.getElementById('cpGuest');if(cp)cp.onclick=()=>{const n=copyGuest();closeModal();toast(`Copied ${n} character${n===1?'':'s'} to your account.`)};
+  document.getElementById('signOut').onclick=async()=>{const m=document.getElementById('acMsg');m.textContent='Uploading changes…';clearTimeout(saveTimer);lastFlush=0;await flush();
+   if(dirtyIds.size)toast('Some changes haven\'t uploaded yet. They stay on this device and upload next time you sign in here.');
+   try{await fb.au.signOut(fb.auth);closeModal();toast('Signed out.')}catch(e){m.textContent='Could not sign out — try again.'}};return}
+ modal(`<h2>Sign In</h2><p class="mute">Sign in to keep your characters in your own account and open them on any device. Nobody else can see them.</p>
+ <button id="gSign" style="width:100%">Sign in with Google</button>
+ <h3>Or Use Email</h3><label>Email</label><input type="email" id="acEmail" autocomplete="email"><label style="margin-top:6px">Password</label><input type="password" id="acPw" autocomplete="current-password">
+ <div class="row" style="margin-top:8px"><button id="acIn">Sign in</button><button class="ghost" id="acNew">Create account</button><button class="ghost" id="acReset">Forgot password</button></div><p class="mute" id="acMsg"></p>`);
+ const m=t=>{document.getElementById('acMsg').textContent=t},err=e=>{if(e&&(e.code==='auth/popup-closed-by-user'||e.code==='auth/cancelled-popup-request'))return m('');m(AUTH_ERR[e&&e.code]||('Sign-in failed'+(e&&e.code?' ('+e.code+')':'')+'.'))};
+ const em=()=>document.getElementById('acEmail').value.trim(),pw=()=>document.getElementById('acPw').value;
+ const go=async f=>{m('Working…');try{await f();closeModal();toast('Signed in.')}catch(e){err(e)}};
+ document.getElementById('gSign').onclick=()=>go(()=>fb.au.signInWithPopup(fb.auth,new fb.au.GoogleAuthProvider()));
+ document.getElementById('acIn').onclick=()=>go(()=>fb.au.signInWithEmailAndPassword(fb.auth,em(),pw()));
+ document.getElementById('acNew').onclick=()=>go(()=>fb.au.createUserWithEmailAndPassword(fb.auth,em(),pw()));
+ document.getElementById('acReset').onclick=async()=>{if(!em())return m('Enter your email first.');try{await fb.au.sendPasswordResetEmail(fb.auth,em());m('Password reset email sent — check your inbox (and spam).')}catch(e){err(e)}}}
+document.addEventListener('visibilitychange',()=>{if(!fbUser)return;if(document.visibilityState==='hidden'){if(dirtyIds.size){clearTimeout(saveTimer);lastFlush=0;flush()}}else if(Date.now()-lastPull>60000)fbPull()});
+window.addEventListener('online',()=>{if(fbUser){lastFlush=0;fbPull()}});
+fbInit();
+
 /* account sync */
 (async()=>{try{if(!window.claude||!claude.use)return;const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);const off=()=>setSync('Saved in this browser only');if(!db||!user)return off();const id=await user.id();if(!id)return off();
  dbRef=db;userId=id;const snap=await db.collection('data/users/'+id).get();let changed=false;
  if(snap.docs.length){Object.keys(store.chars).forEach(k=>{if(store.chars[k].seed){delete store.chars[k];changed=true}})}
  snap.docs.forEach(d=>{const b=d.data();if(!b||!b.json)return;try{const o=norm(JSON.parse(b.json));const local=store.chars[o.id];if(!local||(o.upd||0)>(local.upd||0)){store.chars[o.id]=o;changed=true}}catch(e){}});
  Object.keys(store.chars).forEach(k=>{if(!snap.docs.some(d=>d.id===k))dirtyIds.add(k)});
- if(changed){if(!store.chars[store.cur])store.cur=Object.keys(store.chars)[0];try{localStorage.setItem('sf2e-sheet',JSON.stringify(store))}catch(e){}render()}
+ if(changed){if(!store.chars[store.cur])store.cur=Object.keys(store.chars)[0];saveLocal();render()}
  setSync('Saved to your Claude account');flush()}catch(e){dbRef=null;setSync('Saved in this browser only')}})();
 }
 </script>

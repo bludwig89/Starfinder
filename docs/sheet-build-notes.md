@@ -7,7 +7,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Web app (added Nov 28)
 - Same sheet, packaged as an installable web app (PWA): manifest, "SF" icons, and a service worker so it works offline after the first visit. Installs from Chrome/Edge's address-bar icon, Safari "Add to Home Screen", or Android "Install app".
-- Characters save in that device's browser storage (persistent-storage requested) and survive closing the app; no cross-device sync. Save / Load → Download/Upload for backups.
+- Characters save in that device's browser storage (persistent-storage requested) and survive closing the app. Signing in (below) adds cross-device sync. Save / Load → Download/Upload for backups.
 - Repo layout: site files at the root (index.html, sw.js, manifest.webmanifest, icons/); sources in src/ (template.html, data/, build.py, build_pwa.py); documentation in docs/. `_config.yml` tells the GitHub Pages build to publish only the site files (Nov 29). Rebuild: `cd src && python3 build.py && python3 build_pwa.py`, commit, push. The service-worker version is a hash of the page, so installed copies update on next online open.
 - Every sheet change gets published to both the Claude page and the repo.
 
@@ -159,6 +159,18 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Feat effects auto-applied (Nov 29)
 - Toughness: max HP + level. Fleet: Speed +5 ft. Incredible Initiative: +2 initiative (Initiative box shows "Perception +2"). Canny Acumen / Soldier's Toughness: save ranks (see Saving throws).
+
+## Accounts and cloud sync (added Nov 30)
+- Web app only (GitHub Pages). The Claude page keeps its own Claude-account sync; Firebase code is switched off there.
+- Firebase project `starfinder-sheet-8d20d`, free Spark plan. Sign-in: Google (pop-up) or email/password, with password reset. Email-link sign-in is off (5 emails/day on Spark). Analytics is not used.
+- Top bar: "Sign in" button (becomes "Account" when signed in) next to Save / Load; the status pill shows Saved in this browser / Syncing… / Saving… / Saved to your account / Offline or Not synced — saved on this device.
+- Storage: Firestore `users/{uid}/characters/{charId}` = `{json, upd, name}`. A deleted character becomes `{deleted:true, upd}` so other devices drop it. Newest `upd` wins on conflicts.
+- Security rules: a signed-in user can read and write only `users/{their uid}/characters/*`.
+- Each account keeps its own copy in the browser (`sf2e-sheet:<uid>`); signed-out characters stay in `sf2e-sheet`. Signing out shows the browser's own characters again, so friends can share a device.
+- First sign-in on a device offers to copy that browser's signed-out characters into the account (also available later from Account).
+- Quota: saves wait 5 s after the last edit and go out at most every 15 s per sync (one write per changed character), plus when the app is hidden. The account is re-read on open, on sign-in, when the app comes back after a minute, and when the device comes back online. Edits made offline upload then.
+- SDK: Firebase JS 13.4.0 from gstatic (app, auth, firestore-lite), cached by the service worker for offline use; sign-in and database requests always go to the network.
+- Known limit: Google sign-in uses a pop-up, which may not open in an installed iPhone/iPad app; email/password works everywhere.
 
 ## Equipment grades (added Nov 24)
 - Rule (Player Core p. 236): armor, weapons and shields come in seven grades — Commercial, Tactical, Advanced, Superior, Elite, Ultimate, Paragon. Each item has its own grade table (item level, total price, upgrade slots). Weapon grade sets damage dice and the tracking bonus to attack; armor grade sets AC bonus and resilient bonus to saves; shield grade sets Hardness/HP/BT. Other gear only has the grades its entry lists, each with its own level, price and effect. Paizo: an item never has upgrades and runes at the same time.
