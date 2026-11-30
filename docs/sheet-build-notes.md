@@ -85,6 +85,11 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Below the table: Buy Weapons / Add Custom Weapon buttons (see Equipment), then "Weapon specialization active." when it applies.
 - The "1st / 2nd / 3rd" column header is a dashed-underlined popover button (#mappop) explaining the multiple attack penalty (−5/−10, agile −4/−8); the old MAP text line is gone. On phones, where table headers are hidden, that header alone still shows above the weapon rows.
 
+## Inventory and Gear cards (changed Nov 30, per Ben)
+- Inventory card: Bulk / Encumbered / Maximum + bulk bar (with Bulk popover), then Credits and UPBs as two large gold counter boxes styled like the Free trainings boxes (number editable in the box, with the sheet's ▲▼ steppers; label above the box on phones), then the Bulk note.
+- Gear is its own card right below: Implants / Invested counters, container note, column labels, the item rows, Buy Gear / Add Custom Gear.
+- Column labels and rows share one CSS grid (--invg: Item | Lvl | Usage | Qty | Bulk | ✕), so labels always sit over their fields (checked by measuring: identical left/right edges on desktop and phone). On phones the Usage column is dropped and shown as "Usage: …" under the item name.
+
 ## Inventory on the Sheet (changed Nov 29)
 - The Sheet's "Bulk & Wealth" card is renamed "Inventory" and holds the gear list.
 - Card order: Bulk / Encumbered / Maximum + bulk bar (with encumbrance colors and Bulk popover), Credits and UPBs, then "Gear": one compact row per item — line 1: item name, Qty, Bulk, ✕; line 2: grade control (if the item has grades), Notes, Invested checkbox, Wear/Equip (armor/shield only), Sell; grade effect text under it. Column labels (Item / Qty / Bulk) above the list. Bulk counts quantity.
