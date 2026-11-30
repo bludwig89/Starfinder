@@ -10,6 +10,7 @@ src/template.html                                 ← the whole app: HTML, CSS a
 src/data/                                         ← game data (Player Core) merged in at build time
 src/build.py                                      ← template + data → src/index.html (single-file sheet, not committed)
 src/build_pwa.py                                  ← src/index.html → root index.html, sw.js, manifest, icons
+src/tools/feat_rolls.py                           ← rebuilds data/featx.json (feat roll chips) from the Foundry feat packs
 docs/                                             ← documentation (not published to the site)
 ```
 
