@@ -269,3 +269,12 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 ## Actions card on the Sheet (Nov 30, per Ben)
 - The Actions, Free Actions & Reactions card (Add from List, Add Custom Action, Use / Edit / Remove) sits on the Sheet directly under Effects (bottom-left column). It was removed from the Feats tab, which is named "Feats" again. The Sheet's old compact read-only "Actions & Reactions" list in the right column was removed, since it would repeat the same actions. Print and Word export still list actions.
 
+## Innate & Signature Spells (Nov 30, per Ben)
+- One index, spellIndex(c), feeds the Spells tab's "Innate & Signature Spells" section (it replaced the "Innate Spells" card and its text boxes):
+  - granted innate spells — from your heritage and feats (the INNATE table), with the spell picker where the grant lets you choose;
+  - your own innate spells — "Add Innate Spell" opens a searchable list of every spell; each added spell has Rank (cantrip or 1–10), Uses (at will, 1–3 per day) and Tradition dropdowns and a Remove button. Stored in c.spells.innX [{n, r, d, tr}]; daily uses in c.spells.inn['x#i'] like the granted ones (reset by Full rest);
+  - signature spells — the repertoire spells marked "Make signature" (Mystic, Witchwarper from 3rd level).
+- Each entry is a spell card like the repertoire ones: name, Innate/Signature, rank and tradition tags, Range, Targets/Area, Cost, Defense (with DC or attack), Damage at that rank, Duration, description, Details, source.
+- Cast: innate spells use the innate spell attack and DC and spend a daily use (at-will ones don't); signature spells open a rank picker (every rank you have slots for, from the spell's rank up, with slots left) and spend a slot of that rank, heightened to it. Spells with several effects then ask which one (as elsewhere).
+- Text already typed in the old "Other innate spells" / "Signature spell notes" boxes still shows as "Older notes" at the bottom of the section (only when not empty). Print and Word list added innate spells with the granted ones.
+
