@@ -134,19 +134,18 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Spell stats data (range/targets/area/cast time/cost/duration/damage formulas/heightening/defense/long description) come from the Foundry VTT sf2e and pf2e spell packs (github.com/foundryvtt/pf2e, ORC license; sf2e pack preferred), extracted to data/spellx.json and merged by build.py. All 399 spells matched; 109 have damage or healing dice.
 - Sheet's Spellcasting card also shows small info-only dots for remaining Focus Points and slots per rank (cyan for focus, violet for slots); spending happens on the Spells tab.
 
-## Feat rolls (added Nov 29, deepened same day)
-- Feats that involve a roll show small chips with a d20 button, on the Sheet's Features & Feats list and under each feat on the Feats tab:
-  - Skill / Perception / Lore / save checks you roll (button rolls d20 + your current modifier, e.g. "Diplomacy +7").
+## Feat rolls (added Nov 29; re-checked Nov 30, per Ben)
+- Feats that call for a roll show small chips with a d20 button, on the Sheet's Features & Feats list and under each feat on the Feats tab:
+  - Skill / Perception / Lore / save checks you make (button rolls d20 + your current modifier, e.g. "Deception +7").
   - Flat checks (e.g. "Flat DC 15").
-  - Damage dice, including level-scaled formulas evaluated at the character's level (e.g. Supernova = level d8 fire, Black Hole = half level d8). Alternative damage types are merged into one chip ("acid / cold / fire…").
-  - Saves the target rolls are shown as an info chip "Target Fortitude vs DC <class DC>" (not a roll for you).
-- Detection (tools script → data/featx.json, merged by build.py), from Foundry VTT sf2e/pf2e feat text:
-  - @Check / @Damage inline rolls; "<Skill> check" mentions; "use/using/with/instead of <Skill>" (not "<Skill> DC", which is the opponent's).
-  - Skill actions the feat names, mapped to their skill (Make an Impression/Request/Gather Information → Diplomacy, Demoralize/Coerce → Intimidation, Feint/Lie/Impersonate/Create a Diversion → Deception, Climb/Grapple/Trip… → Athletics, Treat Wounds… → Medicine, Hide/Sneak → Stealth, Hack → Computers, Drive → Piloting, Seek/Sense Motive → Perception, etc.). An inline action's "skill=" override wins (e.g. Meyel's Melody → Performance). Mentions after "can't use … to" are ignored.
-  - "initiative" → Perception (Incredible Initiative chip shows Initiative incl. +2).
-  - Fortitude/Reflex/Will saves: target's save if the sentence says "against your / must attempt / creature / enemy", otherwise your own save roll.
-  - Skill feats also roll the skill in their "trained in <Skill>" prerequisite. Canny Acumen shows only the chosen save. Assurance excluded.
-  - Name matching ignores punctuation/curly apostrophes (fixed the envoy "!" feats). 237 of 669 feats get roll chips (example: Alluring Pheromones → Diplomacy).
+  - Damage dice, including level-scaled formulas evaluated at the character's level (e.g. Supernova = level d8 fire). Alternative damage types are merged into one chip.
+  - Saves targets make against your DC: info chip "Target (basic) Reflex vs DC <class DC>" (not a roll for you).
+- **Only rolls the feat's own text calls for** (Nov 30 rebuild — src/tools/feat_rolls.py → data/featx.json, from the Foundry pf2e repo's packs/sf2e and packs/pf2e feats):
+  - Counted: inline @Check rolls; "attempt/roll a <Skill> check"; "use/using/with <Skill>" (e.g. "use Performance to Demoralize" → Performance only); skill actions you perform (Treat Wounds → Medicine, Coerce → Intimidation, Climbing → Athletics, [[/act … skill=X]] → X); reaction triggers "you're about to roll a <X> check/save" (Influence → Deception, Diplomacy, Intimidation; Swift Reposition → Reflex); "+N to initiative rolls" → Initiative.
+  - Not counted: skills named only in the prerequisite (e.g. Kiss It Better needs expert Deception, but it gets a Deception chip because its text says "Attempt a Deception check" — the old extra Medicine chip, from "same DC as Treat Wounds", is gone); passive bonuses ("+1 circumstance bonus to Perception checks"); someone else's roll ("a creature must succeed at a Perception check against your Deception DC", "the GM rolls a secret … check"); DC references; negated or hypothetical mentions ("aren't attempting to Sneak", "as though you'd succeeded at using Diplomacy"); the skill an action is redirected away from ("instead of Diplomacy", "in place of a Stealth check"); trained-skill grants ("you become trained in Crafting").
+  - Saves: "(basic) <Save> save using/against your … DC" → target save chip (Unleash Pneuma, Nanite Form).
+  - Hand-set: Canny Acumen (chosen save), Feign Death (none), Swift Sneak (Stealth), Charming Liar (Deception), Unified Theory (Arcana), Streetwise (Society), Communal Crafting (Crafting), Death Blossom / Scattering Fire (target save kept).
+  - Result: 182 of 669 feats have chips (was 237); 162 skill/save chips (was 259). Feats outside Player Core (e.g. Bon Mot typed as a custom feat) have no data and no chips.
 
 ## Feat picker and prerequisites (Nov 30, per Ben)
 - Each feat slot on the Feats tab is a button that opens a picker (search box + list of every feat that fits the slot, by level then name, with action count, description and prerequisite). Feats whose prerequisites the character doesn't meet are shown greyed out and can't be clicked; the missing part of the prerequisite is shown in red. "Clear slot" empties the slot. Applies to every slot type (ancestry, class, skill, general). Bonus & Custom Feats still take free text.
@@ -176,7 +175,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Known simplifications
 - Most other feat effects (conditional bonuses, new actions, etc.) are not auto-applied: use the manual bonus fields. Auto-applied: Toughness, Fleet, Incredible Initiative, Canny Acumen, Soldier's Toughness.
-- Feat roll chips are text-detected, so a feat whose text names no check won't get one, and a few may get an extra skill chip.
+- Feat roll chips are text-detected (see Feat rolls); a feat whose roll depends on a choice the sheet doesn't track (e.g. "your connection skill", "a Recall Knowledge skill") gets no skill chip.
 - Weapon familiarity feats (e.g., ancestry weapon familiarities) aren't applied to proficiency, so those weapons may still show as untrained.
 - Armor check penalty isn't applied to skill DCs (only checks) and isn't removed for attack-trait actions (e.g., Grapple via Athletics) — the sheet shows the skill modifier only.
 - Conditions picked in Defenses & Conditions are display-only; clumsy from encumbrance is the only status penalty applied, so non-stacking isn't checked.
