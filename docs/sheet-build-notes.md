@@ -66,7 +66,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 ## Equipment on the Sheet (Nov 29) — buy, add custom, sell, unequip
 - All equipment management lives on the Sheet; buying happens in the Compendium.
 - Each equipment section ends with two equal single-line buttons: a gradient "Buy …" button and an outlined "Add Custom …" button:
-  - Strikes: "Buy Weapons" (→ Compendium Weapons) + "Add Custom Weapon" (toggles a form: name, melee/ranged, category, damage, traits, range → "Add weapon").
+  - Strikes: "Buy Weapons" (→ Compendium Weapons) + "Add Custom Weapon" (toggles a form: name, melee/ranged, category, damage, traits, range, upgrade slots, and a "Uses ammo" checkbox that reveals an "Ammo capacity" field (Nov 30) → "Add weapon"). With ammo, the weapon is stored with custom.mag = "N rounds", so it gets the same ammo dots and Shoot/Reload as a normal magazine weapon; capacity must be 1 or more.
   - Defenses & Conditions: "Buy Armor" (→ Compendium Armor & Shields) + "Add Custom Armor" (toggles a form: name, tier, AC bonus, Dex cap, check penalty, speed penalty, Strength, Bulk, traits → "Wear this armor"; the previously worn armor goes to Inventory). Custom armor is stored as c.customArmor and armorOf() returns it when c.armor matches its name; it can be unequipped and re-worn from Inventory like normal armor. No grades/Sell for custom armor.
   - Inventory: "Buy Gear" (→ Compendium Gear) + "Add Custom Gear" (adds a blank gear row).
 - Compendium Purchase deducts credits; armor/shield bought there is worn/equipped immediately and the old one goes to Inventory.
