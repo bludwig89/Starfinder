@@ -123,6 +123,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Top of the Skills section: "Free trainings" and "Skill increases" used-of-allowed counters (box color: blue = left to spend, green = all spent, red = over). No "N left" / "All spent" text under them (removed per Ben, Nov 29).
 - Each rank diamond (U/T/E/M/L) is a button: clicking a diamond sets exactly that rank (no click-again-to-lower). Auto-trained skills (class/background/subclass) have the Untrained diamond greyed out and can't go below Trained — no "auto" label. Master is blocked below level 7 and Legendary below level 15 (dimmed dashed diamonds, toast explains). Going over the budget is allowed but turns the counter red.
 - Lore 1 / Lore 2 name fields sit in their rows; "Extra trainings" field is at the bottom of the card.
+- The Hero Points label is a popover button (#heropop): gain 1 at the start of each session and when the GM grants one; spend 1 to reroll a check; spend all to avoid death (Nov 30).
 - Top boxes: Hero Points and Class DC are the same height (118px) as AC, Initiative and Speed, so Skills (left) and Saving Throws (right, above Hit Points) start on the same line.
 
 ## Saving throws (checked Nov 29)
