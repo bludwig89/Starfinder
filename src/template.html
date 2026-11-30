@@ -121,7 +121,7 @@ button.buy:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}
 .c1right{display:flex;flex-direction:column;gap:12px}
 .pillrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pill{background:var(--card);border:2px solid var(--blu);border-radius:12px;padding:6px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
-.pill b{font:700 24px/1.05 "Exo 2",system-ui,sans-serif;color:var(--blu)}.pill span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.pill small{font-size:11px;color:var(--mute)}
+.pill b{font:700 24px/1.05 "Exo 2",system-ui,sans-serif;color:var(--blu)}.pill span{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.topbox.herobox{overflow:visible}.herobox .popwrap{display:inline-block}.herobox .chkbtn{text-transform:uppercase;letter-spacing:.04em}#heropop{left:50%;right:auto;transform:translateX(-50%);font-size:12.5px;text-transform:none;letter-spacing:normal;color:var(--ink,#e6ecff)}.pill small{font-size:11px;color:var(--mute)}
 .pill select{min-height:30px;padding:2px 6px;font-size:14px;width:auto}.pill .die{margin:2px 0 0}
 .pill.wide{flex-direction:row;justify-content:center;gap:10px}
 table.sk td{padding:3px 4px;font-size:14px}table.sk td:first-child{width:1%;white-space:nowrap}table.sk .pips{gap:5px}table.sk .pips i{width:14px;height:14px}table.sk .pips i em{font-size:8px}
@@ -1279,7 +1279,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   <div class="c1grid">
    <div class="abilcol">${ATTRS.map(a=>`<div class="abil"><span class="abn">${ANAME[a]}</span><b>${sg(R.at[a])}</b>${DIE(ANAME[a],R.at[a])}</div>`).join('')}</div>
    <div class="c1right">
-    <div class="pillrow"><div class="pill topbox"><b>${c.hero}</b><span>Hero Points</span>${track('hero',c.hero,3,'Hero Points','hero')}</div><div class="pill topbox"><b>${R.classDC}</b><span>Class DC</span><small>${rk(R.cdcR)} ${R.key}</small>${R.key==='Dex'?ENCW(R):''}</div></div>
+    <div class="pillrow"><div class="pill topbox herobox"><b>${c.hero}</b><span class="popwrap"><button type="button" class="chkbtn" data-pop="heropop" aria-expanded="false" title="How Hero Points work">Hero Points</button><span class="popover" id="heropop" role="tooltip" hidden>Gain 1 at the start of each session and when granted by the GM. Spend 1 to reroll a check. Spend all to avoid death.</span></span>${track('hero',c.hero,3,'Hero Points','hero')}</div><div class="pill topbox"><b>${R.classDC}</b><span>Class DC</span><small>${rk(R.cdcR)} ${R.key}</small>${R.key==='Dex'?ENCW(R):''}</div></div>
     <div class="card tight"><h2>Skills</h2>${skCount}${k.skills.some(x=>x.startsWith('('))?`<p class="mute">${esc(c.cls)} also trains ${esc(k.skills[0])} — counted above.</p>`:''}${LEGEND}<p class="mute sktip">Click a diamond to set that rank.${L<7?' Master unlocks at level 7, Legendary at 15.':L<15?' Legendary unlocks at level 15.':''}</p><table class="sk"><tbody>${skillRows}</tbody></table>
      <div class="extrain"><label for="extraTrain">Extra trainings (feats, heritage, etc.)</label>${inp('extraTrain',c.extraTrain,'number')}</div></div>
    </div>
