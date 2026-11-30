@@ -58,7 +58,16 @@ FX = json.load(open(D/'featx.json', encoding='utf-8'))
 for ft in FT:
     x = FX.get(ft['n'])
     if x: ft['rl'] = x
-data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=json.load(open(D/'actions.json', encoding='utf-8')), RULES=json.load(open(D/'rules.json', encoding='utf-8')))
+RULES = json.load(open(D/'rules.json', encoding='utf-8'))
+# hand-checked spell fixes (missing damage data, damage-type choices, per-effect dice) — see data/spellfix.json
+FIXS = json.load(open(D/'spellfix.json', encoding='utf-8'))
+for sp in SP:
+    fx = FIXS.get(sp['n'])
+    if not fx: continue
+    for k in ('dm', 'hg', 'dd', 'bs', 'ddt', 'table', 'pick'):
+        if k in fx: sp[k] = fx[k]
+    if 'o' in fx: RULES.setdefault('o', {}).setdefault('s', {})[sp['n']] = fx['o']
+data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=json.load(open(D/'actions.json', encoding='utf-8')), RULES=RULES)
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 tpl = open(pathlib.Path(__file__).parent/'template.html', encoding='utf-8').read()
 out = tpl.replace('/*__DATA__*/null', js)

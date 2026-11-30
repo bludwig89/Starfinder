@@ -189,7 +189,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Security rules: a signed-in user can read and write only `users/{their uid}/characters/*`.
 - Each account keeps its own copy in the browser (`sf2e-sheet:<uid>`); signed-out characters stay in `sf2e-sheet`. Signing out shows the browser's own characters again, so friends can share a device.
 - First sign-in on a device offers to copy that browser's signed-out characters into the account (also available later from Account).
-- Quota: saves wait 5 s after the last edit and go out at most every 15 s per sync (one write per changed character), plus when the app is hidden. The account is re-read on open, on sign-in, when the app comes back after a minute, and when the device comes back online. Edits made offline upload then.
+- Saving (changed Nov 30, per Ben): edits only mark the sheet changed (status "Unsaved changes — saving every 30 s"); every 30 s, if anything changed, the whole store is saved to this browser and, when signed in (Firebase or Claude account), each changed character is written to the account (one write per changed character). It also saves right away when the page is hidden or closed (visibilitychange/pagehide), when you switch characters, and before switching accounts. Before: browser save on every edit, account save 5 s after the last edit (1.2 s on the Claude page), at most every 15 s. The account is re-read on open, on sign-in, when the app comes back after a minute, and when the device comes back online. Edits made offline upload then.
 - SDK: Firebase JS 13.4.0 from gstatic (app, auth, firestore-lite), cached by the service worker for offline use; sign-in and database requests always go to the network.
 - Known limit: Google sign-in uses a pop-up, which may not open in an installed iPhone/iPad app; email/password works everywhere.
 
@@ -247,3 +247,13 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Sessions heading (Nov 30, per Ben)
 - "Session Notes" on the Sessions tab is centered with the same glowing line under it as the card headings; "+ New session" sits right-aligned just below the line.
+
+## Spells with choices — second pass (Nov 30, per Ben)
+- Some spells have no damage data in the Foundry packs (the dice are only in the text) or have choices the paragraph detector can't see. data/spellfix.json fixes these by hand; build.py merges its dm/hg/dd/bs/ddt/table into the spell and its options into the effect popup:
+  - Injury Echo (bludgeoning/piercing/slashing, 1d8 +1d8 per 2 ranks), Ricochet (bludgeoning/slashing, 2d4 +1d4/rank), Shadow Blast (10 damage types, 6d8 +1d8/rank, basic Reflex or Will — target's choice), Shifting Surge (5 types; 1d6 extra of the weapon's type +1d6 per 2 ranks), Supercharge Weapon (1d6 +1d6 per 2 ranks).
+  - Blazing Bolt: 1/2/3 actions = 1/2/3 rays, each with its own attack and damage (2d6 +1d6/rank for 1 action; 4d6 +2d6/rank for 2–3).
+  - Entropy Strike (not tech: 5d8 void; tech: 2d6 persistent acid + glitching, +1 die/rank), Root of All Pain (choose the target's save result: 2d8/4d8/6d8 mental), Telekinetic Tantrum (each effect has its own defense: Fortitude, basic Reflex, or spell attack), Resist Energy (5 types, no roll).
+  - Warp World rolls its d6 table automatically and rolls that row's damage (4d12 of the row's type, plus 1d6 persistent where listed, +1d12/+1d6 per rank).
+- Spells that grant Strikes rather than dealing damage when cast (battle forms, Skyfire Wings, Wild/Eldritch Bond, Elemental Weapon, Infuse Vitality, Illusory Creature, Carcinization) still roll nothing on Cast.
+- Spell cards: cantrips' Cost shows just the actions (the "no slot" note was removed).
+

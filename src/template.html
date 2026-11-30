@@ -956,8 +956,15 @@ store=loadStore(LSK);
 const ch=()=>store.chars[store.cur];
 if(ch().seed)tab='build';
 
-function persist(){delete ch().seed;ch().upd=Date.now();dirtyIds.add(store.cur);saveLocal()
- clearTimeout(saveTimer);saveTimer=setTimeout(flush,fbUser?5000:1200)}
+// Saving (Nov 30, per Ben): edits only mark the sheet changed; everything is saved together every 30 s while there
+// are changes — to this browser and, when signed in, to the account — and right away when the page is hidden or
+// closed, or before switching characters or accounts.
+let localDirty=false;const SAVE_EVERY=30000;
+function persist(){delete ch().seed;ch().upd=Date.now();dirtyIds.add(store.cur);if(!localDirty){localDirty=true;setSync('Unsaved changes — saving every 30 s')}}
+function saveNow(){if(localDirty){saveLocal();localDirty=false;if(!dbRef)setSync('Saved in this browser')}if(dbRef&&dirtyIds.size){lastFlush=0;flush()}}
+setInterval(saveNow,SAVE_EVERY);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveNow()});
+window.addEventListener('pagehide',saveNow);
 // Firebase: one write per changed character, at most every 15 s (keeps a busy session far under the free daily quota)
 let fbUser=null,lastFlush=0,lastPull=0;
 async function flush(){if(!dbRef||saving)return;
@@ -1099,17 +1106,22 @@ const optsOf=(k,n)=>((RULES.o||{})[k]||{})[n]||null;
 // choice popup: each button repeats the trigger's data (data-cast…, data-useopt…) plus data-opt=i
 function optModal(title,list,attrs){modal(`<h2>${esc(title)}</h2><p class="mute">This has more than one effect. Choose the one you're using.</p><div class="optlist">${list.map((o,i)=>`<button type="button" class="ghost optbtn" ${attrs} data-opt="${i}"><span class="optn">${o.a?actIcon(o.a):''}<b>${esc(o.n)}</b></span><span class="mute">${esc(o.t)}</span></button>`).join('')}</div>`)}
 function castRolls(s,rank,R,oi){if(!s)return;const nm=s.n;const L=optsOf('s',nm);
- if(L&&oi===undefined){optModal(nm,L,`data-castroll="${esc(nm)}" data-rank="${rank}"`);return}
- const o=L?L[+oi]:null;const base=spellDice(s,rank);let rolls=base;
- if(o){const steps=s.hg&&s.hg.iv?Math.floor((rank-(s.r||1))/s.hg.iv):Math.max(0,rank-(s.r||1));
-  if(o.d&&o.d.length)rolls=o.d.map(x=>base.find(b=>b.t===x.t)||{f:x.f,t:x.t,h:0});else if(L.some(x=>x.d&&x.d.length))rolls=[];
+ let tbl='';if(L&&s.table&&oi===undefined){const r=d(L.length);tbl=`Table roll d${L.length}: <b>${r}</b> → `;oi=r-1}
+ if(L&&oi===undefined){optModal(nm+(s.pick?' — '+s.pick:''),L,`data-castroll="${esc(nm)}" data-rank="${rank}"`);return}
+ const o=L?L[+oi]:null;const base=spellDice(s,rank);const steps=iv=>Math.max(0,Math.floor((rank-(s.r||1))/(iv||1)));let rolls=base,rep=1,dd=s.dd,bs=s.bs;
+ if(o){if(o.dd!==undefined){dd=o.dd;bs=!!o.bs}rep=o.rep||1;
+  if(o.none)rolls=[];
+  else if(o.d&&o.d.length)rolls=o.d.map(x=>x.add?{f:addDice(x.f,x.add,steps(x.iv)),t:x.t,h:0}:base.find(b=>b.t===x.t)||{f:x.f,t:x.t,h:0});
+  else if(L.some(x=>x.d&&x.d.length))rolls=[];
+  if(o.ty)rolls=rolls.map(x=>Object.assign({},x,{t:o.ty}));
   const add=(o.add||0)+(o.hx||0)*(rank-(s.r||1));if(add)rolls=rolls.map(x=>x.h?Object.assign({},x,{f:x.f+'+'+add,extra:add}):x);
-  const thp=o.thp?o.thp+(o.thx||0)*steps:0;
-  toast(`<em class="tn">${esc(nm)}</em> — ${o.a?actIcon(o.a)+' ':''}<b>${esc(o.n)}</b>: ${esc(o.t)}${thp?`<br>You gain <b>${thp}</b> temporary Hit Points.`:''}`)}
- const hasRoll=!o||rolls.length||!L.some(x=>x.d&&x.d.length);
- if(s.dd==='ac'&&hasRoll)rollCheck(nm+' — spell attack',R.spAtk);
- else if(SAVEN[s.dd]&&hasRoll&&(!o||rolls.length))toast(`<em class="tn">${esc(nm)}</em>: targets attempt a ${s.bs?'basic ':''}${SAVEN[s.dd]} save against your spell DC <b>${R.spDC}</b>`);
- rolls.forEach(x=>rollExpr(`${nm} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}${x.extra&&x.h===2?` (the +${x.extra} is for healing only)`:''}`,x.f,{f:1}))}
+  const thp=o.thp?o.thp+(o.thx||0)*steps(s.hg&&s.hg.iv):0;
+  toast(`<em class="tn">${esc(nm)}</em> — ${tbl}${o.a?actIcon(o.a)+' ':''}<b>${esc(o.n)}</b>: ${esc(o.t)}${thp?`<br>You gain <b>${thp}</b> temporary Hit Points.`:''}`)}
+ const live=!o||rolls.length>0;
+ for(let k=0;k<rep;k++){const tag=rep>1?` (ray ${k+1})`:'';
+  if(dd==='ac'&&live)rollCheck(nm+' — spell attack'+tag,R.spAtk);
+  else if(k===0&&live&&(SAVEN[dd]||s.ddt))toast(`<em class="tn">${esc(nm)}</em>: targets attempt ${s.ddt&&(!o||o.dd===undefined)?esc(s.ddt):`a ${bs?'basic ':''}${SAVEN[dd]} save`} against your spell DC <b>${R.spDC}</b>`);
+  rolls.forEach(x=>rollExpr(`${nm}${tag} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}${x.extra&&x.h===2?` (the +${x.extra} is for healing only)`:''}`,x.f,{f:1}))}}
 function rollCheck(label,mod){const r=d(20),tot=r+mod;toast(`${esc(label)}: d20 ${r} ${sg(mod)} = <b>${tot}</b>`,r===20?'nat20 critS':r===1?'nat1 critF':'')}
 function rollPreview(expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const m=p.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=+(m[2]||1),sgn=m[1]==='-'?-1:1;const rs=[];for(let i=0;i<n;i++){const x=d(+m[3]);rs.push(x);tot+=sgn*x}parts.push((sgn<0?'- ':parts.length?'+ ':'')+'['+rs.join(',')+']')}else if(p){tot+=+p;parts.push((+p<0?'- ':parts.length?'+ ':'')+Math.abs(+p))}});return{tot,parts}}
 // o.f: show the formula; o.fixed: a roll already made with rollPreview; o.after: extra line (HTML)
@@ -1439,7 +1451,7 @@ function vSpells(c,R){const k=CLS[c.cls];const tl=R.trad?R.trad[0]:'';
   return`<button type="button" class="castbtn" data-cast="${kind}" data-r="${r}" data-n="${esc(s.n)}"${left<=0?' disabled':''} title="${left<=0?(kind==='f'?'No Focus Points left':'No rank '+r+' slots left'):lbl}">Cast</button>`};
  const acts=t=>{t=String(t||'');if(/^[123]$/.test(t))return t+(t==='1'?' action':' actions');if(/^\d+ to \d+$/.test(t))return t.replace(' to ','–')+' actions';if(t==='reaction')return'Reaction';if(t==='free')return'Free action';return t};
  const rng=s=>{const v=s.rg||s.range||'';return v?(/^\d+$/.test(v)?v+' feet':v):'—'};
- const sline=(id,val,kind,r)=>{const s=byName(SP,val);const res=kind==='c'?'no slot':kind==='f'?'1 Focus Point':'';
+ const sline=(id,val,kind,r)=>{const s=byName(SP,val);const res=kind==='f'?'1 Focus Point':'';
   return`<div class="feat spl"><div class="spellrow"><input id="${id}" data-k="${id}" list="${kind==='c'?'dlC':kind==='f'?'dlF':'dlS'+r}" value="${esc(val||'')}" placeholder="Search spells">${kind==='r'&&s&&sigOK(c)?`<button type="button" class="sigbtn${(c.spells.sigR||{})[r]===s.n?' on':''}" data-sig="${r}|${esc(s.n)}" aria-pressed="${(c.spells.sigR||{})[r]===s.n}" title="${(c.spells.sigR||{})[r]===s.n?'Signature spell for rank '+r+' — tap to clear':'Make this your rank '+r+' signature spell (one per rank)'}">${(c.spells.sigR||{})[r]===s.n?'Signature':'Make signature'}</button>`:''}${castBtn(id,s)}</div>
   ${s?`<div class="spstats"><div><span>Range</span><b>${esc(rng(s))}</b></div><div><span>${s.tg?'Targets':'Area'}</span><b>${esc(s.tg||s.ar||'—')}</b></div><div><span>Cost</span><b>${esc(acts(s.tm||s.act))}${res?' · '+res:''}${s.co?' · '+esc(s.co):''}</b></div>${s.df?`<div><span>Defense</span><b>${esc(s.df)}${/Fort|Ref|Will/.test(s.df)?` · DC ${R.spDC}`:s.df==='AC'?` · ${R0(s.n,R.spAtk,'atk '+sg(R.spAtk))}`:''}</b></div>`:''}${(()=>{const dk=spellDice(s,kind==='r'?r:R.maxRank);return dk.length?`<div><span>${dk.every(x=>x.h===1)?'Healing':dk.some(x=>x.h===2)?'Healing / damage':'Damage'}</span><b>${dk.map(x=>esc(x.f)+(x.t&&x.t!=='untyped'?' '+esc(x.t):'')).join(' + ')}</b></div>`:''})()}${s.du?`<div><span>Duration</span><b>${s.su?'Sustained, ':''}${esc(s.du)}</b></div>`:''}</div>
   <div class="mute spdesc"><p class="spld">${s.r&&kind!=='c'?`<span class="tag">Rank ${s.r}</span> `:''}${esc(s.ld||dsc(s))}</p>${ilink('spell',s.n,'','Details for '+s.n)}</div>${kind==='r'&&s.r>r?`<div class="warn">${esc(s.n)} is a rank ${s.r} spell — too high for a ${ord(r)}-rank slot.</div>`:kind==='c'&&s.t!=='C'?'<div class="warn">This isn\'t a cantrip.</div>':''}`:''}</div>`};
@@ -1661,7 +1673,7 @@ document.addEventListener('change',e=>{const t=e.target,c=ch();clampNum(t);
  if(t.id==='ewAm'){const f=$('ewAmF');if(f){f.hidden=!t.checked;if(t.checked)$('ewMag').focus()}return}
  if(t.dataset.innp){c.spells.inn=c.spells.inn||{};const st=c.spells.inn[t.dataset.innp]=c.spells.inn[t.dataset.innp]||{};st.p=t.value.trim();commit();return}
  if(t.id==='cwAm'){const f=$('cwAmF');if(f){f.hidden=!t.checked;if(t.checked)$('cwMag').focus()}return}
- if(t.id==='charPick'){store.cur=t.value;saveLocal();render();return}
+ if(t.id==='charPick'){saveNow();store.cur=t.value;saveLocal();render();return}
  if(t.id==='cf'){cf=t.value;renderComp();return}
  if(t.dataset.cgr){compGr[t.dataset.cgr]=t.value;renderComp();return}
  if(t.classList.contains('sitsel')){const b=t.parentNode.querySelector('.die');if(b){b.dataset.mod=t.value;b.dataset.roll=t.selectedOptions[0].dataset.l;b.title='Roll '+t.selectedOptions[0].dataset.l}return}
@@ -1850,7 +1862,7 @@ function modal(html){document.getElementById('modalRoot').innerHTML=`<div class=
 function openPrint(){renderPrint();if(!HOSTED){window.print();return}
  modal(`<h2>Print or Save as PDF</h2><p>The sheet is laid out like your 4-page PDF when printed. If no print dialog opened, open this page on its own (full screen) and press <b>Ctrl+P</b> (Windows) or <b>⌘P</b> (Mac), then choose “Save as PDF”.</p>`)}
 async function openIO(){const c=ch();const json=JSON.stringify(c,null,1);
- modal(`<h2>Save / Load</h2><p><b>${esc(syncMsg)}.</b> Characters save automatically as you edit.</p><p class="mute">${fbUser?'You are signed in as '+esc(fbUser.email||'your account')+', so your characters follow you to any device where you sign in. Nobody else can see them.':FB_ON?'Sign in (the Sign in button at the top) to keep characters in your account and open them on any device. Until then they live in this browser only — download a copy to keep it safe or move it to another device.':dbRef?'You are signed in to Claude, so your characters follow you to any device where you open this sheet. Nobody else can see them.':HOSTED?'Sign in to Claude (with edit access to this sheet) to keep characters in your account. Until then they live in this browser only — download a copy to keep it safe or move it to another device.':'This copy of the sheet keeps characters in this browser only. Download a copy to back it up or move it to another device.'}</p>
+ modal(`<h2>Save / Load</h2><p><b>${esc(syncMsg)}.</b> Characters save automatically every 30 seconds while you have changes, and right away when you leave the page or switch characters.</p><p class="mute">${fbUser?'You are signed in as '+esc(fbUser.email||'your account')+', so your characters follow you to any device where you sign in. Nobody else can see them.':FB_ON?'Sign in (the Sign in button at the top) to keep characters in your account and open them on any device. Until then they live in this browser only — download a copy to keep it safe or move it to another device.':dbRef?'You are signed in to Claude, so your characters follow you to any device where you open this sheet. Nobody else can see them.':HOSTED?'Sign in to Claude (with edit access to this sheet) to keep characters in your account. Until then they live in this browser only — download a copy to keep it safe or move it to another device.':'This copy of the sheet keeps characters in this browser only. Download a copy to back it up or move it to another device.'}</p>
  <h3>Export This Character</h3><div class="row"><button id="dlJson">Download .json</button><button class="ghost" id="copyJson">Copy JSON</button></div>
  <h3>Import a Character</h3><input type="file" id="impFile" accept=".json,application/json"><label style="margin-top:6px">…or paste JSON</label><textarea id="impText" placeholder='{"name": ...}'></textarea><button class="ghost" id="impGo" style="margin-top:6px">Import pasted JSON</button>
  <h3>Example Character</h3><button class="ghost" id="loadEx">Add Whiskar Silverfang (level 1 Pahtra Witchwarper)</button>
@@ -1898,10 +1910,10 @@ function offerGuestCopy(){if(!fbUser)return;const k='sf2e-offered:'+fbUser.uid;t
  document.getElementById('cpGuest').onclick=()=>{const n=copyGuest();closeModal();toast(`Copied ${n} character${n===1?'':'s'} to your account.`)}}
 async function fbSwitch(u){
  if(u){if(fbUser&&fbUser.uid===u.uid)return;fbUser=u;try{localStorage.setItem('sf2e-lastuid',u.uid)}catch(e){}
-  const key=GUEST_KEY+':'+u.uid;if(LSK!==key){LSK=key;store=loadStore(key);dirtyIds=new Set()}
+  const key=GUEST_KEY+':'+u.uid;if(LSK!==key){if(localDirty){saveLocal();localDirty=false}LSK=key;store=loadStore(key);dirtyIds=new Set()}
   dbRef=fbAdapter(u.uid);userId=u.uid;setSync('Syncing…');render();await fbPull();offerGuestCopy()}
  else{const was=fbUser||LSK!==GUEST_KEY;fbUser=null;dbRef=null;userId=null;try{localStorage.removeItem('sf2e-lastuid')}catch(e){}
-  if(was){LSK=GUEST_KEY;store=loadStore(GUEST_KEY);dirtyIds=new Set()}setSync('Saved in this browser');render()}}
+  if(was){if(localDirty){saveLocal();localDirty=false}LSK=GUEST_KEY;store=loadStore(GUEST_KEY);dirtyIds=new Set()}setSync('Saved in this browser');render()}}
 async function fbInit(){if(!FB_ON)return;
  try{const [a,au,fs]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore-lite.js'].map(f=>import(FB_URL+f)));
   const app=a.initializeApp(FB_CFG);fb={au,fs,auth:au.getAuth(app),db:fs.getFirestore(app)};au.onAuthStateChanged(fb.auth,u=>{fbSwitch(u)})}
