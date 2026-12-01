@@ -1,6 +1,6 @@
 # Expanding beyond Player Core — plan and progress
 
-Status (Dec 1, 2026): **Phase 3 done and verified — waiting for Ben's approval to start Phase 4.**
+Status (Dec 1, 2026): **Phase 4 (Companions) in progress.**
 
 | Phase | Status |
 |---|---|
@@ -8,10 +8,10 @@ Status (Dec 1, 2026): **Phase 3 done and verified — waiting for Ben's approval
 | 1 — Galactic Ancestries + Galaxy Guide | **Done Dec 1** (see "Phase 1 — as built") |
 | 2 — Archetypes (standard rules) | **Done Dec 1** (see "Phase 2 — as built") |
 | 3 — Mechanic and Technomancer | **Done Dec 1** (see "Phase 3 — as built") |
-| 4 — Companions | Next, after approval |
+| 4 — Companions | In progress (approved Dec 1) |
 | 5 — Tech Core gear, ancestries and spells | — |
 | 6 — Absalom Station, adventures, Society | — |
-| Stretch — Starship sheet | — |
+| Starship sheet | Not planned for now (Ben, Dec 1): would be a separate page |
 
 Working rule (Ben, Dec 1): finish a phase, run a second verification pass, then pause for approval before the next phase.
 
@@ -126,7 +126,9 @@ Needed for Tech Core's archetypes, and useful on its own. (Free Archetype droppe
 - Absalom Station, adventure player's guides: import through the normal pipeline.
 - Society: a "Society-legal only" preset for the Books row, and an optional boons field on the Sessions tab.
 
-## Stretch — Starship sheet (size: XL, separate design)
+## Starship sheet — not planned for now
+Decision (Ben, Dec 1): no starship sheet for now; if it's ever built, it's a completely separate page, not part of the character sheet. Original notes kept for reference:
+
 Tech Core's tactical starship combat (ship building, hull points, shields, sensor maps, headings, battle stations, system damage, weapons, upgrades, expansion bays) is a second app as large as the character sheet. Proposal: a separate "Ship" document that crew characters link to. Each character's Sheet shows their battle station and the checks it uses. Write its own design doc before any build work.
 
 ---
@@ -141,7 +143,7 @@ Tech Core's tactical starship combat (ship building, hull points, shields, senso
 
 ## Open questions for Ben
 1. Society play: worth tracking Society legality (and boons) at all?
-2. Starship combat: in scope for this sheet, a separate tool, or not at all?
+2. ~~Starship combat~~ — answered Dec 1: not now; a separate page if ever.
 3. Any PF2e crossover content your table uses? If yes, which pieces. Otherwise the plan leaves PF2e to custom entries.
 
 ## Out of scope
