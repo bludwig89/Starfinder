@@ -1,0 +1,256 @@
+{
+"AbadarCorp Rep": {
+"add": [],
+"ded": "AbadarCorp Rep Dedication",
+"feats": [
+"AbadarCorp Rep Dedication",
+"According to My Calculations",
+"Corporate Speak",
+"Sales Pitch",
+"It's Who You Know",
+"Do You Know Who I Work For?",
+"Maximize Profits"
+],
+"mc": ""
+},
+"Envoy": {
+"add": [],
+"ded": "Envoy Dedication",
+"feats": [
+"Envoy Dedication",
+"Basic Leadership",
+"Adaptive Talent",
+"Advanced Leadership",
+"Really Get Em!",
+"Leader's Confidence"
+],
+"mc": "Envoy"
+},
+"Eyeswide Detective": {
+"add": [],
+"ded": "Eyeswide Detective Dedication",
+"feats": [
+"Eyeswide Detective Dedication",
+"Psychic Investigation",
+"Psychic Interrogation",
+"Read Mental Dossier",
+"Predictive Strike",
+"Anticipate Danger",
+"See the Pattern"
+],
+"mc": ""
+},
+"Franchise Manager": {
+"add": [],
+"ded": "Franchise Manager Dedication",
+"feats": [
+"Franchise Manager Dedication",
+"Performance Review",
+"Unexpected Downsize",
+"Assistant Regional Manager",
+"Delegate",
+"Expense Account",
+"Regional Manager",
+"Executive Aide"
+],
+"mc": ""
+},
+"Ghost Courier": {
+"add": [],
+"ded": "Ghost Courier Dedication",
+"feats": [
+"Ghost Courier Dedication",
+"Adrenaline Rush",
+"Dissect Recordings",
+"Peril Delver",
+"Step Between",
+"Treasure on My Heart",
+"Not Falling for That",
+"No! My Baubles!",
+"Stride Between"
+],
+"mc": ""
+},
+"Hellknight": {
+"add": [],
+"ded": "Hellknight Dedication",
+"feats": [
+"Hellknight Dedication",
+"Disperse!",
+"Infernal Bulwark",
+"Infernal Armaments",
+"Unleash Hell!"
+],
+"mc": ""
+},
+"Knight of Golarion": {
+"add": [],
+"ded": "Knight of Golarion Dedication",
+"feats": [
+"Knight of Golarion Dedication",
+"Iomedae's Shield",
+"Iomedae's Sword",
+"Iomedae's Helm",
+"Iomedae's Barrage"
+],
+"mc": ""
+},
+"Mystic": {
+"add": [],
+"ded": "Mystic Dedication",
+"feats": [
+"Mystic Dedication",
+"Basic Mystic Spellcasting",
+"Basic Mysticism",
+"Vitality Network",
+"Advanced Mysticism",
+"Basic Epiphany",
+"Expanded Connection",
+"Expert Mystic Spellcasting",
+"Master Mystic Spellcasting"
+],
+"mc": "Mystic"
+},
+"Operative": {
+"add": [],
+"ded": "Operative Dedication",
+"feats": [
+"Operative Dedication",
+"Basic Gunner",
+"Operative Resiliency",
+"Sharpshooter",
+"Specialized Operative",
+"Advanced Gunner",
+"Operative Exploit",
+"Gun Expert",
+"Master Spy"
+],
+"mc": "Operative"
+},
+"Peacekeeper": {
+"add": [],
+"ded": "Peacekeeper Dedication",
+"feats": [
+"Peacekeeper Dedication",
+"Always Prepared",
+"Nonlethal Force",
+"Nonlethal Spell (Peacekeeper)",
+"Peacekeeper Adornments",
+"Peacekeeper’s Armory",
+"Hold the Line",
+"Decorated Peacekeeper",
+"Something to Protect"
+],
+"mc": ""
+},
+"Solarian": {
+"add": [],
+"ded": "Solarian Dedication",
+"feats": [
+"Solarian Dedication",
+"Basic Stellar Attunement",
+"Solar Weapon Customization",
+"Solarian's Resiliency",
+"Advanced Stellar Attunement",
+"Solar Flare",
+"Solar Nimbus",
+"Solar Manifestation Expert"
+],
+"mc": "Solarian"
+},
+"Soldier": {
+"add": [],
+"ded": "Soldier Dedication",
+"feats": [
+"Soldier Dedication",
+"Basic Soldier Training",
+"Soldier's Resiliency",
+"Advanced Soldier Training",
+"Suppressing Fire",
+"Primary Target",
+"Soldier's Toughness"
+],
+"mc": "Soldier"
+},
+"Space Pirate": {
+"add": [
+[
+4,
+"Menacing Laughter"
+],
+[
+6,
+"Twin Draw"
+],
+[
+10,
+"Opening Volley"
+]
+],
+"ded": "Space Pirate Dedication",
+"feats": [
+"Space Pirate Dedication",
+"Broadside Charge",
+"Pirate's Parry",
+"Press-Gang the Soul"
+],
+"mc": ""
+},
+"Starfinder Field Agent": {
+"add": [
+[
+4,
+"Danger Awareness"
+]
+],
+"ded": "Starfinder Field Agent Dedication",
+"feats": [
+"Starfinder Field Agent Dedication",
+"Mission Briefing",
+"Always on Alert",
+"Starfinder Provisions",
+"Veteran Trap Finder",
+"Swap Upgrades"
+],
+"mc": ""
+},
+"Witchwarper": {
+"add": [],
+"ded": "Witchwarper Dedication",
+"feats": [
+"Witchwarper Dedication",
+"Basic Distortion",
+"Basic Quantum Field",
+"Basic Warp Spell",
+"Basic Witchwarper Spellcasting",
+"Advanced Distortion",
+"Quantum Breadth",
+"Expert Witchwarper Spellcasting",
+"Master Witchwarper Spellcasting"
+],
+"mc": "Witchwarper"
+},
+"Xenoarchaeologist": {
+"add": [],
+"ded": "Xenoarchaeologist Dedication",
+"feats": [
+"Xenoarchaeologist Dedication",
+"Don't Touch That!",
+"Ready For Trouble",
+"Byzantine Linguistics",
+"Statistical Anomaly"
+],
+"mc": ""
+},
+"Xenodruid": {
+"add": [],
+"ded": "Xenodruid Dedication",
+"feats": [
+"Xenodruid Dedication",
+"Planetary Bond",
+"Galactic Bond",
+"Planetary Reincarnation"
+],
+"mc": ""
+}
+}

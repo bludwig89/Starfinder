@@ -210,6 +210,21 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Feat picker: book tag and action tag sit beside the feat name; action codes read "reaction" / "free action" (they showed "R action").
 - Print: innate spells are listed on page 2 for non-casters too (before, only casters' page 4 had them).
 
+## Archetypes (added Dec 1 — expansion Phase 2; standard rules only, no Free Archetype, per Ben)
+- Data: `src/tools/archetypes.py` reads the Foundry sf2e "Archetypes" journal → `src/data/archetypes.json` ({archetype: dedication, feats, additional feats with their level, multiclass class}); build.py keeps the ones whose dedication the sheet has: 13 (Player Core: Envoy, Mystic, Operative, Solarian, Soldier, Witchwarper multiclass + Starfinder Field Agent; Galaxy Guide: AbadarCorp Rep, Hellknight, Knight of Golarion, Space Pirate, Xenoarchaeologist, Xenodruid), 84 feats.
+- Rules (Player Core p. 174), checked in slot order (level, then ancestry/class/skill/general):
+  - Dedication rule: you can't take another dedication until you've taken two other feats from your current archetype. Starfinder Field Agent Dedication can follow Xenoarchaeologist Dedication at once, and those two archetypes' feats count for each other.
+  - You can't take your own class's multiclass dedication.
+  - An archetype feat needs its dedication in an earlier slot (unless it's also a feat of your own class).
+  - Additional Feats (e.g. Space Pirate: 4th Menacing Laughter, 6th Twin Draw, 10th Opening Volley; Field Agent: 4th Danger Awareness) appear in class slots at the listed level once you have the dedication.
+  - The feat picker greys feats that break a rule and shows why in red; a chosen feat that breaks one gets a warning on the Feats tab. Each archetype feat in the picker names its archetype.
+  - Class feat slots now match the class trait exactly (same feats as before).
+- Feats tab: an "Archetypes" card lists each dedication, how many feats from it you have, and whether it's complete.
+- Choices under a feat (c.archOpt): Envoy Dedication (Deception / Diplomacy / Intimidation), Mystic Dedication (connection), Witchwarper Dedication (paradox, and Int or Cha), Specialized Operative (specialization).
+- Feats that grant feats (c.featGrant[slot id]): Basic X (a 1st- or 2nd-level class feat), Advanced X (a class feat up to half your level) for every multiclass archetype, and Specialized Operative (a skill feat for its skill). A "Feat gained" picker sits under the feat; the gained feat counts as having it (prerequisites, effects) and shows on the Sheet ("from Basic Leadership"), in Print and in Word, but counts as one feat for the dedication.
+- Effects (ARCHFX): trained skills (Envoy choice, connection/paradox skill, specialization skill, Soldier → Intimidation), skill ranks (Space Pirate: Piloting trained, or expert if already trained; Hellknight: Intimidation expert; Xenoarchaeologist: Society and Thievery expert; Field Agent: Society expert), armor (Soldier and Hellknight: light and medium, heavy if your class already trains both, and class expert+ armor carries over), Operative Dedication (simple and martial guns), Soldier Dedication (+2 encumbered and maximum Bulk), Master Spy (Perception master), Xenoarchaeologist (+1 circumstance Recall Knowledge in Effects). Everything else (other class DCs, Aim, solar weapon, Lores) is a note in the Effects card. Weapon familiarity for Knight of Golarion and Space Pirate was already in Phase 1.
+- Archetype spellcasting (Mystic and Witchwarper dedications): a card on the Spells tab (for casters and non-casters) with its own spell attack and DC (Wis for mystic; Int or Cha for witchwarper; trained, expert with Expert Spellcasting, master with Master Spellcasting), tradition from the chosen connection/paradox, two cantrips (heightened to half level), and one slot per rank: 1st/2nd/3rd at 4/6/8 with Basic, 4th/5th/6th at 12/14/16 with Expert, 7th/8th at 18/20 with Master. Each rank has a repertoire spell, a "slot used" box and Cast (which uses the archetype's attack and DC). Full rest restores the slots. Data: c.archSp[class] = {cant, rep, used}. Signature spells are counted in the header line but not tracked separately.
+
 ## Feat effects auto-applied (Nov 29)
 - Toughness: max HP + level. Fleet: Speed +5 ft. Incredible Initiative: +2 initiative (Initiative box shows "Perception +2"). Canny Acumen / Soldier's Toughness: save ranks (see Saving throws).
 
@@ -253,6 +268,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Feats that train a skill you already have ("…you instead become trained in a skill of your choice"): add the replacement in Extra trainings.
 - Innate spells from Pathfinder spells that Starfinder Player Core doesn't print (e.g. Cairn Form, Regenerate, Dragon Form) show without a Details link or dice. Per-hour and per-10-minute innate spells are tracked as daily uses.
 - New feats have no damage-dice chips (only skill/save chips).
+- Archetypes: other classes' class DCs (Envoy, Operative, Solarian, Soldier dedications), solar weapon proficiency, Warp Reality/Aim and focus spells from Basic Warp Spell / Basic Epiphany are notes, not calculated; the "your X level is half your character level" rule for Advanced feats' prerequisites isn't checked; retraining limits aren't checked. Xenodruid and Hellknight membership prerequisites are judged by you.
 - Armor check penalty isn't applied to skill DCs (only checks) and isn't removed for attack-trait actions (e.g., Grapple via Athletics) — the sheet shows the skill modifier only.
 - Conditions picked in Defenses & Conditions are display-only; clumsy from encumbrance is the only status penalty applied, so non-stacking isn't checked.
 - Selling always returns half price; GM-specific sale prices aren't modeled (edit Credits directly).

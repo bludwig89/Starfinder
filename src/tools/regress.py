@@ -179,6 +179,65 @@ BOOKS_JS = r"""
     x = mk('Formian', 'Worker Formian', 1); x.feats[featSlots(x).find(s => s.t === 'Ancestry').id] = 'Swimming Specialist'; ok('Swimming Specialist (Formian): swim 20', calc(x).speeds.some(s => s.k === 'Swim' && s.v === 20));
     tab = 'spells'; renderNow(); tab = 'sheet'; renderNow(); ok('Renders with universal feats', true);
   }
+  if (DATA.ARCH) {
+    // ---- Phase 2: archetypes (standard rules) ----
+    const mk2 = (cls, sub, L) => { const x = norm(blank()); x.id = 'P2'; x.ancestry = 'Human'; x.cls = cls; x.sub = sub; x.level = L; x.l1 = ['Str', 'Dex', 'Con', 'Wis']; store.chars.P2 = x; store.cur = 'P2'; return x };
+    const cs = (x, l) => featSlots(x).find(s => s.t === 'Class' && s.l === l);
+    let x = mk2('Soldier', 'Armor Storm', 8);
+    ok('Soldier can take Envoy Dedication', !archMissing(x, byName(FT, 'Envoy Dedication'), cs(x, 2)));
+    ok('Soldier cannot take Soldier Dedication', /already a Soldier/.test(archMissing(x, byName(FT, 'Soldier Dedication'), cs(x, 2))));
+    ok('Basic Leadership needs Envoy Dedication earlier', /Needs the Envoy Dedication/.test(archMissing(x, byName(FT, 'Basic Leadership'), cs(x, 4))));
+    x.feats[cs(x, 2).id] = 'Envoy Dedication';
+    ok('Basic Leadership OK after the dedication', !archMissing(x, byName(FT, 'Basic Leadership'), cs(x, 4)));
+    ok('Second dedication blocked until 2 more feats', /Finish your Envoy archetype first: take 2/.test(archMissing(x, byName(FT, 'Mystic Dedication'), cs(x, 4))));
+    x.feats[cs(x, 4).id] = 'Basic Leadership';
+    ok('Still blocked with 1 more feat', /take 1 more/.test(archMissing(x, byName(FT, 'Mystic Dedication'), cs(x, 6))));
+    x.feats[cs(x, 6).id] = 'Advanced Leadership';
+    ok('Allowed after 2 more feats', !archMissing(x, byName(FT, 'Mystic Dedication'), cs(x, 8)));
+    ok('Picker greys a blocked dedication with the reason', featPickHTML(x, cs(x, 4).id).includes('Finish your Envoy archetype first'));
+    // feats that grant feats
+    const gs = grantSlot(x, cs(x, 4).id);
+    ok('Basic Leadership gains an envoy feat of level 2 or lower', gs && gs.cls === 'Envoy' && gs.l === 2 && featFits(byName(FT, 'Quip'), gs, x) && !featFits(byName(FT, 'Envoy Dedication'), gs, x));
+    ok('Advanced Leadership at 8th: envoy feat level 4 or lower', grantSlot(x, cs(x, 6).id).l === 4);
+    x.featGrant = {[cs(x, 4).id]: 'Quip'}; ok('Gained feat counts as having it', hasFeat(x, 'Quip'));
+    tab = 'feats'; renderNow(); ok('Feats tab shows the gained-feat picker', document.getElementById('main').innerHTML.includes('data-fpick="g.' + cs(x, 4).id + '"'));
+    tab = 'sheet'; renderNow(); ok('Sheet lists the gained feat', document.getElementById('main').innerHTML.includes('from Basic Leadership'));
+    x.archOpt = {'Envoy Dedication': 'Diplomacy'}; ok('Envoy Dedication choice trains Diplomacy', skillRank(x, 'Diplomacy') === 1);
+    // additional feats
+    x = mk2('Mystic', 'Healing', 6); x.feats[cs(x, 2).id] = 'Space Pirate Dedication';
+    ok('Space Pirate: Twin Draw offered as an additional feat at 6th', featFits(byName(FT, 'Twin Draw'), cs(x, 6), x) && !archMissing(x, byName(FT, 'Twin Draw'), cs(x, 6)));
+    ok('Space Pirate: Twin Draw not offered at 4th? (additional level 6)', !featFits(byName(FT, 'Twin Draw'), cs(x, 4), x));
+    ok('Space Pirate Dedication: trained in Piloting', skillRank(x, 'Piloting') === 1);
+    x.skills.Piloting = 1; ok('Space Pirate Dedication: expert if already trained', skillRank(x, 'Piloting') === 2);
+    // proficiencies and bulk
+    x = mk2('Mystic', 'Healing', 4); const enc0 = calc(x).enc; x.feats[cs(x, 2).id] = 'Soldier Dedication';
+    ok('Soldier Dedication (mystic): medium armor trained, heavy not', prof(x, 'medium') === 1 && prof(x, 'heavy') === 0);
+    ok('Soldier Dedication: +2 Bulk limits', calc(x).enc === enc0 + 2);
+    ok('Soldier Dedication: Intimidation trained', skillRank(x, 'Intimidation') === 1);
+    x.feats[cs(x, 2).id] = 'Operative Dedication'; ok('Operative Dedication: martial gun trained (mystic)', strike(x, calc(x), {n: 'Assassin Rifle'}).r === 1);
+    x = mk2('Soldier', 'Armor Storm', 12); x.feats[cs(x, 2).id] = 'Operative Dedication'; x.feats[cs(x, 4).id] = 'Basic Gunner'; x.feats[cs(x, 6).id] = 'Operative Resiliency'; x.feats[cs(x, 12).id] = 'Master Spy';
+    ok('Master Spy: Perception master', prof(x, 'perception') === 3);
+    x = mk2('Envoy', 'From the Front', 6); x.feats[featSlots(x).find(s => s.t === 'Class' && s.l === 6).id] = 'Hellknight Dedication'; ok('Hellknight Dedication: Intimidation expert', skillRank(x, 'Intimidation') === 2);
+    // Field Agent after Xenoarchaeologist
+    x = mk2('Soldier', 'Armor Storm', 4); x.feats[cs(x, 2).id] = 'Xenoarchaeologist Dedication';
+    ok('Field Agent Dedication allowed right after Xenoarchaeologist', !archMissing(x, byName(FT, 'Starfinder Field Agent Dedication'), cs(x, 4)));
+    ok('Other dedications still blocked', !!archMissing(x, byName(FT, 'Envoy Dedication'), cs(x, 4)));
+    ok('Xenoarchaeologist: Society and Thievery expert', skillRank(x, 'Society') === 2 && skillRank(x, 'Thievery') === 2);
+    // archetype spellcasting
+    x = mk2('Soldier', 'Armor Storm', 12); x.l1 = ['Str', 'Con', 'Wis', 'Dex'];
+    x.feats[cs(x, 2).id] = 'Mystic Dedication'; x.feats[cs(x, 4).id] = 'Basic Mystic Spellcasting'; x.feats[cs(x, 12).id] = 'Expert Mystic Spellcasting'; x.archOpt = {'Mystic Dedication': 'Healing'};
+    const ac = archCasts(x)[0]; ok('Mystic archetype at 12th: slots 1-4, expert, divine', ac && Object.keys(ac.slots).join() === '1,2,3,4' && ac.r === 2 && ac.trad === 'Divine');
+    ok('Mystic archetype: Medicine trained from the connection', skillRank(x, 'Medicine') === 1);
+    const S = archStats(x, calc(x), ac); ok('Archetype DC = 10 + Wis + expert', S.dc === 10 + calc(x).at.Wis + 4 + 12);
+    x.archSp = {Mystic: {cant: ['Detect Magic'], rep: {1: 'Heal'}, used: {}}}; tab = 'spells'; renderNow(); const sh = document.getElementById('main').innerHTML;
+    ok('Spells tab shows the archetype card with Cast', sh.includes('Mystic Archetype Spells') && sh.includes('data-acast="Mystic|s|1|Heal"'));
+    document.querySelector('[data-acast="Mystic|s|1|Heal"]').click(); ok('Casting uses the slot', ch().archSp.Mystic.used[1] === true);
+    tab = 'sheet'; renderNow(); document.getElementById('restBtn').click(); ok('Full rest restores archetype slots', !ch().archSp.Mystic.used[1]);
+    ok('Print and Word text mention archetype spellcasting', archCastText(x, calc(x)).includes('rank 1: Heal'));
+    tab = 'feats'; renderNow(); tab = 'build'; renderNow(); ok('Archetype character renders every tab', true);
+  }
+  {
+  }
   return R;
 }
 """

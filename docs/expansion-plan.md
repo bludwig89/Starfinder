@@ -1,13 +1,13 @@
 # Expanding beyond Player Core — plan and progress
 
-Status (Dec 1, 2026): **Phase 1 done and verified — waiting for Ben's approval to start Phase 2.**
+Status (Dec 1, 2026): **Phase 2 done and verified — waiting for Ben's approval to start Phase 3.**
 
 | Phase | Status |
 |---|---|
 | 0 — Groundwork | **Done Dec 1** (see "Phase 0 — as built" below) |
 | 1 — Galactic Ancestries + Galaxy Guide | **Done Dec 1** (see "Phase 1 — as built") |
-| 2 — Archetypes and Free Archetype | Next, after approval |
-| 3 — Mechanic and Technomancer | — |
+| 2 — Archetypes (standard rules) | **Done Dec 1** (see "Phase 2 — as built") |
+| 3 — Mechanic and Technomancer | Next, after approval |
 | 4 — Companions | — |
 | 5 — Tech Core gear, ancestries and spells | — |
 | 6 — Absalom Station, adventures, Society | — |
@@ -36,6 +36,17 @@ Decisions (Ben, Dec 1): Galaxy Guide joins Phase 1; every book is on by default 
 - **Not modeled** (notes in sheet-build-notes.md → Known simplifications): conditional parts of effects (read Details), heritage restrictions on standardized options, Pathfinder-only spells' Details/dice, per-hour innate uses (tracked daily), damage chips for new feats, the dedication rule for GG archetype feats (Phase 2).
 - **Size:** page 1.91 → 2.96 MB (about 0.8 MB compressed).
 - **Verification (second pass):** 57 targeted checks pass, including every new ancestry and heritage built at levels 1 and 5 and rendered on every tab, and the books filter; the 31 Player Core regression characters match the Phase 0 baseline in every number and every text except the new Books row (plus innate spells now on Print for two non-casters, an intended fix); characters saved by the published Phase 0 build load and render; screenshots checked on desktop and phone (Build, Sheet, Feats picker, Spells, language popup); Print and the Word file checked for a Galactic Ancestries character (the .docx opens in python-docx and LibreOffice).
+
+Decision (Ben, Dec 1): standard archetype rules only — no Free Archetype.
+
+## Phase 2 — as built (Dec 1)
+- **Data:** `src/tools/archetypes.py` → `data/archetypes.json` (from the Foundry archetypes journal): 13 archetypes, 84 feats, 4 additional feats.
+- **Rules:** dedication rule (two more feats before another dedication; Field Agent/Xenoarchaeologist exception), no own-class multiclass dedication, archetype feats need the dedication in an earlier slot, Additional Feats at their listed level. Greyed with the reason in the picker; warnings on the Feats tab; an Archetypes progress card.
+- **Feats that grant feats:** Basic/Advanced feats for all six multiclass archetypes and Specialized Operative get a "Feat gained" picker; the gained feat counts as owned.
+- **Effects:** trained/expert skills (with choices where the feat offers one), armor proficiency (Soldier, Hellknight), guns (Operative), +2 Bulk (Soldier), Perception master (Master Spy), notes for the rest.
+- **Archetype spellcasting:** Mystic and Witchwarper archetype spell card (attack, DC, cantrips, one slot per rank by Basic/Expert/Master and level, Cast, Full rest).
+- **Print / Word:** archetype choices, gained feats, archetype spellcasting.
+- **Verification (second pass):** 92 targeted checks pass (35 new for archetypes); regression characters changed only where their auto-filled feats include dedications, and every changed number was traced to an archetype effect (Bulk +2, Intimidation/Society ranks, armor training, encumbrance relief); characters saved by the published Phase 1 build load; screenshots on desktop and phone (Feats tab, gained-feat picker, Spells tab, Sheet); Print and the Word file checked.
 
 ---
 
@@ -73,12 +84,11 @@ Released and in Foundry, and it reuses ancestry machinery that exists. Best firs
 - Feat roll chips and rules text: re-run feat_rolls.py and rules_text.py over the new feats.
 - **Done when:** a level-1 and a level-5 character of every new ancestry can be built, the regression check passes, and Print and Word export show the new ancestry, heritage and effects.
 
-## Phase 2 — Archetypes and Free Archetype (size: M, system)
-Needed for Tech Core's archetypes, and useful on its own.
+## Phase 2 — Archetypes (size: M, system)
+Needed for Tech Core's archetypes, and useful on its own. (Free Archetype dropped per Ben.)
 
 - Archetype feats carry the archetype and dedication traits. Class feat slots (and skill slots, where the feat says so) can take archetype feats.
 - Rule check: after taking a dedication, you can't take another dedication until you have two more feats from that archetype. The picker greys out a second dedication and shows the reason in red, like other unmet prerequisites.
-- **Free Archetype** variant (a common table rule): a per-character toggle that adds an archetype-only feat slot at 2nd level and every even level after.
 - Archetype effects that change numbers (extra HP, proficiencies, focus spells, spellcasting benefits) are hand-tabled the same way as other feat effects. Everything else gets an "Effect:" line.
 
 ## Phase 3 — Tech Core classes: Mechanic and Technomancer (size: L)
@@ -120,9 +130,8 @@ Tech Core's tactical starship combat (ship building, hull points, shields, senso
 
 ## Open questions for Ben
 1. Society play: worth tracking Society legality (and boons) at all?
-2. Free Archetype: include the toggle, or only standard archetype rules?
-3. Starship combat: in scope for this sheet, a separate tool, or not at all?
-4. Any PF2e crossover content your table uses? If yes, which pieces. Otherwise the plan leaves PF2e to custom entries.
+2. Starship combat: in scope for this sheet, a separate tool, or not at all?
+3. Any PF2e crossover content your table uses? If yes, which pieces. Otherwise the plan leaves PF2e to custom entries.
 
 ## Out of scope
 - Importing Pathfinder 2e books. Custom feats, gear, weapons and armor already cover one-off crossover items. A "custom ancestry/class" builder could follow later if the table needs it.

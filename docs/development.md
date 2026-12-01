@@ -18,6 +18,7 @@ src/tools/foundry_pub.py                          ← Foundry entries by book; w
 src/tools/regress.py                              ← regression check (see below)
 src/tools/import_book.py                          ← imports one book's ancestries, heritages, backgrounds, feats… → data/books/<CODE>.json
 src/tools/std_feats.py                            ← standardized ancestry feats → data/stdfeats.json
+src/tools/archetypes.py                           ← archetypes (feats, additional feats) → data/archetypes.json
 docs/                                             ← documentation (not published to the site)
 ```
 

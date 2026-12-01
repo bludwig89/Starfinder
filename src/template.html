@@ -399,7 +399,7 @@ h2,.card>h2{font-size:19px!important;font-weight:800!important;letter-spacing:.0
 .glnote{font-size:12px;text-align:left;white-space:normal;min-width:150px;max-width:230px}
 .dmgx{display:block;font-size:11.5px;color:var(--mute);white-space:normal}
 @media print{.upadd,.upx,.sitb{display:none}}
-.srcoff{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;margin:2px 0 0 4px;border-radius:4px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.55);color:#f5c542;white-space:nowrap}.srct{margin-left:4px;vertical-align:middle}.books{margin-top:10px}#bookpop{left:0;right:auto;width:260px;top:auto;bottom:calc(100% + 6px)}.books label .chkbtn{font-size:12px}.books .langgrid{display:flex;flex-wrap:wrap;gap:6px}
+.archslot{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;color:var(--mute);margin:0 8px}.archslot input{width:18px;height:18px;min-height:0;margin:0}.archcard{grid-column:1/-1}.fgrant{margin-top:8px;padding:8px;border:1px dashed var(--line);border-radius:6px}.srcoff{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;margin:2px 0 0 4px;border-radius:4px;background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.55);color:#f5c542;white-space:nowrap}.srct{margin-left:4px;vertical-align:middle}.books{margin-top:10px}#bookpop{left:0;right:auto;width:260px;top:auto;bottom:calc(100% + 6px)}.books label .chkbtn{font-size:12px}.books .langgrid{display:flex;flex-wrap:wrap;gap:6px}
 .actscard{grid-column:1/-1}.grid+.sesstop{margin-top:22px}.actcard .acthead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.actcard .aico{display:grid;place-items:center;color:var(--cy)}.actcard .aico svg{width:22px;height:16px}.actnm{font-size:15px}.acttrig{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--ink,#e6ecff)}.acttrig b{color:var(--ink,#e6ecff);font-weight:700}.flist .acttrig{margin:2px 0 0;font-size:12.5px}.actbtns{margin-top:6px;gap:8px}.actbtns button{flex:none;min-height:36px;padding:4px 14px}.rules p{margin:0 0 8px;line-height:1.5}.rules hr{border:0;border-top:1px solid var(--line);margin:8px 0}.rules ul{margin:0 0 8px;padding-left:20px}.rules table{border-collapse:collapse;margin:6px 0;font-size:13px}.rules td,.rules th{border:1px solid var(--line);padding:3px 6px}.rules h4{margin:10px 0 4px}.rules .acti svg{width:18px;height:13px;vertical-align:-2px}.rstat{display:flex;flex-wrap:wrap;gap:4px 14px}.optlist{display:flex;flex-direction:column;gap:8px}.optbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;min-height:44px;height:auto;white-space:normal;width:100%}.optn{display:flex;align-items:center;gap:8px;color:var(--cy)}.optn b{font-size:15px;text-transform:none;letter-spacing:normal}.optn .acti svg{width:22px;height:16px}.optbtn .mute{font-size:13px;font-weight:400;text-transform:none;letter-spacing:normal;line-height:1.4;color:var(--ink,#e6ecff);opacity:.8}.actbtns>button,.row.actbtns>.x{flex:none;width:auto;height:auto;min-height:36px;padding:4px 14px;font-size:15px}.actbtns .x{border:1px solid rgba(255,90,110,.45);border-radius:6px;background:transparent}.sesstop{flex-wrap:wrap;justify-content:flex-end}.sesstop .pagetitle{flex:1 0 100%;text-align:center;padding-bottom:7px;background:linear-gradient(90deg,transparent,rgba(56,212,255,.7),transparent) bottom/100% 1px no-repeat!important}.sitb{background:transparent;min-height:0;height:auto;line-height:1.4;font:inherit;font-size:10.5px;font-weight:700;color:#7ee0a1;cursor:pointer;text-transform:none;letter-spacing:normal;box-shadow:none}.sitb:hover{background:rgba(126,224,161,.12)}.innrow .spellrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.innrow .innnm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.innrow .innuse{display:flex;align-items:center;gap:8px;margin-top:4px}.innsrc{margin-top:4px;font-size:12px}.innown{gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:6px}.innown label{display:flex;flex-direction:column;font-size:11px;gap:2px}.innown select{min-height:34px;font-size:14px}.innown .x{flex:none;width:auto;height:auto;min-height:34px;padding:4px 12px;border:1px solid rgba(255,90,110,.45);border-radius:6px;background:transparent}.actview .aico{display:inline-grid;place-items:center;color:var(--cy);margin-right:6px;vertical-align:-3px}.actview .aico svg{width:20px;height:14px}.actview .tag{margin-left:4px}.actview li .spld{-webkit-line-clamp:3}</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -658,12 +658,13 @@ const AOPT={'Predatory':[['claw','jaws'],c=>featCount(c,'Predatory')],'Brutal An
 'Ancestral Resistance':[c=>(stdOf(c,'Ancestral Resistance')||{}).res||[],c=>((stdOf(c,'Ancestral Resistance')||{}).res||[]).length>1?featCount(c,'Ancestral Resistance'):0],
  'Ancestral Unarmed Attack':[c=>((stdOf(c,'Ancestral Unarmed Attack')||{}).atk||[]).map(a=>a.n),c=>((stdOf(c,'Ancestral Unarmed Attack')||{}).atk||[]).length>1?featCount(c,'Ancestral Unarmed Attack'):0],
  'Vali Maraquoi':[()=>W.filter(w=>(w.cat==='M'||w.cat==='A')&&/\b(Archaic|Analog)\b/.test(w.tr)).map(w=>w.n).sort(),c=>c.heritage==='Vali Maraquoi'?1:0]};
-function featCount(c,n){return featSlots(c).filter(x=>c.feats[x.id]===n).length+(c.bonusFeats||[]).filter(b=>b===n).length}
+function featCount(c,n){const g=c.featGrant||{};return featSlots(c).filter(x=>c.feats[x.id]===n||(g[x.id]===n&&GRANT[c.feats[x.id]])).length+(c.bonusFeats||[]).filter(b=>b===n).length}
 function ancList(c){const L=c.level,an=ANC[c.ancestry]||{},out=[];const o=c.featOpt||{};
  if(ANCB[c.ancestry])out.push([c.ancestry,ANCB[c.ancestry](c,L,an)]);else if(FXD.anc[c.ancestry])out.push([c.ancestry,fxEval(FXD.anc[c.ancestry],L)]);
  if(HERX[c.heritage])out.push([c.heritage,HERX[c.heritage](c,L,an)]);else if(FXD.he[c.heritage])out.push([c.heritage,fxEval(FXD.he[c.heritage],L)]);
  Object.keys(STDF[c.ancestry]||{}).forEach(n=>{const cnt=featCount(c,n);if(!cnt||AFX[n])return;const o=stdFx(c,n,cnt);if(o&&Object.keys(o).length)out.push([n,o])});
  Object.keys(FXD.ft).forEach(n=>{if(AFX[n]||stdOf(c,n))return;const cnt=featCount(c,n);if(cnt)out.push([n,fxEval(FXD.ft[n],L)])});
+ Object.keys(ARCHFX).forEach(n=>{if(!hasFeat(c,n))return;const x=ARCHFX[n](c,L)||{};if(x.note||x.sit)out.push([n,{note:x.note,sit:x.sit}])});
  Object.keys(AFX).forEach(n=>{const cnt=n==='Brutal Anatomy'?AOPT[n][1](c):featCount(c,n);if(cnt)out.push([n,AFX[n](c,L,an,AOPT[n]?(o[n]||[]).slice(0,cnt):null)])});return out}
 const ancBoost=c=>(HERX[c.heritage]?HERX[c.heritage](c,c.level,ANC[c.ancestry]||{}):FXD.he[c.heritage]?fxEval(FXD.he[c.heritage],c.level):{})||{};
 // senses list without duplicates (darkvision replaces low-light vision)
@@ -1031,17 +1032,21 @@ function attrs(c){const v={Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},log=[];
  [5,10,15,20].forEach(L=>{if(c.level>=L)(c.lv[L]||[]).forEach(boost)});
  ATTRS.forEach(a=>v[a]=Math.floor(v[a])+(+c.adj[a]||0));const ap=apexOf(c);if(ap)v[ap.a]=Math.max(v[ap.a]+1,4);return v}
 function keyAttr(c){const k=CLS[c.cls];if(!k)return'';return k.key.length===1?k.key[0]:(k.key.includes(c.key)?c.key:k.key[0])}
-function hasFeat(c,n){return featSlots(c).some(x=>c.feats[x.id]===n)||(c.bonusFeats||[]).includes(n)}
+function hasFeat(c,n){const g=c.featGrant||{};return featSlots(c).some(x=>c.feats[x.id]===n||(g[x.id]===n&&GRANT[c.feats[x.id]]))||(c.bonusFeats||[]).includes(n)}
 // feats that raise a save/Perception rank: Canny Acumen (expert, master at 17) and Soldier's Toughness (master Fortitude)
-function featProf(c,key){const out=[];if(c.canny===key&&hasFeat(c,'Canny Acumen'))out.push(['Canny Acumen',c.level>=17?3:2]);if(key==='fort'&&hasFeat(c,"Soldier's Toughness"))out.push(["Soldier's Toughness",3]);return out}
+function featProf(c,key){const out=[];if(c.canny===key&&hasFeat(c,'Canny Acumen'))out.push(['Canny Acumen',c.level>=17?3:2]);if(key==='fort'&&hasFeat(c,"Soldier's Toughness"))out.push(["Soldier's Toughness",3]);if(key==='perception'&&hasFeat(c,'Master Spy'))out.push(['Master Spy',3]);return out}
 function profBase(c,key){const k=CLS[c.cls];if(!k)return 0;let r=k.init[key]||0;k.prog.forEach(([L,keys,rk])=>{if(c.level>=L&&keys.includes(key))r=Math.max(r,rk)});return r}
-function prof(c,key){let r=profBase(c,key);if(/^(fort|ref|will|perception)$/.test(key))featProf(c,key).forEach(([,x])=>r=Math.max(r,x));return r}
+function prof(c,key){let r=profBase(c,key);if(/^(fort|ref|will|perception)$/.test(key))featProf(c,key).forEach(([,x])=>r=Math.max(r,x));
+ if(/^(light|medium|heavy)$/.test(key)&&(hasFeat(c,'Soldier Dedication')||hasFeat(c,'Hellknight Dedication'))){const b=k=>profBase(c,k),top=Math.max(b('light'),b('medium'),b('heavy'));
+  // light and medium armor (heavy too if the class already trains both); expert+ armor from class features carries over
+  if(key!=='heavy'||(b('light')>=1&&b('medium')>=1))r=Math.max(r,1,top>=2?top:0)}
+ return r}
 function featSrc(c,key){const b=profBase(c,key);return featProf(c,key).filter(([,x])=>x>b).map(([n])=>n)}
 const pb=(r,L)=>r?2*r+L:0;
 function subSkill(c){const k=CLS[c.cls];const o=k&&k.sub.opts[c.sub];return o&&o.sk||''}
-function autoSkills(c){const s=new Set();const k=CLS[c.cls];if(k)k.skills.forEach(x=>{if(!x.startsWith('('))s.add(x)});const ss=subSkill(c);if(ss)s.add(ss);ancList(c).forEach(([,o])=>[].concat(o.train||[]).forEach(x=>x&&s.add(x)));
+function autoSkills(c){const s=new Set();const k=CLS[c.cls];if(k)k.skills.forEach(x=>{if(!x.startsWith('('))s.add(x)});const ss=subSkill(c);if(ss)s.add(ss);ancList(c).forEach(([,o])=>[].concat(o.train||[]).forEach(x=>x&&s.add(x)));archFxAll(c).train.forEach(x=>s.add(x));
  const bg=byName(BG,c.background);if(bg&&bg.skill)bg.skill.split(', ').forEach(x=>s.add(x));return s}
-function skillRank(c,s){const a=autoSkills(c).has(s)?1:0;return Math.max(a,+(c.skills[s]||0))}
+function skillRank(c,s){const a=autoSkills(c).has(s)?1:0;let r=Math.max(a,+(c.skills[s]||0));const u=archFxAll(c).up[s];if(u==='up')r=Math.max(r,r>=1?2:1);else if(u)r=Math.max(r,u);return r}
 function armorOf(c){if(c.customArmor&&c.armor===c.customArmor.n)return Object.assign({custom:true},c.customArmor);if(c.heritage==='Plated Vesk'&&(!c.armor||c.armor==='No Armor'))return HERX['Plated Vesk'](c,c.level).scales;return byName(A,c.armor)||A[0]}
 function armorRank(c,cat){return prof(c,(cat||'unarmored').toLowerCase())}
 function checkPen(c,at){const ar=armorOf(c);const pen=+(ar.chk||0);if(!pen)return 0;if(ar.str&&at.Str>=+ar.str)return 0;return pen}
@@ -1054,7 +1059,7 @@ function calc(c){const at=attrs(c),L=c.level,k=CLS[c.cls]||CLS.Soldier,an=ANC[c.
   let gb=0,cb=0,nsb=0;c.gear.forEach(g=>{const x=bv(g.bulk)*(+g.qty||1)+ub(g.up);if(g.ns&&F.ns){nsb+=x;return}if(g.n==='Container')cb+=x;else gb+=x});
   // containers: the first 2 Bulk inside each don't count; items in a null space chamber don't count
   R.contFree=Math.min(F.cont,gb);R.nsBulk=nsb;if(F.ns&&nsb>F.ns)F.warn.push(`${Math.round(nsb*10)/10} Bulk stored in the null space chamber — its capacity is ${F.ns}.`);b+=gb+cb-R.contFree;
-  R.bulk=Math.floor(b*10+1e-9)/10;R.enc=5+at.Str+F.encB;R.maxB=10+at.Str+F.maxB;R.encS=R.bulk>R.maxB?2:R.bulk>R.enc?1:0;R.clumsy=R.encS?1:0}
+  R.bulk=Math.floor(b*10+1e-9)/10;const aB=archFxAll(c).bulk;R.enc=5+at.Str+F.encB+aB;R.maxB=10+at.Str+F.maxB+aB;R.encS=R.bulk>R.maxB?2:R.bulk>R.enc?1:0;R.clumsy=R.encS?1:0}
  const dexCap=ar.dex===''?99:parseInt(ar.dex);R.ac=10+Math.min(at.Dex,dexCap)+pb(armorRank(c,ar.cat),L)+(gRow('a',ar.n,c.armorGrade)||[0,0,0,0,ar.ac])[4]+(+c.acItem||0)-R.clumsy;
  R.acRank=armorRank(c,ar.cat);
  R.fortR=prof(c,'fort');R.refR=prof(c,'ref');R.willR=prof(c,'will');R.percR=prof(c,'perception');
@@ -1116,6 +1121,8 @@ function strike(c,R,w,wi){const d=wdata(w),at=R.at,L=c.level,k=CLS[c.cls];const 
  const add=on.map(x=>x.o.addTr).filter(Boolean);const tr=[d.tr||'',...add.filter(t=>!(d.tr||'').includes(t))].filter(Boolean).join(', ');const trB=tr.replace(/\((?:[^()]|\([^()]*\))*\)/g,'');const ranged=d.rng==='R';
  const fam=w.custom?null:famOf(c,d,trB);const cat=fam?({M:'S',A:'M'}[d.cat]||d.cat):d.cat;
  const catKey={U:'unarmed',S:'simple',M:'martial',A:'advanced'}[cat]||'simple';let r=prof(c,catKey);if(fam&&fam.trained)r=Math.max(r,1);
+
+ if(ranged&&(d.cat==='S'||d.cat==='M')&&/Analog|Tech/i.test(trB)&&hasFeat(c,'Operative Dedication'))r=Math.max(r,1);
  if(ranged&&k&&k.guns&&/Analog|Tech/i.test(trB)){const gk={S:'simpleGuns',M:'martialGuns',A:'advancedGuns'}[cat];if(gk)r=Math.max(r,prof(c,gk))}
  let am=ranged?at.Dex:(/Finesse/i.test(trB)?Math.max(at.Str,at.Dex):at.Str);
  const gr=gRow('w',w.n,w.grade);const hw=d.cat==='U'&&R.F&&R.F.hw&&!gr?R.F.hw:null;const trk=hw?hw.trk:gr?gr[5]:0;const noKick=on.some(x=>x.o.noKick);const kick=/Kickback/i.test(trB)&&at.Str<2&&!noKick?2:0;const usesDex=ranged||(/Finesse/i.test(trB)&&at.Dex>at.Str);const clu=usesDex?(R.clumsy||0):0;const atk=am+pb(r,L)+trk-clu-kick;const agile=/Agile/i.test(trB);
@@ -1150,9 +1157,75 @@ function preAtom(c,R,a,lr){a=a.trim();const lo=a.toLowerCase();let m;
 function preMissing(c,R,f){if(!f||!f.pre)return[];return f.pre.split(/;\s*/).filter(part=>{let lr='';const res=part.split(/ or /i).map(a=>{const x=preAtom(c,R,a,lr);if(x.r)lr=x.r;return x.ok});return res.every(v=>v===false)})}
 // traits a versatile heritage gives (its own name for Player Core's Borai and Prismeni)
 function hTraits(c){const h=byName(HE,c.heritage);return h&&h.anc==='versatile'?String(h.tr||h.n).toLowerCase().split(', '):[]}
-function featFits(f,slot,c){if(f.l>slot.l)return false;const tr=f.tr.toLowerCase();if(/\blineage\b/.test(tr)&&slot.l>1)return false;
+// ---------- archetypes (data/archetypes.json from tools/archetypes.py) ----------
+// ARCH: {name:{ded, feats (dedication first), add: [[level, feat]] additional feats, mc: class for multiclass}}
+const ARCH=DATA.ARCH||{};const ARCHOF={};
+Object.entries(ARCH).forEach(([a,v])=>{v.feats.concat(v.add.map(x=>x[1])).forEach(n=>(ARCHOF[n]=ARCHOF[n]||[]).includes(a)||ARCHOF[n].push(a))});
+// Starfinder Field Agent and Xenoarchaeologist feats count for each other (Field Agent Dedication, Special)
+const ARCHLINK={'Starfinder Field Agent':['Xenoarchaeologist'],'Xenoarchaeologist':['Starfinder Field Agent']};
+const isDed=f=>!!f&&/\bDedication\b/.test(f.tr);
+const archOfDed=n=>Object.keys(ARCH).find(a=>ARCH[a].ded===n);
+const addLvl=(c,n)=>{let l=null;(ARCHOF[n]||[]).forEach(a=>{const x=ARCH[a].add.find(y=>y[1]===n);if(x&&hasFeat(c,ARCH[a].ded))l=l===null?x[0]:Math.min(l,x[0])});return l};
+// feats in slot order (level, then ancestry/class/skill/general), up to but not including slot id
+function featsBefore(c,id){const out=[];for(const s of featSlots(c)){if(s.id===id)break;if(c.feats[s.id])out.push(c.feats[s.id])}return out}
+// the character's archetypes: [{a, ded, count}] count = other feats from it (and linked archetypes) taken so far
+function archetypesOf(c,uptoId){const fs=uptoId?featsBefore(c,uptoId):featSlots(c).map(s=>c.feats[s.id]).filter(Boolean);
+ return fs.filter(n=>archOfDed(n)).map(n=>{const a=archOfDed(n),grp=[a].concat(ARCHLINK[a]||[]);return{a,ded:n,count:fs.filter(x=>x!==n&&!archOfDed(x)&&(ARCHOF[x]||[]).some(y=>grp.includes(y))).length}})}
+// archetype rule problems for feat f in slot (Player Core p. 174): '' if fine
+function archMissing(c,f,slot){if(!f)return'';const a=archOfDed(f.n);
+ if(a){if(ARCH[a].mc&&ARCH[a].mc===c.cls)return`You're already a ${c.cls}, so you can't take its multiclass dedication.`;
+  const open=archetypesOf(c,slot.id).filter(x=>x.ded!==f.n&&x.count<2&&!(f.n==='Starfinder Field Agent Dedication'&&x.a==='Xenoarchaeologist'));
+  return open.length?`Finish your ${open.map(x=>x.a).join(' and ')} archetype first: take ${open.map(x=>2-x.count).join(' / ')} more of its feats before another dedication.`:''}
+ const arcs=ARCHOF[f.n];if(!arcs||!slot)return'';
+ if(slot.t==='Class'&&f.tr.toLowerCase().split(', ').includes(c.cls.toLowerCase())&&f.l<=slot.l)return'';  // your own class feat
+ const before=featsBefore(c,slot.id);if(arcs.some(x=>before.includes(ARCH[x].ded)||(ARCHLINK[x]||[]).some(y=>before.includes(ARCH[y].ded))))return'';
+ return`Needs the ${arcs.map(x=>ARCH[x].ded).join(' or ')} in an earlier slot.`}
+// ---------- archetype effects ----------
+// choices made under a feat on the Feats tab (c.archOpt[feat] / c.archOpt[feat+'#2'])
+const subOpts=cl=>Object.keys((CLS[cl]||{sub:{opts:{}}}).sub.opts);
+const ARCHOPT={'Envoy Dedication':[{label:'Trained in',opts:()=>['Deception','Diplomacy','Intimidation']}],
+ 'Mystic Dedication':[{label:'Connection',opts:()=>subOpts('Mystic')}],
+ 'Witchwarper Dedication':[{label:'Paradox',opts:()=>subOpts('Witchwarper')},{label:'Spellcasting attribute',opts:()=>['Int','Cha']}],
+ 'Specialized Operative':[{label:'Specialization',opts:()=>subOpts('Operative')}]};
+const ao=(c,n,i)=>((c.archOpt||{})[n+(i?'#'+(i+1):'')])||'';
+const subSk=(cl,o)=>o&&CLS[cl]&&CLS[cl].sub.opts[o]?CLS[cl].sub.opts[o].sk||'':'';
+// what each archetype feat does to the numbers (Player Core / Galaxy Guide text). train: trained skills; up: {skill: rank, or 'up' = trained, expert if already trained};
+// armor: light + medium (heavy if already trained in both); guns: simple and martial guns; bulk: + encumbered and maximum Bulk; note
+const ARCHFX={
+ 'Envoy Dedication':c=>({train:[ao(c,'Envoy Dedication')],note:"Also trained in a skill of your choice (add it in Extra trainings) and in envoy class DC. You gain Envoy Directives, without Get 'Em!'s Lead by Example benefit."}),
+ 'Mystic Dedication':c=>({train:[subSk('Mystic',ao(c,'Mystic Dedication'))],note:'Mystic Bond class feature; mystic archetype spellcasting (Spells tab). If you were already trained in the connection skill, add a skill of your choice in Extra trainings.'}),
+ 'Witchwarper Dedication':c=>({train:[subSk('Witchwarper',ao(c,'Witchwarper Dedication'))],note:'Warp Reality with a 10-foot quantum field; witchwarper archetype spellcasting (Spells tab). If you were already trained in the paradox skill, add a skill of your choice in Extra trainings.'}),
+ 'Operative Dedication':()=>({guns:1,note:'Trained in simple and martial guns and in operative class DC. You gain Aim (no extra damage).'}),
+ 'Solarian Dedication':()=>({note:'Stellar attunement (no free Attune on initiative); trained in solar flare, solar weapon and solarian class DC; you can manifest a solar weapon and Re-Forge it.'}),
+ 'Soldier Dedication':()=>({train:['Intimidation'],armor:1,bulk:2,note:'Trained in soldier class DC. If you were already trained in Intimidation, add a skill of your choice in Extra trainings.'}),
+ 'Specialized Operative':c=>({train:[subSk('Operative',ao(c,'Specialized Operative'))],note:'Plus a skill feat for that skill (choose it under the feat). If you were already trained, add a skill of your choice in Extra trainings.'}),
+ 'Hellknight Dedication':()=>({up:{Intimidation:2},armor:1}),
+ 'Space Pirate Dedication':()=>({up:{Piloting:'up'},note:'You gain the Holo-Roger action.'}),
+ 'Xenoarchaeologist Dedication':()=>({up:{Society:2,Thievery:2},sit:[['Society',1,'circumstance to Recall Knowledge (and Delve Lore) while Investigating — Xenoarchaeologist Dedication']],note:'Additional Lore for Delve Lore (add it as a Lore).'}),
+ 'Starfinder Field Agent Dedication':()=>({up:{Society:2},note:'Additional Lore for Starfinder Society Lore (add it as a Lore).'}),
+ 'AbadarCorp Rep Dedication':()=>({note:'Additional Lore for Business or Corporate Lore (add it as a Lore).'}),
+ 'Knight of Golarion Dedication':()=>({note:'Trained in two of Golarion Lore, Iomedae Lore or a lost-Golarion culture Lore (add them as Lores).'})};
+function archFxAll(c){const o={train:[],up:{},armor:0,guns:0,bulk:0,notes:[],sit:[]};
+ Object.keys(ARCHFX).forEach(n=>{if(!hasFeat(c,n))return;const x=ARCHFX[n](c,c.level)||{};(x.train||[]).filter(Boolean).forEach(s=>o.train.push(s));Object.assign(o.up,x.up||{});
+  if(x.armor)o.armor=1;if(x.guns)o.guns=1;o.bulk+=x.bulk||0;if(x.note)o.notes.push([n,x.note]);(x.sit||[]).forEach(s=>o.sit.push(s))});return o}
+// feats that grant feats (Player Core p. 174): the gained feat is chosen under the feat (c.featGrant[slot id]) and counts as one feat for the dedication
+const GRANT={};[['Envoy','Leadership'],['Operative','Gunner'],['Soldier','Soldier Training'],['Solarian','Stellar Attunement'],['Mystic','Mysticism'],['Witchwarper','Distortion']].forEach(([cl,w])=>{
+ GRANT['Basic '+w]={cls:cl,max:()=>2};GRANT['Advanced '+w]={cls:cl,max:c=>Math.floor(c.level/2)}});
+GRANT['Specialized Operative']={skill:c=>subSk('Operative',ao(c,'Specialized Operative')),max:c=>c.level};
+function grantSlot(c,id){const base=id.startsWith('g.')?id.slice(2):id,s=featSlots(c).find(x=>x.id===base);const g=s&&GRANT[c.feats[base]];if(!g)return null;
+ return{id:'g.'+base,t:'Grant',l:g.max(c),cls:g.cls,skill:g.skill?g.skill(c):'',from:c.feats[base]}}
+// archetype spellcasting (Mystic / Witchwarper dedications): basic 1st-3rd rank slots at 4/6/8, expert 4th-6th at 12/14/16 (expert proficiency), master 7th-8th at 18/20
+function archCasts(c){return['Mystic','Witchwarper'].filter(cl=>hasFeat(c,cl+' Dedication')).map(cl=>{const L=c.level,o=ao(c,cl+' Dedication');
+ const sub=CLS[cl].sub.opts[o]||{},keyA=cl==='Mystic'?'Wis':(ao(c,'Witchwarper Dedication',1)||'Int');const slots={};
+ if(hasFeat(c,'Basic '+cl+' Spellcasting')){slots[1]=1;if(L>=6)slots[2]=1;if(L>=8)slots[3]=1}
+ if(hasFeat(c,'Expert '+cl+' Spellcasting')){slots[4]=1;if(L>=14)slots[5]=1;if(L>=16)slots[6]=1}
+ if(hasFeat(c,'Master '+cl+' Spellcasting')){slots[7]=1;if(L>=20)slots[8]=1}
+ const r=hasFeat(c,'Master '+cl+' Spellcasting')?3:hasFeat(c,'Expert '+cl+' Spellcasting')?2:1;
+ return{cl,sub:o,trad:sub.trad||'',keyA,r,slots,sig:hasFeat(c,'Master '+cl+' Spellcasting')?3:hasFeat(c,'Expert '+cl+' Spellcasting')?2:L>=6&&hasFeat(c,'Basic '+cl+' Spellcasting')?1:0}})}
+function featFits(f,slot,c){if(slot.t==='Grant'){if(f.l>slot.l||isDed(f))return false;const T=f.tr.toLowerCase().split(', ');if(slot.cls)return T.includes(slot.cls.toLowerCase());return/\bgs\b|skill/.test(f.tr.toLowerCase())&&(!slot.skill||new RegExp('\\b'+slot.skill+'\\b','i').test(f.pre||''))}
+ const al=slot.t==='Class'&&!f.tr.toLowerCase().split(', ').includes(c.cls.toLowerCase())?addLvl(c,f.n):null;if(al!==null)return al<=slot.l;if(f.l>slot.l)return false;const tr=f.tr.toLowerCase();if(/\blineage\b/.test(tr)&&slot.l>1)return false;
  if(slot.t==='Ancestry'){const T=tr.split(', ');return T.includes(c.ancestry.toLowerCase())||hTraits(c).some(x=>T.includes(x))||!!stdOf(c,f.n)}
- if(slot.t==='Class')return tr.includes(c.cls.toLowerCase())||tr.includes('archetype')||tr.includes('dedication');
+ if(slot.t==='Class'){const T=tr.split(', ');return T.includes(c.cls.toLowerCase())||T.includes('archetype')||T.includes('dedication')}
  if(slot.t==='Skill')return /\bgs\b|skill/.test(tr);
  if(slot.t==='General')return /\bgs\b|general/.test(tr);return true}
 
@@ -1307,6 +1380,20 @@ function idxCard(c,R,e,I){const sp=e.name?byName(SP,e.name):null;const sig=e.kin
   <label>Tradition<select data-innxt="${e.i}">${Object.entries(TRADN).map(([v,l])=>`<option value="${v}"${e.tr===v?' selected':''}>${l[0].toUpperCase()+l.slice(1)}</option>`).join('')}</select></label><button type="button" class="x" data-innxdel="${e.i}">Remove</button></div>`:'';
  return`<div class="feat spl innrow"><div class="spellrow"><div class="innnm">${nm} ${tags}</div>${cast}</div><div class="innuse">${uses}</div>${stats}
   <div class="mute spdesc"><p class="spld">${sp?esc(sp.ld||dsc(sp)):'Choose the spell above.'}</p>${sp?ilink('spell',sp.n,'','Details for '+sp.n):''}<div class="innsrc">${e.kind==='own'?'Added by you':'From '+esc(e.src)}${e.note?' — '+esc(e.note):''}</div></div>${own}</div>`}
+// archetype spellcasting card (Mystic / Witchwarper dedications): its own attack, DC, cantrips, repertoire and slots, kept in c.archSp[class]
+function archStats(c,R,a){const atk=R.at[a.keyA]+pb(a.r,c.level);return{atk,dc:10+atk,mr:Math.max(1,Math.ceil(c.level/2))}}
+function archCastCard(c,R){return archCasts(c).map(a=>{const st=(c.archSp||{})[a.cl]||{},S=archStats(c,R,a),tl=(a.trad||'')[0],base='archSp.'+a.cl;
+ const pool=(k,r)=>SP.filter(s=>s.t===k&&(k!=='S'||s.r<=r)&&(!tl||s.trad.includes(tl))&&srcOn(c,s)).sort((x,y)=>x.n.localeCompare(y.n));
+ const pick=(k,v,list)=>`<select id="${k}" data-k="${k}" aria-label="Spell">${opt('','— choose —',v)}${list.map(s=>opt(s.n,s.n+(s.t==='S'?` (rank ${s.r})`:''),v)).join('')}</select>`;
+ const cast=(kind,r,n,dis)=>n&&byName(SP,n)?`<button type="button" class="castbtn" data-acast="${a.cl}|${kind}|${r}|${esc(n)}"${dis?' disabled title="Slot used — a Full rest restores it"':''}>Cast</button>`:'';
+ const line=(k,n,kind,r,extra,dis)=>{const s=byName(SP,n);return`<div class="feat spl"><div class="row" style="align-items:center">${pick(k,n,pool(kind==='c'?'C':'S',r))}${extra||''}${cast(kind,r,n,dis)}</div>${s?`<p class="mute" style="margin:4px 0 0">${esc(dsc(s))} ${ilink('spell',s.n,'','Details for '+s.n)}</p>`:''}</div>`};
+ const ranks=Object.keys(a.slots).map(Number).sort((x,y)=>x-y);
+ return`<div class="card"><h2>${a.cl} Archetype Spells</h2>
+ <p class="mute">Spell attack ${R0(a.cl+' archetype spell attack',S.atk,'atk '+sg(S.atk))} · DC ${S.dc} · ${a.trad?esc(a.trad.toLowerCase()):'choose a '+esc(CLS[a.cl].sub.label.toLowerCase())+' under the dedication on the Feats tab'} · ${esc(a.keyA)} · ${RANKS[a.r]}. Cantrips heighten to rank ${S.mr}.${a.sig?` You can choose ${a.sig} signature spell${a.sig>1?'s':''} from this repertoire.`:''}</p>
+ <h3>Cantrips</h3>${[0,1].map(i=>line(`${base}.cant.${i}`,(st.cant||[])[i]||'','c',S.mr)).join('')}
+ ${ranks.length?`<h3>Spell slots (one per rank)</h3>${ranks.map(r=>{const used=!!(st.used||{})[r];return line(`${base}.rep.${r}`,(st.rep||{})[r]||'','s',r,`<label class="archslot"><input type="checkbox" data-k="${base}.used.${r}"${used?' checked':''}> Rank ${r} slot used</label>`,used)}).join('')}`:`<p class="mute">Spell slots start with Basic ${a.cl} Spellcasting.</p>`}
+ </div>`}).join('')}
+function archCastText(c,R){return archCasts(c).map(a=>{const st=(c.archSp||{})[a.cl]||{},S=archStats(c,R,a);return`${a.cl} archetype (${a.trad||'no tradition yet'}, ${a.keyA}, attack ${sg(S.atk)}, DC ${S.dc}): cantrips ${(st.cant||[]).filter(Boolean).join(', ')||'—'}; ${Object.keys(a.slots).map(r=>`rank ${r}: ${(st.rep||{})[r]||'—'}`).join('; ')||'no slots yet'}`}).join(' · ')}
 function innSigCard(c,R){const L=spellIndex(c),I=innStats(c,R);const inn=L.filter(e=>e.kind!=='sig'),sig=L.filter(e=>e.kind==='sig');
  const legacy=[c.spells.innate?`<label style="margin-top:8px" for="spells.innate">Older notes (from the text box this list replaced)</label>${ta('spells.innate',c.spells.innate)}`:'',c.spells.sig?`<label style="margin-top:6px" for="spells.sig">Older signature notes</label>${inp('spells.sig',c.spells.sig)}`:''].join('');
  return`<datalist id="dlAllSp">${SP.filter(x=>srcOn(c,x)).map(x=>`<option value="${esc(x.n)}">`).join('')}</datalist><div class="card"><h2>Innate &amp; Signature Spells</h2>
@@ -1431,7 +1518,8 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   return`<tr class="${virt?'':'hasact'}${s.r?'':' untrow'}"><td><b${s.r?'':' class="untr" title="Untrained in this weapon type — no proficiency bonus"'}>${esc(nm)}</b>${upp}${virt?` <span class="tag" title="From ${esc(w.aug||'')}">${isAug(w.aug)?'augmentation':'ancestry'}</span>`:''}${s.clu?' '+ENCW(R):''}<div class="mute wtype">${wc.type}${s.d.mag?' · '+esc(s.d.mag)+(+s.d.exp>1?', '+esc(s.d.exp)+' per shot':''):''}</div>${wc.tags}${fxl?`<div class="upfx">${fxl}</div>`:''}${upc}</td>
   <td class="num" data-l="1st / 2nd / 3rd">${s.gl?`<div class="mute glnote">Area Fire — no attack roll. Targets save against the grenade (your class DC ${R.classDC}).</div>`:`<div class="atks">${[['1st',s.atk,''],['2nd',s.atk-s.map[0],' (2nd attack)'],['3rd',s.atk-s.map[1],' (3rd attack)']].map(([l,v,x])=>`<div class="atk" title="${l} attack">${R0(nm+x,v)}</div>`).join('')}</div>`}</td><td class="num" data-l="Damage">${s.gl?'<span class="mute">by grenade</span>':`<span class="val">${esc(s.expr)} <span class="mute">${esc(dtype(s.type))}</span></span><button class="die" data-dmg="${esc(s.roll)}" data-lbl="${esc(nm+' damage'+(exTxt?' ('+dtype(s.type)+exTxt+')':''))}"${(m=>m?` data-shot="${i}"`:'')(i>=0&&magOf(wdata(w)))} aria-label="Roll ${esc(nm)} damage" title="Roll ${esc(nm)} damage (${esc(s.roll)})${(m=>m?` — uses ${m.exp} ${esc(m.unit)}`:'')(i>=0&&magOf(wdata(w)))}">${D20}</button>${s.ex.length?`<span class="dmgx">${s.ex.map(e=>`+ ${esc(e.d)} ${esc(e.t)}`).join('<br>')}</span>`:''}`}</td><td class="num" data-l="Range">${wc.range}</td><td class="num" data-l="Hands">${wc.hands}</td><td class="num" data-l="Reload">${wc.reload}</td><td data-l="Ammo">${wc.ammo}</td><td class="num" data-l="Bulk">${esc((s.d&&s.d.bulk)||'—')}</td></tr>${virt?'':`<tr class="actrow"><td colspan="8"><div class="actline"><div class="actl">${!w.custom&&grades('w',w.n)?gradeCtl('w','weapons.'+i+'.grade',w.n,s.gr[0]):''}</div><div class="actr">${w.custom?`<button type="button" class="sm ghost" data-editcw="${i}" title="Change this custom weapon's stats">Edit</button>`:sellBtn('w:'+i,'w',w.n,s.gr&&s.gr[0])}<button class="x sm" data-delw="${i}" aria-label="Remove ${esc(nm)}" title="Drop (no refund)">✕</button></div></div></td></tr>`}`}).join('')||'<tr><td colspan="8" class="mute">No weapons yet — add some on the Gear tab.</td></tr>';
  const bg=byName(BG,c.background),he=byName(HE,c.heritage);
- const featList=featSlots(c).filter(x=>c.feats[x.id]).map(x=>{const f=byName(FT,c.feats[x.id]);return`<li>${ilink('feat',c.feats[x.id])} <span class="ab">${x.t} ${x.l}</span>${f?eff(dsc(f)+((s=>s&&s.t?' Your ancestry: '+s.t+'.':'')(stdOf(c,f.n)))):''}${featRolls(c,R,c.feats[x.id])}</li>`}).join('')+(c.bonusFeats||[]).filter(Boolean).map(b=>`<li>${ilink('feat',b)} <span class="ab">bonus</span>${byName(FT,b)?eff(dsc(byName(FT,b))):''}${featRolls(c,R,b)}</li>`).join('');
+ const featList=featSlots(c).filter(x=>c.feats[x.id]).map(x=>{const f=byName(FT,c.feats[x.id]);const gv=f&&GRANT[f.n]&&(c.featGrant||{})[x.id],ch2=f?(ARCHOPT[f.n]||[]).map((o,i)=>ao(c,f.n,i)?o.label+': '+ao(c,f.n,i):'').filter(Boolean).join('; '):'';
+   return`<li>${ilink('feat',c.feats[x.id])} <span class="ab">${x.t} ${x.l}</span>${f?eff(dsc(f)+((s=>s&&s.t?' Your ancestry: '+s.t+'.':'')(stdOf(c,f.n)))+(ch2?' ('+ch2+')':'')):''}${gv?`</li><li class="fgli">${ilink('feat',gv)} <span class="ab">from ${esc(f.n)}</span>${eff(dsc(byName(FT,gv)))}`:''}${featRolls(c,R,c.feats[x.id])}</li>`}).join('')+(c.bonusFeats||[]).filter(Boolean).map(b=>`<li>${ilink('feat',b)} <span class="ab">bonus</span>${byName(FT,b)?eff(dsc(byName(FT,b))):''}${featRolls(c,R,b)}</li>`).join('');
  return`<div class="dnd">
  <section class="dcol">
   <div class="c1grid">
@@ -1525,9 +1613,10 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
  const lists={};slots.forEach(s=>{lists[s.t+s.l]=FT.filter(f=>featFits(f,s,c)&&srcOn(c,f))});
  const dl=Object.entries(lists).map(([t,arr])=>`<datalist id="dl${t}">${arr.map(f=>`<option value="${esc(f.n)}">Lv ${f.l} · ${esc(f.tr)}</option>`).join('')}</datalist>`).join('')+`<datalist id="dlAll">${FT.filter(f=>srcOn(c,f)).map(f=>`<option value="${esc(f.n)}">Lv ${f.l} · ${esc(f.tr)}</option>`).join('')}</datalist>`;
  const cannyPick=()=>`<div class="cannyp"><label for="canny">Canny Acumen applies to</label>${sel('canny',[['fort','Fortitude'],['ref','Reflex'],['will','Will'],['perception','Perception']],c.canny,'— choose —')}${c.canny?`<span class="mute"> Expert${c.level>=17?' → Master (17th level)':' now, Master at 17th level'}</span>`:'<div class="warn">Choose which save (or Perception) Canny Acumen raises.</div>'}</div>`;
- const fbox=(slot,val)=>{const f=byName(FT,val);const bad=f&&!featFits(f,slot,c);const miss=f?preMissing(c,R,f):[];return`<div class="feat"><label for="fp.${slot.id}">${slot.t} feat (level ${slot.l})</label><div class="fpick"><button type="button" class="fpbtn${val?'':' empty'}" id="fp.${slot.id}" data-fpick="${slot.id}">${val?esc(val):`Choose a level 1–${slot.l} ${slot.t.toLowerCase()} feat`}</button>${srcTag(c,f)}</div>${miss.length?`<div class="warn">Prerequisite not met: ${esc(miss.join('; '))}</div>`:''}
-  ${f?`<div class="mute" style="margin-top:4px">${f.act?`<span class="tag">${esc(f.act)} action</span>`:''}${f.tr.split(', ').map(t=>`<span class="tag">${esc(t==='GS'?'General, Skill':t)}</span>`).join('')}${f.pre?` Prereq: ${esc(f.pre)}`:''}</div><div class="mute spdesc"><p class="spld">${esc(rulesTxt(rulesOf('feat',f.n))||dsc(f))}</p>${ilink('feat',f.n,'','Details for '+f.n)}${optsOf('f',f.n)?`<div class="row actbtns"><button type="button" data-useopt="f|${esc(f.n)}" title="Choose which effect you're using">Use</button></div>`:''}</div>`:''}${f?featRolls(c,R,f.n):''}${f&&f.n==='Canny Acumen'?cannyPick():''}${f&&/Lineage/.test(f.tr)&&Object.values(c.feats).filter(v=>{const g=byName(FT,v);return g&&/Lineage/.test(g.tr)}).length>1?'<div class="warn">You can have only one lineage feat.</div>':''}${bad?`<div class="warn">${/Lineage/.test(f.tr)&&slot.l>1?'Lineage feats can only be chosen at 1st level.':f.l>slot.l?`This is a level ${f.l} feat — too high for a level ${slot.l} slot.`:`This isn't a ${slot.t.toLowerCase()} feat.`}</div>`:''}</div>`};
- return dl+`<div class="grid"><div class="card"><h2>Ancestry &amp; Heritage Abilities</h2><p><b>${esc(c.heritage||'No heritage chosen')}</b></p><p class="mute">${esc(he?he.sum:'')}</p>
+ const fbox=(slot,val)=>{const f=byName(FT,val);const bad=f&&!featFits(f,slot,c);const miss=f?preMissing(c,R,f):[];const am=f?archMissing(c,f,slot):'';return`<div class="feat"><label for="fp.${slot.id}">${slot.t} feat (level ${slot.l})</label><div class="fpick"><button type="button" class="fpbtn${val?'':' empty'}" id="fp.${slot.id}" data-fpick="${slot.id}">${val?esc(val):`Choose a level 1–${slot.l} ${slot.t.toLowerCase()} feat`}</button>${srcTag(c,f)}</div>${miss.length?`<div class="warn">Prerequisite not met: ${esc(miss.join('; '))}</div>`:''}${am?`<div class="warn">${esc(am)}</div>`:''}
+  ${f?`<div class="mute" style="margin-top:4px">${f.act?`<span class="tag">${esc(actLbl(f.act))}</span>`:''}${f.tr.split(', ').map(t=>`<span class="tag">${esc(t==='GS'?'General, Skill':t)}</span>`).join('')}${f.pre?` Prereq: ${esc(f.pre)}`:''}</div><div class="mute spdesc"><p class="spld">${esc(rulesTxt(rulesOf('feat',f.n))||dsc(f))}</p>${ilink('feat',f.n,'','Details for '+f.n)}${optsOf('f',f.n)?`<div class="row actbtns"><button type="button" data-useopt="f|${esc(f.n)}" title="Choose which effect you're using">Use</button></div>`:''}</div>`:''}${f?featRolls(c,R,f.n):''}${f&&f.n==='Canny Acumen'?cannyPick():''}${f?archExtras(c,slot,f):''}${f&&/Lineage/.test(f.tr)&&Object.values(c.feats).filter(v=>{const g=byName(FT,v);return g&&/Lineage/.test(g.tr)}).length>1?'<div class="warn">You can have only one lineage feat.</div>':''}${bad?`<div class="warn">${/Lineage/.test(f.tr)&&slot.l>1?'Lineage feats can only be chosen at 1st level.':f.l>slot.l?`This is a level ${f.l} feat — too high for a level ${slot.l} slot.`:`This isn't a ${slot.t.toLowerCase()} feat.`}</div>`:''}</div>`};
+ const arcs=archetypesOf(c);
+ return dl+`<div class="grid">${arcs.length?`<div class="card archcard"><h2>Archetypes</h2><ul class="flist">${arcs.map(x=>`<li><b>${esc(x.a)}</b> <span class="ab">${esc(x.ded)}</span> · ${x.count} more feat${x.count===1?'':'s'} from it${x.count>=2?' · dedication complete':` · take ${2-x.count} more before another dedication`}</li>`).join('')}</ul><p class="mute">You can't take another dedication until you've taken two other feats from your current archetype (Player Core p. 174).</p></div>`:''}<div class="card"><h2>Ancestry &amp; Heritage Abilities</h2><p><b>${esc(c.heritage||'No heritage chosen')}</b></p><p class="mute">${esc(he?he.sum:'')}</p>
  <h3>Background Skill Feat</h3><p><b>${esc(bg?bg.feat:'—')}</b> <span class="mute">${esc((byName(FT,bg&&bg.feat)||{}).sum||'')}</span></p>
  <h3>Bonus &amp; Custom Feats</h3>${(c.bonusFeats||[]).map((b,i)=>`<div class="row"><input id="bonusFeats.${i}" data-k="bonusFeats.${i}" list="dlAll" value="${esc(b)}"><button class="x" data-delbonus="${i}" aria-label="Remove">✕</button></div>${b==='Canny Acumen'?cannyPick():''}`).join('')}
  <div class="row invadd"><button type="button" class="ghost" id="addBonus">Add Custom Feat</button></div></div>
@@ -1536,13 +1625,18 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
 // feat picker for one slot: every feat that fits the slot; ones without the prerequisites are greyed and can't be picked
 // feat action codes as words: '1' → 1 action, 'R' → reaction, 'F' → free action
 const actLbl=a=>a==='R'?'reaction':a==='F'?'free action':/^\d$/.test(a)?a+(a==='1'?' action':' actions'):a+' actions';
-function featPickHTML(c,id){const slot=featSlots(c).find(s=>s.id===id);if(!slot)return'<h2>Feat</h2><p class="mute">That slot is gone.</p>';const R=calc(c),cur=c.feats[id]||'';
+// under a feat on the Feats tab: archetype choices (ARCHOPT) and the feat a feat grants (GRANT)
+function archExtras(c,slot,f){let h='';(ARCHOPT[f.n]||[]).forEach((o,i)=>{const k='archOpt.'+f.n+(i?'#'+(i+1):'');h+=`<div class="row" style="margin-top:6px"><div><label for="${esc(k)}">${esc(o.label)}</label>${sel(k,o.opts(c),ao(c,f.n,i),'— choose —')}</div></div>`});
+ const g=GRANT[f.n];if(g){const gs=grantSlot(c,slot.id),v=(c.featGrant||{})[slot.id]||'',gf=byName(FT,v);
+  h+=`<div class="fgrant"><label for="fp.g.${slot.id}">Feat gained${gs.cls?` (${esc(gs.cls.toLowerCase())} feat, level ${gs.l} or lower)`:gs.skill?` (skill feat for ${esc(gs.skill)})`:' (choose a specialization first)'}</label><div class="fpick"><button type="button" class="fpbtn${v?'':' empty'}" id="fp.g.${slot.id}" data-fpick="g.${slot.id}">${v?esc(v):'Choose the feat you gain'}</button></div>${gf?`<p class="mute" style="margin:4px 0 0">${esc(dsc(gf))} ${ilink('feat',gf.n,'','Details for '+gf.n)}</p>`:''}${gf&&!featFits(gf,gs,c)?`<div class="warn">${esc(gf.n)} doesn't fit here any more.</div>`:''}</div>`}
+ return h}
+function featPickHTML(c,id){const slot=featSlots(c).find(s=>s.id===id)||(id.startsWith('g.')?grantSlot(c,id):null);if(!slot)return'<h2>Feat</h2><p class="mute">That slot is gone.</p>';const R=calc(c),cur=(slot.t==='Grant'?(c.featGrant||{})[id.slice(2)]:c.feats[id])||'';
  const list=FT.filter(f=>featFits(f,slot,c)&&(srcOn(c,f)||f.n===cur)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n));let nOk=0;
- const rows=list.map(f=>{const miss=preMissing(c,R,f),ok=!miss.length,taken=f.n!==cur&&hasFeat(c,f.n)&&!/can select this feat more than once/i.test(f.sum||'');if(ok)nOk++;
+ const rows=list.map(f=>{const am=archMissing(c,f,slot),miss=preMissing(c,R,f).concat(am?[am]:[]),ok=!miss.length,taken=f.n!==cur&&hasFeat(c,f.n)&&!/can select this feat more than once/i.test(f.sum||'');if(ok)nOk++;
   return`<button type="button" class="fprow${ok?'':' fpno'}${f.n===cur?' fpcur':''}" data-s="${esc((f.n+' '+f.tr+' '+(f.pre||'')).toLowerCase())}"${ok?` data-fset="${id}|${esc(f.n)}"`:' disabled aria-disabled="true"'} title="${ok?'Choose '+esc(f.n):'Missing: '+esc(miss.join('; '))}">
    <span class="fpl">${f.l}</span><span class="fpb"><span class="fpnm"><b>${esc(f.n)}</b>${srcBadge(f)}${f.act?` <span class="tag">${esc(actLbl(f.act))}</span>`:''}</span>${f.n===cur?' <span class="fpsel">Selected</span>':taken?' <span class="fpsel tk">Already taken</span>':''}
-   <span class="fpd">${esc(dsc(f))}</span>${(s=>s&&s.t?`<span class="fpp">Your ancestry: ${esc(s.t)}</span>`:'')(stdOf(c,f.n))}${f.pre?`<span class="fpp">Prerequisite: ${f.pre.split(/;\s*/).map(p=>miss.includes(p)?`<em>${esc(p)}</em>`:esc(p)).join('; ')}</span>`:''}</span></button>`}).join('');
- return`<h2>${slot.t} feat · level ${slot.l}</h2><p class="mute">${nOk} of ${list.length} available. Greyed feats need a prerequisite you don't have yet (shown in red).</p>
+   <span class="fpd">${esc(dsc(f))}</span>${(s=>s&&s.t?`<span class="fpp">Your ancestry: ${esc(s.t)}</span>`:'')(stdOf(c,f.n))}${f.pre?`<span class="fpp">Prerequisite: ${f.pre.split(/;\s*/).map(p=>miss.includes(p)?`<em>${esc(p)}</em>`:esc(p)).join('; ')}</span>`:''}${am?`<span class="fpp"><em>${esc(am)}</em></span>`:''}${(x=>x&&!isDed(f)?`<span class="fpp">${esc(x)} archetype${addLvl(c,f.n)!==null?` (additional feat, level ${addLvl(c,f.n)})`:''}</span>`:'')((ARCHOF[f.n]||[]).join(' / '))}</span></button>`}).join('');
+ return`<h2>${slot.t==='Grant'?`Feat from ${esc(slot.from)} · ${slot.cls?esc(slot.cls)+' feat, ':'skill feat, '}level ${slot.l} or lower`:slot.t+' feat · level '+slot.l}</h2><p class="mute">${nOk} of ${list.length} available. Greyed feats need a prerequisite you don't have yet (shown in red).</p>
  <div class="row"><input id="fpq" type="search" placeholder="Search feats, traits or prerequisites" aria-label="Search feats" autocomplete="off">${cur?`<button type="button" class="ghost sm" data-fset="${id}|">Clear slot</button>`:''}</div>
  <div class="fplist upscroll">${rows||'<p class="mute">No feats fit this slot.</p>'}</div>`}
 /* ---------- GEAR ---------- */
@@ -1575,7 +1669,7 @@ function vSpells(c,R){const k=CLS[c.cls];const tl=R.trad?R.trad[0]:'';
   return`<div class="feat spl"><div class="spellrow"><input id="${id}" data-k="${id}" list="${kind==='c'?'dlC':kind==='f'?'dlF':'dlS'+r}" value="${esc(val||'')}" placeholder="Search spells">${kind==='r'&&s&&sigOK(c)?`<button type="button" class="sigbtn${(c.spells.sigR||{})[r]===s.n?' on':''}" data-sig="${r}|${esc(s.n)}" aria-pressed="${(c.spells.sigR||{})[r]===s.n}" title="${(c.spells.sigR||{})[r]===s.n?'Signature spell for rank '+r+' — tap to clear':'Make this your rank '+r+' signature spell (one per rank)'}">${(c.spells.sigR||{})[r]===s.n?'Signature':'Make signature'}</button>`:''}${castBtn(id,s)}</div>
   ${s?`<div class="spstats"><div><span>Range</span><b>${esc(rng(s))}</b></div><div><span>${s.tg?'Targets':'Area'}</span><b>${esc(s.tg||s.ar||'—')}</b></div><div><span>Cost</span><b>${esc(acts(s.tm||s.act))}${res?' · '+res:''}${s.co?' · '+esc(s.co):''}</b></div>${s.df?`<div><span>Defense</span><b>${esc(s.df)}${/Fort|Ref|Will/.test(s.df)?` · DC ${R.spDC}`:s.df==='AC'?` · ${R0(s.n,R.spAtk,'atk '+sg(R.spAtk))}`:''}</b></div>`:''}${(()=>{const dk=spellDice(s,kind==='r'?r:R.maxRank);return dk.length?`<div><span>${dk.every(x=>x.h===1)?'Healing':dk.some(x=>x.h===2)?'Healing / damage':'Damage'}</span><b>${dk.map(x=>esc(x.f)+(x.t&&x.t!=='untyped'?' '+esc(x.t):'')).join(' + ')}</b></div>`:''})()}${s.du?`<div><span>Duration</span><b>${s.su?'Sustained, ':''}${esc(s.du)}</b></div>`:''}</div>
   <div class="mute spdesc"><p class="spld">${s.r&&kind!=='c'?`<span class="tag">Rank ${s.r}</span> `:''}${srcTag(c,s)}${esc(s.ld||dsc(s))}</p>${ilink('spell',s.n,'','Details for '+s.n)}</div>${kind==='r'&&s.r>r?`<div class="warn">${esc(s.n)} is a rank ${s.r} spell — too high for a ${ord(r)}-rank slot.</div>`:kind==='c'&&s.t!=='C'?'<div class="warn">This isn\'t a cantrip.</div>':''}`:''}</div>`};
- if(!k.caster)return dls+`<div class="spcol"><div class="card"><h2>Spells</h2><p class="mute">${esc(c.cls)}s don't cast spells from a repertoire.</p></div>${innSigCard(c,R)}</div>`;
+ if(!k.caster)return dls+`<div class="spcol"><div class="card"><h2>Spells</h2><p class="mute">${esc(c.cls)}s don't cast spells from a repertoire.${archCasts(c).length?' Your archetype spellcasting is below.':''}</p></div>${archCastCard(c,R)}${innSigCard(c,R)}</div>`;
  const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);
  const fpMax=+c.spells.fpMax||1,fp=Math.min(+c.spells.fp||0,fpMax);
  const head=(title,res)=>`<div class="sphead"><h2>${title}</h2><div class="spres">${res}</div></div>`;
@@ -1683,7 +1777,7 @@ function renderPrint(){const c=ch(),R=calc(c),an=ANC[c.ancestry],ar=armorOf(c),s
  <h2>Perception, Speed, Class DC</h2><div class="pbox">Perception ${sg(R.perc)} (${RK[R.percR]}) · Speed ${R.speed} ft${R.speeds.map(x=>' · '+x.k+' '+x.v+' ft').join('')} · Class DC ${R.classDC}<br>Senses: ${esc(sensesOf(c,R).join(', '))}<br>Languages: ${esc([an.lang,c.langs].filter(Boolean).join(', '))}</div>
  <h2>Strikes</h2><table><tr><th>Weapon</th><th>Prof</th><th>Attack (1st / 2nd / 3rd)</th><th>Damage</th><th>Traits</th></tr>${st}</table></div><div><h2>Skills</h2><table>${sk}</table></div></div></div>`;
  const fs=featSlots(c).map(s=>`<tr><td>${s.l}</td><td>${s.t}</td><td>${esc(c.feats[s.id]||'')}</td></tr>`).join('');
- const p2=`<div class="pp">${head('Page 2 — Abilities and inventory')}<div class="pgrid"><div><h2>Feats</h2><div class="pbox">Heritage: ${esc(c.heritage)} · Background feat: ${esc((byName(BG,c.background)||{}).feat||'')}${(c.bonusFeats||[]).filter(Boolean).length?'<br>Bonus: '+esc(c.bonusFeats.filter(Boolean).join(', ')):''}${clsFeats(c).length?'<br>Class features: '+clsFeats(c).map(f=>esc(f.n)+' ('+f.l+')').join(', '):''}${!(CLS[c.cls]||{}).caster&&(innateText(c)||c.spells.innate)?'<br>Innate spells: '+esc([innateText(c),c.spells.innate].filter(Boolean).join('; ')):''}</div><table><tr><th>Lvl</th><th>Type</th><th>Feat</th></tr>${fs}</table></div>
+ const p2=`<div class="pp">${head('Page 2 — Abilities and inventory')}<div class="pgrid"><div><h2>Feats</h2><div class="pbox">Heritage: ${esc(c.heritage)} · Background feat: ${esc((byName(BG,c.background)||{}).feat||'')}${(c.bonusFeats||[]).filter(Boolean).length?'<br>Bonus: '+esc(c.bonusFeats.filter(Boolean).join(', ')):''}${clsFeats(c).length?'<br>Class features: '+clsFeats(c).map(f=>esc(f.n)+' ('+f.l+')').join(', '):''}${(g=>g.length?'<br>Gained feats: '+g.join(', '):'')(featSlots(c).filter(s=>GRANT[c.feats[s.id]]&&(c.featGrant||{})[s.id]).map(s=>esc(c.featGrant[s.id])+' (from '+esc(c.feats[s.id])+')'))}${archCastText(c,R)?'<br>Archetype spellcasting: '+esc(archCastText(c,R)):''}${!(CLS[c.cls]||{}).caster&&(innateText(c)||c.spells.innate)?'<br>Innate spells: '+esc([innateText(c),c.spells.innate].filter(Boolean).join('; ')):''}</div><table><tr><th>Lvl</th><th>Type</th><th>Feat</th></tr>${fs}</table></div>
  <div><h2>Inventory</h2><div class="pbox">Armor: ${esc(ar.n)} (bulk ${esc(ar.bulk||'—')})${(c.armorUp||[]).length?' — upgrades: '+esc(c.armorUp.map(upLbl).join(', ')):''}${sh?' · Shield: '+esc(sh.n):''}<br>Weapons: ${esc(c.weapons.map(w=>w.n).join(', '))}</div><table><tr><th>Item</th><th>Qty</th><th>Bulk</th><th>Notes</th></tr>${c.gear.map(g=>`<tr><td>${esc(g.n)}</td><td>${esc(g.qty)}</td><td>${esc(g.bulk)}</td><td>${esc(g.note||'')}${g.inv?' (invested)':''}</td></tr>`).join('')}</table>
  <div class="pbox" style="margin-top:6px">Bulk ${R.bulk} · Encumbered ${R.enc} · Max ${R.maxB} · Credits ${esc(c.credits)} · UPB ${esc(c.upb)}</div></div></div></div>`;
  const n=c.notes;const p3=`<div class="pp">${head('Page 3 — Notes and actions')}<div class="pgrid"><div><h2>Origin &amp; Appearance</h2><div class="pbox">Port of call: ${esc(n.port)} · Homeworld: ${esc(n.home)} · Age ${esc(n.age)} · ${esc(n.gender)} · ${esc(n.height)} · ${esc(n.weight)}<br>${esc(n.appearance)}</div>
@@ -1744,7 +1838,7 @@ function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=
  b+=TB(null,[['Weapons',[pr('Unarmed','unarmed'),pr('Simple','simple'),pr('Martial','martial'),pr('Advanced','advanced'),...(k.guns?[pr('Simple guns','simpleGuns'),pr('Martial guns','martialGuns'),pr('Advanced guns','advancedGuns')]:[])].filter(Boolean).join(', ')],['Armor',[pr('Unarmored','unarmored'),pr('Light','light'),pr('Medium','medium'),pr('Heavy','heavy')].filter(Boolean).join(', ')],['Languages',[an.lang,c.langs].filter(Boolean).join(', ')],['Senses',sensesOf(c,R).join(', ')||'Normal vision']],[2400,8400]);
  b+=H('Features & Feats');
  const fr=[];if(c.heritage)fr.push(['1','Heritage',c.heritage,he?he.sum:'']);if(bg)fr.push(['1','Background',bg.n,`Trained in ${bg.skill}${bg.lore?' and '+bg.lore+' Lore':''}`]);if(bg&&bg.feat)fr.push(['1','Background feat',bg.feat,dsc(byName(FT,bg.feat))]);if(c.sub)fr.push(['1',k.sub.label,c.sub,'']);clsFeats(c).forEach(f=>fr.push([String(f.l),'Class feature',f.n,f.s]));
- featSlots(c).forEach(s=>{const v=c.feats[s.id];fr.push([s.l,s.t,v||'',v?dsc(byName(FT,v)):''])});(c.bonusFeats||[]).filter(Boolean).forEach(v=>fr.push(['','Bonus',v,dsc(byName(FT,v))]));
+ featSlots(c).forEach(s=>{const v=c.feats[s.id],f=byName(FT,v),ch2=f?(ARCHOPT[f.n]||[]).map((o,i)=>ao(c,f.n,i)?o.label+': '+ao(c,f.n,i):'').filter(Boolean).join('; '):'';fr.push([s.l,s.t,v||'',v?dsc(f)+(ch2?' ('+ch2+')':''):'']);const g=f&&GRANT[f.n]&&(c.featGrant||{})[s.id];if(g)fr.push([s.l,'Gained from '+f.n,g,dsc(byName(FT,g))])});(c.bonusFeats||[]).filter(Boolean).forEach(v=>fr.push(['','Bonus',v,dsc(byName(FT,v))]));
  b+=TB(['Lvl','Type','Name','Effect'],fr,[700,1600,2600,5900]);
  if(k.caster){const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
   b+=H('Spellcasting');b+=BOX([['Tradition',R.trad||'',22],['Spell attack',`${sg(R.spAtk)} (${RK[R.spR]})`,24],['Spell DC',R.spDC,24],['Max rank',R.maxRank,24]],4);
@@ -1759,6 +1853,7 @@ function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=
    const arr=(c.spells.rep[r]||[]).slice(0,R.slots[r]);while(arr.length<R.slots[r])arr.push('');b+=TB(hd,arr.map(n=>n?srow(n,r):['','','','','','']),ws)});
   b+=TB(null,[['Signature spells',[sigText(c),c.spells.sig].filter(Boolean).join('; ')],['Innate spells',[innateText(c),c.spells.innate].filter(Boolean).join('; ')]],[2400,8400])}
  else if(innateText(c)||c.spells.innate){b+=H('Innate Spells');b+=P([innateText(c),c.spells.innate].filter(Boolean).join('; '))}
+ if(archCastText(c,R)){b+=H('Archetype Spellcasting');b+=P(archCastText(c,R))}
  b+=H('Inventory');
  b+=TB(['Item','Qty','Bulk','Notes'],[[`${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''} — armor`,'1',ar.bulk||'',''],...(sh?[[`${sh.n}${c.shieldGrade?' ('+c.shieldGrade+')':''} — shield`,'1',sh.bulk||'',`Shield HP now: ${c.shieldHp||R.sh.hp}`]]:[]),...c.weapons.map(w=>[w.n+(w.grade?' ('+w.grade+')':''),'1',wdata(w).bulk||'','weapon']),...c.gear.map(g=>[g.n,String(g.qty??''),String(g.bulk??''),(g.note||'')+(g.inv?' (invested)':'')]),['','','',''],['','','','']],[4600,800,900,4500]);
  b+=BOX([['Bulk',R.bulk,24],['Encumbered at',R.enc,24],['Maximum',R.maxB,24],['Credits',c.credits,24],['UPBs',c.upb,24]],5);
@@ -1848,7 +1943,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   else{if(c.shield){const x=byName(S,c.shield);c.gear.push({n:c.shield,qty:1,bulk:(x&&x.bulk)||'',note:'shield, not equipped',grade:c.shieldGrade||''})}c.shield=g.n;c.shieldGrade=g.grade||'';c.shieldHp=''}
   commit();toast((isA?'Now wearing ':'Equipped ')+esc(g.n)+'.');return}
  if(t.dataset.fpick){window.__mod={t:'fp',id:t.dataset.fpick};reModal();setTimeout(()=>{const q=document.getElementById('fpq');if(q)q.focus()},0);return}
- if(t.dataset.fset!==undefined){const i=t.dataset.fset.indexOf('|');const id=t.dataset.fset.slice(0,i),n=t.dataset.fset.slice(i+1);c.feats[id]=n;closeModal();commit();if(n)toast(`${esc(n)} chosen.`);return}
+ if(t.dataset.fset!==undefined){const i=t.dataset.fset.indexOf('|');const id=t.dataset.fset.slice(0,i),n=t.dataset.fset.slice(i+1);if(id.startsWith('g.')){c.featGrant=c.featGrant||{};c.featGrant[id.slice(2)]=n}else c.feats[id]=n;closeModal();commit();if(n)toast(`${esc(n)} chosen.`);return}
  if(t.dataset.ammo){const [wi,n]=t.dataset.ammo.split('|');const w=c.weapons[+wi];if(w){w.ammo=+n;commit()}return}
  if(t.dataset.reload){const w=c.weapons[+t.dataset.reload];const mg=w&&magOf(wdata(w));if(mg){w.ammo=mg.cap;commit();toast(`${esc(w.n)} reloaded — ${mg.cap} ${esc(mg.unit)}.`)}return}
  
@@ -1889,7 +1984,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   else{c.dying=nd;msg+=`Dying ${nd}.`}
   commit();toast(msg,deg===3?'nat20 critS':deg===0?'nat1 critF':deg>=2?'nat20':'nat1');return}
  if(id==='heroRecov'){if(!(+c.dying)||!(+c.hero))return;const h=+c.hero;c.hero=0;c.dying=0;commit();toast(`Heroic Recovery: spent ${h} Hero Point${h>1?'s':''}. No longer dying, and wounded doesn't increase.`);return}
- if(id==='restBtn'){c.hp.cur=R.hpMax;c.hp.temp=0;c.spells.used={};c.spells.fp=c.spells.fpMax;Object.values(c.spells.inn||{}).forEach(x=>x.u=0);c.dying=0;c.wounded=0;c.doomed=Math.max(0,(+c.doomed||0)-1);c.itemUse={};c.ff={on:false,hp:0,used:0};c.fxOn=[];commit();toast('Rested: HP, spell slots, Focus Points and innate spells restored; wounded cleared; doomed reduced by 1; daily item uses reset.');return}
+ if(id==='restBtn'){c.hp.cur=R.hpMax;c.hp.temp=0;c.spells.used={};Object.values(c.archSp||{}).forEach(x=>x.used={});c.spells.fp=c.spells.fpMax;Object.values(c.spells.inn||{}).forEach(x=>x.u=0);c.dying=0;c.wounded=0;c.doomed=Math.max(0,(+c.doomed||0)-1);c.itemUse={};c.ff={on:false,hp:0,used:0};c.fxOn=[];commit();toast('Rested: HP, spell slots, Focus Points and innate spells restored; wounded cleared; doomed reduced by 1; daily item uses reset.');return}
  if(id==='addBonus'){(c.bonusFeats=c.bonusFeats||[]).push('');commit();return}
  if(t.dataset.delbonus){c.bonusFeats.splice(+t.dataset.delbonus,1);commit();return}
  if(id==='addWBtn'){const v=document.getElementById('addW').value;if(v){c.weapons.push({n:v,grade:''});commit()}return}
@@ -1917,6 +2012,9 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  if(t.dataset.srcbk){const k=t.dataset.srcbk;if(k==='PC')return;let off=(c.srcOff||[]).slice();off=off.includes(k)?off.filter(x=>x!==k):[...off,k];c.srcOff=off;commit();return}
  if(t.dataset.lang){const l=t.dataset.lang;let mine=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean);mine=mine.includes(l)?mine.filter(x=>x!==l):[...mine,l];c.langs=mine.join(', ');commit();langModal();return}
  if(t.dataset.castroll){closeModal();castRolls(byName(SP,t.dataset.castroll),+t.dataset.rank,R,+t.dataset.opt);return}
+ if(t.dataset.acast){const [cl,kind,rr,n]=t.dataset.acast.split('|');const a=archCasts(c).find(x=>x.cl===cl);if(!a)return;const S=archStats(c,R,a),r=kind==='c'?S.mr:+rr;
+  if(kind==='s'){setPath(c,`archSp.${cl}.used.${rr}`,true);commit()}
+  toast(`Cast <em class="tn">${esc(n)}</em> (${esc(cl)} archetype) at rank ${r}${kind==='c'?" — cantrips don't use a slot":' — rank '+rr+' slot used'}.`);castRolls(byName(SP,n),r,Object.assign({},R,{spAtk:S.atk,spDC:S.dc}));return}
  if(t.dataset.cast){const n=t.dataset.n,k=t.dataset.cast,r=+t.dataset.r;
   const sp=byName(SP,n);const L=optsOf('s',n),oi=t.dataset.opt;
   if(L&&oi===undefined){optModal(n,L,`data-cast="${k}" data-r="${r}" data-n="${esc(n)}"`);return}if(L)closeModal();

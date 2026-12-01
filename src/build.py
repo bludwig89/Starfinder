@@ -108,7 +108,11 @@ for v in INNX.values():
     for e in v:
         if e.get('n'): e['n'] = _spl.get(e['n'].lower(), e['n'])
         if e.get('opts'): e['opts'] = [_spl.get(x.lower(), x) for x in e['opts']]
-data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, ANCX=ANCX, FXD=FXD, LANGX=LANGX, INNX=INNX, STDF=STDF, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=ACTS, RULES=RULES, CF=json.load(open(D/'classfeat.json', encoding='utf-8')))
+# archetypes (tools/archetypes.py): keep those whose dedication the sheet has; drop additional feats it doesn't have
+_ftn = {f['n'] for f in FT}
+ARCH = {k: dict(v, feats=[n for n in v['feats'] if n in _ftn], add=[x for x in v['add'] if x[1] in _ftn])
+        for k, v in json.load(open(D/'archetypes.json', encoding='utf-8')).items() if v['ded'] in _ftn}
+data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, ANCX=ANCX, FXD=FXD, LANGX=LANGX, INNX=INNX, STDF=STDF, ARCH=ARCH, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=ACTS, RULES=RULES, CF=json.load(open(D/'classfeat.json', encoding='utf-8')))
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 tpl = open(pathlib.Path(__file__).parent/'template.html', encoding='utf-8').read()
 out = tpl.replace('/*__DATA__*/null', js)

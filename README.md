@@ -12,6 +12,7 @@ An interactive Starfinder Second Edition character sheet (Player Core, Galactic 
 - **Equipment** in seven grades (Commercial → Paragon), with buying, selling and upgrading that spends credits.
   - Weapon and armor **upgrades** have slots, fit rules, and a details popup for each upgrade where you can raise its grade.
   - Gear, augmentation and ancestry effects apply to your numbers automatically.
+- **Archetypes** with the dedication rule, feats that grant feats, and archetype spellcasting.
 - **Compendium** of weapons, armor, shields, gear, spells and feats, filterable by book. Each character picks which books it uses (Build → Books).
 - **Multiple characters**, session notes, a printable 4-page sheet, and **Export to Word** (.docx).
 
