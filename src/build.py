@@ -68,14 +68,18 @@ for sp in SP:
         if k in fx: sp[k] = fx[k]
     if 'o' in fx: RULES.setdefault('o', {}).setdefault('s', {})[sp['n']] = fx['o']
 # ---- other books (data/books/<CODE>.json from tools/import_book.py; hand corrections in data/books/fixes.json) ----
-ANCX, FXD, LANGX, INNX = {}, {'anc': {}, 'he': {}, 'ft': {}}, [], {}
+ANCX, FXD, LANGX, INNX, PLANG = {}, {'anc': {}, 'he': {}, 'ft': {}}, [], {}, {}
+# focus spells: the class each belongs to (tools/focus_classes.py; imported books carry cl on the spell)
+for sp, cl in ((sp, json.load(open(D/'focuscls.json', encoding='utf-8')).get(sp['n'])) for sp in SP):
+    if cl: sp['cl'] = cl
 ACTS = json.load(open(D/'actions.json', encoding='utf-8'))
 FIX = json.load(open(D/'books'/'fixes.json', encoding='utf-8'))
 for bf in sorted((D/'books').glob('*.json')):
     if bf.stem == 'fixes': continue
     bk = json.load(open(bf, encoding='utf-8'))
-    ANCX.update(bk['anc']); HE += bk['he']; BG += bk['bg']; FT += bk['ft']; ACTS += bk['acts']
-    for k in ('f', 'h', 'b', 'a'): RULES.setdefault(k, {}).update(bk['rules'][k])
+    ANCX.update(bk['anc']); HE += bk['he']; BG += bk['bg']; FT += bk['ft']; ACTS += bk['acts']; SP += bk.get('sp', [])
+    PLANG.update(bk.get('plang', {}))
+    for k in ('f', 'h', 'b', 'a', 's', 'c'): RULES.setdefault(k, {}).update(bk['rules'].get(k, {}))
     for k, v in (bk.get('opts') or {}).items(): RULES.setdefault('o', {}).setdefault(k, {}).update(v)
     for k in FXD: FXD[k].update(bk['fx'][k])
     LANGX += [[l, bk['src']] for l in bk['langs']]
@@ -112,7 +116,7 @@ for v in INNX.values():
 _ftn = {f['n'] for f in FT}
 ARCH = {k: dict(v, feats=[n for n in v['feats'] if n in _ftn], add=[x for x in v['add'] if x[1] in _ftn])
         for k, v in json.load(open(D/'archetypes.json', encoding='utf-8')).items() if v['ded'] in _ftn}
-data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, ANCX=ANCX, FXD=FXD, LANGX=LANGX, INNX=INNX, STDF=STDF, ARCH=ARCH, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=ACTS, RULES=RULES, CF=json.load(open(D/'classfeat.json', encoding='utf-8')))
+data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, ANCX=ANCX, FXD=FXD, LANGX=LANGX, INNX=INNX, STDF=STDF, ARCH=ARCH, PLANG=PLANG, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=ACTS, RULES=RULES, CF=json.load(open(D/'classfeat.json', encoding='utf-8')))
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 tpl = open(pathlib.Path(__file__).parent/'template.html', encoding='utf-8').read()
 out = tpl.replace('/*__DATA__*/null', js)

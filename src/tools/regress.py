@@ -237,6 +237,85 @@ BOOKS_JS = r"""
     tab = 'feats'; renderNow(); tab = 'build'; renderNow(); ok('Archetype character renders every tab', true);
   }
   {
+    // ---- Phase 3: Tech Core classes ----
+    const mk3 = (cls, sub, L) => { const x = norm(blank()); x.id = 'P3'; x.ancestry = 'Human'; x.cls = cls; x.sub = sub; x.level = L; x.l1 = ['Int', 'Dex', 'Con', 'Wis']; store.chars.P3 = x; store.cur = 'P3'; return x };
+    const ch = () => store.chars[store.cur];
+    const html = t => { tab = t; renderNow(); return document.getElementById('main').innerHTML };
+    let m = mk3('Mechanic', 'Mine', 1);
+    ok('Mechanic: 8 HP class, Int key, Computers + Crafting trained', CLS.Mechanic.hp === 8 && keyAttr(m) === 'Int' && skillRank(m, 'Computers') === 1 && skillRank(m, 'Crafting') === 1);
+    ok('Mechanic 1: Perception, Fortitude, Reflex expert; Will trained', prof(m, 'perception') === 2 && prof(m, 'fort') === 2 && prof(m, 'ref') === 2 && prof(m, 'will') === 1);
+    ok('Mechanic 1: martial weapons and medium armor trained', prof(m, 'martial') === 1 && prof(m, 'medium') === 1 && prof(m, 'heavy') === 0);
+    m.level = 20; ok('Mechanic 20: Perception legendary, Reflex/Fort master, class DC master, weapons master, medium armor master',
+      prof(m, 'perception') === 4 && prof(m, 'ref') === 3 && prof(m, 'fort') === 3 && prof(m, 'classdc') === 3 && prof(m, 'martial') === 3 && prof(m, 'medium') === 3 && prof(m, 'will') === 2);
+    m.level = 7; ok("Mechanic's Ingenuity: Computers/Crafting skill feat slots at 3 and 7", featSlots(m).filter(s => s.id.startsWith('ing')).map(s => s.l).join() === '3,7');
+    const ing = featSlots(m).find(s => s.id === 'ing3');
+    ok("Ingenuity slot takes a Crafting skill feat but not an unrelated one", featFits(byName(FT, 'Specialty Crafting'), ing, m) && !featFits(byName(FT, 'Intimidating Glare'), ing, m));
+    ok("Ingenuity adds skill increases (7th: 3 + 2)", calc(m).incAllowed === 5);
+    ok('Mechanic class feats are TC', byName(FT, 'Explosive Shot').src === 'TC' && featFits(byName(FT, 'Explosive Shot'), featSlots(m).find(s => s.t === 'Class'), m));
+    ok('Prereq "mine exocortex" met by a Mine mechanic', !preMissing(m, calc(m), byName(FT, 'Healing Mines')).length);
+    ok('Prereq "drone or turret exocortex" not met by Mine', preMissing(m, calc(m), byName(FT, 'Coordinated Fire (Mechanic)')).length === 1);
+    m.sub = 'Turret'; ok('Prereq "drone or turret exocortex" met by Turret', !preMissing(m, calc(m), byName(FT, 'Coordinated Fire (Mechanic)')).length);
+    m.sub = 'Mine'; let sh = html('sheet');
+    ok('Sheet: Exocortex card with mines, burst damage and DC', sh.includes('Exocortex') && sh.includes((4 + calc(m).at.Int + 2) + ' mines a day') && sh.includes('5d6') && sh.includes('DC ' + calc(m).classDC));
+    ok('Sheet: Modify mods listed (Big Boom, Smart Mine)', sh.includes('Big Boom') && sh.includes('Smart Mine'));
+    ok('Mechanic class actions in Add from List', ACTS.some(a => a.n === 'Detonate Mine' && a.g === 'Class:Mechanic'));
+    document.querySelector('[data-track="mech.mines"][data-v="3"]').click(); ok('Mines tracker spends mines', ch().mech.mines === 3);
+    tab = 'sheet'; renderNow(); document.getElementById('restBtn').click(); ok('Full rest refills mines', ch().mech.mines == null);
+    m = mk3('Mechanic', 'Turret', 10); sh = html('sheet'); const at = calc(m).at;
+    ok('Turret stats: AC = class DC, HP 10+(2+Int)*L, Hardness 15', sh.includes('AC ' + calc(m).classDC) && sh.includes('HP ' + (10 + (2 + at.Int) * 10)) && sh.includes('Hardness 15'));
+    m.feats[featSlots(m).find(s => s.t === 'Class' && s.l === 6).id] = 'Exocortex Experimenter'; m.archOpt = {'Exocortex Experimenter': 'Mine'};
+    ok('Exocortex Experimenter adds the chosen exocortex', exoOf(m).join() === 'Turret,Mine' && !preMissing(m, calc(m), byName(FT, 'Healing Mines')).length);
+    ok('Mechanic renders every tab', ['build', 'feats', 'spells', 'sessions', 'comp'].every(t => html(t).length > 100));
+    // Technomancer
+    let t = mk3('Technomancer', 'DPS++', 1);
+    ok('Technomancer: prepared caster, Int, Arcana + Computers', CLS.Technomancer.prepared && skillRank(t, 'Arcana') === 1 && skillRank(t, 'Computers') === 1);
+    ok('Technomancer 1: 2 first-rank slots', JSON.stringify(calc(t).slots).startsWith('{"1":2,"2":0'));
+    t.level = 2; ok('Technomancer 2: 3 first-rank slots', calc(t).slots[1] === 3);
+    t.level = 19; ok('Technomancer 19: 9th rank 3, 10th rank 1', calc(t).slots[9] === 3 && calc(t).slots[10] === 1);
+    t.level = 20; ok('Technomancer 20: spell legendary, Will master, Fort expert', prof(t, 'spell') === 4 && prof(t, 'will') === 3 && prof(t, 'fort') === 2 && prof(t, 'classdc') === 1);
+    t.level = 5; ok('DPS++ firmware: martial tech weapon trained', strike(t, calc(t), {n: 'Plasma Doshko'}).r === 1 || !byName(W, 'Plasma Doshko'));
+    ok('DPS++ firmware: martial analog weapon untrained', (() => { const w = W.find(x => x.cat === 'M' && /Analog/.test(x.tr) && !/Tech/.test(x.tr)); return !w || strike(t, calc(t), {n: w.n}).r === 0 })());
+    t.sub = 'FORTRUN'; ok('FORTRUN firmware: medium armor trained', prof(t, 'medium') === 1);
+    t.sub = 'DPS++'; ok('Spell cache: one spell per castable rank (5th: ranks 1-3)', cacheOf(t).map(x => x.n).join() === 'Supercharge Weapon,Caustic Conversion,Electrotether');
+    ok('Initial magic hack is automatic', autoFocus(t).map(x => x[0]).join() === 'A-Stellar Targetfinder Algorithm');
+    t.feats[featSlots(t).find(s => s.t === 'Class' && s.l === 4).id] = 'Black Hat Trick'; ok('Magic hack feat adds its focus spell', autoFocus(t).some(x => x[0] === 'Black Hat Trick'));
+    ok('Focus picker: technomancer hacks, no mystic focus spells', (() => { const h = (html('spells').match(/<datalist id="dlF">[\s\S]*?<\/datalist>/) || [''])[0]; return h.includes('value="Speedrun"') && !h.includes('value="Vitality Nova"') })());
+    t.spells.dbC = ['Detect Magic', 'Shield', 'Electric Arc']; t.spells.db = ['Fleet Step', 'Force Barrage']; t.spells.cantrips = ['Shield', 'Electric Arc', '', '', ''];
+    t.spells.prep = {1: ['Force Barrage', 'Supercharge Weapon', 'Fleet Step'], 2: ['', '', ''], 3: ['Fireball', '', '']};
+    let sp = html('spells');
+    ok('Spells tab: database, cache, prepared slots', sp.includes('Spell Database') && sp.includes('Spell Cache') && sp.includes('data-cast="p"') && sp.includes('Overclock'));
+    ok('Warns when a prepared spell is not in the database', sp.includes("Fireball isn't in your spell database"));
+    ok('Cache spell counts as in the database (no warning)', !sp.includes("Supercharge Weapon isn't in your spell database"));
+    document.querySelector('[data-cast="p"][data-r="1"][data-i="0"]').click();
+    ok('Casting a prepared spell expends that slot only', ch().spells.px[1][0] === true && !ch().spells.px[1][1] && ch().spells.used[1] === 1);
+    html('spells'); ok('Expended slot shows a restore button', !!document.querySelector('[data-pxr="1|0"]'));
+    document.querySelector('[data-dlspell="1|1"]').click(); ok('Download Spell offers cache spells', document.getElementById('modalRoot').innerHTML.includes('data-dlpick="1|1|Supercharge Weapon"'));
+    document.querySelector('[data-dlpick="1|1|Supercharge Weapon"]').click(); ok('Download Spell fills the slot', ch().spells.prep[1][1] === 'Supercharge Weapon');
+    html('spells'); document.querySelector('[data-oc]').click(); ok('Overclock Gear toggles', ch().oc.on === true);
+    tab = 'sheet'; renderNow(); ok('Sheet shows the slot as spent', calc(ch()).slots[1] - (ch().spells.used[1] || 0) === 2);
+    document.getElementById('restBtn').click(); ok('Full rest restores prepared slots and ends overclock', !Object.keys(ch().spells.px).length && !ch().spells.used[1] && !ch().oc.on);
+    t = ch(); t.level = 19; ok('Root Access gives a second 10th slot', (() => { t.feats[featSlots(t).find(s => s.t === 'Class' && s.l === 18).id] = 'Speedrun'; const a = calc(t).slots[10]; return a === 1 })());
+    t.level = 20; t.feats[featSlots(t).find(s => s.t === 'Class' && s.l === 20).id] = 'Root Access'; ok('Root Access: 2 tenth-rank slots', calc(t).slots[10] === 2);
+    t.feats[featSlots(t).find(s => s.t === 'Class' && s.l === 14).id] = 'Cache Caster'; ok('Cache Caster: +1 9th-rank slot', calc(t).slots[9] === 4);
+    ok('Print lists prepared spells and the cache', (() => { tab = 'sheet'; renderNow(); const p = document.getElementById('print').textContent; return p.includes('Prepared today') && p.includes('Spell Cache') })());
+    ok('Technomancer renders every tab', ['build', 'sheet', 'feats', 'sessions', 'comp'].every(x => html(x).length > 100));
+    ok('Old save without database fields loads', (() => { const o = JSON.parse(JSON.stringify(t)); delete o.spells.db; delete o.spells.prep; delete o.spells.px; delete o.oc; const n = norm(o); store.chars.P3 = n; return html('spells').includes('Spell Database') })());
+    // multiclass archetypes
+    let x = mk3('Soldier', 'Armor Storm', 8); x.l1 = ['Str', 'Con', 'Int', 'Dex'];
+    x.feats[featSlots(x).find(s => s.t === 'Class' && s.l === 2).id] = 'Technomancer Dedication'; x.feats[featSlots(x).find(s => s.t === 'Class' && s.l === 4).id] = 'Basic Technomancer Spellcasting';
+    x.feats[featSlots(x).find(s => s.t === 'Class' && s.l === 6).id] = 'Basic Magic Hack'; x.feats[featSlots(x).find(s => s.t === 'Class' && s.l === 8).id] = 'Parallel Computing'; x.archOpt = {'Technomancer Dedication': 'Viper'};
+    const ta = archCasts(x).find(a => a.cl === 'Technomancer');
+    ok('Technomancer archetype: arcane, Int, prepared, slots 1-3', ta && ta.trad === 'Arcane' && ta.keyA === 'Int' && ta.prep && Object.keys(ta.slots).join() === '1,2,3');
+    ok('Parallel Computing: 2 slots below the two highest ranks', ta.slots[1] === 2 && ta.slots[2] === 1 && ta.slots[3] === 1);
+    ok('Basic Magic Hack: Viper initial hack', autoFocus(x).some(y => y[0] === 'Amplify Vulnerability'));
+    sp = html('spells'); ok('Spells tab shows the technomancer archetype card with a second rank-1 slot', sp.includes('Technomancer Archetype Spells') && sp.includes('archSp.Technomancer.rep.1b'));
+    ok('Technomancer Dedication is a multiclass archetype; blocked for technomancers', ARCH.Technomancer && ARCH.Technomancer.mc === 'Technomancer');
+    x = mk3('Envoy', 'From the Front', 4); x.feats[featSlots(x).find(s => s.t === 'Class' && s.l === 2).id] = 'Mechanic Dedication'; x.archOpt = {'Mechanic Dedication': 'Turret'};
+    ok('Mechanic Dedication: Computers and Crafting trained, turret exocortex', skillRank(x, 'Computers') === 1 && skillRank(x, 'Crafting') === 1 && exoOf(x).join() === 'Turret');
+    ok('Basic Engineering grants a mechanic feat', GRANT['Basic Engineering'] && GRANT['Basic Engineering'].cls === 'Mechanic');
+    // books filter
+    const nb = norm(blank()); nb.srcOff = ['TC']; store.chars.NB = nb; store.cur = 'NB'; tab = 'build'; renderNow();
+    ok('Tech Core off hides Mechanic and Technomancer', !document.getElementById('main').innerHTML.includes('>Technomancer<'));
   }
   return R;
 }

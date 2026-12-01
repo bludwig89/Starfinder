@@ -1,14 +1,14 @@
 # Expanding beyond Player Core — plan and progress
 
-Status (Dec 1, 2026): **Phase 2 done and verified — waiting for Ben's approval to start Phase 3.**
+Status (Dec 1, 2026): **Phase 3 done and verified — waiting for Ben's approval to start Phase 4.**
 
 | Phase | Status |
 |---|---|
 | 0 — Groundwork | **Done Dec 1** (see "Phase 0 — as built" below) |
 | 1 — Galactic Ancestries + Galaxy Guide | **Done Dec 1** (see "Phase 1 — as built") |
 | 2 — Archetypes (standard rules) | **Done Dec 1** (see "Phase 2 — as built") |
-| 3 — Mechanic and Technomancer | Next, after approval |
-| 4 — Companions | — |
+| 3 — Mechanic and Technomancer | **Done Dec 1** (see "Phase 3 — as built") |
+| 4 — Companions | Next, after approval |
 | 5 — Tech Core gear, ancestries and spells | — |
 | 6 — Absalom Station, adventures, Society | — |
 | Stretch — Starship sheet | — |
@@ -47,6 +47,17 @@ Decision (Ben, Dec 1): standard archetype rules only — no Free Archetype.
 - **Archetype spellcasting:** Mystic and Witchwarper archetype spell card (attack, DC, cantrips, one slot per rank by Basic/Expert/Master and level, Cast, Full rest).
 - **Print / Word:** archetype choices, gained feats, archetype spellcasting.
 - **Verification (second pass):** 92 targeted checks pass (35 new for archetypes); regression characters changed only where their auto-filled feats include dedications, and every changed number was traced to an archetype effect (Bulk +2, Intimidation/Society ranks, armor training, encumbrance relief); characters saved by the published Phase 1 build load; screenshots on desktop and phone (Feats tab, gained-feat picker, Spells tab, Sheet); Print and the Word file checked.
+
+## Phase 3 — as built (Dec 1)
+- **Data:** `import_book.py … TC classes,spells` → `data/books/TC.json`: 114 class feats, 19 Mechanic/Technomancer multiclass archetype feats, 18 class actions, 98 Tech Core spells (16 focus), subclass texts and the four programming languages (spell cache, magic hacks, spellshape, firmware, overclock, jailbreaks). Class features by level (`class_features.py PC TC`). 11 new roll chips from `feat_rolls.py`.
+  - Changed from the plan: **Tech Core spells came in now** (planned for Phase 5) because the spell cache and magic hacks need them. Phase 5 still does Tech Core ancestries, gear and the remaining feats (ancestry, skill, general and the other seven archetypes).
+- **Mechanic:** class entry and progression; exocortex subclass; Mechanic's Ingenuity skill-feat slots and skill increases; Sheet "Exocortex" card (mines a day with a tracker and Detonate damage/DC; turret AC, HP, Hardness, saves; drone note), known mods as chips, enduring-mod field; exocortex and programming-language prerequisites. Drone/mine/turret stat blocks wait for Phase 4.
+- **Technomancer = prepared caster:** Tech Core slot table (+ Root Access, Cache Caster), spell database, spell cache (+ Expanded Cache / Spell Library), per-slot preparation and Cast that expends that slot, Download Spell, Overclock card (boost, pulse, jailbreaks, Hardware Expansion), automatic magic hacks, DPS++ and FORTRUN firmware applied to proficiency.
+- **Archetypes:** Mechanic and Technomancer multiclass archetypes (choices, gained feats, effects; technomancer archetype prepared slots with Parallel Computing).
+- **Focus spells filtered by class** (the known gap), and two fixes: archetype spell card for spontaneous casters with another class's dedication; own-class dedication ignored for archetype spellcasting.
+- **Print / Word:** prepared spells with expended boxes, database and cache, Class Mechanics lines.
+- **Size:** page 2.96 → 3.31 MB.
+- **Verification (second pass):** 147 targeted checks pass (55 new for Phase 3: progressions at 1/7/20, Ingenuity slots, prerequisites, Exocortex card numbers and trackers, slot table, cache, magic hacks, focus filter, prepared casting/expending/Download/Overclock/Full rest, Root Access, Cache Caster, Print, old-save fields, both multiclass archetypes, Tech Core off hides both classes); every exocortex and programming language built at levels 1, 2, 3, 5, 7, 8, 10, 13, 15, 19 and 20 with auto-filled Tech Core feats renders every tab, Print and Word with no errors or NaN/undefined text; the 31 Player Core regression characters have no calculated-number changes — text differences are the Books row, the class list, the Compendium source line and the archetype-spellcasting fixes above; characters saved by the published Phase 2 build load; screenshots on desktop and phone (Technomancer Spells tab, Mechanic Sheet and Feats); the Word file opens in python-docx and LibreOffice.
 
 ---
 

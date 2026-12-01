@@ -95,6 +95,21 @@
 ],
 "mc": ""
 },
+"Mechanic": {
+"add": [],
+"ded": "Mechanic Dedication",
+"feats": [
+"Mechanic Dedication",
+"Basic Engineering",
+"Advanced Engineering",
+"Mechanic's Ingenuity",
+"Modify",
+"Mobile Exocortex",
+"Expert Mechanic",
+"Remote Mods"
+],
+"mc": "Mechanic"
+},
 "Mystic": {
 "add": [],
 "ded": "Mystic Dedication",
@@ -213,6 +228,24 @@
 "Swap Upgrades"
 ],
 "mc": ""
+},
+"Technomancer": {
+"add": [],
+"ded": "Technomancer Dedication",
+"feats": [
+"Technomancer Dedication",
+"Basic Magic Hack",
+"Basic Technomancer Spellcasting",
+"Basic Technomancy",
+"Advanced Technomancy",
+"Firmware Enhancement",
+"Jailbreak the System",
+"Overclock Pulse Expert",
+"Parallel Computing",
+"Expert Technomancer Spellcasting",
+"Master Technomancer Spellcasting"
+],
+"mc": "Technomancer"
 },
 "Witchwarper": {
 "add": [],

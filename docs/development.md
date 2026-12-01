@@ -19,6 +19,7 @@ src/tools/regress.py                              ← regression check (see belo
 src/tools/import_book.py                          ← imports one book's ancestries, heritages, backgrounds, feats… → data/books/<CODE>.json
 src/tools/std_feats.py                            ← standardized ancestry feats → data/stdfeats.json
 src/tools/archetypes.py                           ← archetypes (feats, additional feats) → data/archetypes.json
+src/tools/focus_classes.py                        ← which class each Player Core focus spell belongs to → data/focuscls.json
 docs/                                             ← documentation (not published to the site)
 ```
 
@@ -44,7 +45,7 @@ Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the 
 - Actions for the Sheet's "Add from List" picker: Foundry VTT sf2e/pf2e action packs, list checked against Archives of Nethys → `data/actions.json` (`src/tools/actions.py`). Innate spells come from the Foundry sf2e heritage/feat packs and are written into `INNATE` in template.html.
 - Full rules text for Details popups and the effect-choice popup: Foundry VTT sf2e/pf2e spells, feats, actions, heritages, backgrounds and class features (ORC) → `data/rules.json` (`src/tools/rules_text.py`).
 - Class features by level: Foundry VTT sf2e class and class-feature packs → `data/classfeat.json` (`src/tools/class_features.py`).
-- Other books' ancestry-side content (ancestries, heritages, backgrounds, feats, ancestry actions, languages, rules text, effects, innate spells): `src/tools/import_book.py <packs> <CODE>` → `data/books/<CODE>.json` (GA, GG so far). Hand corrections: `data/books/fixes.json`. After importing, re-run `tools/feat_rolls.py` for roll chips.
+- Other books' ancestry-side content (ancestries, heritages, backgrounds, feats, ancestry actions, languages, rules text, effects, innate spells): `src/tools/import_book.py <packs> <CODE>` → `data/books/<CODE>.json` (GA, GG; TC with `classes,spells` — an optional third argument picks the parts: origins, classes, spells). Imported books can also carry spells (`sp`) and programming languages (`plang`). Hand corrections: `data/books/fixes.json`. After importing, re-run `tools/feat_rolls.py` for roll chips.
 - Standardized ancestry feats per ancestry: `src/tools/std_feats.py` → `data/stdfeats.json`.
 - Which Foundry entries come from which book: `src/tools/foundry_pub.py` (also writes `docs/data-coverage.md`). Import tools use its `entries(kind, book)` helper.
 - Scope: **Player Core**, with more books being added in phases (see [expansion-plan.md](expansion-plan.md)). Every data record can carry `src` (book code from `SOURCES` in template.html; missing = Player Core).
@@ -55,7 +56,7 @@ Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the 
 cd src && python3 build.py
 python3 tools/regress.py snap /tmp/baseline.json   # before a change
 python3 tools/regress.py diff /tmp/baseline.json   # after: every calculated number, the text of every tab, Print and the Word export
-python3 tools/regress.py books                     # targeted checks: Books filter (with a fake second book), class features, weapon familiarity
+python3 tools/regress.py books                     # targeted checks (147): Books filter (with a fake second book), class features, weapon familiarity, ancestries, archetypes, Mechanic and Technomancer
 ```
 Any difference must be one you meant to make. Regression characters are pure Player Core characters (other books turned off), so new books don't change them; `books` mode also builds every new ancestry and heritage at levels 1 and 5. The page exposes `window.__sheetEval` (end of template.html) so the script can reach the sheet's internal functions; it does nothing else.
 

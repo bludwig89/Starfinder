@@ -463,6 +463,14 @@ const CLS={
   sub:{label:'Fighting style',opts:{'Action Hero':{},'Armor Storm':{},'Bombard':{},'Close Quarters':{},'Erudite Warrior':{}}},
   init:{perception:1,fort:2,ref:1,will:2,classdc:1,simple:1,martial:1,unarmed:1,light:1,medium:1,heavy:1,unarmored:1},
   prog:[[3,['ref'],2],[5,['perception'],2],[5,W_ALL,2],[7,['light','medium','heavy','unarmored'],2],[7,['classdc'],2],[7,['fort'],3],[11,['will'],3],[13,['light','medium','heavy','unarmored'],3],[15,['classdc'],3],[15,W_ALL,3],[15,['fort'],4],[17,['light','medium','heavy','unarmored'],4],[19,['classdc'],4]]},
+ Mechanic:{hp:8,key:['Int'],skills:['Computers','Crafting'],extra:2,feats:[1,...EVEN],incr:ODD3,ingen:[3,7,15],spec:7,gspec:15,src:'TC',
+  sub:{label:'Exocortex',opts:{Drone:{},Mine:{},Turret:{}}},
+  init:{perception:2,fort:2,ref:2,will:1,classdc:1,simple:1,martial:1,unarmed:1,light:1,medium:1,unarmored:1},
+  prog:[[3,['will'],2],[5,W_ALL,2],[7,['ref'],3],[9,['classdc'],2],[11,['light','medium','unarmored'],2],[11,['perception'],3],[13,['fort'],3],[13,W_ALL,3],[17,['perception'],4],[17,['classdc'],3],[19,['light','medium','unarmored'],3]]},
+ Technomancer:{hp:6,key:['Int'],skills:['Arcana','Computers'],extra:1,feats:EVEN,incr:ODD3,spec:13,caster:true,prepared:true,src:'TC',
+  sub:{label:'Programming language',opts:{'DPS++':{trad:'Arcane'},FORTRUN:{trad:'Arcane'},Servoshell:{trad:'Arcane'},Viper:{trad:'Arcane'}}},
+  init:{perception:1,fort:1,ref:1,will:2,classdc:1,spell:1,simple:1,unarmed:1,light:1,unarmored:1},
+  prog:[[5,['ref'],2],[7,['spell'],2],[9,['fort'],2],[11,['perception'],2],[11,['simple','unarmed'],2],[13,ARM2,2],[15,['spell'],3],[17,['will'],3],[19,['spell'],4]]},
  Witchwarper:{hp:8,key:['Int','Cha'],skills:[],extra:3,feats:EVEN,incr:ODD3,spec:13,caster:true,
   sub:{label:'Paradox',opts:{Analyst:{sk:'Computers',trad:'Arcane'},Anomaly:{sk:'Deception',trad:'Arcane'},'Gap Influenced':{sk:'Society',trad:'Occult'},Precog:{sk:'Piloting',trad:'Occult'}}},
   init:{perception:1,fort:1,ref:1,will:2,classdc:1,spell:1,simple:1,unarmed:1,light:1,unarmored:1},
@@ -552,6 +560,7 @@ function splitTr(t){const out=[];let d=0,cur='';for(const ch of String(t||'')){i
 function infoHTML(kind,n,x){const c=ch(),R=calc(c);const tags=t=>splitTr(t).map(v=>`<span class="tag">${esc(v==='GS'?'General, Skill':v)}</span>`).join('');
  const aon=`<p class="mute"><a href="https://2e.aonsrd.com/search?q=${encodeURIComponent(n)}" target="_blank" rel="noopener">Full rules on Archives of Nethys ↗</a></p>`;
  const actTxt=a=>ACTI[a]?actIcon(a)+' '+ACTI[a][0]:a?esc(a)+' actions':'';
+ if(kind==='act'){const a=ACTS.find(x=>x.n===n),ru=rulesOf('action',n);return`<h2>${esc(n)}</h2><p class="ilead">${a?esc(actLbl(a.a))+(a.tr?' · '+esc(a.tr):''):'Action'}</p>${ru?`<div class="rules">${rulesHTML(ru)}</div>`:a?`<p>${esc(a.d)}</p>`:''}${aon}`}
  if(kind==='cfeat'){const f=(CF[c.cls]||[]).find(v=>v.n===n);if(!f)return`<h2>${esc(n)}</h2><p class="mute">No details in the database.</p>`;return`<h2>${esc(n)}</h2><p class="ilead">${esc(c.cls)} class feature · level ${f.l}${f.l>c.level?' (not reached yet)':''}</p><div class="rules">${rulesHTML(f.h)}</div>${aon}`}
  if(kind==='feat'){const f=byName(FT,n);if(!f)return`<h2>${esc(n)}</h2><p class="mute">This is a custom feat, so there are no details in the database.</p>`;
   return`<h2>${esc(f.n)}</h2><p class="ilead">Feat ${f.l}${f.act?' · '+actTxt(f.act):''}</p><div>${tags(f.tr)}</div>${f.pre?`<p><b>Prerequisites:</b> ${esc(f.pre)}</p>`:''}${fullRules('feat',f.n,dsc(f))}${aon}`}
@@ -1037,6 +1046,7 @@ function hasFeat(c,n){const g=c.featGrant||{};return featSlots(c).some(x=>c.feat
 function featProf(c,key){const out=[];if(c.canny===key&&hasFeat(c,'Canny Acumen'))out.push(['Canny Acumen',c.level>=17?3:2]);if(key==='fort'&&hasFeat(c,"Soldier's Toughness"))out.push(["Soldier's Toughness",3]);if(key==='perception'&&hasFeat(c,'Master Spy'))out.push(['Master Spy',3]);return out}
 function profBase(c,key){const k=CLS[c.cls];if(!k)return 0;let r=k.init[key]||0;k.prog.forEach(([L,keys,rk])=>{if(c.level>=L&&keys.includes(key))r=Math.max(r,rk)});return r}
 function prof(c,key){let r=profBase(c,key);if(/^(fort|ref|will|perception)$/.test(key))featProf(c,key).forEach(([,x])=>r=Math.max(r,x));
+ if(key==='medium'&&firmware(c)==='FORTRUN')r=Math.max(r,profBase(c,'light'),1);
  if(/^(light|medium|heavy)$/.test(key)&&(hasFeat(c,'Soldier Dedication')||hasFeat(c,'Hellknight Dedication'))){const b=k=>profBase(c,k),top=Math.max(b('light'),b('medium'),b('heavy'));
   // light and medium armor (heavy too if the class already trains both); expert+ armor from class features carries over
   if(key!=='heavy'||(b('light')>=1&&b('medium')>=1))r=Math.max(r,1,top>=2?top:0)}
@@ -1076,7 +1086,7 @@ function calc(c){const at=attrs(c),L=c.level,k=CLS[c.cls]||CLS.Soldier,an=ANC[c.
  // skill budget
  const auto=autoSkills(c);R.trainAllowed=k.extra+Math.max(0,at.Int)+(+c.extraTrain||0);
  R.trainUsed=SKILLS.filter(([s])=>(+c.skills[s]||0)>=1&&!auto.has(s)).length+((+c.lore2r||0)>=1?1:0);
- R.incAllowed=k.incr.filter(x=>x<=L).length;
+ R.incAllowed=k.incr.filter(x=>x<=L).length+(k.ingen||[]).filter(x=>x<=L).length;
  R.incUsed=SKILLS.reduce((t,[s])=>t+Math.max(0,(+c.skills[s]||0)-1)+(auto.has(s)&&(+c.skills[s]||0)>=2?1:0),0)+Math.max(0,(+c.lore1r||0)-1)+Math.max(0,(+c.lore2r||0)-1);
  R.slots=spellSlots(c);R.maxRank=Math.min(10,Math.ceil(L/2));R.trad=(k.sub.opts[c.sub]||{}).trad||'';
  return R}
@@ -1123,6 +1133,7 @@ function strike(c,R,w,wi){const d=wdata(w),at=R.at,L=c.level,k=CLS[c.cls];const 
  const catKey={U:'unarmed',S:'simple',M:'martial',A:'advanced'}[cat]||'simple';let r=prof(c,catKey);if(fam&&fam.trained)r=Math.max(r,1);
 
  if(ranged&&(d.cat==='S'||d.cat==='M')&&/Analog|Tech/i.test(trB)&&hasFeat(c,'Operative Dedication'))r=Math.max(r,1);
+ if(cat==='M'&&/\bTech\b/i.test(trB)&&firmware(c)==='DPS++')r=Math.max(r,prof(c,'simple'),1);
  if(ranged&&k&&k.guns&&/Analog|Tech/i.test(trB)){const gk={S:'simpleGuns',M:'martialGuns',A:'advancedGuns'}[cat];if(gk)r=Math.max(r,prof(c,gk))}
  let am=ranged?at.Dex:(/Finesse/i.test(trB)?Math.max(at.Str,at.Dex):at.Str);
  const gr=gRow('w',w.n,w.grade);const hw=d.cat==='U'&&R.F&&R.F.hw&&!gr?R.F.hw:null;const trk=hw?hw.trk:gr?gr[5]:0;const noKick=on.some(x=>x.o.noKick);const kick=/Kickback/i.test(trB)&&at.Str<2&&!noKick?2:0;const usesDex=ranged||(/Finesse/i.test(trB)&&at.Dex>at.Str);const clu=usesDex?(R.clumsy||0):0;const atk=am+pb(r,L)+trk-clu-kick;const agile=/Agile/i.test(trB);
@@ -1133,9 +1144,9 @@ function strike(c,R,w,wi){const d=wdata(w),at=R.at,L=c.level,k=CLS[c.cls];const 
  const expr=dice+(dm?sg(dm):'');const gl=d.dmg==='grenade';
  return{d,r,atk,trk,gr,clu,kick,noKick,hw,map:agile?[4,8]:[5,10],dice,dm,type:m[3]||'',expr,tr,ex,roll:expr+ex.filter(e=>/^\d+d\d+$/.test(e.d)&&!/persistent/.test(e.t)).map(e=>'+'+e.d).join(''),
   crit:on.filter(x=>x.o.crit).map(x=>({t:x.o.crit,src:x.u.n})),notes:on.filter(x=>x.o.note).map(x=>({t:x.o.note,src:x.u.n})).concat(fam?[{t:`Familiar: counts as ${({M:'simple',A:'martial'})[d.cat]||'its own category'} for proficiency${fam.crit?'; critical specialization effect on a crit':''}`,src:fam.n}]:[]),U,gl,fam}}
-function spellSlots(c){const L=c.level,o={};for(let r=1;r<=9;r++){const u=2*r-1;o[r]=L>=u?(L===u?3:4):0}o[10]=L>=19?1:0;return o}
+function spellSlots(c){const L=c.level,o={};if((CLS[c.cls]||{}).prepared)return prepSlots(c);for(let r=1;r<=9;r++){const u=2*r-1;o[r]=L>=u?(L===u?3:4):0}o[10]=L>=19?1:0;return o}
 function featSlots(c){const k=CLS[c.cls]||CLS.Soldier,L=c.level,out=[];
- for(let l=1;l<=L;l++){if([1,5,9,13,17].includes(l))out.push({id:'anc'+l,l,t:'Ancestry'});if(k.feats.includes(l))out.push({id:'cls'+l,l,t:'Class'});if(l%2===0)out.push({id:'skl'+l,l,t:'Skill'});if([3,7,11,15,19].includes(l))out.push({id:'gen'+l,l,t:'General'})}return out}
+ for(let l=1;l<=L;l++){if([1,5,9,13,17].includes(l))out.push({id:'anc'+l,l,t:'Ancestry'});if(k.feats.includes(l))out.push({id:'cls'+l,l,t:'Class'});if(l%2===0)out.push({id:'skl'+l,l,t:'Skill'});if([3,7,11,15,19].includes(l))out.push({id:'gen'+l,l,t:'General'});if(k.ingen&&k.ingen.includes(l))out.push({id:'ing'+l,l,t:'Skill',sk:['Computers','Crafting']})}return out}
 // feat prerequisites: each ';' part must hold; within a part any ' or ' option will do. Unknown requirements don't block.
 const PRK={trained:1,expert:2,master:3,legendary:4},PMAGIC=['Arcana','Nature','Occultism','Religion'],PRKS=['Arcana','Computers','Crafting','Lore','Medicine','Nature','Occultism','Religion','Society'];
 function preSk(c,R,s){if(/^lore$/i.test(s))return Math.max(R.lore1r||0,+c.lore2r||0);if(/^perception$/i.test(s))return R.percR||0;const k=Object.keys(R.sk).find(x=>x.toLowerCase()===s.toLowerCase());return k?R.sk[k].r:null}
@@ -1151,10 +1162,13 @@ function preAtom(c,R,a,lr){a=a.trim();const lo=a.toLowerCase();let m;
  if((m=lo.match(/^(\w+) (connection|paradox|thesis)$/))){const k=CLS[c.cls];if(k&&k.sub.label.toLowerCase().includes(m[2]))return{ok:String(c.sub||'').toLowerCase().startsWith(m[1])};return{ok:k&&HE?false:null}}
  const hn=lo.replace(/ heritage$/,'');if(HE.some(h=>h.n.toLowerCase().includes(hn)))return{ok:!!c.heritage&&c.heritage.toLowerCase().includes(hn)};
  if(BG.some(b=>b.n.toLowerCase()===lo))return{ok:String(c.background||'').toLowerCase()===lo};
- if(lo==='spellcasting class feature')return{ok:['Mystic','Witchwarper'].includes(c.cls)||null};
+ if(lo==='spellcasting class feature')return{ok:!!(CLS[c.cls]||{}).caster||null};
+ if((m=lo.match(/^([\w+]+) exocortex$/)))return{ok:exoOf(c).some(x=>x.toLowerCase()===m[1])};
+ if((m=lo.match(/^([\w+]+) programming language$/)))return{ok:String(plangOf(c)).toLowerCase()===m[1]};
+ if(lo==='administrator privileges')return{ok:c.cls==='Technomancer'&&c.level>=19};
  if(lo==='focus pool')return{ok:(c.spells.focus||[]).some(Boolean)||null};
  return{ok:null}}
-function preMissing(c,R,f){if(!f||!f.pre)return[];return f.pre.split(/;\s*/).filter(part=>{let lr='';const res=part.split(/ or /i).map(a=>{const x=preAtom(c,R,a,lr);if(x.r)lr=x.r;return x.ok});return res.every(v=>v===false)})}
+function preMissing(c,R,f){if(!f||!f.pre)return[];return f.pre.split(/;\s*/).filter(part=>{let lr='';const res=part.replace(/^([\w+]+) or ([\w+]+) (exocortex|programming language)$/i,'$1 $3 or $2 $3').split(/ or /i).map(a=>{const x=preAtom(c,R,a,lr);if(x.r)lr=x.r;return x.ok});return res.every(v=>v===false)})}
 // traits a versatile heritage gives (its own name for Player Core's Borai and Prismeni)
 function hTraits(c){const h=byName(HE,c.heritage);return h&&h.anc==='versatile'?String(h.tr||h.n).toLowerCase().split(', '):[]}
 // ---------- archetypes (data/archetypes.json from tools/archetypes.py) ----------
@@ -1186,7 +1200,13 @@ const subOpts=cl=>Object.keys((CLS[cl]||{sub:{opts:{}}}).sub.opts);
 const ARCHOPT={'Envoy Dedication':[{label:'Trained in',opts:()=>['Deception','Diplomacy','Intimidation']}],
  'Mystic Dedication':[{label:'Connection',opts:()=>subOpts('Mystic')}],
  'Witchwarper Dedication':[{label:'Paradox',opts:()=>subOpts('Witchwarper')},{label:'Spellcasting attribute',opts:()=>['Int','Cha']}],
- 'Specialized Operative':[{label:'Specialization',opts:()=>subOpts('Operative')}]};
+ 'Specialized Operative':[{label:'Specialization',opts:()=>subOpts('Operative')}],
+ 'Mechanic Dedication':[{label:'Exocortex',opts:()=>subOpts('Mechanic')}],
+ 'Expert Mechanic':[{label:'Expert in',opts:()=>['Computers','Crafting']}],
+ 'Technomancer Dedication':[{label:'Programming language',opts:()=>subOpts('Technomancer')}],
+ 'Exocortex Experimenter':[{label:'New exocortex',opts:c=>subOpts('Mechanic').filter(x=>x!==c.sub)},{label:'Second new exocortex (12th level, take the feat again)',opts:c=>subOpts('Mechanic').filter(x=>x!==c.sub)}],
+ 'Cross-Platform Application':[{label:'Programming language',opts:c=>subOpts('Technomancer').filter(x=>x!==plangOf(c))}],
+ 'Hardware Expansion':[{label:'Programming language',opts:c=>subOpts('Technomancer').filter(x=>x!==plangOf(c))}]};
 const ao=(c,n,i)=>((c.archOpt||{})[n+(i?'#'+(i+1):'')])||'';
 const subSk=(cl,o)=>o&&CLS[cl]&&CLS[cl].sub.opts[o]?CLS[cl].sub.opts[o].sk||'':'';
 // what each archetype feat does to the numbers (Player Core / Galaxy Guide text). train: trained skills; up: {skill: rank, or 'up' = trained, expert if already trained};
@@ -1204,29 +1224,34 @@ const ARCHFX={
  'Xenoarchaeologist Dedication':()=>({up:{Society:2,Thievery:2},sit:[['Society',1,'circumstance to Recall Knowledge (and Delve Lore) while Investigating — Xenoarchaeologist Dedication']],note:'Additional Lore for Delve Lore (add it as a Lore).'}),
  'Starfinder Field Agent Dedication':()=>({up:{Society:2},note:'Additional Lore for Starfinder Society Lore (add it as a Lore).'}),
  'AbadarCorp Rep Dedication':()=>({note:'Additional Lore for Business or Corporate Lore (add it as a Lore).'}),
+ 'Mechanic Dedication':c=>({train:['Computers','Crafting'],note:"Custom Rig and Exocortex (no Modify on the exocortex, no exocortex mods); trained in mechanic class DC. If you were already trained in Computers and Crafting, add a skill of your choice in Extra trainings."}),
+ 'Expert Mechanic':c=>({up:ao(c,'Expert Mechanic')?{[ao(c,'Expert Mechanic')]:2}:{},note:'Expert in mechanic class DC. If you were already expert in Computers and Crafting, raise another trained skill instead.'}),
+ "Mechanic's Ingenuity":()=>({note:"Mechanic's Ingenuity at 6th and 14th level: an extra skill increase for Computers or Crafting and an extra Computers or Crafting skill feat (add them by hand)."}),
+ 'Technomancer Dedication':c=>({note:`Overclock Gear and your programming language's overclock boost${ao(c,'Technomancer Dedication')?' ('+ao(c,'Technomancer Dedication')+')':''}; technomancer archetype spellcasting (Spells tab).`}),
  'Knight of Golarion Dedication':()=>({note:'Trained in two of Golarion Lore, Iomedae Lore or a lost-Golarion culture Lore (add them as Lores).'})};
 function archFxAll(c){const o={train:[],up:{},armor:0,guns:0,bulk:0,notes:[],sit:[]};
  Object.keys(ARCHFX).forEach(n=>{if(!hasFeat(c,n))return;const x=ARCHFX[n](c,c.level)||{};(x.train||[]).filter(Boolean).forEach(s=>o.train.push(s));Object.assign(o.up,x.up||{});
   if(x.armor)o.armor=1;if(x.guns)o.guns=1;o.bulk+=x.bulk||0;if(x.note)o.notes.push([n,x.note]);(x.sit||[]).forEach(s=>o.sit.push(s))});return o}
 // feats that grant feats (Player Core p. 174): the gained feat is chosen under the feat (c.featGrant[slot id]) and counts as one feat for the dedication
-const GRANT={};[['Envoy','Leadership'],['Operative','Gunner'],['Soldier','Soldier Training'],['Solarian','Stellar Attunement'],['Mystic','Mysticism'],['Witchwarper','Distortion']].forEach(([cl,w])=>{
+const GRANT={};[['Envoy','Leadership'],['Operative','Gunner'],['Soldier','Soldier Training'],['Solarian','Stellar Attunement'],['Mystic','Mysticism'],['Witchwarper','Distortion'],['Mechanic','Engineering'],['Technomancer','Technomancy']].forEach(([cl,w])=>{
  GRANT['Basic '+w]={cls:cl,max:()=>2};GRANT['Advanced '+w]={cls:cl,max:c=>Math.floor(c.level/2)}});
 GRANT['Specialized Operative']={skill:c=>subSk('Operative',ao(c,'Specialized Operative')),max:c=>c.level};
 function grantSlot(c,id){const base=id.startsWith('g.')?id.slice(2):id,s=featSlots(c).find(x=>x.id===base);const g=s&&GRANT[c.feats[base]];if(!g)return null;
  return{id:'g.'+base,t:'Grant',l:g.max(c),cls:g.cls,skill:g.skill?g.skill(c):'',from:c.feats[base]}}
 // archetype spellcasting (Mystic / Witchwarper dedications): basic 1st-3rd rank slots at 4/6/8, expert 4th-6th at 12/14/16 (expert proficiency), master 7th-8th at 18/20
-function archCasts(c){return['Mystic','Witchwarper'].filter(cl=>hasFeat(c,cl+' Dedication')).map(cl=>{const L=c.level,o=ao(c,cl+' Dedication');
- const sub=CLS[cl].sub.opts[o]||{},keyA=cl==='Mystic'?'Wis':(ao(c,'Witchwarper Dedication',1)||'Int');const slots={};
+function archCasts(c){return['Mystic','Witchwarper','Technomancer'].filter(cl=>cl!==c.cls&&hasFeat(c,cl+' Dedication')).map(cl=>{const L=c.level,o=ao(c,cl+' Dedication');
+ const sub=CLS[cl].sub.opts[o]||{},keyA=cl==='Mystic'?'Wis':cl==='Technomancer'?'Int':(ao(c,'Witchwarper Dedication',1)||'Int');const slots={};
  if(hasFeat(c,'Basic '+cl+' Spellcasting')){slots[1]=1;if(L>=6)slots[2]=1;if(L>=8)slots[3]=1}
  if(hasFeat(c,'Expert '+cl+' Spellcasting')){slots[4]=1;if(L>=14)slots[5]=1;if(L>=16)slots[6]=1}
  if(hasFeat(c,'Master '+cl+' Spellcasting')){slots[7]=1;if(L>=20)slots[8]=1}
  const r=hasFeat(c,'Master '+cl+' Spellcasting')?3:hasFeat(c,'Expert '+cl+' Spellcasting')?2:1;
- return{cl,sub:o,trad:sub.trad||'',keyA,r,slots,sig:hasFeat(c,'Master '+cl+' Spellcasting')?3:hasFeat(c,'Expert '+cl+' Spellcasting')?2:L>=6&&hasFeat(c,'Basic '+cl+' Spellcasting')?1:0}})}
+ if(cl==='Technomancer'&&hasFeat(c,'Parallel Computing')){const rs=Object.keys(slots).map(Number).sort((x,y)=>y-x);rs.slice(2).forEach(x=>slots[x]=2)}
+ return{cl,sub:o,trad:sub.trad||'',keyA,r,slots,prep:cl==='Technomancer',sig:cl==='Technomancer'?0:hasFeat(c,'Master '+cl+' Spellcasting')?3:hasFeat(c,'Expert '+cl+' Spellcasting')?2:L>=6&&hasFeat(c,'Basic '+cl+' Spellcasting')?1:0}})}
 function featFits(f,slot,c){if(slot.t==='Grant'){if(f.l>slot.l||isDed(f))return false;const T=f.tr.toLowerCase().split(', ');if(slot.cls)return T.includes(slot.cls.toLowerCase());return/\bgs\b|skill/.test(f.tr.toLowerCase())&&(!slot.skill||new RegExp('\\b'+slot.skill+'\\b','i').test(f.pre||''))}
  const al=slot.t==='Class'&&!f.tr.toLowerCase().split(', ').includes(c.cls.toLowerCase())?addLvl(c,f.n):null;if(al!==null)return al<=slot.l;if(f.l>slot.l)return false;const tr=f.tr.toLowerCase();if(/\blineage\b/.test(tr)&&slot.l>1)return false;
  if(slot.t==='Ancestry'){const T=tr.split(', ');return T.includes(c.ancestry.toLowerCase())||hTraits(c).some(x=>T.includes(x))||!!stdOf(c,f.n)}
  if(slot.t==='Class'){const T=tr.split(', ');return T.includes(c.cls.toLowerCase())||T.includes('archetype')||T.includes('dedication')}
- if(slot.t==='Skill')return /\bgs\b|skill/.test(tr);
+ if(slot.t==='Skill')return /\bgs\b|skill/.test(tr)&&(!slot.sk||slot.sk.some(x=>new RegExp('\\b'+x+'\\b','i').test(f.pre||'')));
  if(slot.t==='General')return /\bgs\b|general/.test(tr);return true}
 
 /* ---------- dice ---------- */
@@ -1383,7 +1408,7 @@ function idxCard(c,R,e,I){const sp=e.name?byName(SP,e.name):null;const sig=e.kin
 // archetype spellcasting card (Mystic / Witchwarper dedications): its own attack, DC, cantrips, repertoire and slots, kept in c.archSp[class]
 function archStats(c,R,a){const atk=R.at[a.keyA]+pb(a.r,c.level);return{atk,dc:10+atk,mr:Math.max(1,Math.ceil(c.level/2))}}
 function archCastCard(c,R){return archCasts(c).map(a=>{const st=(c.archSp||{})[a.cl]||{},S=archStats(c,R,a),tl=(a.trad||'')[0],base='archSp.'+a.cl;
- const pool=(k,r)=>SP.filter(s=>s.t===k&&(k!=='S'||s.r<=r)&&(!tl||s.trad.includes(tl))&&srcOn(c,s)).sort((x,y)=>x.n.localeCompare(y.n));
+ const pool=(k,r)=>SP.filter(s=>s.t===k&&(k!=='S'||s.r<=parseInt(r))&&(!tl||s.trad.includes(tl))&&srcOn(c,s)).sort((x,y)=>x.n.localeCompare(y.n));
  const pick=(k,v,list)=>`<select id="${k}" data-k="${k}" aria-label="Spell">${opt('','— choose —',v)}${list.map(s=>opt(s.n,s.n+(s.t==='S'?` (rank ${s.r})`:''),v)).join('')}</select>`;
  const cast=(kind,r,n,dis)=>n&&byName(SP,n)?`<button type="button" class="castbtn" data-acast="${a.cl}|${kind}|${r}|${esc(n)}"${dis?' disabled title="Slot used — a Full rest restores it"':''}>Cast</button>`:'';
  const line=(k,n,kind,r,extra,dis)=>{const s=byName(SP,n);return`<div class="feat spl"><div class="row" style="align-items:center">${pick(k,n,pool(kind==='c'?'C':'S',r))}${extra||''}${cast(kind,r,n,dis)}</div>${s?`<p class="mute" style="margin:4px 0 0">${esc(dsc(s))} ${ilink('spell',s.n,'','Details for '+s.n)}</p>`:''}</div>`};
@@ -1391,9 +1416,78 @@ function archCastCard(c,R){return archCasts(c).map(a=>{const st=(c.archSp||{})[a
  return`<div class="card"><h2>${a.cl} Archetype Spells</h2>
  <p class="mute">Spell attack ${R0(a.cl+' archetype spell attack',S.atk,'atk '+sg(S.atk))} · DC ${S.dc} · ${a.trad?esc(a.trad.toLowerCase()):'choose a '+esc(CLS[a.cl].sub.label.toLowerCase())+' under the dedication on the Feats tab'} · ${esc(a.keyA)} · ${RANKS[a.r]}. Cantrips heighten to rank ${S.mr}.${a.sig?` You can choose ${a.sig} signature spell${a.sig>1?'s':''} from this repertoire.`:''}</p>
  <h3>Cantrips</h3>${[0,1].map(i=>line(`${base}.cant.${i}`,(st.cant||[])[i]||'','c',S.mr)).join('')}
- ${ranks.length?`<h3>Spell slots (one per rank)</h3>${ranks.map(r=>{const used=!!(st.used||{})[r];return line(`${base}.rep.${r}`,(st.rep||{})[r]||'','s',r,`<label class="archslot"><input type="checkbox" data-k="${base}.used.${r}"${used?' checked':''}> Rank ${r} slot used</label>`,used)}).join('')}`:`<p class="mute">Spell slots start with Basic ${a.cl} Spellcasting.</p>`}
+ ${ranks.length?`<h3>${a.prep?'Prepared spell slots':'Spell slots'} (${ranks.some(r=>a.slots[r]>1)?'Parallel Computing adds a second slot below your two highest ranks':'one per rank'})</h3>${a.prep?'<p class="mute">Prepare a spell from your spell database in each slot during your daily preparations.</p>':''}${ranks.map(r=>Array.from({length:a.slots[r]},(_,j)=>{const key=j?r+'b':r;const used=!!(st.used||{})[key];return line(`${base}.rep.${key}`,(st.rep||{})[key]||'','s',key,`<label class="archslot"><input type="checkbox" data-k="${base}.used.${key}"${used?' checked':''}> Rank ${r} slot${a.slots[r]>1?' '+(j+1):''} used</label>`,used)}).join('')).join('')}`:`<p class="mute">Spell slots start with Basic ${a.cl} Spellcasting.</p>`}
  </div>`}).join('')}
-function archCastText(c,R){return archCasts(c).map(a=>{const st=(c.archSp||{})[a.cl]||{},S=archStats(c,R,a);return`${a.cl} archetype (${a.trad||'no tradition yet'}, ${a.keyA}, attack ${sg(S.atk)}, DC ${S.dc}): cantrips ${(st.cant||[]).filter(Boolean).join(', ')||'—'}; ${Object.keys(a.slots).map(r=>`rank ${r}: ${(st.rep||{})[r]||'—'}`).join('; ')||'no slots yet'}`}).join(' · ')}
+function archCastText(c,R){return archCasts(c).map(a=>{const st=(c.archSp||{})[a.cl]||{},S=archStats(c,R,a);return`${a.cl} archetype (${a.trad||'no tradition yet'}, ${a.keyA}, attack ${sg(S.atk)}, DC ${S.dc}): cantrips ${(st.cant||[]).filter(Boolean).join(', ')||'—'}; ${Object.keys(a.slots).map(r=>`rank ${r}: ${[(st.rep||{})[r],a.slots[r]>1?(st.rep||{})[r+'b']:null].filter(x=>x!==null).map(x=>x||'—').join(', ')}`).join('; ')||'no slots yet'}`}).join(' · ')}
+// ---------- Tech Core classes: Mechanic and Technomancer ----------
+// PLANG: programming languages {name: {cache: {rank: spell}, hacks: [initial, advanced, greater], shape: spellshape feat, blocks: {firmware, overclock boost/pulse, jailbreaks: text}}}
+const PLANG=DATA.PLANG||{};
+function plangOf(c){return c.cls==='Technomancer'?(c.sub||''):(hasFeat(c,'Technomancer Dedication')?ao(c,'Technomancer Dedication'):'')}
+// the firmware enhancement applies to technomancers, and to the archetype only with the Firmware Enhancement feat
+function firmware(c){return c.cls==='Technomancer'?(c.sub||''):hasFeat(c,'Firmware Enhancement')?plangOf(c):''}
+const plBlock=(pl,re)=>{const k=Object.keys(pl.blocks||{}).find(x=>re.test(x));return k?[k,pl.blocks[k]]:null};
+// exocortexes: the mechanic's own (or the Mechanic Dedication's) plus Exocortex Experimenter's picks
+function exoOf(c){const o=[];const own=c.cls==='Mechanic'?c.sub:hasFeat(c,'Mechanic Dedication')?ao(c,'Mechanic Dedication'):'';if(own)o.push(own);
+ const n=featCount(c,'Exocortex Experimenter');for(let i=0;i<Math.min(2,n);i++){const v=ao(c,'Exocortex Experimenter',i);if(v&&!o.includes(v))o.push(v)}return o}
+// Technomancer spells per day (Tech Core): 2 slots of a new rank at the odd level it arrives, 3 from the next level; one 10th-rank slot
+// at 19th (Administrator Privileges; two with Root Access). Cache Caster adds a slot of your highest rank (1st-9th) for spell cache spells only.
+function cacheCasterRank(c){if(!hasFeat(c,'Cache Caster'))return 0;let t=0;for(let r=1;r<=9;r++)if(c.level>=2*r-1)t=r;return t}
+function prepSlots(c){const L=c.level,o={};for(let r=1;r<=9;r++){const u=2*r-1;o[r]=L>=u?(L===u?2:3):0}o[10]=L>=19?(hasFeat(c,'Root Access')?2:1):0;const cc=cacheCasterRank(c);if(cc)o[cc]++;return o}
+// spell cache: the programming language's spell for each rank you can cast, plus Expanded Cache / Spell Library picks
+function cacheOf(c){if(c.cls!=='Technomancer')return[];const pl=PLANG[c.sub]||{cache:{}},out=[];
+ for(let r=1;r<=9;r++)if(c.level>=2*r-1&&pl.cache[r])out.push({n:pl.cache[r],r,src:c.sub});
+ const x=c.spells.cacheX||{};Object.keys(x).forEach(k=>{const n=x[k],sp=byName(SP,n);if(n&&sp&&!out.some(o=>o.n===n))out.push({n,r:sp.r,src:/^L/.test(k)?'Spell Library':'Expanded Cache'})});return out}
+// focus spells you get automatically (magic hacks)
+function autoFocus(c){const o=[],pl=PLANG[plangOf(c)];
+ if(pl){if(c.cls==='Technomancer'||hasFeat(c,'Basic Magic Hack'))o.push([pl.hacks[0],c.cls==='Technomancer'?'initial magic hack':'Basic Magic Hack']);
+  if(hasFeat(c,'Advanced Magic Hack'))o.push([pl.hacks[1],'Advanced Magic Hack']);if(hasFeat(c,'Greater Magic Hack'))o.push([pl.hacks[2],'Greater Magic Hack'])}
+ const xp=hasFeat(c,'Cross-Platform Application')&&PLANG[ao(c,'Cross-Platform Application')];if(xp){o.push([xp.hacks[0],'Cross-Platform Application']);if(hasFeat(c,'Advanced Cross-Platform Application'))o.push([xp.hacks[1],'Advanced Cross-Platform Application'])}
+ ['Black Hat Trick','Jury-Rigged Turbocharge','Liminal Hyperlink','Speedrun'].forEach(n=>{if(hasFeat(c,n))o.push([n,'feat'])});
+ return o.filter(x=>x[0]&&byName(SP,x[0]))}
+// focus spells offered in the picker: your class's (and your archetypes' classes'), or ones with no class
+const focusOK=(c,s)=>!s.cl||s.cl===c.cls||hasFeat(c,s.cl+' Dedication');
+// prepared slots: c.spells.prep[rank][i] = spell, c.spells.px[rank][i] = expended; c.spells.used[rank] mirrors the expended count
+function prepOf(c,r){const a=((c.spells.prep||{})[r]||[]).slice();return a}
+function pxSync(c){const px=c.spells.px||{};const u={};Object.keys(px).forEach(r=>{const n=Object.values(px[r]||{}).filter(Boolean).length;if(n)u[r]=n});c.spells.used=u}
+// mods a mechanic knows: the Modify action's own list, exocortex mods and the mods feats add (names read from the rules text)
+function modsOf(c){const pull=h=>{const o=[];String(h||'').replace(/<strong>((?:(?!<\/strong>).){3,160})<\/strong>(\s*\([^)]*\))?/g,(m,a,b)=>{const t=(a+(b||'')).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().replace(/:$/,'');const x=t.match(/^([^():]{3,40}?)\s*\((.+)\):?$/);if(x)o.push({n:x[1].trim(),on:x[2].trim()});return m});return o};
+ const out=[];const add=(arr,src)=>arr.forEach(x=>{if(!out.some(y=>y.n===x.n))out.push(Object.assign(x,{src}))});
+ if(c.cls==='Mechanic'||hasFeat(c,'Modify')){add(pull(rulesOf('action','Modify')),'Modify');if(c.cls==='Mechanic'&&c.level>=5||featCount(c,'Modify')>1)add(pull((CF.Mechanic||[]).map(f=>f.n==='Damage Customizations'?f.h:'').join('')),'Damage Customizations');
+  exoOf(c).forEach(x=>add(pull(rulesOf('sub',x)),x+' exocortex'));
+  FT.forEach(f=>{if(f.src==='TC'&&/mechanic/i.test(f.tr)&&hasFeat(c,f.n)&&/new mods?\b/i.test(rulesOf('feat',f.n)||''))add(pull(rulesOf('feat',f.n)),f.n)})}
+ return out}
+function techCard(c,R){const pl=PLANG[plangOf(c)],ex=exoOf(c),L=c.level,at=R.at;let h='';
+ if(pl&&(c.cls==='Technomancer'||hasFeat(c,'Technomancer Dedication')))h+=ocCard(c,R,pl);
+ if(ex.length){const mines=4+Math.max(0,at.Int)+2*Math.floor(L/5),md=Math.floor((L-1)/2)+2,burst=L>=15?20:L>=10?15:10,dc=R.classDC;
+  const tHp=10+(2+at.Int)*L,tHard=L>=15?20:L>=10?15:L>=5?10:5,tSave=at.Int+pb(L>=15?3:L>=10?2:1,L);const mods=modsOf(c);const mc=c.mech||{};
+  h+=`<div class="card tight techcard"><h2>Exocortex</h2>${ex.map(x=>`<div class="exo"><h3>${ilink('sub',x)}${x!==ex[0]?' <span class="ab">Exocortex Experimenter</span>':''}</h3>${
+   x==='Mine'?`<p>${mines} mines a day (also the most you can carry); craft 2 more per 10 minutes of exploration. Deploy Mine (60 ft), Detonate Mine within 150 ft (1 action, or a reaction when a creature enters or leaves a square within ${burst} ft).</p>
+    <div class="row exorow"><div><label>Mines left</label>${track('mech.mines',Math.min(mines,mc.mines==null?mines:+mc.mines),mines,'Mines','mines')}</div></div>
+    <p>Detonate: ${burst}-foot burst, <button type="button" class="linkbtn" data-dmg="${md}d6" data-lbl="Mine (fire or piercing)">${md}d6</button> fire or piercing, basic Reflex DC ${dc}.</p>`
+   :x==='Turret'?`<p>Turret (deploy within 30 ft, fire within 150 ft): AC ${dc} · HP ${tHp} · Hardness ${tHard} · Fortitude and Reflex ${sg(tSave)} · uses your attack modifier and multiple attack penalty; a commercial martial ranged weapon with two upgrade slots on your custom rig. Regains 5 HP at the end of your turn while stored.</p>
+    <div class="row exorow"><div><label for="mech.thp">Turret HP</label>${inp('mech.thp',mc.thp==null?tHp:mc.thp,'number')}</div></div>`
+   :`<p>Drone: a robot companion you control within 150 ft; two extra commercial customizations; repaired during daily preparations. Its stat block arrives with the Companion tab (Tech Core Phase 4) — track it in Notes until then.</p>`}</div>`).join('')}
+  ${mods.length?`<h3>Mods (Modify, 1 action${L>=19&&c.cls==='Mechanic'?'; once per round as a free action':''})</h3><div class="modchips">${mods.map(m=>`<span class="dchip" title="${esc(m.on)} — ${esc(m.src)}"><b>${esc(m.n)}</b> <span class="mute">${esc(m.on)}</span></span>`).join('')}</div>
+   <p class="mute">A mod lasts until the end of your next turn${c.cls==='Mechanic'&&L>=15?'; Manifold Mods: apply two at once':''}. Full text: ${ilink('act','Modify','Modify')}.</p>`:''}
+  ${c.cls==='Mechanic'&&L>=13?`<div class="row exorow"><div style="flex:1"><label for="mech.endur">Enduring mod${hasFeat(c,'Extra Enduring Mods')?'s (three items)':''} today (24 hours)</label>${inp('mech.endur',mc.endur||'','text','Item and mod')}</div></div>`:''}</div>`}
+ return h}
+// one-line summaries for Print and Word
+function techText(c,R){const o=[],L=c.level,at=R.at,ex=exoOf(c),mc=c.mech||{};
+ ex.forEach(x=>{if(x==='Mine'){const m=4+Math.max(0,at.Int)+2*Math.floor(L/5);o.push(`Mine exocortex: ${m} mines a day; Detonate Mine ${Math.floor((L-1)/2)+2}d6 fire or piercing, ${L>=15?20:L>=10?15:10}-foot burst, basic Reflex DC ${R.classDC}.`)}
+  else if(x==='Turret')o.push(`Turret exocortex: AC ${R.classDC}, HP ${10+(2+at.Int)*L}, Hardness ${L>=15?20:L>=10?15:L>=5?10:5}, Fortitude and Reflex ${sg(at.Int+pb(L>=15?3:L>=10?2:1,L))}; Strikes use your attack modifier.`);
+  else o.push('Drone exocortex: robot companion (stat block with the Companion tab).')});
+ const md=modsOf(c);if(md.length)o.push('Mods: '+md.map(m=>m.n).join(', ')+(mc.endur?` · Enduring mod: ${mc.endur}`:''));
+ const pl=PLANG[plangOf(c)];if(pl){const b=plBlock(pl,/^Overclock Boost/);o.push(`Programming language ${plangOf(c)}: spellshape ${pl.shape}${b?'; '+b[0]+': '+b[1]:''}${(c.oc||{}).item?' · Overclocked gear: '+c.oc.item:''}`)}
+ return o}
+function ocCard(c,R,pl){const oc=c.oc||{},L=c.level,isC=c.cls==='Technomancer';const boost=plBlock(pl,/^Overclock Boost/),pulse=plBlock(pl,/^Overclock Pulse/),bj=plBlock(pl,/^Basic Jailbreak/),aj=plBlock(pl,/^Advanced Jailbreak/);
+ const jail=isC?L>=3:hasFeat(c,'Jailbreak the System'),pulseOn=isC||hasFeat(c,'Overclock Pulse Expert');const hx=hasFeat(c,'Hardware Expansion')&&PLANG[ao(c,'Hardware Expansion')];const hb=hx&&plBlock(hx,/^Overclock Boost/);
+ return`<div class="card tight techcard"><div class="sphead"><h2>Overclock</h2><div class="spres"><button type="button" class="${oc.on?'':'ghost '}sm" data-oc="1" aria-pressed="${!!oc.on}">${oc.on?'Overclocked — end it':'Overclock Gear'}</button></div></div>
+ <p class="mute">Free action, once a round, when you Cast a Spell from a slot: one ${esc(boost?boost[0].replace(/^Overclock Boost\s*/,'').replace(/[()]/g,''):'tech item')} becomes overclocked for 1 minute (only one at a time).</p>
+ <div class="row exorow"><div style="flex:1"><label for="oc.item">Overclocked gear</label>${inp('oc.item',oc.item||'','text','Which item')}</div></div>
+ ${boost?`<p><b>${esc(boost[0])}.</b> ${esc(boost[1])}</p>`:''}${hb?`<p><b>${esc(hb[0])} (Hardware Expansion, ${esc(ao(c,'Hardware Expansion'))}).</b> ${esc(hb[1])}</p>`:''}
+ ${pulse&&pulseOn?`<p><b>Overclock Pulse:</b> ${ilink('act',pulse[0].split('—')[1]||'',pulse[0].split('—')[1]||'')}${pulse[1]?' — '+esc(pulse[1]):''}</p>`:''}
+ ${jail?`<p><b>Jailbreak Spell</b> (free action, needs overclocked gear): apply a 1-action technomancer spellshape to your next spell; your gear stops being overclocked. With ${esc(pl.shape)}${bj?` — ${esc(bj[0].replace(/^Basic Jailbreak \\(3rd\\)—/,''))}: ${esc(bj[1])}`:''}${aj&&isC&&L>=8?` <br><b>${esc(aj[0].replace(/^Advanced Jailbreak \\(8th\\)—/,''))}</b> (8th): ${esc(aj[1])}`:''}</p>`:''}
+ </div>`}
 function innSigCard(c,R){const L=spellIndex(c),I=innStats(c,R);const inn=L.filter(e=>e.kind!=='sig'),sig=L.filter(e=>e.kind==='sig');
  const legacy=[c.spells.innate?`<label style="margin-top:8px" for="spells.innate">Older notes (from the text box this list replaced)</label>${ta('spells.innate',c.spells.innate)}`:'',c.spells.sig?`<label style="margin-top:6px" for="spells.sig">Older signature notes</label>${inp('spells.sig',c.spells.sig)}`:''].join('');
  return`<datalist id="dlAllSp">${SP.filter(x=>srcOn(c,x)).map(x=>`<option value="${esc(x.n)}">`).join('')}</datalist><div class="card"><h2>Innate &amp; Signature Spells</h2>
@@ -1596,6 +1690,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
 </div>
 <div class="dnd">
  <section class="dcol">
+  ${techCard(c,R)}
   ${fxCard(c,R)}
   ${actsView(c)}
  </section>
@@ -1655,35 +1750,66 @@ function vGear(c,R){const ar=armorOf(c);
 /* ---------- SPELLS ---------- */
 function vSpells(c,R){const k=CLS[c.cls];const tl=R.trad?R.trad[0]:'';
  const okTrad=s=>!tl||s.trad.includes(tl);
- const cantr=SP.filter(s=>s.t==='C'&&okTrad(s)&&srcOn(c,s)),focus=SP.filter(s=>s.t==='F'&&srcOn(c,s));
+ const cantr=SP.filter(s=>s.t==='C'&&okTrad(s)&&srcOn(c,s)),focus=SP.filter(s=>s.t==='F'&&srcOn(c,s)&&focusOK(c,s));
  let dls=`<datalist id="dlC">${cantr.map(s=>`<option value="${esc(s.n)}">${esc(dsc(s))}</option>`).join('')}</datalist><datalist id="dlF">${focus.map(s=>`<option value="${esc(s.n)}">Rank ${s.r}</option>`).join('')}</datalist>`;
  for(let r=1;r<=10;r++)if(R.slots[r])dls+=`<datalist id="dlS${r}">${SP.filter(s=>s.t==='S'&&s.r<=r&&okTrad(s)&&srcOn(c,s)).map(s=>`<option value="${esc(s.n)}">Rank ${s.r} · ${esc(dsc(s))}</option>`).join('')}</datalist>`;
  const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
- const castBtn=(id,s)=>{if(!s)return'';const kind=id.startsWith('spells.cantrips')?'c':id.startsWith('spells.focus')?'f':'r';const r=kind==='r'?+id.split('.')[2]:0;
+ const castBtn=(id,s)=>{if(!s||id.startsWith('spells.db'))return'';if(id.startsWith('spells.prep.')){const [,,r,i]=id.split('.');const ex=!!((c.spells.px||{})[r]||{})[i];
+   return ex?`<button type="button" class="sigbtn on" data-pxr="${r}|${i}" title="Expended — tap to restore this slot">Expended</button>`:`<button type="button" class="castbtn" data-cast="p" data-r="${r}" data-i="${i}" data-n="${esc(s.n)}" title="Cast (expends this prepared slot)">Cast</button>`}
+  const kind=id.startsWith('spells.cantrips')?'c':id.startsWith('spells.focus')?'f':'r';const r=kind==='r'?+id.split('.')[2]:0;
   const left=kind==='r'?(R.slots[r]||0)-(+c.spells.used[r]||0):kind==='f'?+c.spells.fp||0:1;
   const lbl=kind==='c'?'Cast (cantrip)':kind==='f'?'Cast (1 Focus Point)':`Cast (rank ${r} slot)`;
   return`<button type="button" class="castbtn" data-cast="${kind}" data-r="${r}" data-n="${esc(s.n)}"${left<=0?' disabled':''} title="${left<=0?(kind==='f'?'No Focus Points left':'No rank '+r+' slots left'):lbl}">Cast</button>`};
+ const P={on:!!k.prepared,cache:k.prepared?cacheOf(c):[],cc:k.prepared?cacheCasterRank(c):0};P.db=new Set([...(c.spells.db||[]),...(c.spells.dbC||[])].filter(Boolean));P.inDb=n=>P.db.has(n)||P.cache.some(x=>x.n===n);P.cacheOnly=(r,id)=>+r===P.cc&&+id.split('.')[3]===R.slots[r]-1;
+ if(P.on){const dbS=[...P.db].map(n=>byName(SP,n)).filter(x=>x&&x.t==='S').concat(P.cache.map(x=>byName(SP,x.n)).filter(Boolean));let top=0;for(let r=1;r<=10;r++)if(R.slots[r])top=r;
+  dls+=`<datalist id="dlD">${SP.filter(s=>s.t==='S'&&s.r<=top&&okTrad(s)&&srcOn(c,s)).map(s=>`<option value="${esc(s.n)}">Rank ${s.r} · ${esc(dsc(s))}</option>`).join('')}</datalist>`;
+  for(let r=1;r<=10;r++)if(R.slots[r])dls+=`<datalist id="dlP${r}">${[...new Map(dbS.filter(s=>s.r<=r).map(s=>[s.n,s])).values()].sort((a,b)=>a.r-b.r||a.n.localeCompare(b.n)).map(s=>`<option value="${esc(s.n)}">Rank ${s.r}${P.cache.some(x=>x.n===s.n)?' · spell cache':''} · ${esc(dsc(s))}</option>`).join('')}</datalist>`}
  const acts=t=>{t=String(t||'');if(/^[123]$/.test(t))return t+(t==='1'?' action':' actions');if(/^\d+ to \d+$/.test(t))return t.replace(' to ','–')+' actions';if(t==='reaction')return'Reaction';if(t==='free')return'Free action';return t};
  const rng=s=>{const v=s.rg||s.range||'';return v?(/^\d+$/.test(v)?v+' feet':v):'—'};
  const sline=(id,val,kind,r)=>{const s=byName(SP,val);const res=kind==='f'?'1 Focus Point':'';
-  return`<div class="feat spl"><div class="spellrow"><input id="${id}" data-k="${id}" list="${kind==='c'?'dlC':kind==='f'?'dlF':'dlS'+r}" value="${esc(val||'')}" placeholder="Search spells">${kind==='r'&&s&&sigOK(c)?`<button type="button" class="sigbtn${(c.spells.sigR||{})[r]===s.n?' on':''}" data-sig="${r}|${esc(s.n)}" aria-pressed="${(c.spells.sigR||{})[r]===s.n}" title="${(c.spells.sigR||{})[r]===s.n?'Signature spell for rank '+r+' — tap to clear':'Make this your rank '+r+' signature spell (one per rank)'}">${(c.spells.sigR||{})[r]===s.n?'Signature':'Make signature'}</button>`:''}${castBtn(id,s)}</div>
+  return`<div class="feat spl"><div class="spellrow"><input id="${id}" data-k="${id}" list="${kind==='c'||kind==='dc'?'dlC':kind==='f'?'dlF':kind==='d'?'dlD':kind==='p'?'dlP'+r:'dlS'+r}" value="${esc(val||'')}" placeholder="${kind==='d'?'Add a spell to your database':kind==='dc'?'Add a cantrip to your database':'Search spells'}">${kind==='p'&&s&&!((c.spells.px||{})[r]||{})[id.split('.')[3]]&&P.cache.some(x=>x.r<=r)?`<button type="button" class="sigbtn" data-dlspell="${r}|${id.split('.')[3]}" title="Download Spell (free action, once per 10 minutes): replace this prepared spell with one from your spell cache">Download</button>`:''}${kind==='r'&&s&&sigOK(c)?`<button type="button" class="sigbtn${(c.spells.sigR||{})[r]===s.n?' on':''}" data-sig="${r}|${esc(s.n)}" aria-pressed="${(c.spells.sigR||{})[r]===s.n}" title="${(c.spells.sigR||{})[r]===s.n?'Signature spell for rank '+r+' — tap to clear':'Make this your rank '+r+' signature spell (one per rank)'}">${(c.spells.sigR||{})[r]===s.n?'Signature':'Make signature'}</button>`:''}${castBtn(id,s)}</div>
   ${s?`<div class="spstats"><div><span>Range</span><b>${esc(rng(s))}</b></div><div><span>${s.tg?'Targets':'Area'}</span><b>${esc(s.tg||s.ar||'—')}</b></div><div><span>Cost</span><b>${esc(acts(s.tm||s.act))}${res?' · '+res:''}${s.co?' · '+esc(s.co):''}</b></div>${s.df?`<div><span>Defense</span><b>${esc(s.df)}${/Fort|Ref|Will/.test(s.df)?` · DC ${R.spDC}`:s.df==='AC'?` · ${R0(s.n,R.spAtk,'atk '+sg(R.spAtk))}`:''}</b></div>`:''}${(()=>{const dk=spellDice(s,kind==='r'?r:R.maxRank);return dk.length?`<div><span>${dk.every(x=>x.h===1)?'Healing':dk.some(x=>x.h===2)?'Healing / damage':'Damage'}</span><b>${dk.map(x=>esc(x.f)+(x.t&&x.t!=='untyped'?' '+esc(x.t):'')).join(' + ')}</b></div>`:''})()}${s.du?`<div><span>Duration</span><b>${s.su?'Sustained, ':''}${esc(s.du)}</b></div>`:''}</div>
-  <div class="mute spdesc"><p class="spld">${s.r&&kind!=='c'?`<span class="tag">Rank ${s.r}</span> `:''}${srcTag(c,s)}${esc(s.ld||dsc(s))}</p>${ilink('spell',s.n,'','Details for '+s.n)}</div>${kind==='r'&&s.r>r?`<div class="warn">${esc(s.n)} is a rank ${s.r} spell — too high for a ${ord(r)}-rank slot.</div>`:kind==='c'&&s.t!=='C'?'<div class="warn">This isn\'t a cantrip.</div>':''}`:''}</div>`};
+  <div class="mute spdesc"><p class="spld">${s.r&&kind!=='c'?`<span class="tag">Rank ${s.r}</span> `:''}${srcTag(c,s)}${esc(s.ld||dsc(s))}</p>${ilink('spell',s.n,'','Details for '+s.n)}</div>${(kind==='r'||kind==='p')&&s.r>r?`<div class="warn">${esc(s.n)} is a rank ${s.r} spell — too high for a ${ord(r)}-rank slot.</div>`:(kind==='c'||kind==='dc')&&s.t!=='C'?'<div class="warn">This isn\'t a cantrip.</div>':kind==='d'&&s.t!=='S'?'<div class="warn">Cantrips go in the cantrip list above.</div>':kind==='p'&&P.cacheOnly(r,id)&&!P.cache.some(x=>x.n===s.n)?'<div class="warn">This Cache Caster slot only takes spells from your spell cache.</div>':kind==='p'&&!P.inDb(s.n)?`<div class="warn">${esc(s.n)} isn't in your spell database or spell cache.</div>`:kind==='c'&&P.on&&!P.inDb(s.n)?`<div class="warn">${esc(s.n)} isn't in your spell database.</div>`:''}`:''}</div>`};
  if(!k.caster)return dls+`<div class="spcol"><div class="card"><h2>Spells</h2><p class="mute">${esc(c.cls)}s don't cast spells from a repertoire.${archCasts(c).length?' Your archetype spellcasting is below.':''}</p></div>${archCastCard(c,R)}${innSigCard(c,R)}</div>`;
  const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);
  const fpMax=+c.spells.fpMax||1,fp=Math.min(+c.spells.fp||0,fpMax);
  const head=(title,res)=>`<div class="sphead"><h2>${title}</h2><div class="spres">${res}</div></div>`;
+ const aF=autoFocus(c);
+ const focusCard=()=>`<div class="card">${head('Focus Spells',`<div><label>Focus Points</label>${track('spells.fp',fp,fpMax,'Focus Points','focus')}</div><div><label>Pool max</label>${track('spells.fpMax',fpMax,3,'Focus pool max','focus')}</div>`)}
+  ${aF.map(([n,src])=>{const sp=byName(SP,n);return`<div class="feat spl"><div class="spellrow"><b class="autosp">${esc(n)}</b> <span class="ab">${esc(src)}</span>${castBtn('spells.focus.auto',sp)}</div><div class="mute spdesc"><p class="spld"><span class="tag">Rank ${sp.r}</span> ${esc(sp.ld||dsc(sp))}</p>${ilink('spell',n,'','Details for '+n)}</div></div>`}).join('')}
+  ${aF.length&&fpMax<Math.min(3,aF.length+(c.spells.focus||[]).filter(Boolean).length)?`<p class="warn">You have ${aF.length+(c.spells.focus||[]).filter(Boolean).length} focus spells: your pool holds that many Focus Points (at most 3). Raise Pool max.</p>`:''}
+  ${(c.spells.focus||[]).concat(['']).map((f,i)=>sline('spells.focus.'+i,f,'f')).join('')}</div>`;
+ if(k.prepared){const pl=PLANG[c.sub]||null,L=c.level,dbC=(c.spells.dbC||[]),db=(c.spells.db||[]),want=5+2*(L-1),nS=db.filter(Boolean).length,nC=dbC.filter(Boolean).length;
+  const cx=c.spells.cacheX||{},xRows=[];if(hasFeat(c,'Expanded Cache'))['E1','E2'].forEach(k2=>xRows.push([k2,'Expanded Cache']));if(hasFeat(c,'Spell Library'))for(let r=1;r<=9;r++)if(R.slots[r])xRows.push(['L'+r,'Spell Library, rank '+r]);
+  return dls+`<div class="spcol">
+ <div class="card"><h2>Spellcasting</h2><div class="big"><div class="stat hasdie">${DIE("Spell attack",R.spAtk,"corner")}<b>${sg(R.spAtk)}</b><span>Spell attack</span><small>${rk(R.spR)}</small></div><div class="stat"><b>${R.spDC}</b><span>Spell DC</span><small>${R.key}</small></div><div class="stat"><b>${R.maxRank}</b><span>Max rank</span></div></div>
+ <p class="mute">Arcane · Prepared caster · ${pl?'Programming language <b>'+esc(c.sub)+'</b>':'choose a programming language on Build'} · Cantrips are heightened to rank ${R.maxRank}</p>
+ <h3>Slots left today</h3><div class="slotinfo"><div><span>Focus</span><span class="sdots foc">${Array.from({length:fpMax},(_,i)=>`<i class="${i<fp?'on':''}"></i>`).join('')}</span></div>${ranks.map(r=>{const t=R.slots[r],l=t-(+c.spells.used[r]||0);return`<div><span>${r}</span><span class="sdots">${Array.from({length:t},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</span></div>`}).join('')}</div>
+ <p class="mute">Prepare spells from your spell database during your daily preparations; casting expends that slot. Full rest on the Sheet restores slots and Focus Points.</p></div>
+ ${techCard(c,R)}
+ ${pl?`<div class="card"><h2>Spell Cache</h2><p class="mute">Spells in your cache count as in your database. Download Spell (free action, once per 10 minutes) swaps an unexpended prepared spell for a cache spell of the same rank or lower, heightened to the slot.${P.cc?` Cache Caster: the last ${ord(P.cc)}-rank slot takes cache spells only.`:''}</p>
+  <div class="modchips">${P.cache.map(x=>`<span class="dchip"><b>${ilink('spell',x.n)}</b> <span class="mute">rank ${x.r} · ${esc(x.src)}</span></span>`).join('')||'<span class="mute">No cache spells yet.</span>'}</div>
+  ${xRows.length?`<h3>Added to your cache</h3>${xRows.map(([k2,lbl])=>`<div class="row exorow"><div style="flex:1"><label for="spells.cacheX.${k2}">${esc(lbl)}</label><input id="spells.cacheX.${k2}" data-k="spells.cacheX.${k2}" list="dlDB" value="${esc(cx[k2]||'')}" placeholder="A spell from your database"></div></div>`).join('')}<datalist id="dlDB">${db.filter(Boolean).map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>`:''}</div>`:''}
+ <div class="card">${head('Spell Database',`<div class="mute">${nC} cantrips · ${nS} spells</div>`)}
+  <p class="mute">Rules: 10 arcane cantrips and 5 1st-rank spells at 1st level, plus 2 spells each level after (${want} spells at level ${L}), plus any you learn with Learn a Spell. Spell cache spells don't need to be listed.</p>
+  <details${nC+nS?'':' open'}><summary>Cantrips (${nC})</summary>${dbC.concat(['']).map((n,i)=>sline('spells.dbC.'+i,n,'dc')).join('')}</details>
+  <details${nS?'':' open'}><summary>Spells (${nS})</summary>${db.concat(['']).map((n,i)=>sline('spells.db.'+i,n,'d')).join('')}</details></div>
+ ${focusCard()}
+ <div class="card">${head('Prepared Cantrips','<div class="mute">5 a day · unlimited casting, no slot used</div>')}${c.spells.cantrips.slice(0,5).map((n,i)=>sline('spells.cantrips.'+i,n,'c')).join('')}</div>
+ ${ranks.map(r=>{const arr=prepOf(c,r);const used=+c.spells.used[r]||0,t=R.slots[r];return`<div class="card">${head(ord(r)+' Rank',`<div class="slotpick"><span class="slotlbl">${t-used} of ${t} left</span></div>`)}
+  <p class="mute">${r===10?'Administrator Privileges: abilities that give extra slots or free casting don\'t work with 10th-rank slots. ':''}Prepare ${t} spell${t===1?'':'s'} of rank ${r} or lower (a lower-rank spell is heightened to ${ord(r)}); the same spell can fill several slots.</p>
+  ${Array.from({length:t},(_,i)=>(P.cacheOnly(r,'x.x.x.'+i)?'<div class="mute sm">Cache Caster slot — spell cache only</div>':'')+sline('spells.prep.'+r+'.'+i,arr[i],'p',r)).join('')}</div>`}).join('')}
+ ${innSigCard(c,R)}${archCastCard(c,R)}</div>`}
  return dls+`<div class="spcol">
  <div class="card"><h2>Spellcasting</h2><div class="big"><div class="stat hasdie">${DIE("Spell attack",R.spAtk,"corner")}<b>${sg(R.spAtk)}</b><span>Spell attack</span><small>${rk(R.spR)}</small></div><div class="stat"><b>${R.spDC}</b><span>Spell DC</span><small>${R.key}</small></div><div class="stat"><b>${R.maxRank}</b><span>Max rank</span></div></div>
  <p class="mute">Tradition: <b>${esc(R.trad||'choose a '+k.sub.label.toLowerCase()+' on Build')}</b> · Spontaneous caster · Cantrips are heightened to rank ${R.maxRank}</p>
  <h3>Slots left today</h3><div class="slotinfo"><div><span>Focus</span><span class="sdots foc">${Array.from({length:fpMax},(_,i)=>`<i class="${i<fp?'on':''}"></i>`).join('')}</span></div>${ranks.map(r=>{const t=R.slots[r],l=t-(+c.spells.used[r]||0);return`<div><span>${r}</span><span class="sdots">${Array.from({length:t},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</span></div>`}).join('')}</div>
  <p class="mute">Full rest on the Sheet restores slots and Focus Points.</p></div>
- <div class="card">${head('Focus Spells',`<div><label>Focus Points</label>${track('spells.fp',fp,fpMax,'Focus Points','focus')}</div><div><label>Pool max</label>${track('spells.fpMax',fpMax,3,'Focus pool max','focus')}</div>`)}
- ${(c.spells.focus||[]).concat(['']).map((f,i)=>sline('spells.focus.'+i,f,'f')).join('')}</div>
+ ${focusCard()}
  <div class="card">${head('Cantrips','<div class="mute">Unlimited — no slot used</div>')}${c.spells.cantrips.map((s,i)=>sline('spells.cantrips.'+i,s,'c')).join('')}</div>
  ${ranks.map(r=>{const arr=c.spells.rep[r]||[];const used=+c.spells.used[r]||0;return`<div class="card">${head(ord(r)+' Rank',(()=>{const t=R.slots[r],l=t-used;return`<div class="slotpick"><span class="slotlbl">${l} of ${t} left</span><span class="sdots big" role="group" aria-label="${ord(r)}-rank slots: ${l} of ${t} left">${Array.from({length:t},(_,i)=>`<button type="button" class="sdot${i<l?' on':''}" data-slotr="${r}" data-i="${i}" aria-label="${i<l?'Spend':'Restore'} ${ord(r)}-rank slot" title="${i<l?'Click to spend a slot':'Click to restore'}"></button>`).join('')}</span></div>`})())}
   <p class="mute">Repertoire: learn ${R.slots[r]} spells of rank ${r} or lower. Casting spends a slot; click a dot to spend or restore one.</p>${Array.from({length:R.slots[r]},(_,i)=>sline('spells.rep.'+r+'.'+i,arr[i],'r',r)).join('')}</div>`}).join('')}
- ${innSigCard(c,R)}</div>`}
+ ${innSigCard(c,R)}${archCastCard(c,R)}</div>`}
 
 /* ---------- NOTES ---------- */
 function notesCards(c){const n=c.notes;const f=(k,l)=>`<div><label>${l}</label>${inp('notes.'+k,n[k])}</div>`,t=(k,l)=>`<div><label>${l}</label>${ta('notes.'+k,n[k])}</div>`;
@@ -1777,7 +1903,7 @@ function renderPrint(){const c=ch(),R=calc(c),an=ANC[c.ancestry],ar=armorOf(c),s
  <h2>Perception, Speed, Class DC</h2><div class="pbox">Perception ${sg(R.perc)} (${RK[R.percR]}) · Speed ${R.speed} ft${R.speeds.map(x=>' · '+x.k+' '+x.v+' ft').join('')} · Class DC ${R.classDC}<br>Senses: ${esc(sensesOf(c,R).join(', '))}<br>Languages: ${esc([an.lang,c.langs].filter(Boolean).join(', '))}</div>
  <h2>Strikes</h2><table><tr><th>Weapon</th><th>Prof</th><th>Attack (1st / 2nd / 3rd)</th><th>Damage</th><th>Traits</th></tr>${st}</table></div><div><h2>Skills</h2><table>${sk}</table></div></div></div>`;
  const fs=featSlots(c).map(s=>`<tr><td>${s.l}</td><td>${s.t}</td><td>${esc(c.feats[s.id]||'')}</td></tr>`).join('');
- const p2=`<div class="pp">${head('Page 2 — Abilities and inventory')}<div class="pgrid"><div><h2>Feats</h2><div class="pbox">Heritage: ${esc(c.heritage)} · Background feat: ${esc((byName(BG,c.background)||{}).feat||'')}${(c.bonusFeats||[]).filter(Boolean).length?'<br>Bonus: '+esc(c.bonusFeats.filter(Boolean).join(', ')):''}${clsFeats(c).length?'<br>Class features: '+clsFeats(c).map(f=>esc(f.n)+' ('+f.l+')').join(', '):''}${(g=>g.length?'<br>Gained feats: '+g.join(', '):'')(featSlots(c).filter(s=>GRANT[c.feats[s.id]]&&(c.featGrant||{})[s.id]).map(s=>esc(c.featGrant[s.id])+' (from '+esc(c.feats[s.id])+')'))}${archCastText(c,R)?'<br>Archetype spellcasting: '+esc(archCastText(c,R)):''}${!(CLS[c.cls]||{}).caster&&(innateText(c)||c.spells.innate)?'<br>Innate spells: '+esc([innateText(c),c.spells.innate].filter(Boolean).join('; ')):''}</div><table><tr><th>Lvl</th><th>Type</th><th>Feat</th></tr>${fs}</table></div>
+ const p2=`<div class="pp">${head('Page 2 — Abilities and inventory')}<div class="pgrid"><div><h2>Feats</h2><div class="pbox">Heritage: ${esc(c.heritage)} · Background feat: ${esc((byName(BG,c.background)||{}).feat||'')}${(c.bonusFeats||[]).filter(Boolean).length?'<br>Bonus: '+esc(c.bonusFeats.filter(Boolean).join(', ')):''}${clsFeats(c).length?'<br>Class features: '+clsFeats(c).map(f=>esc(f.n)+' ('+f.l+')').join(', '):''}${(g=>g.length?'<br>Gained feats: '+g.join(', '):'')(featSlots(c).filter(s=>GRANT[c.feats[s.id]]&&(c.featGrant||{})[s.id]).map(s=>esc(c.featGrant[s.id])+' (from '+esc(c.feats[s.id])+')'))}${archCastText(c,R)?'<br>Archetype spellcasting: '+esc(archCastText(c,R)):''}${techText(c,R).map(x=>'<br>'+esc(x)).join('')}${!(CLS[c.cls]||{}).caster&&(innateText(c)||c.spells.innate)?'<br>Innate spells: '+esc([innateText(c),c.spells.innate].filter(Boolean).join('; ')):''}</div><table><tr><th>Lvl</th><th>Type</th><th>Feat</th></tr>${fs}</table></div>
  <div><h2>Inventory</h2><div class="pbox">Armor: ${esc(ar.n)} (bulk ${esc(ar.bulk||'—')})${(c.armorUp||[]).length?' — upgrades: '+esc(c.armorUp.map(upLbl).join(', ')):''}${sh?' · Shield: '+esc(sh.n):''}<br>Weapons: ${esc(c.weapons.map(w=>w.n).join(', '))}</div><table><tr><th>Item</th><th>Qty</th><th>Bulk</th><th>Notes</th></tr>${c.gear.map(g=>`<tr><td>${esc(g.n)}</td><td>${esc(g.qty)}</td><td>${esc(g.bulk)}</td><td>${esc(g.note||'')}${g.inv?' (invested)':''}</td></tr>`).join('')}</table>
  <div class="pbox" style="margin-top:6px">Bulk ${R.bulk} · Encumbered ${R.enc} · Max ${R.maxB} · Credits ${esc(c.credits)} · UPB ${esc(c.upb)}</div></div></div></div>`;
  const n=c.notes;const p3=`<div class="pp">${head('Page 3 — Notes and actions')}<div class="pgrid"><div><h2>Origin &amp; Appearance</h2><div class="pbox">Port of call: ${esc(n.port)} · Homeworld: ${esc(n.home)} · Age ${esc(n.age)} · ${esc(n.gender)} · ${esc(n.height)} · ${esc(n.weight)}<br>${esc(n.appearance)}</div>
@@ -1786,8 +1912,8 @@ function renderPrint(){const c=ch(),R=calc(c),an=ANC[c.ancestry],ar=armorOf(c),s
  <div><h2>Actions &amp; Reactions</h2>${c.actions.map(a=>`<div class="pbox"><b>${esc(a.name)}</b> ${actIcon(a.act)} ${esc(a.traits)}${(P=>['Frequency','Trigger','Requirements'].filter(k=>P.H[k]).map(k=>'<br>'+k+': '+esc(P.H[k])).join('')+'<br>'+esc(P.body))(actParts(a))}</div>`).join('')}${R.F.acts.map(a=>`<div class="pbox"><b>${esc(a.src)}</b> ${actIcon(a.a)} ${esc(a.f||'')}${a.uses?' ☐'.repeat(a.uses):''}<br>${esc(a.t)}</div>`).join('')}</div></div></div>`;
  const k=CLS[c.cls];let p4='';if(k.caster){const ranks=[];for(let r=1;r<=10;r++)if(R.slots[r])ranks.push(r);
   p4=`<div class="pp">${head('Page 4 — Spells')}<div class="pbox">Tradition ${esc(R.trad)} · Spell attack ${sg(R.spAtk)} (${RK[R.spR]}) · Spell DC ${R.spDC} · Slots: ${ranks.map(r=>r+': '+R.slots[r]).join(', ')} · Focus ${c.spells.fp}/${c.spells.fpMax}</div>
-  <div class="pgrid"><div><h2>Cantrips</h2><table>${c.spells.cantrips.filter(Boolean).map(s=>`<tr><td>${esc(s)}</td><td>${esc((byName(SP,s)||{}).sum||'')}</td></tr>`).join('')}</table><h2>Focus Spells</h2><table>${c.spells.focus.filter(Boolean).map(s=>`<tr><td>${esc(s)}</td></tr>`).join('')}</table></div>
-  <div><h2>Repertoire</h2><table>${ranks.map(r=>(c.spells.rep[r]||[]).filter(Boolean).map(s=>`<tr><td>${r}</td><td>${esc(s)}</td><td>${esc((byName(SP,s)||{}).sum||'')}</td></tr>`).join('')).join('')}</table>${sigText(c)?`<h2>Signature</h2><div class="pbox">${esc(sigText(c))}</div>`:''}<h2>Innate</h2><div class="pbox">${esc([innateText(c),c.spells.innate].filter(Boolean).join('; '))}</div></div></div></div>`}
+  <div class="pgrid"><div><h2>Cantrips</h2><table>${c.spells.cantrips.filter(Boolean).map(s=>`<tr><td>${esc(s)}</td><td>${esc((byName(SP,s)||{}).sum||'')}</td></tr>`).join('')}</table><h2>Focus Spells</h2><table>${autoFocus(c).map(x=>x[0]).concat(c.spells.focus.filter(Boolean)).map(s=>`<tr><td>${esc(s)}</td></tr>`).join('')}</table>${k.prepared?`<h2>Spell Database</h2><div class="pbox">${esc([...(c.spells.dbC||[]),...(c.spells.db||[])].filter(Boolean).join(', ')||'—')}</div><h2>Spell Cache</h2><div class="pbox">${esc(cacheOf(c).map(x=>x.n+' ('+x.r+')').join(', ')||'—')}</div>`:''}</div>
+  <div><h2>${k.prepared?'Prepared today':'Repertoire'}</h2><table>${ranks.map(r=>(k.prepared?Array.from({length:R.slots[r]},(_,i)=>prepOf(c,r)[i]||''):(c.spells.rep[r]||[]).filter(Boolean)).map((s,i)=>`<tr><td>${r}</td><td>${k.prepared?(((c.spells.px||{})[r]||{})[i]?'☒ ':'☐ '):''}${esc(s)}</td><td>${esc((byName(SP,s)||{}).sum||'')}</td></tr>`).join('')).join('')}</table>${sigText(c)?`<h2>Signature</h2><div class="pbox">${esc(sigText(c))}</div>`:''}<h2>Innate</h2><div class="pbox">${esc([innateText(c),c.spells.innate].filter(Boolean).join('; '))}</div></div></div></div>`}
  document.getElementById('print').innerHTML=p1+p2+p3+p4}
 
 /* ---------- EXPORT: Word (.docx), plain values, no math ---------- */
@@ -1846,13 +1972,15 @@ function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=
   const ws=[2300,1300,2600,1000,1500,2100],hd=['Spell','Range','Targets / Area','Actions','Defense','Damage / Healing'];
   const fpM=+c.spells.fpMax||1;
   b+=P([run('Focus Spells  ',{b:1,sz:22,c:HEAD}),run(`Focus Points: ${box(Math.min(+c.spells.fp||0,fpM),fpM)}`,{sz:20})],{before:120});
-  b+=TB(hd,(c.spells.focus||[]).filter(Boolean).map(n=>srow(n,R.maxRank)).concat([['','','','','','']]),ws);
-  b+=P([run('Cantrips  ',{b:1,sz:22,c:HEAD}),run(`heightened to rank ${R.maxRank}, no slot`,{sz:18,c:'6B7390'})],{before:120});
+  b+=TB(hd,autoFocus(c).map(x=>x[0]).concat((c.spells.focus||[]).filter(Boolean)).map(n=>srow(n,R.maxRank)).concat([['','','','','','']]),ws);
+  if(k.prepared){b+=TB(null,[['Spell database',[...(c.spells.dbC||[]),...(c.spells.db||[])].filter(Boolean).join(', ')],['Spell cache',cacheOf(c).map(x=>x.n+' ('+x.r+')').join(', ')]],[2400,8400])}
+  b+=P([run(k.prepared?'Prepared Cantrips  ':'Cantrips  ',{b:1,sz:22,c:HEAD}),run(`heightened to rank ${R.maxRank}, no slot`,{sz:18,c:'6B7390'})],{before:120});
   b+=TB(hd,c.spells.cantrips.filter(Boolean).map(n=>srow(n,R.maxRank)).concat([['','','','','','']]),ws);
   ranks.forEach(r=>{const used=+c.spells.used[r]||0;b+=P([run(`${ord(r)} Rank  `,{b:1,sz:22,c:HEAD}),run(`Slots: ${'☐'.repeat(R.slots[r]-used)}${'☒'.repeat(used)}`,{sz:20})],{before:120});
-   const arr=(c.spells.rep[r]||[]).slice(0,R.slots[r]);while(arr.length<R.slots[r])arr.push('');b+=TB(hd,arr.map(n=>n?srow(n,r):['','','','','','']),ws)});
+   const arr=(k.prepared?prepOf(c,r):(c.spells.rep[r]||[])).slice(0,R.slots[r]);while(arr.length<R.slots[r])arr.push('');b+=TB(hd,arr.map(n=>n?srow(n,r):['','','','','','']),ws)});
   b+=TB(null,[['Signature spells',[sigText(c),c.spells.sig].filter(Boolean).join('; ')],['Innate spells',[innateText(c),c.spells.innate].filter(Boolean).join('; ')]],[2400,8400])}
  else if(innateText(c)||c.spells.innate){b+=H('Innate Spells');b+=P([innateText(c),c.spells.innate].filter(Boolean).join('; '))}
+ if(techText(c,R).length){b+=H('Class Mechanics');techText(c,R).forEach(x=>b+=P(x))}
  if(archCastText(c,R)){b+=H('Archetype Spellcasting');b+=P(archCastText(c,R))}
  b+=H('Inventory');
  b+=TB(['Item','Qty','Bulk','Notes'],[[`${ar.n}${c.armorGrade?' ('+c.armorGrade+')':''} — armor`,'1',ar.bulk||'',''],...(sh?[[`${sh.n}${c.shieldGrade?' ('+c.shieldGrade+')':''} — shield`,'1',sh.bulk||'',`Shield HP now: ${c.shieldHp||R.sh.hp}`]]:[]),...c.weapons.map(w=>[w.n+(w.grade?' ('+w.grade+')':''),'1',wdata(w).bulk||'','weapon']),...c.gear.map(g=>[g.n,String(g.qty??''),String(g.bulk??''),(g.note||'')+(g.inv?' (invested)':'')]),['','','',''],['','','','']],[4600,800,900,4500]);
@@ -1984,7 +2112,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   else{c.dying=nd;msg+=`Dying ${nd}.`}
   commit();toast(msg,deg===3?'nat20 critS':deg===0?'nat1 critF':deg>=2?'nat20':'nat1');return}
  if(id==='heroRecov'){if(!(+c.dying)||!(+c.hero))return;const h=+c.hero;c.hero=0;c.dying=0;commit();toast(`Heroic Recovery: spent ${h} Hero Point${h>1?'s':''}. No longer dying, and wounded doesn't increase.`);return}
- if(id==='restBtn'){c.hp.cur=R.hpMax;c.hp.temp=0;c.spells.used={};Object.values(c.archSp||{}).forEach(x=>x.used={});c.spells.fp=c.spells.fpMax;Object.values(c.spells.inn||{}).forEach(x=>x.u=0);c.dying=0;c.wounded=0;c.doomed=Math.max(0,(+c.doomed||0)-1);c.itemUse={};c.ff={on:false,hp:0,used:0};c.fxOn=[];commit();toast('Rested: HP, spell slots, Focus Points and innate spells restored; wounded cleared; doomed reduced by 1; daily item uses reset.');return}
+ if(id==='restBtn'){c.hp.cur=R.hpMax;c.hp.temp=0;c.spells.used={};c.spells.px={};if(c.oc)c.oc.on=false;if(c.mech){c.mech.mines=null;c.mech.thp=null}Object.values(c.archSp||{}).forEach(x=>x.used={});c.spells.fp=c.spells.fpMax;Object.values(c.spells.inn||{}).forEach(x=>x.u=0);c.dying=0;c.wounded=0;c.doomed=Math.max(0,(+c.doomed||0)-1);c.itemUse={};c.ff={on:false,hp:0,used:0};c.fxOn=[];commit();toast('Rested: HP, spell slots, Focus Points and innate spells restored; wounded cleared; doomed reduced by 1; daily item uses reset.');return}
  if(id==='addBonus'){(c.bonusFeats=c.bonusFeats||[]).push('');commit();return}
  if(t.dataset.delbonus){c.bonusFeats.splice(+t.dataset.delbonus,1);commit();return}
  if(id==='addWBtn'){const v=document.getElementById('addW').value;if(v){c.weapons.push({n:v,grade:''});commit()}return}
@@ -2012,16 +2140,23 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  if(t.dataset.srcbk){const k=t.dataset.srcbk;if(k==='PC')return;let off=(c.srcOff||[]).slice();off=off.includes(k)?off.filter(x=>x!==k):[...off,k];c.srcOff=off;commit();return}
  if(t.dataset.lang){const l=t.dataset.lang;let mine=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean);mine=mine.includes(l)?mine.filter(x=>x!==l):[...mine,l];c.langs=mine.join(', ');commit();langModal();return}
  if(t.dataset.castroll){closeModal();castRolls(byName(SP,t.dataset.castroll),+t.dataset.rank,R,+t.dataset.opt);return}
- if(t.dataset.acast){const [cl,kind,rr,n]=t.dataset.acast.split('|');const a=archCasts(c).find(x=>x.cl===cl);if(!a)return;const S=archStats(c,R,a),r=kind==='c'?S.mr:+rr;
+ if(t.dataset.acast){const [cl,kind,rr,n]=t.dataset.acast.split('|');const a=archCasts(c).find(x=>x.cl===cl);if(!a)return;const S=archStats(c,R,a),r=kind==='c'?S.mr:parseInt(rr);
   if(kind==='s'){setPath(c,`archSp.${cl}.used.${rr}`,true);commit()}
-  toast(`Cast <em class="tn">${esc(n)}</em> (${esc(cl)} archetype) at rank ${r}${kind==='c'?" — cantrips don't use a slot":' — rank '+rr+' slot used'}.`);castRolls(byName(SP,n),r,Object.assign({},R,{spAtk:S.atk,spDC:S.dc}));return}
+  toast(`Cast <em class="tn">${esc(n)}</em> (${esc(cl)} archetype) at rank ${r}${kind==='c'?" — cantrips don't use a slot":' — rank '+r+' slot used'}.`);castRolls(byName(SP,n),r,Object.assign({},R,{spAtk:S.atk,spDC:S.dc}));return}
  if(t.dataset.cast){const n=t.dataset.n,k=t.dataset.cast,r=+t.dataset.r;
   const sp=byName(SP,n);const L=optsOf('s',n),oi=t.dataset.opt;
-  if(L&&oi===undefined){optModal(n,L,`data-cast="${k}" data-r="${r}" data-n="${esc(n)}"`);return}if(L)closeModal();
+  if(L&&oi===undefined){optModal(n,L,`data-cast="${k}" data-r="${r}" data-i="${esc(t.dataset.i||'')}" data-n="${esc(n)}"`);return}if(L)closeModal();
   const cr=(a,b,c2)=>castRolls(a,b,c2,L?+oi:undefined);
   if(k==='c'){toast(`Cast <em class="tn">${esc(n)}</em> at rank ${R.maxRank} — cantrips don't use a slot.`);cr(sp,R.maxRank,R);return}
+  if(k==='p'){const i=t.dataset.i;c.spells.px=c.spells.px||{};c.spells.px[r]=c.spells.px[r]||{};if(c.spells.px[r][i])return;c.spells.px[r][i]=true;pxSync(c);commit();const left=(R.slots[r]||0)-(+c.spells.used[r]||0);
+   toast(`Cast <em class="tn">${esc(n)}</em> at rank ${r} — ${left} of ${R.slots[r]} rank ${r} slots left.${plangOf(c)&&!(c.oc||{}).on?' You can Overclock Gear now (free action).':''}`);cr(sp,r,R);return}
   if(k==='f'){if((+c.spells.fp||0)<=0)return;c.spells.fp=(+c.spells.fp)-1;commit();toast(`Cast <em class="tn">${esc(n)}</em> at rank ${R.maxRank} — ${c.spells.fp} Focus Point${c.spells.fp===1?'':'s'} left.`);cr(sp,R.maxRank,R);return}
   const max=R.slots[r]||0,used=+c.spells.used[r]||0;if(used>=max)return;c.spells.used[r]=used+1;commit();toast(`Cast <em class="tn">${esc(n)}</em> at rank ${r} — ${max-used-1} of ${max} rank ${r} slots left.`);cr(sp,r,R);return}
+ if(t.dataset.pxr){const [r,i]=t.dataset.pxr.split('|');if((c.spells.px||{})[r])delete c.spells.px[r][i];pxSync(c);commit();return}
+ if(t.dataset.dlspell){const [r,i]=t.dataset.dlspell.split('|'),cur=prepOf(c,r)[i]||'';const L2=cacheOf(c).filter(x=>x.r<=+r);
+  modal(`<h2>Download Spell</h2><p class="mute">Free action, once per 10 minutes. Replaces <b>${esc(cur)}</b> in a ${ordN(+r)}-rank slot with a spell from your cache, heightened to rank ${r}.</p><div class="optlist">${L2.map(x=>`<button type="button" class="ghost" data-dlpick="${r}|${i}|${esc(x.n)}">${esc(x.n)} <span class="mute">rank ${x.r}</span></button>`).join('')}</div>`);return}
+ if(t.dataset.dlpick){const [r,i,n]=t.dataset.dlpick.split('|');setPath(c,`spells.prep.${r}.${i}`,n);closeModal();commit();toast(`Downloaded <em class="tn">${esc(n)}</em> into a rank ${r} slot.`);return}
+ if(t.dataset.oc){c.oc=c.oc||{};c.oc.on=!c.oc.on;commit();return}
  if(t.dataset.sig){const [r,n]=t.dataset.sig.split('|');c.spells.sigR=c.spells.sigR||{};c.spells.sigR[r]=c.spells.sigR[r]===n?'':n;commit();return}
  if(id==='addInn'){modal(innPickHTML());const q=$('ipq');if(q)q.focus();return}
  if(t.dataset.addinn){const sp=byName(SP,t.dataset.addinn);if(!sp)return;(c.spells.innX=c.spells.innX||[]).push({n:sp.n,r:sp.t==='C'?'c':sp.r,d:sp.t==='C'?0:1,tr:(sp.trad||'A')[0]||'A'});closeModal();commit();toast('Added '+esc(sp.n)+' to your innate spells — set its rank, uses and tradition on its card.');return}
@@ -2040,7 +2175,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   if(nv<min){toast(`<em class="tn">${esc(nm)}</em> is trained automatically by your class or background.`);return}
   if(nv>=4&&L<15){toast('Legendary needs level 15.');return}if(nv>=3&&L<7){toast('Master needs level 7.');return}
   setPath(c,k,nv);commit();return}
- if(t.dataset.track){const k=t.dataset.track,v=+t.dataset.v;setPath(c,k,(+getPath(c,k)||0)===v?v-1:v);
+ if(t.dataset.track){const k=t.dataset.track,v=+t.dataset.v;const cur=getPath(c,k)==null&&k==='mech.mines'?+t.dataset.max:(+getPath(c,k)||0);setPath(c,k,cur===v?v-1:v);
   if(k==='hero'||k==='wounded'){persist();const n=+getPath(c,k);document.querySelectorAll(`[data-track="${k}"]`).forEach(x=>{const on=+x.dataset.v<=n;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);x.title=`${k==='hero'?'Hero Points':'Wounded'} ${x.dataset.v}${+x.dataset.v===n?' (click to lower)':''}`});
    if(k==='hero'){const pb=t.closest('.pill');if(pb)pb.querySelector('b').textContent=n}renderPrint();return}
   if(k==='spells.fpMax'){c.spells.fpMax=Math.max(1,+c.spells.fpMax||0);c.spells.fp=Math.min(+c.spells.fp||0,c.spells.fpMax)}

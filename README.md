@@ -1,6 +1,6 @@
 # Starfinder 2e Character Sheet
 
-An interactive Starfinder Second Edition character sheet (Player Core, Galactic Ancestries and Galaxy Guide) that runs in any browser, works offline, and installs like an app.
+An interactive Starfinder Second Edition character sheet (Player Core, Galactic Ancestries, Galaxy Guide, and the Tech Core Mechanic and Technomancer classes) that runs in any browser, works offline, and installs like an app.
 
 **Open the sheet:** https://bludwig89.github.io/Starfinder/
 
@@ -54,4 +54,4 @@ python3 build_pwa.py   # writes index.html, sw.js, manifest and icons to the rep
 Commit and push. GitHub Pages republishes automatically, and installed copies pick up the new version the next time they're opened online. `build_pwa.py` needs Pillow (`pip install pillow`).
 
 ## Credits
-Game data © Paizo Inc. (Starfinder Player Core, Galactic Ancestries, Galaxy Guide), sourced from Archives of Nethys and the Foundry VTT sf2e/pf2e packs under the ORC license. This is an unofficial fan tool.
+Game data © Paizo Inc. (Starfinder Player Core, Galactic Ancestries, Galaxy Guide, Tech Core), sourced from Archives of Nethys and the Foundry VTT sf2e/pf2e packs under the ORC license. This is an unofficial fan tool.

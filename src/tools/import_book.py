@@ -2,6 +2,7 @@
 
     python3 src/tools/import_book.py /tmp/pf2e/packs GA      (Galactic Ancestries)
     python3 src/tools/import_book.py /tmp/pf2e/packs GG      (Galaxy Guide)
+    python3 src/tools/import_book.py /tmp/pf2e/packs TC classes,spells   (Tech Core, Phase 3 parts only)
 
 Writes {"src", "anc", "he", "bg", "ft", "acts", "langs", "rules", "fx", "skipped"}:
   anc   new ancestries: {name: {hp, size, speed, boosts, flaw, lang, langX, vision, src}}
@@ -15,6 +16,7 @@ Writes {"src", "anc", "he", "bg", "ft", "acts", "langs", "rules", "fx", "skipped
   fx    effects translated from Foundry rule elements: {anc: {}, he: {}, ft: {}} name → effect spec
         (keys the sheet's itemFx() understands: afly swim climb burrow land sense res size hp train langs strike sit act note;
          res values may be formulas in L, e.g. "max(1,floor(L/2))")
+  sp    spells: same fields as data/spells*.txt + spellx.json (focus spells carry cl, the class they belong to)
   skipped  names left out because Player Core (or an earlier book) already has an entry with that name
 Hand corrections live in data/books/fixes.json and are applied by build.py, so re-running this tool never loses them.
 """
@@ -24,6 +26,10 @@ import foundry_pub as fp
 from rules_text import clean, plain, options
 
 CODE = sys.argv[2]
+# which parts to import: origins (ancestries, heritages, backgrounds, ancestry/general/skill feats and ancestry actions),
+# classes (class feats, multiclass archetype feats, class actions, subclass texts), spells. Default: all of them.
+PARTS = set((sys.argv[3] if len(sys.argv) > 3 else 'origins,classes,spells').split(','))
+CLASSES = ['envoy', 'mystic', 'operative', 'solarian', 'soldier', 'witchwarper', 'mechanic', 'technomancer']
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'books' / f'{CODE}.json'
 ATTR = {'str': 'Str', 'dex': 'Dex', 'con': 'Con', 'int': 'Int', 'wis': 'Wis', 'cha': 'Cha'}
@@ -288,12 +294,91 @@ def innate_of(item):
     return out
 
 
+def subclasses(out):
+    """Subclass option texts (exocortexes, programming languages…) → rules 'c', shown in the Build tab's Details."""
+    for j in fp.entries('class-features', CODE):
+        tags = (j['system'].get('traits') or {}).get('otherTags') or []
+        if any(t.endswith('-exocortex') or t.endswith('-programming-language') for t in tags) or j['name'] in ('Drone', 'Mine', 'Turret'):
+            h = clean(j['system']['description']['value'])
+            out['rules'].setdefault('c', {})[j['name']] = h
+            if any(t.endswith('-programming-language') for t in tags):
+                # spell cache by rank, magic hacks, spellshape, and the named blocks (firmware, overclock boost/pulse, jailbreaks)
+                t = plain(h)
+                pl = dict(cache={m[0]: m[1].strip() for m in re.findall(r'(\d)(?:st|nd|rd|th): ([^:]+?)(?= \d(?:st|nd|rd|th):| Magic Hacks)', t)},
+                          hacks=[x.strip() for x in re.findall(r'(?:initial|advanced|greater) ?: (.+?)(?= advanced| greater| Spellshape)', t)],
+                          shape=(re.search(r'Spellshape (.+?) Firmware', t) or [None, ''])[1].strip(), blocks={})
+                for m in re.finditer(r'<p><strong>((?:(?!</strong>).)+)</strong>(.*?)</p>', h):
+                    k = re.sub(r'\s+\)', ')', re.sub(r'\(\s+', '(', plain(m.group(1))))
+                    if k in ('Spell Cache', 'Magic Hacks', 'Spellshape') or k.endswith(':') or k in ('initial', 'advanced', 'greater'): continue
+                    pl['blocks'][k] = plain(m.group(2))
+                out.setdefault('plang', {})[j['name']] = pl
+
+
+TRADL = {'arcane': 'A', 'divine': 'D', 'occult': 'O', 'primal': 'P'}
+
+
+def spell_rec(j):
+    s = j['system']
+    tv = s['traits']['value']
+    t = 'F' if 'focus' in tv else 'C' if 'cantrip' in tv else 'S'
+    tm = str((s.get('time') or {}).get('value') or '')
+    act = {'reaction': 'R', 'free': 'F'}.get(tm, re.sub(r'^(\d) to (\d)$', r'\1-\2', tm))
+    rg = str((s.get('range') or {}).get('value') or '')
+    rng = re.sub(r'^(\d+) feet$', r'\1', rg)
+    ar = s.get('area') or {}
+    area = f"{ar['value']}-foot {ar['type']}" if ar.get('value') and ar.get('type') else ''
+    dfn = (s.get('defense') or {}) or {}
+    sv = (dfn.get('save') or {})
+    dd = sv.get('statistic') or ('ac' if 'attack' in tv else '')
+    bs = bool(sv.get('basic'))
+    df = {'ac': 'AC', '': ''}.get(dd, ('basic ' if bs else '') + dd.title())
+    dm = []
+    keys = list((s.get('damage') or {}).keys())
+    for k in keys:
+        d = s['damage'][k]
+        kinds = d.get('kinds') or ['damage']
+        h = 2 if ('healing' in kinds and 'damage' in kinds) else 1 if 'healing' in kinds else 0
+        dm.append(dict(f=d['formula'], h=h, t=d.get('type') or 'untyped'))
+    hg = None
+    he = s.get('heightening') or {}
+    if he.get('type') == 'interval' and he.get('damage'):
+        hg = dict(add=[he['damage'].get(k, '0') for k in keys], iv=he.get('interval', 1))
+    elif he.get('type') == 'fixed' and he.get('levels'):
+        fx = {str(r): [((v.get('damage') or {}).get(k) or {}).get('formula', s['damage'][k]['formula']) if isinstance((v.get('damage') or {}).get(k), dict) else s['damage'][k]['formula'] for k in keys]
+              for r, v in he['levels'].items() if v.get('damage')}
+        hg = dict(fx=fx) if fx else None
+    h = clean(s['description']['value'])
+    du = (s.get('duration') or {})
+    rec = dict(n=j['name'], t=t, r=s['level']['value'], trad=''.join(TRADL[x] for x in s['traits'].get('traditions', []) if x in TRADL),
+               act=act, range=rng, area=area, df=df, sum=short(h, 90), src=CODE,
+               tg=(s.get('target') or {}).get('value') or '', ar=area, rg=rg, tm=tm, co=(s.get('cost') or {}).get('value') or '',
+               du=du.get('value') or '', su=bool(du.get('sustained')), dm=dm, hg=hg, dd=dd, bs=bs, ld=longish(h, 500))
+    if t == 'F':
+        m = re.search(r'spells/focus/([a-z-]+)/', j['_file'])
+        if m: rec['cl'] = title(m.group(1))
+        sub = re.search(r'spells/focus/[a-z-]+/([a-z+-]+)/', j['_file'])
+        if sub: rec['sub'] = sub.group(1)
+    return rec, h
+
+
+def spells(out):
+    d = ROOT / 'data'
+    have = {l.split('|')[0] for f in ('spells1.txt', 'spells2.txt') for l in open(d / f, encoding='utf-8') if '|' in l}
+    out['sp'] = []
+    for j in fp.entries('spells', CODE):
+        if j['name'] in have: out['skipped'].append('spell ' + j['name']); continue
+        rec, h = spell_rec(j)
+        out['sp'].append(rec)
+        out['rules'].setdefault('s', {})[j['name']] = h
+
+
 def main():
     src = CODE
     out = dict(src=src, anc={}, he=[], bg=[], ft=[], acts=[], langs=[], rules=dict(f={}, h={}, b={}, a={}), fx=dict(anc={}, he={}, ft={}), skipped=[], innate={})
     known_lang = set()
+    O = 'origins' in PARTS
     # ancestries
-    for j in fp.entries('ancestries', src):
+    for j in (fp.entries('ancestries', src) if O else []):
         n, s = j['name'], j['system']
         if n in HAVE['anc']: out['skipped'].append('ancestry ' + n); continue
         bo = []
@@ -331,7 +416,7 @@ def main():
         if 'sense' in spec and isinstance(spec['sense'], list): spec['sense'] = '; '.join(spec['sense'])
         out['fx']['anc'][n] = spec
     # heritages
-    for j in fp.entries('heritages', src):
+    for j in (fp.entries('heritages', src) if O else []):
         n, s = j['name'], j['system']
         if n in HAVE['he']: out['skipped'].append('heritage ' + n); continue
         h = clean(s['description']['value'])
@@ -346,7 +431,7 @@ def main():
         if not full or not spec: spec['note'] = ((spec.get('note', '') + ' ') if spec.get('note') else '') + short(h, 220)
         out['fx']['he'][n] = spec
     # backgrounds
-    for j in fp.entries('backgrounds', src):
+    for j in (fp.entries('backgrounds', src) if O else []):
         n, s = j['name'], j['system']
         if n in HAVE['bg']: out['skipped'].append('background ' + n); continue
         b0 = [(b.get('value') or []) for b in s['boosts'].values()]
@@ -361,6 +446,9 @@ def main():
     for j in fp.entries('feats', src):
         n, s = j['name'], j['system']
         tv = s['traits']['value']
+        mc = re.search(r'multiclass-archetypes/([a-z]+)-archetype', j['_file'])
+        part = 'classes' if (set(tv) & set(CLASSES) or mc) else 'origins'
+        if part not in PARTS: continue
         if n in HAVE['ft']:
             out['skipped'].append('feat ' + n)
             add = [ANCSLUG[t] for t in tv if t in ANCSLUG]
@@ -386,6 +474,15 @@ def main():
         n, s = j['name'], j['system']
         if n in HAVE['acts']: out['skipped'].append('action ' + n); continue
         folder = pathlib.Path(j['_file']).parent.name
+        if '/class/' in j['_file'] and folder in CLASSES:
+            if 'classes' not in PARTS: continue
+            h = clean(s['description']['value'])
+            out['acts'].append(dict(n=n, a=act_code(s), tr=', '.join(title(t) for t in s['traits']['value']), g='Class:' + title(folder), sk='',
+                                    trig=plain(re.sub(r'(?s).*?<strong>Trigger</strong>(.*?)</p>.*', r'\1', h)) if '<strong>Trigger</strong>' in h else '',
+                                    d=longish(h), src=src))
+            out['rules']['a'][n] = h
+            continue
+        if not O: continue
         anc = next((ANCSLUG[t] for t in s['traits']['value'] if t in ANCSLUG), None) or (ANCSLUG.get(folder) if '/ancestry/' in j['_file'] else None)
         a = act_code(s)
         if not anc or not a: continue
@@ -394,6 +491,8 @@ def main():
                                 trig=plain(re.sub(r'(?s).*?<strong>Trigger</strong>(.*?)</p>.*', r'\1', h)) if '<strong>Trigger</strong>' in h else '',
                                 d=longish(h), src=src))
         out['rules']['a'][n] = h
+    if 'classes' in PARTS: subclasses(out)
+    if 'spells' in PARTS: spells(out)
     # effect choices for the Use / Cast popup (same detection as rules.json "o")
     out['opts'] = {k: {n: o for n, h in out['rules'][k].items() for o in [options(h)] if o} for k in ('f', 'a')}
     out['langs'] = sorted(set(out['langs']))
