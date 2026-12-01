@@ -80,7 +80,7 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 .fplist{display:flex;flex-direction:column;gap:4px;max-height:60vh;overflow:auto;margin-top:8px;padding-right:2px}
 .fprow[hidden]{display:none!important}.fprow{display:flex;flex:none;gap:10px;align-items:flex-start;text-align:start;justify-content:flex-start;width:100%;min-height:0;height:auto!important;line-height:1.35;text-transform:none;letter-spacing:0;font-size:14px;padding:7px 10px;background:rgba(56,212,255,.04);border:1px solid var(--line);border-radius:6px;color:#e8f0ff;font-weight:400;white-space:normal}.fprow:hover:not(:disabled){border-color:#38d4ff;background:rgba(56,212,255,.1)}.fprow.fpcur{border-color:#38d4ff;background:rgba(56,212,255,.12)}
 .fprow.fpno{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}.fprow.fpno em{color:#ff8a8a;font-style:normal;font-weight:600}
-.fpl{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);font-size:12px;font-weight:700;color:#9fc3ef}.fpb{display:flex;flex-direction:column;gap:2px;min-width:0}.fpd{font-size:12.5px;color:#b9c8e4}.fpp{font-size:12px;color:var(--mute)}.fpsel{font-size:11px;font-weight:700;color:#38d4ff}.fpsel.tk{color:#f5c542}
+.fpl{flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);font-size:12px;font-weight:700;color:#9fc3ef}.fpb{display:flex;flex-direction:column;gap:2px;min-width:0}.fpnm{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.fpnm .tag{margin:0}.fpd{font-size:12.5px;color:#b9c8e4}.fpp{font-size:12px;color:var(--mute)}.fpsel{font-size:11px;font-weight:700;color:#38d4ff}.fpsel.tk{color:#f5c542}
 .feat{border-left:3px solid var(--vio);padding:6px 8px;margin:6px 0;background:var(--field);border-radius:0 6px 6px 0}
 .lvl{font:700 13px "Exo 2",system-ui,sans-serif;background:var(--vio);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-grid;place-items:center;margin-right:6px}
 .card>h2{font-size:21px;text-align:center;padding-bottom:5px;margin-bottom:10px}
@@ -468,6 +468,24 @@ const CLS={
   init:{perception:1,fort:1,ref:1,will:2,classdc:1,spell:1,simple:1,unarmed:1,light:1,unarmored:1},
   prog:[[5,['ref'],2],[7,['classdc','spell'],2],[9,['fort'],2],[11,['perception'],2],[11,['simple','unarmed'],2],[13,ARM2,2],[15,['classdc','spell'],3],[17,['will'],3],[19,['spell'],4]]}};
 const W=DATA.W,A=DATA.A,S=DATA.S,G=DATA.G,SP=DATA.SP,FT=DATA.FT,BG=DATA.BG,HE=DATA.HE;
+// ancestries from other books (data/books/*.json): same fields as ANC plus src; boosts like 'Int/Wis' are a choice of those
+Object.assign(ANC,DATA.ANCX||{});
+// effects imported from Foundry rule elements (tools/import_book.py): {anc, he, ft} name → spec; res values can be formulas in L
+const FXD=DATA.FXD||{anc:{},he:{},ft:{}};
+const fxEval=(sp,L)=>{if(!sp)return{};const o=Object.assign({},sp);if(sp.res)o.res=sp.res.map(([t,v])=>[t,typeof v==='number'?v:Math.max(0,lvlFormula(v,L)||0)]);return o};
+const LANGX=(DATA.LANGX||[]);
+// standardized ancestry feats (Galactic Ancestries; tools/std_feats.py): which universal ancestry feats an ancestry can take, with its options
+const STDF=DATA.STDF||{};const stdOf=(c,n)=>srcOn(c,{src:'GA'})?((STDF[c.ancestry]||{})[n]||null):null;
+const STDSPD={'Swimming Specialist':'swim','Climbing Specialist':'climb','Burrowing Specialist':'burrow','Flight Specialist':'afly'};
+// effects of the standardized feats a character has, from its ancestry's entry
+function stdFx(c,n,cnt){const s=stdOf(c,n);if(!s)return null;const L=c.level,o={},pick=(c.featOpt||{})[n]||[];
+ if(n==='Ancestral Skills'&&s.sk)o.train=s.sk;
+ if(STDSPD[n]&&s.ft)o[STDSPD[n]]=s.ft;
+ if(n==='Ancestral Darkvision')o.sense='Darkvision';
+ if(n==='Ancestral Resistance'&&s.res)o.res=(s.res.length>1?pick.slice(0,cnt):s.res).filter(Boolean).map(x=>[x,half(L)]);
+ if(n==='Ancestral Unarmed Attack'&&s.atk)o.strikes=(s.atk.length>1?pick.slice(0,cnt):s.atk.map(a=>a.n)).map(x=>s.atk.find(a=>a.n===x)).filter(Boolean).map(a=>({n:a.n,rng:a.range?'R':'M',cat:'U',grp:a.grp,tr:a.tr+', '+c.ancestry,dmg:a.dmg,hands:'',range:a.range,bulk:''}));
+ if(s.only)o.note='Your ancestry entry limits this: '+s.only+'.';
+ return o}
 // class features by level (data/classfeat.json, from the Foundry sf2e class packs): {Class:[{l,n,s,h}]}
 const CF=DATA.CF||{};const clsFeats=c=>(CF[c.cls]||[]).filter(f=>f.l<=c.level);
 {const D=DATA.DESC||{};[[W,'w'],[A,'a'],[S,'s'],[G,'g'],[SP,'sp'],[FT,'ft']].forEach(([arr,k])=>arr.forEach(o=>{const d=(D[k]||{})[o.n];if(d)o.desc=d}))}
@@ -636,12 +654,18 @@ const AFX={
  'Sensitive Antennae':(c,L)=>({sense:`Thoughtsense ${L>=9?'(imprecise)':'(vague)'} 30 ft`})};
 // choices some ancestry feats need: [options, how many]
 const AOPT={'Predatory':[['claw','jaws'],c=>featCount(c,'Predatory')],'Brutal Anatomy':[['claw','jaws','tail'],c=>featCount(c,'Brutal Anatomy')+(c.heritage==='Warblood Vesk'?2:0)],'Molecular Modification':[['acid','bludgeoning','cold','electricity','fire','piercing','poison','slashing','sonic'],c=>featCount(c,'Molecular Modification')],
- 'Unconventional Weaponry':[()=>W.filter(w=>w.cat==='M'||w.cat==='A').map(w=>w.n).sort(),c=>hasFeat(c,'Unconventional Weaponry')?1:0]};
+ 'Unconventional Weaponry':[()=>W.filter(w=>w.cat==='M'||w.cat==='A').map(w=>w.n).sort(),c=>hasFeat(c,'Unconventional Weaponry')?1:0],
+'Ancestral Resistance':[c=>(stdOf(c,'Ancestral Resistance')||{}).res||[],c=>((stdOf(c,'Ancestral Resistance')||{}).res||[]).length>1?featCount(c,'Ancestral Resistance'):0],
+ 'Ancestral Unarmed Attack':[c=>((stdOf(c,'Ancestral Unarmed Attack')||{}).atk||[]).map(a=>a.n),c=>((stdOf(c,'Ancestral Unarmed Attack')||{}).atk||[]).length>1?featCount(c,'Ancestral Unarmed Attack'):0],
+ 'Vali Maraquoi':[()=>W.filter(w=>(w.cat==='M'||w.cat==='A')&&/\b(Archaic|Analog)\b/.test(w.tr)).map(w=>w.n).sort(),c=>c.heritage==='Vali Maraquoi'?1:0]};
 function featCount(c,n){return featSlots(c).filter(x=>c.feats[x.id]===n).length+(c.bonusFeats||[]).filter(b=>b===n).length}
 function ancList(c){const L=c.level,an=ANC[c.ancestry]||{},out=[];const o=c.featOpt||{};
- if(ANCB[c.ancestry])out.push([c.ancestry,ANCB[c.ancestry](c,L,an)]);if(HERX[c.heritage])out.push([c.heritage,HERX[c.heritage](c,L,an)]);
+ if(ANCB[c.ancestry])out.push([c.ancestry,ANCB[c.ancestry](c,L,an)]);else if(FXD.anc[c.ancestry])out.push([c.ancestry,fxEval(FXD.anc[c.ancestry],L)]);
+ if(HERX[c.heritage])out.push([c.heritage,HERX[c.heritage](c,L,an)]);else if(FXD.he[c.heritage])out.push([c.heritage,fxEval(FXD.he[c.heritage],L)]);
+ Object.keys(STDF[c.ancestry]||{}).forEach(n=>{const cnt=featCount(c,n);if(!cnt||AFX[n])return;const o=stdFx(c,n,cnt);if(o&&Object.keys(o).length)out.push([n,o])});
+ Object.keys(FXD.ft).forEach(n=>{if(AFX[n]||stdOf(c,n))return;const cnt=featCount(c,n);if(cnt)out.push([n,fxEval(FXD.ft[n],L)])});
  Object.keys(AFX).forEach(n=>{const cnt=n==='Brutal Anatomy'?AOPT[n][1](c):featCount(c,n);if(cnt)out.push([n,AFX[n](c,L,an,AOPT[n]?(o[n]||[]).slice(0,cnt):null)])});return out}
-const ancBoost=c=>(HERX[c.heritage]?HERX[c.heritage](c,c.level,ANC[c.ancestry]||{}):{})||{};
+const ancBoost=c=>(HERX[c.heritage]?HERX[c.heritage](c,c.level,ANC[c.ancestry]||{}):FXD.he[c.heritage]?fxEval(FXD.he[c.heritage],c.level):{})||{};
 // senses list without duplicates (darkvision replaces low-light vision)
 function sensesOf(c,R){const an=ANC[c.ancestry]||{};let s=[an.vision,...R.F.sense.map(x=>x.t)].filter(Boolean);s=[...new Set(s)];if(s.includes('Darkvision'))s=s.filter(x=>x!=='Low-light vision');return s.concat(c.notes.senses?[c.notes.senses]:[])}
 
@@ -809,7 +833,7 @@ function itemFx(c){const F={sk:{},sit:[],res:[],sense:[],move:[],notes:[],acts:[
   if(o.cont)F.cont+=o.cont;if(o.ns)F.ns+=o.ns;if(o.strike)F.strikes.push(Object.assign({src},o.strike));
   if(o.act)F.acts.push(Object.assign({src,key},o.act));
   (o.strikes||[]).forEach(x=>F.strikes.push(Object.assign({src},x)));
-  if(o.afly)F.speeds.push({k:'Fly',v:o.afly,src});if(o.climb)F.speeds.push({k:'Climb',v:o.climb,src});
+  if(o.afly)F.speeds.push({k:'Fly',v:o.afly,src});if(o.climb)F.speeds.push({k:'Climb',v:o.climb,src});if(o.swim)F.speeds.push({k:'Swim',v:o.swim,src});if(o.burrow)F.speeds.push({k:'Burrow',v:o.burrow,src});if(o.langs)F.langs=(F.langs||0)+o.langs;
   if(o.spdAdd)F.spdAdd+=o.spdAdd;if(o.land)F.land=Math.max(F.land,o.land);if(o.size)F.size=o.size;if(o.hp)F.hpA=o.hp};
  ancList(c).forEach(([src,o])=>add(o,src,'anc:'+src,0));
  // worn armor upgrades (only those within the slot count work)
@@ -999,7 +1023,7 @@ let syncMsg=HOSTED?'Checking your Claude account…':FB_ON?(LSK===GUEST_KEY?'Sav
 function attrs(c){const v={Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},log=[];
  const boost=a=>{if(!v.hasOwnProperty(a))return;v[a]=v[a]>=4?v[a]+.5:v[a]+1};
  const an=ANC[c.ancestry];
- if(an){if(c.altBoosts){(c.ancFree||[]).slice(0,2).forEach(boost)}else{an.boosts.filter(b=>b!=='Free').forEach(boost);(c.ancFree||[]).slice(0,an.boosts.filter(b=>b==='Free').length).forEach(boost);an.flaw.forEach(a=>v[a]-=1)}}
+ if(an){if(c.altBoosts){(c.ancFree||[]).slice(0,2).forEach(boost)}else{an.boosts.filter(b=>b!=='Free'&&!b.includes('/')).forEach(boost);(c.ancFree||[]).slice(0,an.boosts.filter(b=>b==='Free'||b.includes('/')).length).forEach(boost);an.flaw.forEach(a=>v[a]-=1)}}
  {const hb=ancBoost(c);if(an&&!c.altBoosts){if(hb.boost)boost(hb.boost);if(hb.flaw)v[hb.flaw]-=1}}
  const bg=byName(BG,c.background);if(bg){if(c.bgPick)boost(c.bgPick);if(c.bgFree)boost(c.bgFree)}
  const key=keyAttr(c);if(key)boost(key);
@@ -1015,8 +1039,8 @@ function prof(c,key){let r=profBase(c,key);if(/^(fort|ref|will|perception)$/.tes
 function featSrc(c,key){const b=profBase(c,key);return featProf(c,key).filter(([,x])=>x>b).map(([n])=>n)}
 const pb=(r,L)=>r?2*r+L:0;
 function subSkill(c){const k=CLS[c.cls];const o=k&&k.sub.opts[c.sub];return o&&o.sk||''}
-function autoSkills(c){const s=new Set();const k=CLS[c.cls];if(k)k.skills.forEach(x=>{if(!x.startsWith('('))s.add(x)});const ss=subSkill(c);if(ss)s.add(ss);const ht=ancBoost(c).train;if(ht)s.add(ht);
- const bg=byName(BG,c.background);if(bg&&bg.skill)s.add(bg.skill);return s}
+function autoSkills(c){const s=new Set();const k=CLS[c.cls];if(k)k.skills.forEach(x=>{if(!x.startsWith('('))s.add(x)});const ss=subSkill(c);if(ss)s.add(ss);ancList(c).forEach(([,o])=>[].concat(o.train||[]).forEach(x=>x&&s.add(x)));
+ const bg=byName(BG,c.background);if(bg&&bg.skill)bg.skill.split(', ').forEach(x=>s.add(x));return s}
 function skillRank(c,s){const a=autoSkills(c).has(s)?1:0;return Math.max(a,+(c.skills[s]||0))}
 function armorOf(c){if(c.customArmor&&c.armor===c.customArmor.n)return Object.assign({custom:true},c.customArmor);if(c.heritage==='Plated Vesk'&&(!c.armor||c.armor==='No Armor'))return HERX['Plated Vesk'](c,c.level).scales;return byName(A,c.armor)||A[0]}
 function armorRank(c,cat){return prof(c,(cat||'unarmored').toLowerCase())}
@@ -1069,18 +1093,29 @@ function weaponCols(w,i,s){const d=s.d,tr=splitTr(s.tr);
  return{type,tags:trTags(s.tr,d.tr||''),range,hands:esc(d.hands||'—'),reload,ammo}}
 function gearCols(g){const it=byName(G,g.n)||{};return`<span class="invlv" title="Item level">${esc(it.lvl===undefined||it.lvl===''?'—':it.lvl)}</span><span class="invus" title="${esc(it.use||'')}">${esc(it.use||'—')}</span>`}
 function wdata(w){return w.custom?Object.assign({n:w.n},w.custom):(byName(W,w.n)||{n:w.n,rng:'M',cat:'S',tr:'',dmg:'1d4 B'})}
-// Weapon familiarity (Player Core): a familiar martial weapon counts as simple and an advanced one as martial for proficiency.
-const FAMK=['Dueling Sword','Plasma Sword','Shock Truncheon','Singing Spear'];
-function famOf(c,d,tr){const o=c.featOpt||{},L=[];
- if(hasFeat(c,'Kasathan Weapon Familiarity'))L.push(['Kasathan Weapon Familiarity',/\bKasatha\b/i.test(tr)||FAMK.includes(d.n),1]);
- if(hasFeat(c,'Vesk Weapon Familiarity'))L.push(['Vesk Weapon Familiarity',/\bVesk\b/i.test(tr),1]);
- if(hasFeat(c,"Triune's Chosen"))L.push(["Triune's Chosen",d.n==='Pulse Gauntlet',0]);
- const uw=(o['Unconventional Weaponry']||[])[0];if(uw&&hasFeat(c,'Unconventional Weaponry'))L.push(['Unconventional Weaponry',d.n===uw,0]);
- const f=L.find(x=>x[1]);return f?{n:f[0],crit:f[2]&&c.level>=5}:null}
+// Weapon familiarity: a familiar martial weapon counts as simple and an advanced one as martial for proficiency.
+// tr: weapon traits, n: weapon names, grp: weapon groups, nre: name pattern, anc: your ancestry's trait, pick: one chosen weapon (Effects → Ancestry choices),
+// trained: weapons you're trained with regardless, crit: critical specialization effect from 5th level
+const FAMD={
+ 'Kasathan Weapon Familiarity':{tr:['Kasatha'],n:['Dueling Sword','Plasma Sword','Shock Truncheon','Singing Spear'],crit:1},
+ 'Vesk Weapon Familiarity':{tr:['Vesk'],trained:/doshko/i,crit:1},
+ "Triune's Chosen":{n:['Pulse Gauntlet']},
+ 'Unconventional Weaponry':{pick:1},
+ 'Ancestral Weapon Familiarity':{anc:1,std:1},
+ 'Dragonkin Weapon Familiarity':{tr:['Dragonkin'],n:['Skyfire Sword','Flamethrower','Machine Gun'],trained:/^(Skyfire Sword|Flamethrower|Machine Gun)$/,crit:1},
+ 'Sarcesian Weapon Familiarity':{tr:['Sarcesian'],grp:['Sniper'],crit:1},
+ 'Knight of Golarion Dedication':{grp:['Sword']},
+ 'Space Pirate Dedication':{grp:['Flail'],tr:['Razing'],nre:/cutlass|rapier/i},
+ 'Vali Maraquoi':{pick:1,her:1}};
+function famOf(c,d,tr){const o=c.featOpt||{},T=splitTr(tr).map(x=>x.replace(/\s.*$/,'').toLowerCase());
+ for(const [n,f] of Object.entries(FAMD)){if(f.her?c.heritage!==n:!hasFeat(c,n))continue;
+  const hit=(f.tr||[]).some(x=>T.includes(x.toLowerCase()))||(f.n||[]).includes(d.n)||(f.grp||[]).includes(d.grp)||(f.nre&&f.nre.test(d.n))||(f.anc&&T.includes(String(c.ancestry).toLowerCase()))||(f.pick&&(o[n]||[])[0]===d.n)||(f.std&&((stdOf(c,n)||{}).w||[]).some(x=>{const m=x.match(/^any (.+)$/i);return m?new RegExp('\\b'+m[1].replace(/s$/,''),'i').test(d.n+' '+(d.grp||'')):x.toLowerCase()===String(d.n).toLowerCase()}));
+  if(hit)return{n,crit:!!f.crit&&c.level>=5,trained:!!(f.trained&&f.trained.test(d.n))}}
+ return null}
 function strike(c,R,w,wi){const d=wdata(w),at=R.at,L=c.level,k=CLS[c.cls];const U=strikeUps(c,w,wi);const on=U.list.filter(x=>x.on&&x.x&&x.x.k==='w').map(x=>Object.assign({},x,{o:x.x.fx(x.i,x.u.opt)}));
  const add=on.map(x=>x.o.addTr).filter(Boolean);const tr=[d.tr||'',...add.filter(t=>!(d.tr||'').includes(t))].filter(Boolean).join(', ');const trB=tr.replace(/\((?:[^()]|\([^()]*\))*\)/g,'');const ranged=d.rng==='R';
  const fam=w.custom?null:famOf(c,d,trB);const cat=fam?({M:'S',A:'M'}[d.cat]||d.cat):d.cat;
- const catKey={U:'unarmed',S:'simple',M:'martial',A:'advanced'}[cat]||'simple';let r=prof(c,catKey);if(fam&&/doshko/i.test(d.n)&&fam.n==='Vesk Weapon Familiarity')r=Math.max(r,1);
+ const catKey={U:'unarmed',S:'simple',M:'martial',A:'advanced'}[cat]||'simple';let r=prof(c,catKey);if(fam&&fam.trained)r=Math.max(r,1);
  if(ranged&&k&&k.guns&&/Analog|Tech/i.test(trB)){const gk={S:'simpleGuns',M:'martialGuns',A:'advancedGuns'}[cat];if(gk)r=Math.max(r,prof(c,gk))}
  let am=ranged?at.Dex:(/Finesse/i.test(trB)?Math.max(at.Str,at.Dex):at.Str);
  const gr=gRow('w',w.n,w.grade);const hw=d.cat==='U'&&R.F&&R.F.hw&&!gr?R.F.hw:null;const trk=hw?hw.trk:gr?gr[5]:0;const noKick=on.some(x=>x.o.noKick);const kick=/Kickback/i.test(trB)&&at.Str<2&&!noKick?2:0;const usesDex=ranged||(/Finesse/i.test(trB)&&at.Dex>at.Str);const clu=usesDex?(R.clumsy||0):0;const atk=am+pb(r,L)+trk-clu-kick;const agile=/Agile/i.test(trB);
@@ -1113,8 +1148,10 @@ function preAtom(c,R,a,lr){a=a.trim();const lo=a.toLowerCase();let m;
  if(lo==='focus pool')return{ok:(c.spells.focus||[]).some(Boolean)||null};
  return{ok:null}}
 function preMissing(c,R,f){if(!f||!f.pre)return[];return f.pre.split(/;\s*/).filter(part=>{let lr='';const res=part.split(/ or /i).map(a=>{const x=preAtom(c,R,a,lr);if(x.r)lr=x.r;return x.ok});return res.every(v=>v===false)})}
+// traits a versatile heritage gives (its own name for Player Core's Borai and Prismeni)
+function hTraits(c){const h=byName(HE,c.heritage);return h&&h.anc==='versatile'?String(h.tr||h.n).toLowerCase().split(', '):[]}
 function featFits(f,slot,c){if(f.l>slot.l)return false;const tr=f.tr.toLowerCase();if(/\blineage\b/.test(tr)&&slot.l>1)return false;
- if(slot.t==='Ancestry'){const vh=['Borai','Prismeni'].find(h=>c.heritage===h);return tr.includes(c.ancestry.toLowerCase())||(vh?tr.split(', ').includes(vh.toLowerCase()):false)}
+ if(slot.t==='Ancestry'){const T=tr.split(', ');return T.includes(c.ancestry.toLowerCase())||hTraits(c).some(x=>T.includes(x))||!!stdOf(c,f.n)}
  if(slot.t==='Class')return tr.includes(c.cls.toLowerCase())||tr.includes('archetype')||tr.includes('dedication');
  if(slot.t==='Skill')return /\bgs\b|skill/.test(tr);
  if(slot.t==='General')return /\bgs\b|general/.test(tr);return true}
@@ -1175,10 +1212,12 @@ const condLine=c=>(c.condList||[]).map(x=>x.n+(CONDV[x.n]?' '+(x.v||1):'')).conc
 function condModal(){const c=ch(),on=new Set((c.condList||[]).map(x=>x.n));const btn=([n,v])=>`<button type="button" class="langbtn${on.has(n)?' on':''}" data-cond="${esc(n)}" aria-pressed="${on.has(n)}">${on.has(n)?'✓ ':'+ '}${esc(n)}${v?' <small>(value)</small>':''}</button>`;
  const grp=(t,a)=>`<div class="langgrp"><h4>${t}</h4><div class="chips">${a.map(btn).join('')}</div></div>`;
  modal(`<h2>Conditions</h2><p class="mute">Tap to add or remove. Dying, wounded, doomed and encumbered are tracked automatically on the Sheet.</p>${grp('Conditions',CONDS.main)}${grp('Detection',CONDS.det)}${grp('Attitudes',CONDS.att)}${grp('Equipment &amp; tech',CONDS.tech)}`)}
-function langModal(){const c=ch(),anc=ANC[c.ancestry].lang.split(', '),mine=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean),free=Math.max(0,calc(c).at.Int);
+// languages you can add: Intelligence, plus the ancestry's extra languages and any from heritage or feats
+function langFree(c,R){return Math.max(0,R.at.Int)+(+(ANC[c.ancestry]||{}).langX||0)+(R.F&&R.F.langs||0)}
+function langModal(){const c=ch(),anc=ANC[c.ancestry].lang.split(', '),mine=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean),free=langFree(c,calc(c));
  const btn=l=>{const fromAnc=anc.includes(l),on=fromAnc||mine.includes(l);return`<button type="button" class="langbtn${on?' on':''}" data-lang="${esc(l)}"${fromAnc?' disabled title="Known from your ancestry"':` aria-pressed="${on}"`}>${on?'✓ ':'+ '}${esc(l)}</button>`};
  const grp=(t,a)=>`<div class="langgrp"><h4>${t}</h4><div class="chips">${a.map(btn).join('')}</div></div>`;
- modal(`<h2>Languages</h2><p class="${mine.length>free?'warn':'mute'}">Tap to add or remove. Extra languages chosen: ${mine.length} · You can learn ${free} from Intelligence (plus any from feats). Languages from your ancestry (${esc(anc.join(', '))}) are already known.</p>${grp('Common ancestry languages',LANGS.anc)}${grp('Common regional languages',LANGS.reg)}${grp('Uncommon languages',LANGS.unc)}`)}
+ modal(`<h2>Languages</h2><p class="${mine.length>free?'warn':'mute'}">Tap to add or remove. Extra languages chosen: ${mine.length} · You can learn ${free} from Intelligence (plus any from feats). Languages from your ancestry (${esc(anc.join(', '))}) are already known.</p>${grp('Common ancestry languages',LANGS.anc)}${grp('Common regional languages',LANGS.reg)}${grp('Uncommon languages',LANGS.unc)}${(x=>x.length?grp('Other ancestry languages',x):'')(LANGX.filter(([l,s])=>srcOn(c,{src:s})&&![...LANGS.anc,...LANGS.reg,...LANGS.unc].includes(l)).map(x=>x[0]).sort())}`)}
 function cwEditHTML(c,i){const w=c.weapons[i];if(!w||!w.custom)return'<h2>Edit weapon</h2><p class="mute">That weapon is gone.</p>';const d=w.custom,mg=magOf(d);const o=(v,l,cur)=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`;
  return`<h2>Edit custom weapon</h2><div class="customform" style="margin-top:0"><div class="g3"><div><label for="ewN">Name</label><input id="ewN" value="${esc(w.n)}"></div><div><label for="ewR">Melee / ranged</label><select id="ewR">${o('M','Melee',d.rng)}${o('R','Ranged',d.rng)}</select></div>
  <div><label for="ewC">Category</label><select id="ewC">${o('U','Unarmed',d.cat)}${o('S','Simple',d.cat)}${o('M','Martial',d.cat)}${o('A','Advanced',d.cat)}</select></div><div><label for="ewD">Damage</label><input id="ewD" value="${esc(d.dmg||'')}" placeholder="1d6 S"></div><div><label for="ewT">Traits</label><input id="ewT" value="${esc(d.tr||'')}" placeholder="Agile, Finesse"></div><div><label for="ewRg">Range ft</label><input id="ewRg" value="${esc(d.range||'')}"></div><div><label for="ewSl">Upgrade slots</label><input id="ewSl" type="number" min="0" value="${+d.slots||0}"></div><div><label for="ewB">Bulk</label><input id="ewB" value="${esc(d.bulk||'')}" placeholder="L, 1, 2 or —"></div></div>
@@ -1220,12 +1259,20 @@ const INNATE={
  'Grandmother\'s Favorite':[{n:'Divine Decree',r:7,tr:'D',d:1}],
  'Battle Saint':[{n:'Rocket Dash',r:7,tr:'D',d:1},{n:'Haste',r:7,tr:'D',d:1}],
  'Psychic Paragon':[{p:6,r:6,tr:'O',d:1}]};
-const TRADN={A:'arcane',D:'divine',O:'occult',P:'primal'};
+// innate spells from other books (tools/import_book.py parses them from the rules text); r 'h' = heightened to half your level rounded up
+Object.entries(DATA.INNX||{}).forEach(([k,v])=>{if(!INNATE[k])INNATE[k]=v});
+// Ancestral Cantrip / Ancestral Magic depend on your ancestry's entry (and, for Ancestral Magic, the level of the slot you took it in)
+INNATE['Ancestral Cantrip']=c=>{const s=stdOf(c,'Ancestral Cantrip');if(!s)return[];return[s.sp==='any'||!s.sp?{p:'c',r:'c',tr:s.tr||'',d:0,note:'Any cantrip of this tradition.'}:{opts:s.sp,r:'c',tr:s.tr||'',d:0}]};
+INNATE['Ancestral Magic']=c=>{const s=stdOf(c,'Ancestral Magic');if(!s||!s.magic)return[];const sl=featSlots(c).filter(x=>c.feats[x.id]==='Ancestral Magic').map(x=>x.l);const lv=sl.length?Math.max(...sl):5;const r=lv>=17?7:lv>=13?5:lv>=9?3:1;
+ return[{opts:[...new Set(s.magic.flatMap(m=>Object.entries(m.ranks).filter(([k])=>+k<=r).flatMap(([,v])=>v)))],r,tr:s.magic[0].tr,d:1,note:`A ${ordN(r)}-rank or lower spell from your ancestry's list, cast as a ${ordN(r)}-rank innate spell once per day.${s.magic.length>1?' Some lists are limited to certain heritages — see your ancestry entry.':''}`}]};
+const ordN=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+const innOf=(c,sn)=>typeof INNATE[sn]==='function'?INNATE[sn](c):INNATE[sn];
+const TRADN={A:'arcane',D:'divine',O:'occult',P:'primal','':'any tradition'};
 // innate spells this character has: from its heritage and every feat it has (slots and bonus feats)
 function innateList(c){const L=c.level,src=[];if(INNATE[c.heritage])src.push(c.heritage);
  const fs=new Set(featSlots(c).map(x=>c.feats[x.id]).filter(Boolean).concat((c.bonusFeats||[]).filter(Boolean)));fs.forEach(f=>{if(INNATE[f])src.push(f)});
- const out=[];src.forEach(sn=>INNATE[sn].forEach((e,i)=>{const key=sn+'#'+i,st=(c.spells.inn||{})[key]||{};const name=e.n||st.p||'';
-  let rk=e.r;if(rk==='c')rk=Math.max(1,Math.ceil(L/2));else if(rk==='as'){const a=skillRank(c,'Arcana');rk=a>=4?4:a>=3?3:1}else if(rk==='do')rk=skillRank(c,'Religion')>=4?4:3;
+ const out=[];src.forEach(sn=>innOf(c,sn).forEach((e,i)=>{const key=sn+'#'+i,st=(c.spells.inn||{})[key]||{};const name=e.n||st.p||'';
+  let rk=e.r;if(rk==='c'||rk==='h')rk=Math.max(1,Math.ceil(L/2));else if(rk==='as'){const a=skillRank(c,'Arcana');rk=a>=4?4:a>=3?3:1}else if(rk==='do')rk=skillRank(c,'Religion')>=4?4:3;
   out.push(Object.assign({},e,{key,src:sn,name,rank:rk,cant:e.r==='c',used:Math.min(+st.u||0,e.d||0)}))}));return out}
 function innatePicks(e){if(e.opts)return e.opts;if(e.p==='any')return null;const c=ch();return SP.filter(s=>srcOn(c,s)&&(s.trad||'').includes(e.tr)&&(e.p==='c'?s.t==='C':s.t!=='C'&&s.t!=='F'&&+s.r===+e.p)).map(s=>s.n)}
 function innateText(c){return innateList(c).concat(innX(c)).map(e=>`${e.name||'(choose)'} (${e.cant?'cantrip, rank '+e.rank:'rank '+e.rank}, ${TRADN[e.tr]}, ${e.d?e.d+'/day':'at will'}; ${e.src})`).join('; ')}
@@ -1324,9 +1371,9 @@ function booksRow(c){const av=srcAvail();if(av.length<2)return'';const off=c.src
  return`<div class="books"><label><span class="popwrap"><button type="button" class="chkbtn" data-pop="bookpop" aria-expanded="false" title="About books">Books</button><span class="popover" id="bookpop" role="tooltip" hidden>Choose which books this character uses. Turned-off books are hidden from the pickers and the Compendium; anything the character already has from them stays and gets a gold "Source off" tag. Player Core is always on.</span></span></label><div class="langgrid" role="group" aria-label="Books this character uses">${av.map(k=>{const lock=k==='PC',on=lock||!off.includes(k);return`<button type="button" class="langbtn${on?' on':''}${lock?' lock':''}" data-srcbk="${k}"${lock?' disabled title="Player Core is always on"':` aria-pressed="${on}"`}>${on?'✓ ':'+ '}${esc(SRCN[k])}</button>`}).join('')}</div></div>`}
 function compBooks(c){const av=srcAvail().filter(k=>srcOn(c,{src:k}));if(av.length<2)return'';return`<div><label>Book</label><select id="cbk">${[['','All books'],...av.map(k=>[k,SRCN[k]])].map(([v,l])=>opt(v,l,cbk)).join('')}</select></div>`}
 function vBuild(c,R){const an=ANC[c.ancestry],k=CLS[c.cls],bg=byName(BG,c.background);
- const freeN=c.altBoosts?2:(an?an.boosts.filter(b=>b==='Free').length:0);
- const fixed=c.altBoosts?[]:(an?an.boosts.filter(b=>b!=='Free'):[]);
- const ancFreeSel=Array.from({length:freeN},(_,i)=>`<div><label>Free boost ${i+1}</label>${sel('ancFree.'+i,ATTRS.filter(a=>!fixed.includes(a)),(c.ancFree||[])[i]||'','—')}</div>`).join('');
+ const slots=c.altBoosts?['Free','Free']:(an?an.boosts.filter(b=>b==='Free'||b.includes('/')):[]);const freeN=slots.length;
+ const fixed=c.altBoosts?[]:(an?an.boosts.filter(b=>b!=='Free'&&!b.includes('/')):[]);
+ const ancFreeSel=slots.map((s,i)=>`<div><label>${s==='Free'?'Free boost '+(i+1):'Boost ('+s.replace('/',' or ')+')'}</label>${sel('ancFree.'+i,(s==='Free'?ATTRS:s.split('/')).filter(a=>!fixed.includes(a)),(c.ancFree||[])[i]||'','—')}</div>`).join('');
  const bgOpts=bg&&bg.boosts.length?bg.boosts:ATTRS;
  const boostRow=L=>{const on=c.level>=L,arr=L===1?c.l1:c.lv[L],key=L===1?'l1':'lv.'+L;
   return`<div class="brow${on?'':' locked'}"><div class="blv"><span class="lvl">${L}</span><span class="mute">${on?'Level '+L:'Unlocks at level '+L}</span></div><div class="g4">${[0,1,2,3].map(i=>{const h=sel(key+'.'+i,ATTRS,arr[i],'—');return`<div>${on?h:h.replace('<select ','<select disabled ')}</div>`}).join('')}</div>${on?dupWarn(arr):''}</div>`};
@@ -1340,13 +1387,13 @@ function vBuild(c,R){const an=ANC[c.ancestry],k=CLS[c.cls],bg=byName(BG,c.backgr
  <div class="boostcol">${[1,5,10,15,20].map(boostRow).join('')}</div>
  ${(()=>{const any=ATTRS.some(a=>+c.adj[a]);return`<div class="row invadd"><button type="button" class="ghost" data-toggle="adjform" aria-expanded="${any}">Manual Adjustments</button></div><div id="adjform" class="customform"${any?'':' hidden'}><p class="mute" style="margin:0 0 6px">For anything the sheet doesn't model.</p><div class="attrs">${ATTRS.map(a=>`<div><label for="adj.${a}">${a} adj.</label>${inp('adj.'+a,c.adj[a],'number')}</div>`).join('')}</div></div>`})()}</div>
  </div><div class="bcolR">
- <div class="card"><h2>Ancestry</h2><div class="g2"><div><label>Ancestry</label>${sel('ancestry',Object.keys(ANC).filter(a=>srcOn(c,ANC[a])||a===c.ancestry),c.ancestry)}${srcTag(c,an)}</div>
+ <div class="card"><h2>Ancestry</h2><div class="g2"><div><label>Ancestry</label>${sel('ancestry',Object.keys(ANC).filter(a=>srcOn(c,ANC[a])||a===c.ancestry).sort(),c.ancestry)}${srcTag(c,an)}</div>
  <div><label>Heritage</label>${sel('heritage',keep(c,HE,c.heritage).filter(h=>h.anc===c.ancestry.toLowerCase()||h.anc==='versatile').map(h=>h.n),c.heritage,'— choose —')}${srcTag(c,byName(HE,c.heritage))}</div></div>
- <p class="mute"><b>Hit Points:</b> ${an.hp}<br><b>Size:</b> ${an.size}<br><b>Speed:</b> ${an.speed} ft${an.note?' ('+esc(an.note)+')':''}<br><b>Boosts:</b> ${c.altBoosts?'Two free boosts':an.boosts.join(', ')}${!c.altBoosts&&an.flaw.length?'<br><b>Flaw:</b> '+an.flaw.join(', '):''}<br><b>Languages:</b> ${esc(an.lang)}${an.vision?'<br><b>Senses:</b> '+an.vision:''}</p>
+ <p class="mute"><b>Hit Points:</b> ${an.hp}<br><b>Size:</b> ${an.size}<br><b>Speed:</b> ${an.speed} ft${an.note?' ('+esc(an.note)+')':''}<br><b>Boosts:</b> ${c.altBoosts?'Two free boosts':an.boosts.map(b=>b.replace('/',' or ')).join(', ')}${!c.altBoosts&&an.flaw.length?'<br><b>Flaw:</b> '+an.flaw.join(', '):''}<br><b>Languages:</b> ${esc(an.lang)}${an.vision?'<br><b>Senses:</b> '+an.vision:''}</p>
  <p class="mute">${esc((byName(HE,c.heritage)||{}).sum||'')}</p>
  <label><input type="checkbox" class="cbx" id="altBoosts" data-k="altBoosts"${c.altBoosts?' checked':''}> Use two free boosts instead (alternate ancestry boosts)</label>
  <div class="g2" style="margin-top:6px">${ancFreeSel}</div>${dupWarn([...fixed,...(c.ancFree||[]).slice(0,freeN)])}</div>
- <div class="card"><h2>Background</h2><label>Background</label>${sel('background',keep(c,BG,c.background).map(b=>b.n),c.background,'— choose —')}${srcTag(c,bg)}
+ <div class="card"><h2>Background</h2><label>Background</label>${sel('background',keep(c,BG,c.background).map(b=>b.n).sort(),c.background,'— choose —')}${srcTag(c,bg)}
  ${bg?`<p class="mute"><b>Trained skills:</b> ${esc(bg.skill)}${bg.lore?', '+esc(bg.lore)+' Lore':''}<br><b>Skill feat:</b> ${esc(bg.feat||'—')}</p>`:''}
  <div class="g2"><div><label>Boost (${bg&&bg.boosts.length?bgOpts.join(' or '):'any'})</label>${sel('bgPick',bgOpts,c.bgPick,'—')}</div><div><label>Free boost</label>${sel('bgFree',ATTRS.filter(a=>a!==c.bgPick),c.bgFree,'—')}</div></div></div>
  <div class="card"><h2>Class</h2><div class="g2"><div><label>Class</label>${sel('cls',Object.keys(CLS).filter(a=>srcOn(c,CLS[a])||a===c.cls),c.cls)}${srcTag(c,k)}</div><div><label>${k.sub.label}</label>${sel('sub',subOpts,c.sub,'— choose —')}</div>
@@ -1381,10 +1428,10 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   const wc=weaponCols(w,i,s);const upn=h&&h.hw?'via Hardlight Handwraps':'';const upc=virt?'':upCtl(c,h,upn),upp=virt?'':upPips(c,h,upn);
   const fxl=[s.kick?`<span class="acp" title="Kickback: −2 circumstance penalty to attack rolls unless your Strength is +2 or higher">−2 kickback</span>`:'',s.hw?`<span class="ibt" title="${esc(s.hw.src)}">${esc(s.hw.src)}</span>`:'',...s.notes.map(n=>`<span class="upnote" title="${esc(n.src)}">${esc(n.t)}</span>`),...s.crit.map(n=>`<span class="upnote crit" title="${esc(n.src)}"><b>Crit:</b> ${esc(n.t)}</span>`)].filter(Boolean).join('');
   const exTxt=s.ex.map(e=>` + ${e.d} ${e.t}`).join('');
-  return`<tr class="${virt?'':'hasact'}${s.r?'':' untrow'}"><td><b${s.r?'':' class="untr" title="Untrained in this weapon type — no proficiency bonus"'}>${esc(nm)}</b>${upp}${virt?' <span class="tag">augmentation</span>':''}${s.clu?' '+ENCW(R):''}<div class="mute wtype">${wc.type}${s.d.mag?' · '+esc(s.d.mag)+(+s.d.exp>1?', '+esc(s.d.exp)+' per shot':''):''}</div>${wc.tags}${fxl?`<div class="upfx">${fxl}</div>`:''}${upc}</td>
+  return`<tr class="${virt?'':'hasact'}${s.r?'':' untrow'}"><td><b${s.r?'':' class="untr" title="Untrained in this weapon type — no proficiency bonus"'}>${esc(nm)}</b>${upp}${virt?` <span class="tag" title="From ${esc(w.aug||'')}">${isAug(w.aug)?'augmentation':'ancestry'}</span>`:''}${s.clu?' '+ENCW(R):''}<div class="mute wtype">${wc.type}${s.d.mag?' · '+esc(s.d.mag)+(+s.d.exp>1?', '+esc(s.d.exp)+' per shot':''):''}</div>${wc.tags}${fxl?`<div class="upfx">${fxl}</div>`:''}${upc}</td>
   <td class="num" data-l="1st / 2nd / 3rd">${s.gl?`<div class="mute glnote">Area Fire — no attack roll. Targets save against the grenade (your class DC ${R.classDC}).</div>`:`<div class="atks">${[['1st',s.atk,''],['2nd',s.atk-s.map[0],' (2nd attack)'],['3rd',s.atk-s.map[1],' (3rd attack)']].map(([l,v,x])=>`<div class="atk" title="${l} attack">${R0(nm+x,v)}</div>`).join('')}</div>`}</td><td class="num" data-l="Damage">${s.gl?'<span class="mute">by grenade</span>':`<span class="val">${esc(s.expr)} <span class="mute">${esc(dtype(s.type))}</span></span><button class="die" data-dmg="${esc(s.roll)}" data-lbl="${esc(nm+' damage'+(exTxt?' ('+dtype(s.type)+exTxt+')':''))}"${(m=>m?` data-shot="${i}"`:'')(i>=0&&magOf(wdata(w)))} aria-label="Roll ${esc(nm)} damage" title="Roll ${esc(nm)} damage (${esc(s.roll)})${(m=>m?` — uses ${m.exp} ${esc(m.unit)}`:'')(i>=0&&magOf(wdata(w)))}">${D20}</button>${s.ex.length?`<span class="dmgx">${s.ex.map(e=>`+ ${esc(e.d)} ${esc(e.t)}`).join('<br>')}</span>`:''}`}</td><td class="num" data-l="Range">${wc.range}</td><td class="num" data-l="Hands">${wc.hands}</td><td class="num" data-l="Reload">${wc.reload}</td><td data-l="Ammo">${wc.ammo}</td><td class="num" data-l="Bulk">${esc((s.d&&s.d.bulk)||'—')}</td></tr>${virt?'':`<tr class="actrow"><td colspan="8"><div class="actline"><div class="actl">${!w.custom&&grades('w',w.n)?gradeCtl('w','weapons.'+i+'.grade',w.n,s.gr[0]):''}</div><div class="actr">${w.custom?`<button type="button" class="sm ghost" data-editcw="${i}" title="Change this custom weapon's stats">Edit</button>`:sellBtn('w:'+i,'w',w.n,s.gr&&s.gr[0])}<button class="x sm" data-delw="${i}" aria-label="Remove ${esc(nm)}" title="Drop (no refund)">✕</button></div></div></td></tr>`}`}).join('')||'<tr><td colspan="8" class="mute">No weapons yet — add some on the Gear tab.</td></tr>';
  const bg=byName(BG,c.background),he=byName(HE,c.heritage);
- const featList=featSlots(c).filter(x=>c.feats[x.id]).map(x=>{const f=byName(FT,c.feats[x.id]);return`<li>${ilink('feat',c.feats[x.id])} <span class="ab">${x.t} ${x.l}</span>${f?eff(dsc(f)):''}${featRolls(c,R,c.feats[x.id])}</li>`}).join('')+(c.bonusFeats||[]).filter(Boolean).map(b=>`<li>${ilink('feat',b)} <span class="ab">bonus</span>${byName(FT,b)?eff(dsc(byName(FT,b))):''}${featRolls(c,R,b)}</li>`).join('');
+ const featList=featSlots(c).filter(x=>c.feats[x.id]).map(x=>{const f=byName(FT,c.feats[x.id]);return`<li>${ilink('feat',c.feats[x.id])} <span class="ab">${x.t} ${x.l}</span>${f?eff(dsc(f)+((s=>s&&s.t?' Your ancestry: '+s.t+'.':'')(stdOf(c,f.n)))):''}${featRolls(c,R,c.feats[x.id])}</li>`}).join('')+(c.bonusFeats||[]).filter(Boolean).map(b=>`<li>${ilink('feat',b)} <span class="ab">bonus</span>${byName(FT,b)?eff(dsc(byName(FT,b))):''}${featRolls(c,R,b)}</li>`).join('');
  return`<div class="dnd">
  <section class="dcol">
   <div class="c1grid">
@@ -1401,9 +1448,9 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
     const pg=(t,h)=>h?`<div class="pgroup"><h4>${t}</h4><div class="pgrid2">${h}</div></div>`:'';
     const langs=[...an.lang.split(', '),...String(c.langs||'').split(',').map(x=>x.trim())].filter(Boolean);
     const senses=sensesOf(c,R);
-    const ancL=an.lang.split(', ').filter(Boolean),myL=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean),freeL=Math.max(0,R.at.Int);
+    const ancL=an.lang.split(', ').filter(Boolean),myL=String(c.langs||'').split(',').map(x=>x.trim()).filter(Boolean),freeL=langFree(c,R);
     return`<div class="pgroup"><h4>Languages</h4><div class="dchips">${ancL.map(l=>`<span class="dchip fixed" title="Known from your ancestry"><b>${esc(l)}</b></span>`).join('')}${myL.map(l=>`<span class="dchip"><b>${esc(l)}</b></span>`).join('')}</div>
-    <p class="${myL.length>freeL?'warn':'mute'} langnote">Extra languages: ${myL.length} · ${freeL} from Intelligence (plus any from feats)</p><div class="row invadd"><button type="button" class="ghost" data-openmodal="lang">Add Language</button></div></div>
+    <p class="${myL.length>freeL?'warn':'mute'} langnote">Extra languages: ${myL.length} · ${freeL} from Intelligence${freeL>Math.max(0,R.at.Int)?' and your ancestry or heritage':''} (plus any from feats)</p><div class="row invadd"><button type="button" class="ghost" data-openmodal="lang">Add Language</button></div></div>
     <div class="pgroup prow2"><div><h4>Senses</h4><p>${esc(senses.join(', ')||'Normal vision')}</p></div><div><h4>Size</h4><p>${esc(R.size)}</p></div></div>
     ${pg('Weapons',pr('Unarmed','unarmed')+pr('Simple','simple')+pr('Martial','martial')+pr('Advanced','advanced'))}
     ${k.guns?pg('Guns',pr('Simple guns','simpleGuns')+pr('Martial guns','martialGuns')+pr('Advanced guns','advancedGuns')):''}
@@ -1487,12 +1534,14 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
  <div class="card span2"><h2>Feats by Level</h2>${Object.keys(byL).map(l=>`<div style="margin:10px 0"><span class="lvl">${l}</span>${byL[l].map(s=>fbox(s,c.feats[s.id])).join('')}</div>`).join('')}</div>${actsCard(c)}</div>`}
 
 // feat picker for one slot: every feat that fits the slot; ones without the prerequisites are greyed and can't be picked
+// feat action codes as words: '1' → 1 action, 'R' → reaction, 'F' → free action
+const actLbl=a=>a==='R'?'reaction':a==='F'?'free action':/^\d$/.test(a)?a+(a==='1'?' action':' actions'):a+' actions';
 function featPickHTML(c,id){const slot=featSlots(c).find(s=>s.id===id);if(!slot)return'<h2>Feat</h2><p class="mute">That slot is gone.</p>';const R=calc(c),cur=c.feats[id]||'';
  const list=FT.filter(f=>featFits(f,slot,c)&&(srcOn(c,f)||f.n===cur)).sort((a,b)=>a.l-b.l||a.n.localeCompare(b.n));let nOk=0;
  const rows=list.map(f=>{const miss=preMissing(c,R,f),ok=!miss.length,taken=f.n!==cur&&hasFeat(c,f.n)&&!/can select this feat more than once/i.test(f.sum||'');if(ok)nOk++;
   return`<button type="button" class="fprow${ok?'':' fpno'}${f.n===cur?' fpcur':''}" data-s="${esc((f.n+' '+f.tr+' '+(f.pre||'')).toLowerCase())}"${ok?` data-fset="${id}|${esc(f.n)}"`:' disabled aria-disabled="true"'} title="${ok?'Choose '+esc(f.n):'Missing: '+esc(miss.join('; '))}">
-   <span class="fpl">${f.l}</span><span class="fpb"><b>${esc(f.n)}</b>${f.act?` <span class="tag">${esc(f.act)} action${/^\d$/.test(f.act)&&f.act!=='1'?'s':''}</span>`:''}${f.n===cur?' <span class="fpsel">Selected</span>':taken?' <span class="fpsel tk">Already taken</span>':''}
-   ${srcBadge(f)}<span class="fpd">${esc(dsc(f))}</span>${f.pre?`<span class="fpp">Prerequisite: ${f.pre.split(/;\s*/).map(p=>miss.includes(p)?`<em>${esc(p)}</em>`:esc(p)).join('; ')}</span>`:''}</span></button>`}).join('');
+   <span class="fpl">${f.l}</span><span class="fpb"><span class="fpnm"><b>${esc(f.n)}</b>${srcBadge(f)}${f.act?` <span class="tag">${esc(actLbl(f.act))}</span>`:''}</span>${f.n===cur?' <span class="fpsel">Selected</span>':taken?' <span class="fpsel tk">Already taken</span>':''}
+   <span class="fpd">${esc(dsc(f))}</span>${(s=>s&&s.t?`<span class="fpp">Your ancestry: ${esc(s.t)}</span>`:'')(stdOf(c,f.n))}${f.pre?`<span class="fpp">Prerequisite: ${f.pre.split(/;\s*/).map(p=>miss.includes(p)?`<em>${esc(p)}</em>`:esc(p)).join('; ')}</span>`:''}</span></button>`}).join('');
  return`<h2>${slot.t} feat · level ${slot.l}</h2><p class="mute">${nOk} of ${list.length} available. Greyed feats need a prerequisite you don't have yet (shown in red).</p>
  <div class="row"><input id="fpq" type="search" placeholder="Search feats, traits or prerequisites" aria-label="Search feats" autocomplete="off">${cur?`<button type="button" class="ghost sm" data-fset="${id}|">Clear slot</button>`:''}</div>
  <div class="fplist upscroll">${rows||'<p class="mute">No feats fit this slot.</p>'}</div>`}
@@ -1634,7 +1683,7 @@ function renderPrint(){const c=ch(),R=calc(c),an=ANC[c.ancestry],ar=armorOf(c),s
  <h2>Perception, Speed, Class DC</h2><div class="pbox">Perception ${sg(R.perc)} (${RK[R.percR]}) · Speed ${R.speed} ft${R.speeds.map(x=>' · '+x.k+' '+x.v+' ft').join('')} · Class DC ${R.classDC}<br>Senses: ${esc(sensesOf(c,R).join(', '))}<br>Languages: ${esc([an.lang,c.langs].filter(Boolean).join(', '))}</div>
  <h2>Strikes</h2><table><tr><th>Weapon</th><th>Prof</th><th>Attack (1st / 2nd / 3rd)</th><th>Damage</th><th>Traits</th></tr>${st}</table></div><div><h2>Skills</h2><table>${sk}</table></div></div></div>`;
  const fs=featSlots(c).map(s=>`<tr><td>${s.l}</td><td>${s.t}</td><td>${esc(c.feats[s.id]||'')}</td></tr>`).join('');
- const p2=`<div class="pp">${head('Page 2 — Abilities and inventory')}<div class="pgrid"><div><h2>Feats</h2><div class="pbox">Heritage: ${esc(c.heritage)} · Background feat: ${esc((byName(BG,c.background)||{}).feat||'')}${(c.bonusFeats||[]).filter(Boolean).length?'<br>Bonus: '+esc(c.bonusFeats.filter(Boolean).join(', ')):''}${clsFeats(c).length?'<br>Class features: '+clsFeats(c).map(f=>esc(f.n)+' ('+f.l+')').join(', '):''}</div><table><tr><th>Lvl</th><th>Type</th><th>Feat</th></tr>${fs}</table></div>
+ const p2=`<div class="pp">${head('Page 2 — Abilities and inventory')}<div class="pgrid"><div><h2>Feats</h2><div class="pbox">Heritage: ${esc(c.heritage)} · Background feat: ${esc((byName(BG,c.background)||{}).feat||'')}${(c.bonusFeats||[]).filter(Boolean).length?'<br>Bonus: '+esc(c.bonusFeats.filter(Boolean).join(', ')):''}${clsFeats(c).length?'<br>Class features: '+clsFeats(c).map(f=>esc(f.n)+' ('+f.l+')').join(', '):''}${!(CLS[c.cls]||{}).caster&&(innateText(c)||c.spells.innate)?'<br>Innate spells: '+esc([innateText(c),c.spells.innate].filter(Boolean).join('; ')):''}</div><table><tr><th>Lvl</th><th>Type</th><th>Feat</th></tr>${fs}</table></div>
  <div><h2>Inventory</h2><div class="pbox">Armor: ${esc(ar.n)} (bulk ${esc(ar.bulk||'—')})${(c.armorUp||[]).length?' — upgrades: '+esc(c.armorUp.map(upLbl).join(', ')):''}${sh?' · Shield: '+esc(sh.n):''}<br>Weapons: ${esc(c.weapons.map(w=>w.n).join(', '))}</div><table><tr><th>Item</th><th>Qty</th><th>Bulk</th><th>Notes</th></tr>${c.gear.map(g=>`<tr><td>${esc(g.n)}</td><td>${esc(g.qty)}</td><td>${esc(g.bulk)}</td><td>${esc(g.note||'')}${g.inv?' (invested)':''}</td></tr>`).join('')}</table>
  <div class="pbox" style="margin-top:6px">Bulk ${R.bulk} · Encumbered ${R.enc} · Max ${R.maxB} · Credits ${esc(c.credits)} · UPB ${esc(c.upb)}</div></div></div></div>`;
  const n=c.notes;const p3=`<div class="pp">${head('Page 3 — Notes and actions')}<div class="pgrid"><div><h2>Origin &amp; Appearance</h2><div class="pbox">Port of call: ${esc(n.port)} · Homeworld: ${esc(n.home)} · Age ${esc(n.age)} · ${esc(n.gender)} · ${esc(n.height)} · ${esc(n.weight)}<br>${esc(n.appearance)}</div>

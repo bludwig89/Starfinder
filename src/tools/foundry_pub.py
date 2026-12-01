@@ -49,6 +49,7 @@ def entries(kind, code=None):
             continue
         title = ((j.get('system') or {}).get('publication') or {}).get('title', '')
         j['_book'] = book_of(title)
+        j['_file'] = f
         j['_title'] = title
         if code is None or j['_book'] == code:
             yield j

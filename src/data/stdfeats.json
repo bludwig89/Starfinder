@@ -1,0 +1,2033 @@
+{
+"Android": {
+"Ancestral Cantrip": {
+"sp": [
+"Implant Data"
+],
+"t": "arcane; implant data",
+"tr": "A"
+},
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Alarm"
+],
+"2": [
+"Skim Data"
+],
+"3": [
+"Inject Nanobots"
+],
+"4": [
+"Speak With Computers"
+],
+"5": [
+"Control Machine"
+],
+"7": [
+"Corrosive Haze",
+"Wall Of Steel"
+]
+},
+"tr": "A"
+}
+],
+"t": "arcane; 1st alarm; 2nd skim data; 3rd inject nanobots; 4th speak with computers; 5th control machine; 7th corrosive haze, wall of steel"
+},
+"Ancestral Skills": {
+"sk": [
+"Society",
+"Stealth"
+],
+"t": "Society, Stealth"
+},
+"Internal Compartment": {
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Unconventional Weaponry": {
+"t": ""
+}
+},
+"Bantrid": {
+"Ancestral Cantrip": {
+"sp": [
+"Reorient"
+],
+"t": "occult; reorient",
+"tr": "O"
+},
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Ant Haul",
+"Jump",
+"Tailwind"
+],
+"2": [
+"Sure Footing",
+"Water Walk"
+],
+"3": [
+"Haste"
+],
+"4": [
+"Unfettered Movement"
+]
+},
+"tr": "O"
+}
+],
+"t": "occult; 1st ant haul, jump, tailwind; 2nd sure footing, water walk; 3rd haste; 4th unfettered movement"
+},
+"Ancestral Skills": {
+"sk": [
+"Acrobatics",
+"Piloting"
+],
+"t": "Acrobatics, Piloting"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 B",
+"grp": "Brawling",
+"n": "Foot Orb",
+"range": "",
+"tr": "Forceful, Unarmed"
+}
+],
+"t": "foot orb, 1d6 bludgeoning [forceful, unarmed], brawling weapon group"
+},
+"Climbing Specialist": {
+"ft": 15,
+"t": "15 feet"
+},
+"Prehensile Limbs": {
+"only": "winged bantrid only",
+"t": "cilia; winged bantrid only"
+},
+"Swimming Specialist": {
+"ft": 15,
+"t": "15 feet"
+}
+},
+"Barathu": {
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Grim Tendrils",
+"Void Warp"
+],
+"2": [
+"Augury",
+"Invisibility"
+],
+"3": [
+"Vampiric Feast"
+],
+"7": [
+"Summon Entity"
+]
+},
+"tr": "O"
+}
+],
+"t": "occult; 1st grim tendrils, void warp; 2nd augury, invisibility; 3rd vampiric feast; 7th summon entity"
+},
+"Ancestral Skills": {
+"sk": [
+"Crafting",
+"Medicine"
+],
+"t": "Crafting, Medicine"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 B",
+"grp": "Brawling",
+"n": "Tentacle",
+"range": "",
+"tr": "Finesse, Reach, Unarmed"
+}
+],
+"t": "tentacle, 1d6 bludgeoning [finesse, reach, unarmed], brawling weapon group"
+},
+"Internal Compartment": {
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Prehensile Limbs": {
+"t": ""
+},
+"Stretching Reach": {
+"t": ""
+},
+"Swimming Specialist": {
+"ft": 20,
+"t": "20 feet"
+},
+"Wind Walker": {
+"t": ""
+}
+},
+"Brenneri": {
+"Ancestral Pest": {
+"t": "otter"
+},
+"Ancestral Skills": {
+"sk": [
+"Diplomacy",
+"Society"
+],
+"t": "Diplomacy, Society"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 S",
+"grp": "Brawling",
+"n": "Claw",
+"range": "",
+"tr": "Agile, Finesse, Unarmed"
+}
+],
+"t": "claw, 1d6 slashing [agile, finesse, unarmed], brawling weapon group"
+},
+"Creature Speech": {
+"t": "aquatic mammals"
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Swimming Specialist": {
+"ft": 30,
+"t": "30 feet"
+}
+},
+"Copaxi": {
+"All Hands on Deck": {
+"only": "some heritages only — see your ancestry entry",
+"t": ""
+},
+"Ancestral Cantrip": {
+"sp": [
+"Telekinetic Hand"
+],
+"t": "primal; telekinetic hand",
+"tr": "P"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Ant Haul"
+],
+"2": [
+"Telekinetic Maneuver"
+],
+"3": [
+"Levitate"
+],
+"4": [
+"Genetic Regeneration"
+],
+"5": [
+"Plant Form"
+],
+"6": [
+"Pocket Vacuum"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 1st ant haul; 2nd telekinetic maneuver; 3rd levitate; 4th genetic regeneration; 5th plant form; 6th pocket vacuum"
+},
+"Ancestral Skills": {
+"sk": [
+"Diplomacy",
+"Society"
+],
+"t": "Diplomacy, Society"
+},
+"Double Draw": {
+"only": "some heritages only — see your ancestry entry",
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+}
+},
+"Dwarf": {
+"Ancestral Cantrip": {
+"sp": [
+"Seek The Stars",
+"Shield"
+],
+"t": "primal; seek the stars, shield",
+"tr": "P"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Pummeling Rubble"
+],
+"2": [
+"Everlight"
+],
+"3": [
+"One With Stone"
+],
+"4": [
+"Mountain Resilience"
+],
+"5": [
+"Magic Passage",
+"Speak With Stones"
+],
+"7": [
+"Wall Of Steel"
+]
+},
+"tr": "P"
+},
+{
+"ranks": {
+"1": [
+"Dream Of Home"
+],
+"2": [
+"Translate"
+],
+"3": [
+"Heroism"
+],
+"4": [
+"Divine Wrath"
+],
+"5": [
+"Speak With Stones"
+],
+"6": [
+"Truesight"
+],
+"7": [
+"Energy Aegis"
+]
+},
+"tr": "D"
+}
+],
+"t": "primal; 1st pummeling rubble; 2nd everlight; 3rd one with stone; 4th mountain resilience; 5th magic passage, speak with stones; 7th wall of steel / divine; 1st dream of home; 2nd translate; 3rd heroism; 4th divine wrath; 5th speak with stones; 6th truesight; 7th energy aegis"
+},
+"Ancestral Skills": {
+"sk": [
+"Crafting",
+"Religion"
+],
+"t": "Crafting, Religion"
+},
+"Ancestral Weapon Familiarity": {
+"t": "artillery laser, breaching gun, hammer, machine gun, roto laser, stellar cannon",
+"w": [
+"artillery laser",
+"breaching gun",
+"hammer",
+"machine gun",
+"roto laser",
+"stellar cannon"
+]
+}
+},
+"Elf": {
+"Ancestral Cantrip": {
+"sp": "any",
+"t": "primal; any primal cantrip",
+"tr": "P"
+},
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Wisp Ally"
+],
+"2": [
+"Verdant Code"
+],
+"3": [
+"Discharge"
+],
+"5": [
+"Overload Systems"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 1st wisp ally; 2nd verdant code; 3rd discharge; 5th overload systems"
+},
+"Ancestral Skills": {
+"sk": [
+"Arcana",
+"Nature"
+],
+"t": "Arcana, Nature"
+},
+"Ancestral Weapon Familiarity": {
+"t": "all bows or nano-edge rapier",
+"w": [
+"all bows",
+"nano-edge rapier"
+]
+},
+"Distant Telepath": {
+"only": "some heritages only — see your ancestry entry",
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+}
+},
+"Entu Colony": {
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Pest": {
+"t": "original animal"
+},
+"Ancestral Resistance": {
+"res": [
+"acid"
+],
+"t": "acid"
+},
+"Ancestral Skills": {
+"sk": [
+"Nature",
+"Survival"
+],
+"t": "Nature, Survival"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 B",
+"grp": "Brawling",
+"n": "Tentacle",
+"range": "",
+"tr": "Finesse, Reach, Unarmed"
+}
+],
+"t": "tentacle, 1d6 bludgeoning [finesse, reach, unarmed] brawling weapon group"
+},
+"Basic Flight": {
+"only": "nelentu only",
+"t": "nelentu only"
+},
+"Climbing Specialist": {
+"ft": 25,
+"only": "squentu only",
+"t": "25 feet; squentu only"
+},
+"Creature Ally": {
+"t": "primal; bat, lizard, squox, or turtle"
+},
+"Creature Shape": {
+"t": "primal; bat, lizard, squox, or turtle"
+},
+"Creature Speech": {
+"t": "bat, lizard, squox, or turtle"
+},
+"Distant Telepath": {
+"t": ""
+},
+"Flight Specialist": {
+"ft": 20,
+"only": "nelentu only",
+"t": "20 feet; nelentu only"
+},
+"Internal Compartment": {
+"only": "hostless only",
+"t": "hostless only"
+},
+"Prehensile Limbs": {
+"t": ""
+},
+"Stretching Reach": {
+"t": ""
+}
+},
+"Fonqugon": {
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Skills": {
+"sk": [
+"any three Lore skills"
+],
+"t": "any three Lore skills"
+},
+"Creature Speech": {
+"t": "oozes"
+},
+"Enhanced Senses": {
+"only": "acid quake fonqugon heritage only",
+"t": "tremorsense; acid quake fonqugon heritage only"
+},
+"Internal Compartment": {
+"t": ""
+},
+"Prehensile Limbs": {
+"t": ""
+},
+"Stretching Reach": {
+"t": ""
+}
+},
+"Formian": {
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Resistance": {
+"res": [
+"poison",
+"sonic"
+],
+"t": "poison, sonic"
+},
+"Ancestral Skills": {
+"sk": [
+"Crafting",
+"Society"
+],
+"t": "Crafting, Society"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 S",
+"grp": "Brawling",
+"n": "Jaws",
+"range": "",
+"tr": "Finesse, Unarmed"
+}
+],
+"t": "jaws, 1d6 slashing [finesse, unarmed], brawling weapon group"
+},
+"Burrowing Specialist": {
+"ft": 10,
+"only": "builder or worker formian only",
+"t": "10 feet; builder or worker formian only"
+},
+"Climbing Specialist": {
+"ft": 20,
+"t": "20 feet"
+},
+"Distant Telepath": {
+"t": ""
+},
+"Enhanced Senses": {
+"t": "scent"
+},
+"Flight Specialist": {
+"ft": 30,
+"only": "ambassador, queen's court, or soldier, formian only",
+"t": "30 feet; ambassador, queen's court, or soldier, formian only"
+},
+"Swimming Specialist": {
+"ft": 20,
+"t": "20 feet"
+}
+},
+"G'folian": {
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Pest": {
+"t": "crab"
+},
+"Ancestral Skills": {
+"sk": [
+"Crafting",
+"Intimidation"
+],
+"t": "Crafting, Intimidation"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 S",
+"grp": "Brawling",
+"n": "Pincer",
+"range": "",
+"tr": "Agile, Finesse, Unarmed"
+}
+],
+"t": "pincer, 1d6 slashing [agile, finesse, unarmed], brawling weapon group"
+},
+"Climbing Specialist": {
+"ft": 15,
+"t": "15 feet"
+},
+"Creature Ally": {
+"t": "primal; crab"
+},
+"Creature Shape": {
+"t": "primal; crab"
+},
+"Stretching Reach": {
+"only": "stonehail g'folian heritage only",
+"t": "stonehail g'folian heritage only"
+},
+"Swimming Specialist": {
+"ft": 20,
+"t": "20 feet"
+}
+},
+"Gnome": {
+"Ancestral Cantrip": {
+"sp": [
+"Adhere"
+],
+"t": "primal; adhere",
+"tr": "P"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Charm"
+],
+"2": [
+"Invisibility"
+],
+"3": [
+"Veil Of Privacy"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 1st charm; 2nd invisibility; 3rd veil of privacy"
+},
+"Ancestral Skills": {
+"sk": [
+"Crafting"
+],
+"t": "Crafting"
+},
+"Creature Speech": {
+"t": "animal"
+},
+"Linguistic Prodigy": {
+"t": ""
+}
+},
+"Goblin": {
+"Ancestral Cantrip": {
+"sp": [
+"Adhere",
+"Caustic Blast"
+],
+"t": "primal; adhere, caustic blast",
+"tr": "P"
+},
+"Ancestral Resistance": {
+"res": [
+"fire"
+],
+"t": "fire"
+},
+"Ancestral Skills": {
+"sk": [
+"Nature",
+"Stealth"
+],
+"t": "Nature, Stealth"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 P",
+"grp": "Brawling",
+"n": "Jaws",
+"range": "",
+"tr": "Finesse, Unarmed"
+}
+],
+"t": "jaws, 1d6 piercing [finesse, unarmed], brawling weapon group"
+},
+"Ancestral Weapon Familiarity": {
+"t": "boom pistol, fangblade, flamethrower, screamer",
+"w": [
+"boom pistol",
+"fangblade",
+"flamethrower",
+"screamer"
+]
+},
+"Overcrowd": {
+"t": ""
+}
+},
+"Halfling": {
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Disguise Magic"
+],
+"2": [
+"Invisibility"
+],
+"4": [
+"Unfettered Movement"
+]
+},
+"tr": "O"
+}
+],
+"t": "occult; 1st disguise magic; 2nd invisibility; 4th unfettered movement"
+},
+"Ancestral Skills": {
+"sk": [
+"Acrobatics",
+"Stealth"
+],
+"t": "Acrobatics, Stealth"
+},
+"Ancestral Weapon Familiarity": {
+"t": "crossbolter, nano-edge rapier",
+"w": [
+"crossbolter",
+"nano-edge rapier"
+]
+},
+"Climbing Specialist": {
+"ft": 15,
+"t": "15 feet"
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Overcrowd": {
+"t": ""
+},
+"Unconventional Weaponry": {
+"only": "quarterling halfling heritage only",
+"t": "quarterling halfling heritage only"
+}
+},
+"Human": {
+"Ancestral Skills": {
+"sk": [
+"Diplomacy",
+"Society"
+],
+"t": "Diplomacy, Society"
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Unconventional Weaponry": {
+"t": ""
+}
+},
+"Ijtikri": {
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Mystic Armor"
+],
+"2": [
+"Oaken Resilience"
+],
+"3": [
+"One With Stone"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 1st mystic armor; 2nd oaken resilience; 3rd one with stone"
+},
+"Ancestral Skills": {
+"sk": [
+"Diplomacy",
+"Survival"
+],
+"t": "Diplomacy, Survival"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 B",
+"grp": "Brawling",
+"n": "Body Slam",
+"range": "",
+"tr": "Parry, Shove, Unarmed"
+}
+],
+"t": "body slam, 1d6 bludgeoning [parry, shove, unarmed], brawling weapon group"
+},
+"Prehensile Limbs": {
+"t": ""
+},
+"Swimming Specialist": {
+"ft": 25,
+"t": "25 feet"
+}
+},
+"Izalguun": {
+"All Hands on Deck": {
+"t": ""
+},
+"Ancestral Resistance": {
+"res": [
+"piercing"
+],
+"t": "piercing"
+},
+"Ancestral Skills": {
+"sk": [
+"Athletics",
+"Crafting"
+],
+"t": "Athletics, Crafting"
+},
+"Climbing Specialist": {
+"ft": 20,
+"t": "20 feet"
+},
+"Double Draw": {
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Mount": {
+"only": "quadrupedal posture only",
+"t": "quadrupedal posture only"
+}
+},
+"Kasatha": {
+"All Hands on Deck": {
+"t": ""
+},
+"Ancestral Cantrip": {
+"sp": [
+"Reorient",
+"Stumble"
+],
+"t": "primal; reorient, stumble",
+"tr": "P"
+},
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"3": [
+"Environmental Endurance"
+],
+"4": [
+"Resist Energy"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 3rd environmental endurance; 4th resist energy"
+},
+"Ancestral Resistance": {
+"res": [
+"cold",
+"fire"
+],
+"t": "cold or fire"
+},
+"Ancestral Skills": {
+"sk": [
+"Diplomacy",
+"Society"
+],
+"t": "Diplomacy, Society"
+},
+"Ancestral Weapon Familiarity": {
+"t": "dueling sword, puzzleblade, shock truncheon, singing spear",
+"w": [
+"dueling sword",
+"puzzleblade",
+"shock truncheon",
+"singing spear"
+]
+},
+"Double Draw": {
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Unconventional Weaponry": {
+"t": "any sword"
+}
+},
+"Lashunta": {
+"Ancestral Cantrip": {
+"sp": "any",
+"t": "occult; any occult cantrip",
+"tr": "O"
+},
+"Ancestral Pest": {
+"t": "squox"
+},
+"Ancestral Skills": {
+"sk": [
+"Occultism",
+"Society"
+],
+"t": "Occultism, Society"
+},
+"Ancestral Weapon Familiarity": {
+"t": "seeker rifle, shuriken drone, singing spear",
+"w": [
+"seeker rifle",
+"shuriken drone",
+"singing spear"
+]
+},
+"Creature Ally": {
+"t": "occult; shotalashu or squox"
+},
+"Creature Shape": {
+"t": "occult; shotalashu or squox"
+},
+"Creature Speech": {
+"t": "shotalashu or squox"
+},
+"Distant Telepath": {
+"t": ""
+}
+},
+"Leshy": {
+"Ancestral Cantrip": {
+"sp": [
+"Tangle Vine"
+],
+"t": "primal; tangle vine",
+"tr": "P"
+},
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Summon Plant"
+],
+"3": [
+"Wall Of Thorns"
+],
+"5": [
+"Plant Form"
+],
+"7": [
+"Root Of All Pain"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 1st summon plant, 3rd wall of thorns, 5th plant form, 7th root of all pain"
+},
+"Ancestral Skills": {
+"sk": [
+"Nature",
+"Stealth"
+],
+"t": "Nature, Stealth"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d4 P",
+"grp": "Brawling",
+"n": "Thorn",
+"range": "",
+"tr": "Agile, Finesse, Unarmed"
+},
+{
+"dmg": "1d6 B",
+"grp": "Brawling",
+"n": "Branch",
+"range": "",
+"tr": "Finesse, Unarmed"
+}
+],
+"only": "some heritages only — see your ancestry entry",
+"t": "thorn, 1d4 piercing [agile, finesse, unarmed], brawling weapon group; or branch, 1d6 bludgeoning [finesse, unarmed], brawling weapon group"
+},
+"Climbing Specialist": {
+"ft": 25,
+"t": "25 feet"
+},
+"Creature Ally": {
+"t": "primal; elite ksarik [ksarik leshy heritage only]"
+},
+"Creature Speech": {
+"t": "fungi or plants related to your heritage"
+}
+},
+"Madrosarai": {
+"Ancestral Cantrip": {
+"sp": "any",
+"t": "arcane; any arcane cantrip",
+"tr": "A"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Charm",
+"Disguise Magic",
+"Mystic Armor"
+],
+"2": [
+"Dispel Magic"
+]
+},
+"tr": "A"
+}
+],
+"t": "arcane; 1st charm, disguise magic, mystic armor; 2nd dispel magic"
+},
+"Ancestral Skills": {
+"sk": [
+"Arcana",
+"Intimidation"
+],
+"t": "Arcana, Intimidation"
+}
+},
+"Maraquoi": {
+"All Hands on Deck": {
+"t": ""
+},
+"Ancestral Cantrip": {
+"sp": [
+"Scan Environment"
+],
+"t": "divine; scan environment",
+"tr": "D"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Dream Of Home"
+],
+"2": [
+"Sift The Spheres"
+],
+"4": [
+"Read Omens"
+]
+},
+"tr": "D"
+}
+],
+"t": "divine; 1st dream of home; 2nd sift the spheres; 4th read omens"
+},
+"Ancestral Pest": {
+"t": "monkey"
+},
+"Ancestral Skills": {
+"sk": [
+"Society",
+"Survival"
+],
+"t": "Society, Survival"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 P",
+"grp": "Brawling",
+"n": "Jaws",
+"range": "",
+"tr": "Grapple, Unarmed"
+}
+],
+"t": "jaws, 1d6 piercing [grapple, unarmed], brawling weapon group"
+},
+"Creature Ally": {
+"t": "divine; ape"
+},
+"Double Draw": {
+"t": ""
+},
+"Enhanced Senses": {
+"t": "dermal hearing"
+}
+},
+"Moyishuu": {
+"Ancestral Cantrip": {
+"sp": [
+"Light"
+],
+"t": "primal; light",
+"tr": "P"
+},
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Mindlink",
+"Wisp Ally"
+],
+"2": [
+"Calm",
+"Vibe Check"
+],
+"4": [
+"Vibe Check"
+],
+"5": [
+"Wave Of Despair"
+],
+"6": [
+"Vibrant Pattern"
+],
+"7": [
+"Howl",
+"Mask Of Terror"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 1st mindlink, wisp ally; 2nd calm, vibe check; 4th vibe check; 5th wave of despair; 6th vibrant pattern; 7th howl, mask of terror"
+},
+"Ancestral Skills": {
+"sk": [
+"Acrobatics",
+"Performance"
+],
+"t": "Acrobatics, Performance"
+},
+"Ancestral Weapon Familiarity": {
+"t": "nano-edge rapier, singing coil, singing spear",
+"w": [
+"nano-edge rapier",
+"singing coil",
+"singing spear"
+]
+},
+"Enhanced Senses": {
+"t": "emotionsense"
+}
+},
+"Novian": {
+"Ancestral Cantrip": {
+"sp": [
+"Ignition",
+"Light"
+],
+"t": "primal; ignition, light",
+"tr": "P"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"2": [
+"Darkness",
+"Revealing Light"
+],
+"3": [
+"Electrotether"
+],
+"4": [
+"Fire Shield"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 2nd darkness [black hole novian only], revealing light; 3rd electrotether, 4th fire shield"
+},
+"Ancestral Resistance": {
+"res": [
+"fire"
+],
+"t": "fire"
+},
+"Ancestral Skills": {
+"sk": [
+"Intimidation",
+"Nature"
+],
+"t": "Intimidation, Nature"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 F",
+"grp": "Flame",
+"n": "Burning Tendril",
+"range": "",
+"tr": "Agile, Finesse, Unarmed"
+},
+{
+"dmg": "1d4 F",
+"grp": "Flame",
+"n": "Solar Flare",
+"range": "30",
+"tr": "Unarmed"
+}
+],
+"t": "burning tendril, 1d6 fire [agile, finesse, unarmed], flame weapon group); or solar flare, 1d4 fire [range increment 30 feet, unarmed], flame weapon group"
+},
+"Internal Compartment": {
+"t": ""
+},
+"Overcrowd": {
+"t": ""
+}
+},
+"Orc": {
+"Ancestral Skills": {
+"sk": [
+"Athletics",
+"Survival"
+],
+"t": "Athletics, Survival"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 P",
+"grp": "Brawling",
+"n": "Tusks",
+"range": "",
+"tr": "Finesse, Unarmed"
+},
+{
+"dmg": "1d4 B",
+"grp": "Brawling",
+"n": "Fists",
+"range": "",
+"tr": "Agile, Finesse, Shove, Unarmed"
+}
+],
+"t": "tusks, 1d6 piercing [finesse, unarmed], brawling weapon group; or fists, 1d4 bludgeoning [agile, finesse, shove, unarmed], brawling weapon group"
+},
+"Ancestral Weapon Familiarity": {
+"t": "axes",
+"w": [
+"axes"
+]
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Unconventional Weaponry": {
+"t": ""
+}
+},
+"Orocoran": {
+"Ancestral Cantrip": {
+"sp": [
+"Daze"
+],
+"t": "occult; daze",
+"tr": "O"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Dream Of Home",
+"Fear",
+"Illusory Disguise"
+],
+"2": [
+"Invisibility"
+],
+"3": [
+"Fear",
+"Void Whispers"
+],
+"4": [
+"Confusion",
+"Nightmare"
+],
+"5": [
+"Hallucination",
+"Synaptic Pulse"
+]
+},
+"tr": "O"
+}
+],
+"t": "occult; 1st dream of home, fear, illusory disguise; 2nd invisibility; 3rd fear, void whispers; 4th confusion, nightmare; 5th hallucination, synaptic pulse"
+},
+"Ancestral Resistance": {
+"res": [
+"mental"
+],
+"t": "mental"
+},
+"Ancestral Skills": {
+"sk": [
+"Deception",
+"Occult"
+],
+"t": "Deception, Occult"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 P",
+"grp": "Knife",
+"n": "Proboscis",
+"range": "",
+"tr": "Finesse, Grapple, Unarmed"
+},
+{
+"dmg": "1d4 A",
+"grp": "Acid",
+"n": "Projectile Vomit",
+"range": "30",
+"tr": "Unarmed"
+}
+],
+"t": "proboscis, 1d6 piercing [finesse, grapple, unarmed], knife weapon group; or projectile vomit, 1d4 acid [range increment 30 feet, unarmed], acid weapon group"
+},
+"Ancestral Weapon Familiarity": {
+"t": "acid dart rifle, aucturnite chakram, force needle",
+"w": [
+"acid dart rifle",
+"aucturnite chakram",
+"force needle"
+]
+},
+"Climbing Specialist": {
+"ft": 20,
+"t": "20 feet"
+},
+"Distant Telepath": {
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Stretching Reach": {
+"only": "rubberlimb orocoran heritage only",
+"t": "rubberlimb orocoran heritage only"
+}
+},
+"Osharu": {
+"Ancestral Cantrip": {
+"sp": [
+"Analyze Target"
+],
+"t": "divine; analyze target",
+"tr": "D"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Akashic Download"
+],
+"3": [
+"Hypercognition",
+"Sift The Sphere"
+],
+"5": [
+"Scouting Eye"
+],
+"6": [
+"Scrying",
+"Truesight"
+]
+},
+"tr": "D"
+}
+],
+"t": "divine; 1st akashic download; 3rd hypercognition, sift the sphere; 5th scouting eye; 6th scrying, truesight"
+},
+"Ancestral Resistance": {
+"res": [
+"bludgeoning",
+"sonic"
+],
+"t": "bludgeoning or sonic"
+},
+"Ancestral Skills": {
+"sk": [
+"Religion",
+"any science-related Lore"
+],
+"t": "Religion, any science-related Lore"
+},
+"Climbing Specialist": {
+"ft": 25,
+"t": "25 feet"
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Swimming Specialist": {
+"ft": 20,
+"t": "20 feet"
+}
+},
+"Pahtra": {
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Pest": {
+"t": "cat"
+},
+"Ancestral Skills": {
+"sk": [
+"Acrobatics",
+"Performance"
+],
+"t": "Acrobatics, Performance"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 S",
+"grp": "Brawling",
+"n": "Claw",
+"range": "",
+"tr": "Agile, Finesse, Unarmed"
+},
+{
+"dmg": "1d6 P",
+"grp": "Brawling",
+"n": "Jaws",
+"range": "",
+"tr": "Finesse, Grapple, Unarmed"
+}
+],
+"t": "claw, 1d6 slashing [agile, finesse, unarmed], brawling weapon group; or jaws, 1d6 piercing [finesse, grapple, unarmed], brawling weapon group"
+},
+"Ancestral Weapon Familiarity": {
+"t": "battle ribbon, singing coil, starknife",
+"w": [
+"battle ribbon",
+"singing coil",
+"starknife"
+]
+},
+"Climbing Specialist": {
+"ft": 10,
+"t": "10 feet"
+},
+"Creature Ally": {
+"t": "primal; cat"
+},
+"Creature Shape": {
+"t": "primal; cat"
+},
+"Creature Speech": {
+"t": "cat"
+},
+"Overcrowd": {
+"t": ""
+},
+"Prehensile Limbs": {
+"t": "tail"
+},
+"Stretching Reach": {
+"t": ""
+}
+},
+"Raxilite": {
+"All Hands on Deck": {
+"only": "some heritages only — see your ancestry entry",
+"t": ""
+},
+"Ancestral Skills": {
+"sk": [
+"Crafting",
+"Piloting"
+],
+"t": "Crafting, Piloting"
+},
+"Basic Flight": {
+"t": ""
+},
+"Flight Specialist": {
+"ft": 20,
+"t": "20 feet"
+},
+"Overcrowd": {
+"t": ""
+},
+"Prehensile Limbs": {
+"only": "some heritages only — see your ancestry entry",
+"t": ""
+},
+"Stretching Reach": {
+"only": "some heritages only — see your ancestry entry",
+"t": ""
+},
+"Unconventional Weaponry": {
+"t": ""
+},
+"Wind Walker": {
+"t": ""
+}
+},
+"Ryphorian": {
+"Ancestral Cantrip": {
+"sp": [
+"Frostbite",
+"Ignition"
+],
+"t": "primal; frostbite, ignition",
+"tr": "P"
+},
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Resistance": {
+"res": [
+"cold",
+"fire"
+],
+"t": "cold or fire"
+},
+"Ancestral Skills": {
+"sk": [
+"Nature",
+"Survival"
+],
+"t": "Nature, Survival"
+},
+"Ancestral Weapon Familiarity": {
+"t": "cryopike, skyfire sword, zero cannon",
+"w": [
+"cryopike",
+"skyfire sword",
+"zero cannon"
+]
+},
+"Creature Ally": {
+"t": "arcane; dragon"
+},
+"Creature Shape": {
+"t": "arcane; dragon"
+},
+"Unconventional Weaponry": {
+"t": ""
+}
+},
+"Shirren": {
+"Ancestral Cantrip": {
+"sp": "any",
+"t": "occult; any occult cantrip",
+"tr": "O"
+},
+"Ancestral Pest": {
+"t": "kucharn"
+},
+"Ancestral Skills": {
+"sk": [
+"Diplomacy",
+"Society"
+],
+"t": "Diplomacy, Society"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 P",
+"grp": "Brawling",
+"n": "Jaws",
+"range": "",
+"tr": "Finesse, Unarmed"
+}
+],
+"t": "jaws, 1d6 piercing [finesse, unarmed], brawling weapons group"
+},
+"Creature Ally": {
+"t": "occult; kucharn"
+},
+"Creature Shape": {
+"t": "occult; kucharn"
+},
+"Creature Speech": {
+"t": "kucharn"
+},
+"Distant Telepath": {
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Unconventional Weaponry": {
+"t": ""
+}
+},
+"Skittermander": {
+"All Hands on Deck": {
+"t": ""
+},
+"Ancestral Cantrip": {
+"t": "shiny heritage only; occult; guidance, prestidigitation"
+},
+"Ancestral Magic": {
+"t": "shiny heritage only; occult; 2nd create food; 3rd haste; 4th life seal; 5th truespeech; 7th haste, life seal"
+},
+"Ancestral Skills": {
+"sk": [
+"Diplomacy",
+"Society"
+],
+"t": "Diplomacy, Society"
+},
+"Climbing Specialist": {
+"ft": 10,
+"t": "10 feet"
+},
+"Double Draw": {
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Overcrowd": {
+"t": ""
+},
+"Unconventional Weaponry": {
+"t": ""
+}
+},
+"Talphi": {
+"Ancestral Cantrip": {
+"sp": [
+"Stumble"
+],
+"t": "primal; stumble",
+"tr": "P"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Pummeling Rubble"
+],
+"3": [
+"Earthbind",
+"One With Stone"
+],
+"4": [
+"Cairn Form",
+"Shape Stone"
+],
+"5": [
+"Speak With Stones",
+"Wall Of Stone"
+],
+"6": [
+"Petrify"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 1st pummeling rubble; 3rd earthbind, one with stone; 4th cairn form, shape stone; 5th speak with stones, wall of stone; 6th petrify"
+},
+"Ancestral Resistance": {
+"res": [
+"poison"
+],
+"t": "poison"
+},
+"Ancestral Skills": {
+"sk": [
+"Crafting",
+"Society"
+],
+"t": "Crafting, Society"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 S",
+"grp": "Brawling",
+"n": "Claw",
+"range": "",
+"tr": "Agile, Finesse, Unarmed"
+}
+],
+"t": "claw, 1d6 slashing [agile, finesse, unarmed], brawling weapon group"
+},
+"Ancestral Weapon Familiarity": {
+"t": "any pick",
+"w": [
+"any pick"
+]
+},
+"Burrowing Specialist": {
+"ft": 25,
+"t": "25 feet"
+},
+"Creature Ally": {
+"t": "primal; animal with a burrow speed"
+},
+"Creature Speech": {
+"t": "animals with a burrow speed"
+},
+"Enhanced Senses": {
+"t": "scent"
+},
+"Overcrowd": {
+"t": ""
+}
+},
+"Trox": {
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Protection"
+],
+"3": [
+"Insect Form"
+],
+"5": [
+"Truespeech"
+],
+"7": [
+"Energy Aegis"
+]
+},
+"tr": "D"
+}
+],
+"t": "divine; 1st protection; 3rd insect form; 5th truespeech; 7th energy aegis"
+},
+"Ancestral Skills": {
+"sk": [
+"Diplomacy",
+"Intimidation"
+],
+"t": "Diplomacy, Intimidation"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d8 P",
+"grp": "Brawling",
+"n": "Mandible",
+"range": "",
+"tr": "Unarmed, Versatile B"
+}
+],
+"t": "mandible, 1d8 piercing [unarmed, versatile B], brawling weapon group"
+},
+"Double Draw": {
+"t": ""
+},
+"Stretching Reach": {
+"t": ""
+}
+},
+"Urog": {
+"Ancestral Cantrip": {
+"t": "analyze target, guidance, measure, scan environment, or seek the stars"
+},
+"Ancestral Skills": {
+"sk": [
+"Arcana",
+"Nature",
+"any Lore"
+],
+"t": "Arcana, Nature, any Lore"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 P",
+"grp": "Brawling",
+"n": "Beak",
+"range": "",
+"tr": "Finesse, Unarmed"
+}
+],
+"t": "beak, 1d6 piercing [finesse, unarmed], brawling weapon group"
+},
+"Distant Telepath": {
+"t": ""
+},
+"Linguistic Prodigy": {
+"t": ""
+}
+},
+"Vesk": {
+"Ancestral Cantrip": {
+"sp": [
+"Caustic Blast"
+],
+"t": "primal; caustic blast",
+"tr": "P"
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"1": [
+"Mystic Armor",
+"Pummeling Rubble",
+"Supercharge Weapon"
+],
+"3": [
+"Entropy Strike",
+"One With Stone"
+],
+"5": [
+"Speak With Stones"
+],
+"6": [
+"Rocket Dash"
+]
+},
+"tr": "P"
+}
+],
+"t": "primal; 1st mystic armor, pummeling rubble*, supercharge weapon; 3rd entropy strike, one with stone*; 5th speak with stones*; 6th rocket dash"
+},
+"Ancestral Skills": {
+"sk": [
+"Athletics",
+"Intimidation"
+],
+"t": "Athletics, Intimidation"
+},
+"Ancestral Unarmed Attack": {
+"atk": [
+{
+"dmg": "1d6 S",
+"grp": "Brawling",
+"n": "Claw",
+"range": "",
+"tr": "Agile, Finesse, Unarmed"
+},
+{
+"dmg": "1d6 P",
+"grp": "Brawling",
+"n": "Jaws",
+"range": "",
+"tr": "Grapple, Unarmed"
+},
+{
+"dmg": "1d6 B",
+"grp": "Brawling",
+"n": "Tail",
+"range": "",
+"tr": "Sweep, Trip, Unarmed"
+}
+],
+"t": "claw, 1d6 slashing [agile, finesse, unarmed], brawling weapon group; or jaws, 1d6 piercing [grapple, unarmed], brawling weapon group; or tail, 1d6 bludgeoning [sweep, trip, unarmed], brawling weapon group"
+},
+"Ancestral Weapon Familiarity": {
+"t": "any doshko",
+"w": [
+"any doshko"
+]
+},
+"Creature Ally": {
+"t": "primal; caypin"
+},
+"Creature Shape": {
+"t": "primal; caypin"
+},
+"Creature Speech": {
+"t": "caypin"
+},
+"Internal Compartment": {
+"only": "some heritages only — see your ancestry entry",
+"t": ""
+},
+"Prehensile Limbs": {
+"t": "tail"
+}
+},
+"Vulkarisu": {
+"Ancestral Cantrip": {
+"sp": [
+"Reorient"
+],
+"t": "primal; reorient",
+"tr": "P"
+},
+"Ancestral Magic": {
+"t": "contract-sworn heritage only; divine; 1st -rank illusory object; 3rd -rank hypnotize; 5th -rank shadow blast"
+},
+"Ancestral Pest": {
+"t": "fox, squirrel, squox"
+},
+"Ancestral Skills": {
+"sk": [
+"Acrobatics",
+"Society"
+],
+"t": "Acrobatics, Society"
+},
+"Ancestral Unarmed Attack": {
+"atk": [],
+"t": "jaws 1d6 piercing [finesse, unarmed], brawling weapon group"
+},
+"Burrowing Specialist": {
+"ft": 15,
+"t": "15 feet"
+},
+"Creature Ally": {
+"t": "primal; fox, squirrel, squox"
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Overcrowd": {
+"t": ""
+},
+"Prehensile Limbs": {
+"t": "tail"
+}
+},
+"Worlanisi": {
+"All Hands on Deck": {
+"t": ""
+},
+"Ancestral Darkvision": {
+"only": "luckless worlanisi heritage only",
+"t": "luckless worlanisi heritage only"
+},
+"Ancestral Skills": {
+"sk": [
+"Athletics",
+"Society"
+],
+"t": "Athletics, Society"
+},
+"Climbing Specialist": {
+"ft": 15,
+"t": "15 feet"
+},
+"Distant Telepath": {
+"t": ""
+}
+},
+"Ysoki": {
+"Ancestral Cantrip": {
+"sp": [
+"Seek The Stars"
+],
+"t": "occult; seek the stars",
+"tr": "O"
+},
+"Ancestral Darkvision": {
+"t": ""
+},
+"Ancestral Magic": {
+"magic": [
+{
+"ranks": {
+"3": [
+"Irradiate"
+]
+},
+"tr": "O"
+}
+],
+"t": "occult; 3rd irradiate"
+},
+"Ancestral Pest": {
+"t": "rat"
+},
+"Ancestral Skills": {
+"sk": [
+"Society",
+"Stealth"
+],
+"t": "Society, Stealth"
+},
+"Burrowing Specialist": {
+"ft": 10,
+"t": "10 feet"
+},
+"Climbing Specialist": {
+"ft": 10,
+"t": "10 feet"
+},
+"Creature Speech": {
+"t": "rodents"
+},
+"Enhanced Senses": {
+"t": "imprecise scent"
+},
+"Linguistic Prodigy": {
+"t": ""
+},
+"Overcrowd": {
+"t": ""
+},
+"Prehensile Limbs": {
+"t": "tail"
+}
+}
+}

@@ -1,0 +1,48 @@
+{
+ "_about": "Hand corrections applied by build.py over data/books/<CODE>.json (re-running tools/import_book.py never overwrites this file). fx: effect specs by kind and name (null removes one). innate: innate-spell lists by source. An empty innate list removes a false match.",
+ "fx": {
+  "anc": {},
+  "he": {},
+  "ft": {
+   "Heightened Thoughtsense": {
+    "sense": "Thoughtsense: vague 30 ft and imprecise 5 ft (vague becomes imprecise at 9th level)"
+   },
+   "Pinpoint Thoughtsense": {
+    "sense": "Thoughtsense is precise"
+   }
+  }
+ },
+ "innate": {
+  "Tectonic Psychic": [
+   {
+    "n": "Wall of Fire",
+    "r": 7,
+    "tr": "P",
+    "d": 1
+   },
+   {
+    "n": "Uncanny Eruption",
+    "r": 7,
+    "tr": "P",
+    "d": 1
+   }
+  ],
+  "Furious Flap": [
+   {
+    "opts": [
+     "Gust of Wind",
+     "Hydraulic Push"
+    ],
+    "r": 1,
+    "tr": "P",
+    "d": 1,
+    "note": "Gust of Wind in atmosphere, Hydraulic Push when submerged; then move up to half your Speed as a free action."
+   }
+  ],
+  "Umber-Blooded Madrosarai": []
+ },
+ "anc": {},
+ "he": {},
+ "ft": {},
+ "bg": {}
+}

@@ -67,7 +67,48 @@ for sp in SP:
     for k in ('dm', 'hg', 'dd', 'bs', 'ddt', 'table', 'pick'):
         if k in fx: sp[k] = fx[k]
     if 'o' in fx: RULES.setdefault('o', {}).setdefault('s', {})[sp['n']] = fx['o']
-data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=json.load(open(D/'actions.json', encoding='utf-8')), RULES=RULES, CF=json.load(open(D/'classfeat.json', encoding='utf-8')))
+# ---- other books (data/books/<CODE>.json from tools/import_book.py; hand corrections in data/books/fixes.json) ----
+ANCX, FXD, LANGX, INNX = {}, {'anc': {}, 'he': {}, 'ft': {}}, [], {}
+ACTS = json.load(open(D/'actions.json', encoding='utf-8'))
+FIX = json.load(open(D/'books'/'fixes.json', encoding='utf-8'))
+for bf in sorted((D/'books').glob('*.json')):
+    if bf.stem == 'fixes': continue
+    bk = json.load(open(bf, encoding='utf-8'))
+    ANCX.update(bk['anc']); HE += bk['he']; BG += bk['bg']; FT += bk['ft']; ACTS += bk['acts']
+    for k in ('f', 'h', 'b', 'a'): RULES.setdefault(k, {}).update(bk['rules'][k])
+    for k, v in (bk.get('opts') or {}).items(): RULES.setdefault('o', {}).setdefault(k, {}).update(v)
+    for k in FXD: FXD[k].update(bk['fx'][k])
+    LANGX += [[l, bk['src']] for l in bk['langs']]
+    INNX.update(bk.get('innate', {}))
+    for n, add in (bk.get('trAdd') or {}).items():
+        f = next((x for x in FT if x['n'] == n), None)
+        if f: f['tr'] = ', '.join(dict.fromkeys(f['tr'].split(', ') + add))
+for k, recs in (('he', HE), ('ft', FT), ('bg', BG)):
+    for r in recs:
+        if r['n'] in FIX.get(k, {}): r.update(FIX[k][r['n']])
+for n, v in FIX.get('anc', {}).items():
+    if n in ANCX: ANCX[n].update(v)
+for k in FXD:
+    for n, v in FIX['fx'].get(k, {}).items():
+        if v is None: FXD[k].pop(n, None)
+        else: FXD[k][n] = v
+INNX.update(FIX.get('innate', {}))
+seen = set(); LANGX = [x for x in LANGX if not (x[0] in seen or seen.add(x[0]))]
+for ft in FT:
+    if 'rl' not in ft and FX.get(ft['n']): ft['rl'] = FX[ft['n']]
+# standardized ancestry feats (tools/std_feats.py); spell names matched to the sheet's spell list where they exist
+STDF = json.load(open(D/'stdfeats.json', encoding='utf-8'))
+_spl = {s['n'].lower(): s['n'] for s in SP}
+for anc in STDF.values():
+    for o in anc.values():
+        if isinstance(o.get('sp'), list): o['sp'] = [_spl.get(x.lower(), x) for x in o['sp']]
+        for m in o.get('magic', []):
+            m['ranks'] = {r: [_spl.get(x.lower(), x) for x in v] for r, v in m['ranks'].items()}
+for v in INNX.values():
+    for e in v:
+        if e.get('n'): e['n'] = _spl.get(e['n'].lower(), e['n'])
+        if e.get('opts'): e['opts'] = [_spl.get(x.lower(), x) for x in e['opts']]
+data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, ANCX=ANCX, FXD=FXD, LANGX=LANGX, INNX=INNX, STDF=STDF, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=ACTS, RULES=RULES, CF=json.load(open(D/'classfeat.json', encoding='utf-8')))
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 tpl = open(pathlib.Path(__file__).parent/'template.html', encoding='utf-8').read()
 out = tpl.replace('/*__DATA__*/null', js)

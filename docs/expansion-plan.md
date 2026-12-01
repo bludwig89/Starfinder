@@ -1,12 +1,12 @@
 # Expanding beyond Player Core — plan and progress
 
-Status (Dec 1, 2026): **Phase 0 done and verified — waiting for Ben's approval to start Phase 1.**
+Status (Dec 1, 2026): **Phase 1 done and verified — waiting for Ben's approval to start Phase 2.**
 
 | Phase | Status |
 |---|---|
 | 0 — Groundwork | **Done Dec 1** (see "Phase 0 — as built" below) |
-| 1 — Galactic Ancestries (+ Galaxy Guide, proposed) | Next, after approval |
-| 2 — Archetypes and Free Archetype | — |
+| 1 — Galactic Ancestries + Galaxy Guide | **Done Dec 1** (see "Phase 1 — as built") |
+| 2 — Archetypes and Free Archetype | Next, after approval |
 | 3 — Mechanic and Technomancer | — |
 | 4 — Companions | — |
 | 5 — Tech Core gear, ancestries and spells | — |
@@ -26,8 +26,16 @@ Working rule (Ben, Dec 1): finish a phase, run a second verification pass, then 
 - **Bundle size:** page 1.84 → 1.91 MB (class features). Estimated with Galactic Ancestries, Galaxy Guide, Tech Core and Absalom Station all merged: about 3.6 MB (~1 MB gzipped). Under every limit, so per-book data chunks aren't needed; re-measure in Phase 1.
 - **Verification (second pass):** no calculated number changed for any of the 31 test characters; the only text differences were the new class-features entries and the Compendium's source line; all 29 targeted checks pass; characters saved by the previously published build load and render on every tab; screenshots checked on desktop and phone; Print checked; the Word file opens in python-docx and LibreOffice.
 
-## Proposed change to Phase 1
-Galaxy Guide is a player book that wasn't in the original plan. It's the same kind of content as Galactic Ancestries (ancestries, heritages, backgrounds, feats) and goes through the same machinery, so it fits in Phase 1. Needs Ben's OK.
+Decisions (Ben, Dec 1): Galaxy Guide joins Phase 1; every book is on by default for new characters.
+
+## Phase 1 — as built (Dec 1)
+- **Import pipeline:** `src/tools/import_book.py` (one book per run → `data/books/GA.json`, `GG.json`), hand fixes in `data/books/fixes.json`, `src/tools/std_feats.py` (standardized ancestry feats → `data/stdfeats.json`). build.py merges everything.
+- **Content:** 34 ancestries, 220 heritages, 64 backgrounds, 1,028 feats, 57 ancestry actions, 35 languages, 91 innate-spell grants, rules text and effect choices.
+- **Systems added:** choice ancestry boosts; extra ancestry languages; versatile heritages unlocking feats by trait; effects translated automatically from Foundry rule elements (speeds, senses, resistances, size, HP, trained skills, natural attacks, languages, situational bonuses), with notes for the rest; extra ancestry movement from the journal; standardized ancestry feats with per-ancestry options and choices; one weapon-familiarity table; innate spells parsed from text.
+- **Fixed along the way:** natural attacks were all labelled "augmentation"; feat picker showed "R action"; Print left out innate spells for non-casters; the Build boost label.
+- **Not modeled** (notes in sheet-build-notes.md → Known simplifications): conditional parts of effects (read Details), heritage restrictions on standardized options, Pathfinder-only spells' Details/dice, per-hour innate uses (tracked daily), damage chips for new feats, the dedication rule for GG archetype feats (Phase 2).
+- **Size:** page 1.91 → 2.96 MB (about 0.8 MB compressed).
+- **Verification (second pass):** 57 targeted checks pass, including every new ancestry and heritage built at levels 1 and 5 and rendered on every tab, and the books filter; the 31 Player Core regression characters match the Phase 0 baseline in every number and every text except the new Books row (plus innate spells now on Print for two non-casters, an intended fix); characters saved by the published Phase 0 build load and render; screenshots checked on desktop and phone (Build, Sheet, Feats picker, Spells, language popup); Print and the Word file checked for a Galactic Ancestries character (the .docx opens in python-docx and LibreOffice).
 
 ---
 
@@ -111,12 +119,10 @@ Tech Core's tactical starship combat (ship building, hull points, shields, senso
 - Second verification pass, then pause for Ben's approval.
 
 ## Open questions for Ben
-1. Default for new characters: all released books on (built this way in Phase 0, easy to change), or Player Core only until a book is turned on?
-2. Society play: worth tracking Society legality (and boons) at all?
-3. Free Archetype: include the toggle, or only standard archetype rules?
-4. Starship combat: in scope for this sheet, a separate tool, or not at all?
-5. Any PF2e crossover content your table uses? If yes, which pieces. Otherwise the plan leaves PF2e to custom entries.
-6. Add Galaxy Guide to Phase 1 (proposed above)?
+1. Society play: worth tracking Society legality (and boons) at all?
+2. Free Archetype: include the toggle, or only standard archetype rules?
+3. Starship combat: in scope for this sheet, a separate tool, or not at all?
+4. Any PF2e crossover content your table uses? If yes, which pieces. Otherwise the plan leaves PF2e to custom entries.
 
 ## Out of scope
 - Importing Pathfinder 2e books. Custom feats, gear, weapons and armor already cover one-off crossover items. A "custom ancestry/class" builder could follow later if the table needs it.

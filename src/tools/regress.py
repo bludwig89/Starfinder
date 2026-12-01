@@ -21,15 +21,18 @@ async () => {
   const out = {};
   let blob = null; const oc = URL.createObjectURL; URL.createObjectURL = b => { blob = b; return 'blob:x' };
   const oclick = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () {};
-  const ANCS = Object.keys(ANC), CLASSES = Object.keys(CLS);
-  const HES = a => HE.filter(h => h.anc === a).map(h => h.n);
+  // regression characters use Player Core content only, so new books don't change who they are
+  const PCo = o => !o.src || o.src === 'PC';
+  const ANCS = Object.keys(ANC).filter(a => PCo(ANC[a])), CLASSES = Object.keys(CLS).filter(k => PCo(CLS[k]));
+  const BGP = BG.filter(PCo), FTP = FT.filter(PCo);
+  const HES = a => HE.filter(h => h.anc === a && PCo(h)).map(h => h.n);
   const mk = (i, cls, L) => {
     const c = blank(); c.id = 'T' + i; c.upd = 0;
     const a = ANCS[i % ANCS.length], subs = Object.keys(CLS[cls].sub.opts);
     Object.assign(c, {name: 'Test ' + i, level: L, ancestry: a, heritage: HES(a)[i % Math.max(1, HES(a).length)] || '',
-      cls, sub: subs[i % subs.length], background: BG[(i * 7) % BG.length].n, credits: 5000 + i,
+      cls, sub: subs[i % subs.length], background: BGP[(i * 7) % BGP.length].n, credits: 5000 + i,
       l1: ['Str', 'Dex', 'Con', 'Int'].map((x, j) => ATTRS[(i + j) % 6])});
-    c.bgPick = (BG[(i * 7) % BG.length].boosts || [])[0] || ''; c.bgFree = ATTRS[(i + 3) % 6];
+    c.bgPick = (BGP[(i * 7) % BGP.length].boosts || [])[0] || ''; c.bgFree = ATTRS[(i + 3) % 6];
     c.ancFree = [ATTRS[(i + 1) % 6]];
     [5, 10, 15, 20].forEach((lv, j) => { c.lv[lv] = [0, 1, 2, 3].map(k => ATTRS[(i + j + k) % 6]) });
     const arm = A[(i * 3) % A.length]; c.armor = arm.n;
@@ -38,8 +41,9 @@ async () => {
     c.gear = [G[(i * 13) % G.length], G[(i * 17 + 5) % G.length], G[(i * 19 + 9) % G.length]].map(g => ({n: g.n, qty: 1 + (i % 3), bulk: g.bulk || '', note: '', eq: true, inv: true}));
     c.skills = {}; SKILLS.forEach(([s], j) => { if ((i + j) % 3 === 0) c.skills[s] = 1 + ((i + j) % (L >= 7 ? 3 : 2)) });
     // fill every feat slot with the first feat that fits (deterministic)
+    c.srcOff = SOURCES.map(x => x[0]).filter(k => k !== 'PC');  // pure Player Core characters
     const R = calc(c);
-    featSlots(c).forEach((s, j) => { const fits = FT.filter(f => featFits(f, s, c)); if (fits.length) c.feats[s.id] = fits[(i + j) % fits.length].n });
+    featSlots(c).forEach((s, j) => { const fits = FTP.filter(f => featFits(f, s, c)); if (fits.length) c.feats[s.id] = fits[(i + j) % fits.length].n });
     if (CLS[cls].caster) { const tr = (CLS[cls].sub.opts[c.sub].trad || '').charAt(0);
       const pool = SP.filter(s => (s.trad || '').includes(tr));
       c.spells.cantrips = pool.filter(s => s.t === 'C').slice(i % 3, i % 3 + 5).map(s => s.n);
@@ -132,6 +136,49 @@ BOOKS_JS = r"""
   v.ancestry = 'Human'; v.feats[aslot.id] = 'Unconventional Weaponry'; v.featOpt = {'Unconventional Weaponry': ['Plasma Sword']};
   ok('Unconventional Weaponry: chosen Plasma Sword trained', rOf('Plasma Sword') === 1 && rOf('Dueling Sword') === 0);
   tab = 'sheet'; renderNow(); ok('Unconventional Weaponry choice dropdown on Sheet', document.getElementById('main').innerHTML.includes('featOpt.Unconventional Weaponry.0'));
+  if (typeof PHASE1 !== 'undefined' || DATA.ANCX) {
+    // ---- Phase 1: Galactic Ancestries + Galaxy Guide ----
+    const mk = (anc, he, L) => { const x = norm(blank()); x.id = 'P1'; x.ancestry = anc; x.heritage = he || ''; x.level = L || 1; x.cls = 'Soldier'; x.sub = 'Armor Storm'; store.chars.P1 = x; store.cur = 'P1'; return x };
+    const newA = Object.keys(ANC).filter(a => ANC[a].src && a !== 'Testling');
+    ok('34 new ancestries', newA.length === 34);
+    let bad = [];
+    newA.forEach(a => [1, 5].forEach(L => { HE.filter(h => h.anc === a.toLowerCase()).forEach(h => { const x = mk(a, h.n, L); try { const r = calc(x); if (!(r.hpMax > 0) || !(r.speed >= 0)) bad.push(a + '/' + h.n + ' calc');
+      ['build', 'sheet', 'feats', 'spells'].forEach(tt => { tab = tt; renderNow() }); featSlots(x).filter(s => s.t === 'Ancestry').forEach(s => { if (!FT.some(f => featFits(f, s, x))) bad.push(a + ' no ancestry feats') }) } catch (e) { bad.push(a + '/' + h.n + ': ' + e.message) } }) }));
+    ok('Every new ancestry + heritage builds at 1 and 5 and renders (' + bad.slice(0, 5).join('; ') + ')', !bad.length);
+    let x = mk('Osharu', 'Deepmarsh Osharu', 7); ok('Deepmarsh Osharu: poison resistance 3 at 7th', calc(x).F.res.some(r => r.t === 'poison' && r.v === 3));
+    ok('Deepmarsh Osharu: trained in Survival', skillRank(x, 'Survival') === 1);
+    x = mk('Novian', 'Massive Novian', 1); const rn = calc(x); ok('Massive Novian: Small, ancestry HP 10', rn.size === 'Small' && rn.hpMax === 10 + 10 + rn.at.Con);
+    x = mk('Izalguun', 'Izalraan Izalguun', 1); ok('Izalraan Izalguun: jaws Strike', allStrikes(x, calc(x).F).some(s => s.w.n === 'Jaws'));
+    x = mk('Urog', '', 1); tab = 'build'; renderNow(); ok('Urog boost choice Int or Wis', document.getElementById('main').innerHTML.includes('Boost (Int or Wis)'));
+    x.ancFree = ['Wis', 'Str']; ok('Urog Wis choice applies', calc(x).at.Wis === 1 && calc(x).at.Int === 0);
+    x = mk('Dwarf', '', 1); ok('Dwarf: +1 extra language', langFree(x, calc(x)) === Math.max(0, calc(x).at.Int) + 1);
+    x = mk('Human', 'Gap-Touched', 1); const gslot = featSlots(x).find(s => s.t === 'Ancestry');
+    ok('Gap-Touched unlocks gap-touched feats', FT.some(f => /Gap Touched/.test(f.tr) && featFits(f, gslot, x)));
+    x = mk('Kasatha', 'Xenometric Android', 1); ok('Xenometric Android unlocks android feats', FT.some(f => f.tr.split(', ').includes('Android') && featFits(f, gslot, x)));
+    x = mk('Barathu', '', 1); ok('Galactic Ancestries Barathu action in picker', actPickList(x).some(a => a.n === 'Become Ooze'));
+    x = mk('Human', '', 1); x.background = (BG.find(b => b.skill.includes(', ')) || {}).n; const sk2 = BG.find(b => b.n === x.background).skill.split(', ');
+    ok('Two-skill background trains both (' + x.background + ')', sk2.every(s => skillRank(x, s) === 1));
+    x.srcOff = ['GA', 'GG']; tab = 'build'; renderNow(); const hb = document.getElementById('main').innerHTML;
+    ok('Books off hides new ancestries', !hb.includes('>Novian<') && !hb.includes('>Astrazoan<'));
+    x.srcOff = []; ok('Books on shows them', (tab = 'build', renderNow(), document.getElementById('main').innerHTML.includes('>Novian<')));
+    ok('New characters: every book on', !(norm(blank()).srcOff || []).length);
+    // innate spells, senses, standardized feats
+    x = mk("G'folian", "Opensky G'folian", 3); ok("Opensky G'folian: Detect Magic innate cantrip", innateList(x).some(e => e.name === 'Detect Magic' && e.cant));
+    x = mk('Moyishuu', '', 9); const ms = featSlots(x).find(s => s.t === 'Ancestry' && s.l >= 9); x.feats[ms.id] = 'Mascot Power!';
+    const mp = innateList(x).find(e => e.src === 'Mascot Power!'); ok('Mascot Power!: choose Summon Animal/Fey, rank 5 at 9th, not a cantrip', mp && mp.opts.length === 2 && mp.rank === 5 && !mp.cant);
+    x = mk('Worlanisi', '', 1); ok('Worlanisi senses include limited telepathy', sensesOf(x, calc(x)).some(s => /telepathy/i.test(s)));
+    x = mk('Vesk', '', 1); const vs = featSlots(x).find(s => s.t === 'Ancestry');
+    ok('Vesk can take Ancestral Skills (standardized)', featFits(byName(FT, 'Ancestral Skills'), vs, x));
+    ok('Astrazoan (Galaxy Guide) cannot', !featFits(byName(FT, 'Ancestral Skills'), vs, mk('Astrazoan', '', 1)));
+    x = mk('Vesk', '', 1); x.feats[vs.id] = 'Ancestral Skills'; ok('Ancestral Skills (Vesk): Athletics and Intimidation trained', skillRank(x, 'Athletics') === 1 && skillRank(x, 'Intimidation') === 1);
+    x.feats[vs.id] = 'Ancestral Unarmed Attack'; x.featOpt = {'Ancestral Unarmed Attack': ['Tail']}; ok('Ancestral Unarmed Attack: chosen tail Strike', allStrikes(x, calc(x).F).some(s => s.w.n === 'Tail'));
+    x.cls = 'Mystic'; x.sub = 'Healing'; x.feats[vs.id] = 'Ancestral Weapon Familiarity'; ok('Ancestral Weapon Familiarity (Vesk): any doshko trained for a mystic', strike(x, calc(x), {n: 'Doshko'}).r === 1);
+    x = mk('Novian', '', 1); const ns = featSlots(x).find(s => s.t === 'Ancestry'); x.feats[ns.id] = 'Ancestral Cantrip'; ok('Ancestral Cantrip (Novian): choose Ignition or Light', (innateList(x).find(e => e.src === 'Ancestral Cantrip') || {}).opts.join() === 'Ignition,Light');
+    x = mk('Dwarf', '', 5); const ds = featSlots(x).find(s => s.t === 'Ancestry' && s.l === 5); x.feats[ds.id] = 'Ancestral Magic'; const am = innateList(x).find(e => e.src === 'Ancestral Magic');
+    ok('Ancestral Magic (Dwarf, 5th): 1st-rank options', am && am.rank === 1 && am.opts.includes('Pummeling Rubble') && !am.opts.includes('Everlight'));
+    x = mk('Formian', 'Worker Formian', 1); x.feats[featSlots(x).find(s => s.t === 'Ancestry').id] = 'Swimming Specialist'; ok('Swimming Specialist (Formian): swim 20', calc(x).speeds.some(s => s.k === 'Swim' && s.v === 20));
+    tab = 'spells'; renderNow(); tab = 'sheet'; renderNow(); ok('Renders with universal feats', true);
+  }
   return R;
 }
 """
