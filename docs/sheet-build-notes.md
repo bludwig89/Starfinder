@@ -278,3 +278,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Cast: innate spells use the innate spell attack and DC and spend a daily use (at-will ones don't); signature spells open a rank picker (every rank you have slots for, from the spell's rank up, with slots left) and spend a slot of that rank, heightened to it. Spells with several effects then ask which one (as elsewhere).
 - Text already typed in the old "Other innate spells" / "Signature spell notes" boxes still shows as "Older notes" at the bottom of the section (only when not empty). Print and Word list added innate spells with the granted ones.
 
+## Actions: edit on Feats, view on Sheet (Nov 30, per Ben — replaces "Actions card on the Sheet" above)
+- The editable Actions, Free Actions & Reactions card (Add from List, Add Custom Action, Use / Edit / Remove, edit popup) is back at the bottom of the Feats tab (tab still named "Feats").
+- The Sheet shows a read-only "Actions & Reactions" list under Effects (actsView()), styled like Features & Feats: action icon, name (opens Details with the full rules), cost and trait tags, Frequency/Trigger/Requirements lines, the description (3 lines), and a Use button only for actions with several effects. No add/edit/remove there — a note points to the Feats tab.
+
