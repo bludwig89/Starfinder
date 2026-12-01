@@ -316,6 +316,41 @@ BOOKS_JS = r"""
     // books filter
     const nb = norm(blank()); nb.srcOff = ['TC']; store.chars.NB = nb; store.cur = 'NB'; tab = 'build'; renderNow();
     ok('Tech Core off hides Mechanic and Technomancer', !document.getElementById('main').innerHTML.includes('>Technomancer<'));
+    // ---- Phase 4: companions ----
+    let d = mk3('Mechanic', 'Drone', 8); d.l1 = ['Int', 'Dex', 'Con', 'Wis'];
+    tab = 'sheet'; renderNow(); ok('Companion tab appears for a drone mechanic', document.getElementById('tabs').innerText.includes('COMPANION') || document.getElementById('tabs').innerHTML.includes('data-tab="companion"'));
+    ok('No Companion tab without a source', (() => { const n = mk3('Soldier', 'Armor Storm', 3); renderNow(); return !document.getElementById('tabs').innerHTML.includes('data-tab="companion"') })());
+    d = mk3('Mechanic', 'Drone', 8); const cls = featSlots(d).filter(s => s.t === 'Class');
+    ok('Drone tier: commercial without feats', compTier(d, 'drone') === 0);
+    d.feats[cls.find(s => s.l === 4).id] = 'Tactical Drone'; ok('Tactical Drone: tactical (mature)', compTier(d, 'drone') === 1);
+    d.feats[cls.find(s => s.l === 8).id] = 'Advanced Drone'; ok('Advanced Drone: advanced (burly/deft)', compTier(d, 'drone') === 2);
+    ok('Drone customizations: 3 commercial, 2 tactical, 2 advanced', JSON.stringify(custAllow(d, 'drone')) === '{"c":3,"t":2,"a":2,"s":0}');
+    d.comp.drone = {type: 'Powerful Chassis', size: 'Medium', adv: 'burly', cust: [{n: 'Hardened Chassis'}, {n: 'Armored Plates'}, {n: 'Integrated Weapon Mount'}], wpn: ['Laser Pistol']};
+    let X = compCalc(d, calc(d), 'drone'), ad = X.at;
+    ok('Powerful burly drone attributes (Str 6, Dex 3, Con 4, Wis 4)', ad.Str === 6 && ad.Dex === 3 && ad.Con === 4 && ad.Wis === 4 && ad.Int === -4);
+    ok('Drone HP = 8 + (6 + Con) x 8 + Hardened Chassis 16', X.hp === 8 + (6 + 4) * 8 + 16);
+    ok('Drone AC = 10 + Dex + trained + Armored Plates', X.ac === 10 + 3 + 10 + 1);
+    ok('Drone saves and Perception expert at tactical', X.fort === 4 + 12 && X.per === 4 + 12);
+    ok('Drone fist: Str + trained, 2d8 + Str + 3 (burly)', X.atks[0].atk === 16 && X.atks[0].dmg === '2d8+9');
+    ok('Weapon in an integrated mount uses unarmed proficiency', X.atks.some(a => a.n === 'Laser Pistol' && a.atk === 3 + 10));
+    ok('Drone grows to Large (mature)', X.sz === 'Large'); d.comp.drone.noGrow = true; ok('Robots can skip the size increase', compCalc(d, calc(d), 'drone').sz === 'Medium');
+    ok('Robot weakness electricity half level; Grounded removes it', X.weak === 4 && (() => { d.comp.drone.cust.push({n: 'Grounded'}); return compCalc(d, calc(d), 'drone').weak === 0 })());
+    tab = 'companion'; renderNow(); let ch2 = document.getElementById('main').innerHTML;
+    ok('Companion tab shows stat block, strikes with dice, support and advanced maneuver', ch2.includes('Hydraulic fist') && ch2.includes('data-roll=') && ch2.includes('Support benefit') && ch2.includes('Hydraulic Flipper'));
+    document.getElementById('cpamt.drone').value = '20'; document.querySelector('[data-cphp="drone|dmg"]').click(); ok('Companion Damage lowers HP', ch().comp.drone.hp === X.hp - 20);
+    renderNow(); document.getElementById('cpamt.drone').value = '5'; document.querySelector('[data-cphp="drone|heal"]').click(); ok('Repair raises HP', ch().comp.drone.hp === X.hp - 15);
+    renderNow(); document.querySelector('[data-cpcust="drone"]').click(); ok('Customization picker opens with tiers', document.getElementById('modalRoot').innerHTML.includes('data-cpcadd="drone|Sapient"')); closeModal();
+    tab = 'sheet'; renderNow(); document.getElementById('restBtn').click(); ok('Full rest restores companion HP', ch().comp.drone.hp == null);
+    d.level = 14; d.feats[featSlots(d).find(s => s.t === 'Class' && s.l === 14).id] = 'Superior Drone'; d.comp.drone.spec = ['Wrecker']; X = compCalc(d, calc(d), 'drone');
+    ok('Superior: master saves, expert unarmed, 3 dice + 6, Wrecker Athletics master', compTier(d, 'drone') === 3 && X.pr.sav === 3 && X.pr.un === 2 && /^3d8\+/.test(X.atks[0].dmg) && X.sk.find(s => s.s === 'Athletics').r === 3);
+    // other companions
+    let a = mk3('Soldier', 'Armor Storm', 14); a.comp = {extra: {on: true, type: 'Shotalashu', tier: 3, adv: 'deft', spec: ['Racer'], size: 'Medium'}}; X = compCalc(a, calc(a), 'extra');
+    ok('Build checkbox companion: specialized deft Racer shotalashu numbers', X.hp === 162 && X.ac === 33 && X.fort === 27 && X.atks[0].dmg === '3d6+8' && X.spd.land === 40 && X.racer === 'land');
+    let t2 = mk3('Technomancer', 'Viper', 8); t2.feats[featSlots(t2).find(s => s.t === 'Class' && s.l === 2).id] = 'Familiar'; t2.feats[featSlots(t2).find(s => s.t === 'Class' && s.l === 4).id] = 'Enhanced Familiar';
+    t2.comp = {familiar: {ab: ['Flier', 'Tough']}}; X = compCalc(t2, calc(t2), 'familiar');
+    ok('Familiar: 4 abilities with Enhanced Familiar, AC and saves are yours, HP 5/level + Tough', X.n === 4 && X.ac === calc(t2).ac && X.will === calc(t2).will && X.hp === 7 * 8 && X.spd.fly === 25);
+    ok('Print and Word text include the companion', compText(t2, calc(t2)).includes('Familiar') && compText(a, calc(a)).includes('Shotalashu'));
+    ok('Old save without comp loads with the companion tab working', (() => { const o = JSON.parse(JSON.stringify(t2)); delete o.comp; const n = norm(o); store.chars.P3 = n; store.cur = 'P3'; tab = 'companion'; renderNow(); return document.getElementById('main').innerHTML.includes('Familiar') })());
   }
   return R;
 }

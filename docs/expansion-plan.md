@@ -1,6 +1,6 @@
 # Expanding beyond Player Core — plan and progress
 
-Status (Dec 1, 2026): **Phase 4 (Companions) in progress.**
+Status (Dec 1, 2026): **Phase 4 done and verified — waiting for Ben's approval to start Phase 5.**
 
 | Phase | Status |
 |---|---|
@@ -8,8 +8,8 @@ Status (Dec 1, 2026): **Phase 4 (Companions) in progress.**
 | 1 — Galactic Ancestries + Galaxy Guide | **Done Dec 1** (see "Phase 1 — as built") |
 | 2 — Archetypes (standard rules) | **Done Dec 1** (see "Phase 2 — as built") |
 | 3 — Mechanic and Technomancer | **Done Dec 1** (see "Phase 3 — as built") |
-| 4 — Companions | In progress (approved Dec 1) |
-| 5 — Tech Core gear, ancestries and spells | — |
+| 4 — Companions | **Done Dec 1** (see "Phase 4 — as built") |
+| 5 — Tech Core gear, ancestries and spells | Next, after approval |
 | 6 — Absalom Station, adventures, Society | — |
 | Starship sheet | Not planned for now (Ben, Dec 1): would be a separate page |
 
@@ -58,6 +58,13 @@ Decision (Ben, Dec 1): standard archetype rules only — no Free Archetype.
 - **Print / Word:** prepared spells with expended boxes, database and cache, Class Mechanics lines.
 - **Size:** page 2.96 → 3.31 MB.
 - **Verification (second pass):** 147 targeted checks pass (55 new for Phase 3: progressions at 1/7/20, Ingenuity slots, prerequisites, Exocortex card numbers and trackers, slot table, cache, magic hacks, focus filter, prepared casting/expending/Download/Overclock/Full rest, Root Access, Cache Caster, Print, old-save fields, both multiclass archetypes, Tech Core off hides both classes); every exocortex and programming language built at levels 1, 2, 3, 5, 7, 8, 10, 13, 15, 19 and 20 with auto-filled Tech Core feats renders every tab, Print and Word with no errors or NaN/undefined text; the 31 Player Core regression characters have no calculated-number changes — text differences are the Books row, the class list, the Compendium source line and the archetype-spellcasting fixes above; characters saved by the published Phase 2 build load; screenshots on desktop and phone (Technomancer Spells tab, Mechanic Sheet and Feats); the Word file opens in python-docx and LibreOffice.
+
+## Phase 4 — as built (Dec 1)
+- **Source:** Tech Core's companion chapter isn't in the Foundry packs, so the rules and stat blocks came from Archives of Nethys (approved by Ben): 5 robot chassis, 3 animal companions, 4 advancement tiers, 6 specializations, 36 robot customizations, familiar/pet/master abilities.
+- **Companion tab** for drone mechanics, the Familiar feat, the Pet feat, and a Build checkbox for a companion from the GM or another source. Full stat block (AC, saves, Perception, HP tracker, Speeds, senses, immunities/weakness/resistances, Strikes with d20 and damage buttons, skills, support benefit, advanced maneuver, specializations), drone tiers from Tactical/Advanced/Superior Drone, customization picker by tier with effects applied, weapon mounts, familiar/pet ability picker.
+- Mines and turrets stay on the Sheet's Exocortex card from Phase 3 (they aren't companions); their mods are listed there.
+- **Print / Word:** Companion page and section.
+- **Verification (second pass):** 172 targeted checks pass (25 new: tab visibility, drone tiers and customization counts, attributes/HP/AC/saves/Strikes for a burly Powerful drone, mounted weapon, size options, weakness and Grounded, tab contents, Damage/Repair, customization picker, Full rest, superior drone with Wrecker, a specialized deft Racer shotalashu, familiar numbers, Print/Word text, old save without companion data); every companion type at levels 1/4/8/14/20 and every tier renders with no NaN/undefined text; the 31 Player Core regression characters changed only by the new Build checkbox; characters saved by the published Phase 3 build load; screenshots on desktop and phone (Companion tab, customization picker); the Word file opens in python-docx and LibreOffice.
 
 ---
 
