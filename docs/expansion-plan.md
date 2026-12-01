@@ -1,0 +1,123 @@
+# Expanding beyond Player Core — plan and progress
+
+Status (Dec 1, 2026): **Phase 0 done and verified — waiting for Ben's approval to start Phase 1.**
+
+| Phase | Status |
+|---|---|
+| 0 — Groundwork | **Done Dec 1** (see "Phase 0 — as built" below) |
+| 1 — Galactic Ancestries (+ Galaxy Guide, proposed) | Next, after approval |
+| 2 — Archetypes and Free Archetype | — |
+| 3 — Mechanic and Technomancer | — |
+| 4 — Companions | — |
+| 5 — Tech Core gear, ancestries and spells | — |
+| 6 — Absalom Station, adventures, Society | — |
+| Stretch — Starship sheet | — |
+
+Working rule (Ben, Dec 1): finish a phase, run a second verification pass, then pause for approval before the next phase.
+
+## Phase 0 — as built (Dec 1)
+- **Books:** `SOURCES` registry and `src` on every kind of record (missing = Player Core); per-character `c.srcOff`; Books row in Build → Identity (only once 2+ books have data); filters on every picker and the Compendium; gold "Source off" tags. Details in sheet-build-notes.md → "Books".
+  - Changed from the original plan: stored as the books turned *off* (`c.srcOff`) rather than turned on, so new books arrive switched on for everyone (open question 1's proposed default). No Society-legal flag yet; that comes with Phase 6.
+  - Player Core data wasn't re-extracted from Foundry: Player Core records simply have no `src`, which means Player Core. New books' import tools write `src` explicitly.
+- **Foundry coverage** (`src/tools/foundry_pub.py` → docs/data-coverage.md): Galactic Ancestries **and Tech Core are both fully in the Foundry sf2e packs** (Tech Core: 2 classes, 34 class features, 324 feats, 98 spells, 480 items). Also found: **Galaxy Guide** (6 ancestries, 30 heritages, 64 backgrounds, 241 feats), Absalom Station (2 ancestries, 82 feats, 107 items) and adventure player's guides (11 ancestries, 50 backgrounds, 255 feats).
+- **Class features** listed by level on the Sheet, in Details, Print and Word (data/classfeat.json, `src/tools/class_features.py`).
+- **Weapon familiarity** applied to proficiency (Kasathan, Vesk, Triune's Chosen, Unconventional Weaponry with a weapon choice).
+- **Regression check** `src/tools/regress.py`: 31 test characters, every calculated number plus the text of every tab, Print and Word, compared with a baseline; plus 29 targeted checks (`books` mode).
+- **Bundle size:** page 1.84 → 1.91 MB (class features). Estimated with Galactic Ancestries, Galaxy Guide, Tech Core and Absalom Station all merged: about 3.6 MB (~1 MB gzipped). Under every limit, so per-book data chunks aren't needed; re-measure in Phase 1.
+- **Verification (second pass):** no calculated number changed for any of the 31 test characters; the only text differences were the new class-features entries and the Compendium's source line; all 29 targeted checks pass; characters saved by the previously published build load and render on every tab; screenshots checked on desktop and phone; Print checked; the Word file opens in python-docx and LibreOffice.
+
+## Proposed change to Phase 1
+Galaxy Guide is a player book that wasn't in the original plan. It's the same kind of content as Galactic Ancestries (ancestries, heritages, backgrounds, feats) and goes through the same machinery, so it fits in Phase 1. Needs Ben's OK.
+
+---
+
+## What's out there (as of Dec 1, 2026)
+
+| Book | Released | Player-facing content | In Foundry sf2e packs? |
+|---|---|---|---|
+| **Galactic Ancestries** | Apr 2026 | 21 new ancestries (e.g. worlanisi, bantrid, novian), extra heritages and feats for the core ancestries, more versions of existing aliens | Yes: 28 ancestries, 190 heritages, 792 feats, 49 actions |
+| **Galaxy Guide** | — | Ancestries, heritages, backgrounds, feats | Yes: 6 ancestries, 30 heritages, 64 backgrounds, 241 feats |
+| **Tech Core** | Oct 7, 2026 | **Mechanic** and **Technomancer** classes; archetypes (Augmented, Grenadier, Junkomancer, Nanocyte, Pharmacologist, Shield Ace, Vehicle Pilot); ancestries (SROs, living holograms, virthani) and the cyborg versatile heritage; robot/animal companions and mechanic drones, mines and turrets; new feats, spells, gear, augmentations, grenades, toolkits, syringe guns, hoverboards/vehicles, junk magic; **tactical starship combat** | Yes: 2 classes, 34 class features, 324 feats, 98 spells, 480 items |
+| **Absalom Station** | Aug 2026 (Gen Con) | Setting book with player options | Yes: 2 ancestries, 10 heritages, 82 feats, 107 items |
+| Adventures and player's guides | ongoing | Ancestries, backgrounds, feats, gear | Yes: 11 ancestries, 50 backgrounds, 255 feats, 44 items |
+| Society scenarios | ongoing | Occasional gear, boons | 67 items |
+| GM Core, Alien Core | — | GM rules and creatures | Not character options. Out of scope |
+| Pathfinder 2e books | — | SF2e is compatible with PF2e, so tables can allow PF2e classes and ancestries | Far too large to import. Covered by custom entries (see "Out of scope") |
+
+Full counts: [data-coverage.md](data-coverage.md).
+
+## Guiding decisions
+1. **Every data entry carries its book** (`src`: PC, GG, GA, TC, AS, ADV, SFS). Pickers, the Compendium and feat lists filter by the books a character has turned on.
+2. **Books are per character**, not global, so one device can hold a Society character next to a home-game character with everything on.
+3. **Build shared systems before content.** Each new book mostly fills tables (ANCB/HERX/AFX/INNATE/UPG/GFX/CONS) that already exist. The new work is four things the sheet doesn't have yet: versatile heritages, archetypes, prepared casting and companions.
+4. **Old saves never change.** A character that uses only Player Core content looks exactly the same after every phase (regression check).
+5. **Same data pipeline as now:** Foundry VTT sf2e packs (ORC) for stats and rules text, selected by book with `src/tools/foundry_pub.py`; Archives of Nethys for short descriptions where needed.
+
+---
+
+## Phase 1 — Galactic Ancestries, plus Galaxy Guide (size: L, mostly data)
+Released and in Foundry, and it reuses ancestry machinery that exists. Best first content drop.
+
+- Import the new ancestries, all new heritages, ancestry feats (incl. the new feats for core ancestries), backgrounds and languages, with `src` set.
+- **Versatile heritages:** new support. The Heritage dropdown lists the ancestry's heritages plus versatile heritages from turned-on books. A versatile heritage gives its trait, so its own ancestry feats show in ancestry feat slots (prerequisite checker: "has the X trait"). The cyborg heritage in Tech Core reuses this.
+- **Effects audit,** same method as the Player Core ancestry pass (Foundry pack → ANCB/HERX/AFX), for every new ancestry, heritage and feat: Speeds and fly/climb/swim, senses, resistances, size and HP, natural Strikes, attribute boosts and flaws, trained skills, innate spells (INNATE table), weapon familiarity (Phase 0 code), and choice options (AOPT). Anything conditional becomes a note, as before.
+- Languages: add new ancestry languages to the language modal groups.
+- Feat roll chips and rules text: re-run feat_rolls.py and rules_text.py over the new feats.
+- **Done when:** a level-1 and a level-5 character of every new ancestry can be built, the regression check passes, and Print and Word export show the new ancestry, heritage and effects.
+
+## Phase 2 — Archetypes and Free Archetype (size: M, system)
+Needed for Tech Core's archetypes, and useful on its own.
+
+- Archetype feats carry the archetype and dedication traits. Class feat slots (and skill slots, where the feat says so) can take archetype feats.
+- Rule check: after taking a dedication, you can't take another dedication until you have two more feats from that archetype. The picker greys out a second dedication and shows the reason in red, like other unmet prerequisites.
+- **Free Archetype** variant (a common table rule): a per-character toggle that adds an archetype-only feat slot at 2nd level and every even level after.
+- Archetype effects that change numbers (extra HP, proficiencies, focus spells, spellcasting benefits) are hand-tabled the same way as other feat effects. Everything else gets an "Effect:" line.
+
+## Phase 3 — Tech Core classes: Mechanic and Technomancer (size: L)
+- **Class data:** HP, key attribute, proficiency progressions, subclasses, class features by level (`class_features.py TC`) and class feats.
+- **Technomancer = prepared caster.** The sheet only does spontaneous repertoires today (Mystic, Witchwarper). Add a prepared mode to the Spells tab: a spellbook or "program" list, a daily preparation grid per rank (one spell per slot, the same spell can fill several slots), and Cast spends that prepared slot. Plus the class's own mechanics (Spell Cache, Overclock, Jailbreak, programming languages), modeled once the rules text is in hand. Expect trackers and toggle buttons like Force Field.
+- **Mechanic:** augmentations tie into the existing implant and augmentation code (Implants N/4). Drones, mines and turrets depend on Phase 4. Until then, show them as Item actions with notes.
+- Focus spells for both classes (focus-spell class filtering is a known gap. Fix it here).
+- **Done when:** a Mechanic and a Technomancer can be built and played from 1 to 20 on the sheet, including casting, and Print and Word export cover prepared spells.
+
+## Phase 4 — Companions (size: L, new tab)
+- New **Companion** tab, shown only when the character has a companion source (Mechanic drone, robot or animal companion from Tech Core, archetype feats).
+- Companion stat block: type and base stats, level scaling, AC, saves, Perception, HP with its own Damage/Heal and trackers, Speeds, Strikes with roll buttons, skills, special abilities. Advancement steps as Tech Core defines them are picked like feats.
+- Mechanic drone, mine and turret modifications are chosen from lists, with the effects tabled like upgrades.
+- Companion data saved inside the character (`c.comp`), synced like everything else. Print gets a companion page and Word export a Companion section.
+
+## Phase 5 — Tech Core gear, ancestries and spells (size: L, mostly data)
+- Ancestries (SROs, living holograms, virthani) and the cyborg versatile heritage, through the Phase 1 machinery and effects audit.
+- Spells into spellx.json, then the same Foundry extraction for range, damage and heightening.
+- **Gear audit,** same method as Part 2 of the upgrades plan: every new item sorted into the A–E effect classes and added to UPG/GFX/CONS. New grenades, toolkits (situational and tool requirements), medical consumables, syringe guns (likely a new weapon category: check), augmentations and upgrades.
+- Shield Ace / hoverboard-as-shield and vehicles: check the rules first. They may need shield upgrade slots (Player Core shields have none) or a small vehicle block.
+- Junk magic and the Junkomancer: decide after reading the rules whether this is gear, a feat effect or its own tracker.
+
+## Phase 6 — Absalom Station, adventures and Society (size: S–M)
+- Absalom Station, adventure player's guides: import through the normal pipeline.
+- Society: a "Society-legal only" preset for the Books row, and an optional boons field on the Sessions tab.
+
+## Stretch — Starship sheet (size: XL, separate design)
+Tech Core's tactical starship combat (ship building, hull points, shields, sensor maps, headings, battle stations, system damage, weapons, upgrades, expansion bays) is a second app as large as the character sheet. Proposal: a separate "Ship" document that crew characters link to. Each character's Sheet shows their battle station and the checks it uses. Write its own design doc before any build work.
+
+---
+
+## Cross-cutting checklist (every phase)
+- New fields added to Print (4-page layout), Word export, the Firebase-synced JSON and the Claude page's own sync.
+- Old saves load with no changes (`regress.py diff` against a baseline taken before the phase, plus `regress.py books`).
+- Every content addition goes through the effects audit. Nothing is silently left out: anything not modeled is listed under "Known simplifications" in the build notes.
+- Build notes and this plan updated. Published to both the Claude page and the repo.
+- Attribution: add the new books to the ORC/source notice in the repo and the app's About text.
+- Second verification pass, then pause for Ben's approval.
+
+## Open questions for Ben
+1. Default for new characters: all released books on (built this way in Phase 0, easy to change), or Player Core only until a book is turned on?
+2. Society play: worth tracking Society legality (and boons) at all?
+3. Free Archetype: include the toggle, or only standard archetype rules?
+4. Starship combat: in scope for this sheet, a separate tool, or not at all?
+5. Any PF2e crossover content your table uses? If yes, which pieces. Otherwise the plan leaves PF2e to custom entries.
+6. Add Galaxy Guide to Phase 1 (proposed above)?
+
+## Out of scope
+- Importing Pathfinder 2e books. Custom feats, gear, weapons and armor already cover one-off crossover items. A "custom ancestry/class" builder could follow later if the table needs it.
+- GM-side content (creatures, hazards, encounter building).

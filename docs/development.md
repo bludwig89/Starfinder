@@ -7,12 +7,15 @@ How the sheet is built, published and maintained. Read this before changing anyt
 index.html, sw.js, manifest.webmanifest, icons/   ← the published web app (generated — don't edit by hand)
 _config.yml                                       ← tells GitHub Pages to publish only the files above
 src/template.html                                 ← the whole app: HTML, CSS and JavaScript
-src/data/                                         ← game data (Player Core) merged in at build time
+src/data/                                         ← game data merged in at build time (Player Core; other books as they're added)
 src/build.py                                      ← template + data → src/index.html (single-file sheet, not committed)
 src/build_pwa.py                                  ← src/index.html → root index.html, sw.js, manifest, icons
 src/tools/feat_rolls.py                           ← rebuilds data/featx.json (feat roll chips) from the Foundry feat packs
 src/tools/rules_text.py                           ← rebuilds data/rules.json (full rules text for Details, effect options)
 src/tools/actions.py                              ← rebuilds data/actions.json (Add from List actions); uses rules_text.markup
+src/tools/class_features.py                       ← rebuilds data/classfeat.json (class features by level)
+src/tools/foundry_pub.py                          ← Foundry entries by book; writes docs/data-coverage.md
+src/tools/regress.py                              ← regression check (see below)
 docs/                                             ← documentation (not published to the site)
 ```
 
@@ -37,7 +40,19 @@ Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the 
 - Spell and feat details (ranges, damage formulas, roll detection): Foundry VTT sf2e/pf2e packs (ORC license) → `data/spellx.json`, `data/featx.json`.
 - Actions for the Sheet's "Add from List" picker: Foundry VTT sf2e/pf2e action packs, list checked against Archives of Nethys → `data/actions.json` (`src/tools/actions.py`). Innate spells come from the Foundry sf2e heritage/feat packs and are written into `INNATE` in template.html.
 - Full rules text for Details popups and the effect-choice popup: Foundry VTT sf2e/pf2e spells, feats, actions, heritages, backgrounds and class features (ORC) → `data/rules.json` (`src/tools/rules_text.py`).
-- Scope is **Player Core only**.
+- Class features by level: Foundry VTT sf2e class and class-feature packs → `data/classfeat.json` (`src/tools/class_features.py`).
+- Which Foundry entries come from which book: `src/tools/foundry_pub.py` (also writes `docs/data-coverage.md`). Import tools use its `entries(kind, book)` helper.
+- Scope: **Player Core**, with more books being added in phases (see [expansion-plan.md](expansion-plan.md)). Every data record can carry `src` (book code from `SOURCES` in template.html; missing = Player Core).
+
+## Regression check (run after every change)
+`src/tools/regress.py` loads `src/index.html` in headless Chrome (Playwright + Google Chrome) and builds 31 fixed test characters (Whiskar plus every class at levels 1, 3, 7, 12 and 20 with varied ancestries, gear and feats).
+```
+cd src && python3 build.py
+python3 tools/regress.py snap /tmp/baseline.json   # before a change
+python3 tools/regress.py diff /tmp/baseline.json   # after: every calculated number, the text of every tab, Print and the Word export
+python3 tools/regress.py books                     # targeted checks: Books filter (with a fake second book), class features, weapon familiarity
+```
+Any difference must be one you meant to make. The page exposes `window.__sheetEval` (end of template.html) so the script can reach the sheet's internal functions; it does nothing else.
 
 ## Conventions (agreed with Ben)
 - One self-contained web page; tabs on screen, browser Print reproduces the 4-page ShadowR layout. Word export builds a .docx in the browser.

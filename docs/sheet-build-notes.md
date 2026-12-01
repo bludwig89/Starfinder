@@ -13,7 +13,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Decisions
 - Format: single interactive web page, not a fillable PDF. Tabs on screen; browser Print reproduces the 4-page ShadowR PDF layout.
-- Scope: Starfinder Player Core only (data from Archives of Nethys, Nov 2026).
+- Scope: Starfinder Player Core (data from Archives of Nethys and Foundry VTT, Nov 2026). Other books are being added in phases — see [expansion-plan.md](expansion-plan.md). Phase 0 (Dec 1) made the sheet book-aware; no other book's content is in yet.
 - Automation: ancestry/background/class dropdowns apply boosts, HP, speed, skills, proficiencies; levels 1–20 with class proficiency progression; feat slot pickers filtered by slot level; spell repertoire/slots for Mystic and Witchwarper; d20 roll buttons beside numbers.
 - Tabs: Build, Sheet, Feats, Spells, Sessions, Compendium. (Nov 30: the Notes tab was folded in — Origin & Appearance, Personality and Campaign cards now sit at the top of Sessions; the actions list moved to the Feats tab, which was renamed "Feats & Actions"; later on Nov 30 the actions card moved to the Sheet under Effects and the tab went back to "Feats".) ("Build & Gear" became "Build" on Nov 29 once weapons, armor, shield and gear all moved to the Sheet.)
 - Build layout (Nov 29): a pinned bar of the six attribute modifiers (Str…Cha) stays just under the tabs while scrolling the Build tab (on phones it pins under the tab row, since the header isn't sticky there). Left column: Identity, Free Attribute Boosts (half-width; level 1/5/10/15/20 rows of four dropdowns; no Result block; "Manual Adjustments" toggle button opens the six adj. fields, auto-open when any is set). Right column: Ancestry, Background, Class. (Languages moved to the Sheet on Nov 29 — see Languages.)
@@ -178,6 +178,23 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Checker (preMissing): the prerequisite text is split on ";" (all parts needed) and " or " (any option will do; a bare skill after "or" takes the rank before it). Checked: skill/Lore/Perception ranks (incl. "a skill", "a magic skill", "a Recall Knowledge skill", slash lists, named Lore like cooking Lore), attribute minimums (Str +2), feats you have (slots, bonus feats, background feat), heritages, backgrounds, subclass ("divine connection", "analyst paradox"), spellcasting class feature. Anything it can't judge (e.g. "Starfinder Society member", "another connection skill", "follower") doesn't block.
 - A chosen feat whose prerequisite stops being met (e.g. a skill rank lowered) shows "Prerequisite not met: …" under the slot.
 
+## Books (added Dec 1 — expansion Phase 0)
+- Every ancestry, heritage, background, class, feat, spell, action and item can carry `src`, a book code from `SOURCES` in template.html: PC Player Core, GG Galaxy Guide, GA Galactic Ancestries, TC Tech Core, AS Absalom Station, ADV adventures and player's guides, SFS Society scenarios. Missing = Player Core.
+- Per character: `c.srcOff` lists the books turned off (missing/empty = every book on, so new books arrive switched on). Player Core can't be turned off.
+- Build → Identity shows a "Books" row of toggle chips (language-chip style; Player Core locked) only once two or more books have data. The "Books" label is a popover button explaining it.
+- Turned-off books are hidden from: ancestry, heritage, background and class dropdowns; the feat picker and feat datalists; cantrip, focus, repertoire and innate spell lists; the actions picker; the upgrade "Buy & install" list; and the Compendium. The Compendium gets a "Book" dropdown (once 2+ books are on) and a small book-code tag on non-Player Core rows; its footer names the books shown.
+- Anything a character already has from a turned-off book stays and works, with a gold "Source off: <book>" tag (Build ancestry/heritage/background/class, feat slots, spells on the Spells tab, Strikes, gear rows).
+
+## Class features (added Dec 1)
+- Sheet → Features & Feats lists every class feature the character has reached (name as a Details button, "<class> <level>" label, Effect line with the feature's first sentence). Details shows the full text for that class (shared features such as Reflex Expertise hold one paragraph per class; only this class's is shown).
+- Print (Feats box) and Word export (Features & Feats table, type "Class feature") list them too.
+- Data: data/classfeat.json from the Foundry sf2e class packs (src/tools/class_features.py). 119 features across the six classes.
+
+## Weapon familiarity (added Dec 1)
+- Rule (Player Core): with familiarity, a martial weapon counts as simple and an advanced weapon as martial for proficiency.
+- Applied in strike() (Strikes and the Compendium's untrained check): Kasathan Weapon Familiarity (kasatha-trait weapons plus dueling sword, plasma sword, shock truncheon, singing spear), Vesk Weapon Familiarity (vesk-trait weapons; trained with all doshkos), Triune's Chosen (pulse gauntlet counts as simple), Unconventional Weaponry (one weapon chosen under Effects → Ancestry choices, from the martial and advanced weapons).
+- The Strike shows a note "Familiar: counts as simple for proficiency" (plus "critical specialization effect on a crit" from 5th level for the kasatha and vesk feats). Custom weapons aren't affected.
+
 ## Feat effects auto-applied (Nov 29)
 - Toughness: max HP + level. Fleet: Speed +5 ft. Incredible Initiative: +2 initiative (Initiative box shows "Perception +2"). Canny Acumen / Soldier's Toughness: save ranks (see Saving throws).
 
@@ -210,19 +227,18 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Feat coverage (checked Nov 24)
 - 669 Player Core feats (29 previously missed ones added: "<Ancestry> Lore", darkvision adaptations, Predatory, Brutal Anatomy, weapon familiarities, etc.).
-- Galactic Ancestries adds 13–19 more feats per core ancestry plus many new ancestries; Demiplane shows those if owned. This sheet is Player Core only.
+- Galactic Ancestries adds 13–19 more feats per core ancestry plus many new ancestries; Demiplane shows those if owned. Galactic Ancestries is Phase 1 of the expansion plan.
 - The Feats tab lists only feats at or below each slot's level.
 
 ## Known simplifications
 - Most other feat effects (conditional bonuses, new actions, etc.) are not auto-applied: use the manual bonus fields. Auto-applied: Toughness, Fleet, Incredible Initiative, Canny Acumen, Soldier's Toughness.
 - Feat roll chips are text-detected (see Feat rolls); a feat whose roll depends on a choice the sheet doesn't track (e.g. "your connection skill", "a Recall Knowledge skill") gets no skill chip.
-- Weapon familiarity feats (e.g., ancestry weapon familiarities) aren't applied to proficiency, so those weapons may still show as untrained.
+- Golarion Survivor Human's archaic-weapon familiarity isn't applied (Player Core has no weapons with the archaic trait); it stays a note.
 - Armor check penalty isn't applied to skill DCs (only checks) and isn't removed for attack-trait actions (e.g., Grapple via Athletics) — the sheet shows the skill modifier only.
 - Conditions picked in Defenses & Conditions are display-only; clumsy from encumbrance is the only status penalty applied, so non-stacking isn't checked.
 - Selling always returns half price; GM-specific sale prices aren't modeled (edit Credits directly).
 - Only one custom armor is stored per character (making a new one replaces the old definition).
 - Typing a name into a custom gear row doesn't re-render the row right away, so its Invested/Equipped boxes update on the next re-render (e.g. switching tabs).
-- Class features beyond the subclass choice aren't listed on the Sheet.
 - Weapon/armor upgrades are tracked — see [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md).
 - Solarian solar weapon/flare proficiency and focus-spell class filtering are not modeled.
 - Whiskar Silverfang is a legal reconstruction, so HP is 16 rather than 15 on the original PDF.
