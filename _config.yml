@@ -4,4 +4,5 @@ exclude:
   - README.md
   - CLAUDE.md
   - docs
+  - changelog
   - src

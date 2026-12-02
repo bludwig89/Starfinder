@@ -1,0 +1,48 @@
+# Changelog — December 2026
+
+Every change and addition, oldest first. Times are US Central. Days are separated by a `--------` line.
+
+## 2026-12-01
+
+- **10:48** — Expansion Phase 0: books, class features, weapon familiarity, regression check.
+  - Books: every record carries its book (missing = Player Core). Each character has a Books setting that filters every picker and the Compendium; content from a book that's switched off gets a gold tag. The Books row appears once a second book has data.
+  - Class features by level on the Sheet, Details, Print and Word.
+  - Weapon familiarity applied to proficiency (Kasathan, Vesk, Triune's Chosen, Unconventional Weaponry with a weapon choice).
+  - Tools: foundry_pub.py (content by book, docs/data-coverage.md), class_features.py and regress.py (31-character regression plus targeted checks).
+  - Docs: expansion plan, build notes, development guide.
+- **11:36** — Expansion Phase 1: Galactic Ancestries and Galaxy Guide.
+  - 34 ancestries, 220 heritages, 64 backgrounds, 1,028 feats and 57 actions imported by the new import_book.py, with hand fixes in data/books/fixes.json.
+  - Ancestry boosts with choices, extra ancestry languages and movement, versatile heritages that unlock feats by trait, imported effects, universal ancestry feats with per-ancestry options, and innate spells from heritages and feats.
+  - Fixes: natural attacks are tagged "ancestry" instead of "augmentation"; feat picker action labels; Print lists innate spells for non-casters.
+- **13:16** — Expansion Phase 2: archetypes (standard rules, no Free Archetype).
+  - Archetypes, their feats and additional feats from the Foundry archetypes journal.
+  - Dedication rule (two more archetype feats before another dedication; Field Agent and Xenoarchaeologist exception), no multiclass dedication for your own class, archetype feats need their dedication first. Picks that break a rule are greyed with the reason, with warnings on the Feats tab and an Archetypes progress card.
+  - Feats that grant a feat (Basic/Advanced X, Specialized Operative) get a "Feat gained" picker.
+  - Effects for skill training, armor, guns, Bulk and Master Spy; an archetype spellcasting card for the Mystic and Witchwarper dedications; Print and Word include all of it.
+- **16:12** — Expansion Phase 3: Mechanic and Technomancer (Tech Core).
+  - Both classes with their class feats, actions, spells and multiclass archetypes.
+  - Technomancer prepared casting: spell database, spell cache, a preparation per slot, Download Spell and Overclock.
+  - Mechanic exocortex card (mine, turret, drone); focus spells filtered by class.
+- **16:20** — Plan: no starship sheet for now (it would be a separate page).
+- **16:36** — Expansion Phase 4: companions (Tech Core).
+  - Companion tab for mechanic drones, familiars, pets and companions from other sources.
+  - Robot chassis and animal companion stat blocks, tiers, specializations, customizations, an HP tracker, Strikes and skill rolls, Print and Word output.
+- **19:03** — Expansion Phase 5: Tech Core ancestries, archetypes and gear.
+  - Living Hologram, SRO, Verthani, the Cyborg versatile heritage, backgrounds and the remaining Tech Core feats.
+  - Seven Tech Core archetypes with their granted feats.
+  - New import_gear.py for weapons, armor, shields and items, with grade rows and effects.
+
+--------
+
+## 2026-12-02
+
+- **11:07** — Expansion Phase 6: Absalom Station and adventure content.
+  - Gnarefuroid, Nuar and 11 adventure ancestries with heritages, backgrounds, feats, spells and gear.
+  - Eyeswide Detective, Franchise Manager, Ghost Courier and Peacekeeper archetypes.
+  - Society play support dropped.
+- **14:39** — Plan: no Pathfinder 2e additions for now. Custom entries cover one-off crossover items.
+- **14:47** — Companion tab laid out like the main Sheet.
+  - Attribute boxes, AC/Perception/Speed boxes, and saves and skills tables with rank diamonds.
+  - Hit Points card like yours: the colored bar, Damage and Heal (robots: Repair) buttons, a temporary HP field and Dying/Wounded trackers. Full rest clears them.
+  - Defenses and Abilities cards and a full-width Strikes table. Familiars and pets get the same layout without attributes or Strikes.
+- **17:57** — Monthly changelog files added in changelog/, filled in from the repo history back to Nov 30.

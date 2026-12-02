@@ -22,6 +22,7 @@ src/tools/archetypes.py                           ← archetypes (feats, additio
 src/tools/import_gear.py                          ← one book's equipment (weapons, armor, shields, items, grades, effects) → data/gear/<CODE>.json
 src/tools/focus_classes.py                        ← which class each Player Core focus spell belongs to → data/focuscls.json
 docs/                                             ← documentation (not published to the site)
+changelog/                                        ← changelog-YYYY-MM.md: every change, by month (not published)
 ```
 
 ## Build and publish
@@ -36,6 +37,15 @@ python3 build_pwa.py   # writes the site files to the repo root (needs Pillow: p
 4. Commit and push to `main`. GitHub Pages rebuilds automatically. The service-worker version is a hash of the page, so installed copies update the next time they're opened online.
 5. Also publish `src/index.html` to the Claude page (https://claude.ai/artifact/LYvd4Q73u6kUvAPZXsSC95). Every sheet change goes to both places.
 6. Update the notes in `docs/` for any rule, layout or data decision.
+7. Add an entry to this month's changelog (`changelog/changelog-YYYY-MM.md`; see below) and commit it with the change.
+
+## Changelog
+Every change and addition is logged in `changelog/`, one file per month (`changelog-2026-12.md`, and so on). The first change of a new month starts a new file with a `# Changelog — <Month YYYY>` title. Inside a file:
+- Each day has a `## YYYY-MM-DD` heading. Days are separated by a `--------` line, with blank lines around it.
+- Each change is a bullet, `- **HH:MM** — summary` (US Central time), with sub-bullets for details. Plan decisions count as changes.
+- New entries go at the bottom, so the file reads oldest to newest.
+
+The log starts on 2026-11-30, when the repo was created; earlier work isn't listed.
 
 ## What GitHub Pages shows
 Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the Pages build, so they stay in the repository but aren't served. If you add a new top-level file or folder that shouldn't be public on the site, add it to the `exclude` list. Files `build_pwa.py` writes (index.html, sw.js, manifest.webmanifest, icons/) have no front matter, so Jekyll copies them unchanged.

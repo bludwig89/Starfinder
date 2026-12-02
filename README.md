@@ -35,9 +35,11 @@ Characters are saved on the device you use, inside that browser or installed app
 | `src/data/` | Game data merged in at build time: Player Core files, plus `books/<CODE>.json` for other books (from `src/tools/import_book.py`). |
 | `src/build.py`, `src/build_pwa.py` | Build scripts. |
 | `docs/` | Documentation (see below). |
+| `changelog/` | Every change and addition, one file per month, oldest first. |
 | `CLAUDE.md` | Short working instructions for AI-assisted editing. |
 
 ## Documentation
+- [changelog/](changelog/): every change and addition with its date and time, one file per month.
 - [docs/development.md](docs/development.md): how to build, test and publish, plus the project's conventions.
 - [docs/sheet-build-notes.md](docs/sheet-build-notes.md): every feature, how each rule was interpreted, and the known simplifications.
 - [docs/upgrades-and-gear-effects.md](docs/upgrades-and-gear-effects.md): the upgrade system, the gear audit, and the effects of augmentations, consumables and ancestries.
