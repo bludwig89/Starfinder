@@ -139,7 +139,7 @@ BOOKS_JS = r"""
   if (typeof PHASE1 !== 'undefined' || DATA.ANCX) {
     // ---- Phase 1: Galactic Ancestries + Galaxy Guide ----
     const mk = (anc, he, L) => { const x = norm(blank()); x.id = 'P1'; x.ancestry = anc; x.heritage = he || ''; x.level = L || 1; x.cls = 'Soldier'; x.sub = 'Armor Storm'; store.chars.P1 = x; store.cur = 'P1'; return x };
-    const newA = Object.keys(ANC).filter(a => ANC[a].src && ANC[a].src !== 'TC' && a !== 'Testling');
+    const newA = Object.keys(ANC).filter(a => ANC[a].src && ['GA', 'GG'].includes(ANC[a].src) && a !== 'Testling');
     ok('34 new ancestries (Galactic Ancestries + Galaxy Guide)', newA.length === 34);
     let bad = [];
     newA.forEach(a => [1, 5].forEach(L => { HE.filter(h => h.anc === a.toLowerCase()).forEach(h => { const x = mk(a, h.n, L); try { const r = calc(x); if (!(r.hpMax > 0) || !(r.speed >= 0)) bad.push(a + '/' + h.n + ' calc');
@@ -380,6 +380,17 @@ BOOKS_JS = r"""
     ok('Medical item timed effect (Antitoxin +3 vs poisons)', (ch().fxOn || []).some(e => e.n === 'Antitoxin') && itemFx(ch()).sit.some(x => x.s === 'Fortitude' && x.v === 3));
     o5 = mk3('Technomancer', 'DPS++', 5); o5.feats[featSlots(o5).find(x => x.t === 'Class' && x.l === 2).id] = 'Junkomancer Dedication';
     ok('Junkomancer: junk spells in the spell pickers', (() => { tab = 'spells'; renderNow(); return document.getElementById('main').innerHTML.includes('value="Junkbot"') || document.getElementById('main').innerHTML.includes('value="Junk Armor"') })());
+    // ---- Phase 6: Absalom Station and adventures ----
+    ok('Absalom Station ancestries (Gnarefuroid, Nuar) and 11 adventure ancestries', ['Gnarefuroid', 'Nuar'].every(a => ANC[a] && ANC[a].src === 'AS') && Object.keys(ANC).filter(a => ANC[a].src === 'ADV').length === 11);
+    ok('Adventure backgrounds (50) and Corpsefolk versatile heritage', BG.filter(b => b.src === 'ADV').length === 50 && (byName(HE, 'Corpsefolk') || {}).anc === 'versatile');
+    ok('Four new archetypes', ['Eyeswide Detective', 'Franchise Manager', 'Ghost Courier', 'Peacekeeper'].every(k => ARCH[k]));
+    let p6 = mk3('Envoy', 'From the Front', 4); p6.feats[featSlots(p6).find(x => x.t === 'Class' && x.l === 2).id] = 'Ghost Courier Dedication';
+    ok('Ghost Courier: Survival trained and Urban Survivalist gained', skillRank(p6, 'Survival') >= 1 && hasFeat(p6, 'Urban Survivalist'));
+    p6.feats[featSlots(p6).find(x => x.t === 'Class' && x.l === 2).id] = 'AbadarCorp Rep Dedication';
+    ok('Franchise Manager Dedication allowed right after AbadarCorp Rep', !archMissing(p6, byName(FT, 'Franchise Manager Dedication'), featSlots(p6).find(x => x.t === 'Class' && x.l === 4)));
+    p6.feats[featSlots(p6).find(x => x.t === 'Class' && x.l === 2).id] = 'Peacekeeper Dedication';
+    ok('Peacekeeper: nonlethal martial weapons use the simple rank', (() => { const w = W.find(x => x.cat === 'M' && /Nonlethal/.test(x.tr)); return !w || strike(p6, calc(p6), {n: w.n}).r === prof(p6, 'simple') })());
+    ok('Absalom Station and adventure gear imported', W.some(w => w.src === 'AS') && G.some(g => g.src === 'ADV'));
     o5.srcOff = ['TC']; tab = 'comp'; renderNow(); ok('Tech Core off hides Tech Core gear from pickers', (() => { const x = norm(blank()); x.srcOff = ['TC']; return !keep(x, W, '').some(w => w.src === 'TC') })());
   }
   return R;

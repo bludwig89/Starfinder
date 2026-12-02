@@ -1,0 +1,1243 @@
+{
+"acts": [
+{
+"a": "R",
+"d": "Frequency: once per 10 minutes. Trigger: A target deals physical damage to you with a melee weapon attack. The triggering weapon sticks to a particularly thick patch of sticky resin. You attempt to Disarm the target.",
+"g": "Ancestry:Gnarefuroid",
+"n": "Goo Grab",
+"sk": "",
+"src": "AS",
+"tr": "",
+"trig": "A target deals physical damage to you with a melee weapon attack"
+},
+{
+"a": "2",
+"d": "You spew caustic chemicals in a 30-foot cone, dealing 12d6 acid damage to each creature in the area with a basic basic Fortitude save against the higher of your class DC or spell DC. Once activated, Gunk Spray can't be used again for 1d4 rounds.",
+"g": "Ancestry:Gnarefuroid",
+"n": "Gunk Spray",
+"sk": "",
+"src": "AS",
+"tr": "",
+"trig": ""
+}
+],
+"anc": {
+"Gnarefuroid": {
+"boosts": [
+"Con",
+"Int",
+"Free"
+],
+"flaw": [
+"Cha"
+],
+"hp": 8,
+"lang": "Aklo, Common, Gnarefuroid",
+"langX": 0,
+"size": "Small",
+"speed": 20,
+"src": "AS",
+"vision": "Low-light vision"
+},
+"Nuar": {
+"boosts": [
+"Con",
+"Int",
+"Free"
+],
+"flaw": [
+"Cha"
+],
+"hp": 10,
+"lang": "Common",
+"langX": 2,
+"size": "Medium",
+"speed": 25,
+"src": "AS",
+"vision": "Darkvision"
+}
+},
+"bg": [],
+"ft": [
+{
+"act": "1",
+"l": 1,
+"n": "Burst of Speed",
+"pre": "",
+"src": "AS",
+"sum": "You overexert your internal hydraulics for a burst of speed.",
+"tr": "Gnarefuroid, Traversal"
+},
+{
+"act": "",
+"l": 1,
+"n": "Foul Fragrance",
+"pre": "",
+"src": "AS",
+"sum": "You mix your resin with other chemicals to make yourself repellent to specific attackers.",
+"tr": "Aura, Gnarefuroid, Olfactory"
+},
+{
+"act": "",
+"l": 1,
+"n": "Gnarefuroid Lore",
+"pre": "",
+"src": "AS",
+"sum": "You are closely connected to ancient gnarefuroid colonies and know how your species survived eons in a hostile universe.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 1,
+"n": "Scrap Shield",
+"pre": "",
+"src": "AS",
+"sum": "You've incorporated detritus and adhesive resin to your body to build temporary layers to your shell.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 1,
+"n": "Sticky Secretions",
+"pre": "Clinging Gnarefuroid heritage",
+"src": "AS",
+"sum": "You produce abundant adhesive resin.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 1,
+"n": "Stinging Tendril",
+"pre": "",
+"src": "AS",
+"sum": "Your tendrils have barbs that can deliver toxins.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 1,
+"n": "Void Vision",
+"pre": "",
+"src": "AS",
+"sum": "Your time spent stuck to the hull of a traveling starship has made you hypersensitive to even the faintest traces of light.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 13,
+"n": "Adaptable Membranes",
+"pre": "Techitin Gnarefuroid heritage",
+"src": "AS",
+"sum": "Your body instinctively integrates foreign materials.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 13,
+"n": "Calcifying Enzymes",
+"pre": "",
+"src": "AS",
+"sum": "Your resin contains a protective hardening reagent activated by stress.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "2",
+"l": 13,
+"n": "Caustic Trail",
+"pre": "",
+"src": "AS",
+"sum": "A mixture of resin and corrosive slime oozes from you and trails behind you as you move.",
+"tr": "Acid, Gnarefuroid"
+},
+{
+"act": "",
+"l": 13,
+"n": "Razor Scrap",
+"pre": "Sturdy Scrap",
+"src": "AS",
+"sum": "Your temporary shells are dangerous if shattered.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 17,
+"n": "Gigafuroid Form",
+"pre": "",
+"src": "AS",
+"sum": "You trigger a dormant survival instinct to temporarily turn into your species' ultimate evolution.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "1",
+"l": 17,
+"n": "Refresh Cirrisensors",
+"pre": "",
+"src": "AS",
+"sum": "Your cirrisensors regenerate and help you shrug off afflictions.",
+"tr": "Concentrate, Gnarefuroid, Healing"
+},
+{
+"act": "",
+"l": 17,
+"n": "Sacrificial Shell (Gnarefuroid)",
+"pre": "",
+"src": "AS",
+"sum": "Your shell represents an incredible collection of priceless objects, but your life is worth more than your precious baubles.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "1",
+"l": 5,
+"n": "Assistive Goo Gush",
+"pre": "",
+"src": "AS",
+"sum": "Your sticky resin flows into your wounds or the wounds of an adjacent creature currently taking persistent damage, helping to repair cellular damage.",
+"tr": "Gnarefuroid, Healing, Manipulate"
+},
+{
+"act": "",
+"l": 5,
+"n": "Biowaste Schmiowaste",
+"pre": "trained in Medicine",
+"src": "AS",
+"sum": "Where others see garbage and slime, you see bandages and disinfectants.",
+"tr": "Gnarefuroid, Healing"
+},
+{
+"act": "",
+"l": 5,
+"n": "Chemical Connoisseur",
+"pre": "Chemoreceptive Gnarefuroid heritage",
+"src": "AS",
+"sum": "Your acute taste boosts your immunities.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 5,
+"n": "Iron Guts",
+"pre": "",
+"src": "AS",
+"sum": "Nothing turns your stomach.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 5,
+"n": "Junkyard Resistance",
+"pre": "",
+"src": "AS",
+"sum": "You resist the most common hazards of your unsavory habitat.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 5,
+"n": "Sturdy Scrap",
+"pre": "Scrap Shield",
+"src": "AS",
+"sum": "You build more durable temporary shells.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "F",
+"l": 9,
+"n": "Adhering Acid",
+"pre": "",
+"src": "AS",
+"sum": "You mix your sticky, corrosive resin with certain weapons and spells.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "1",
+"l": 9,
+"n": "Hull Hop",
+"pre": "Burst of Speed",
+"src": "AS",
+"sum": "A starship hull can be a dangerous place.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 9,
+"n": "Plentiful Cirrisensors",
+"pre": "",
+"src": "AS",
+"sum": "You've acclimated to constantly using multiple cirrisensors in all directions as a defense mechanism.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 9,
+"n": "Return to Roots",
+"pre": "Xenoresponsive Gnarefuroid heritage",
+"src": "AS",
+"sum": "You expand the ways organisms can thrive in adverse settings.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 9,
+"n": "Scrapper's Barricade",
+"pre": "",
+"src": "AS",
+"sum": "You gain the Barricade general feat.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 9,
+"n": "Toxic Runoff",
+"pre": "",
+"src": "AS",
+"sum": "You secrete enough poisonous chemicals to afflict other creatures.",
+"tr": "Gnarefuroid, Poison"
+},
+{
+"act": "",
+"l": 9,
+"n": "Trash Tunneler",
+"pre": "",
+"src": "AS",
+"sum": "You comfortably slither through mounds of loose debris.",
+"tr": "Gnarefuroid"
+},
+{
+"act": "",
+"l": 1,
+"n": "Efficient Analysis",
+"pre": "",
+"src": "AS",
+"sum": "Your penchant for understanding other beings and gathering information allows you to quickly assess anyone before you.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 1,
+"n": "Labyrinthine Mind",
+"pre": "",
+"src": "AS",
+"sum": "Your true feelings and thoughts are tucked away in the twisting corridors of your mind, such that you and, more importantly, others have difficulty accessing them.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 1,
+"n": "Maze Lost",
+"pre": "",
+"src": "AS",
+"sum": "You constantly wander the maze of life, moving from one interest to the next; as a result, it's easy to forget past passions while delving into others.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 1,
+"n": "Menacing Huff",
+"pre": "",
+"src": "AS",
+"sum": "Your stature cuts a threatening figure, such that even a forceful breath can feel like a threat to smaller beings.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 1,
+"n": "Nuar Lore",
+"pre": "",
+"src": "AS",
+"sum": "Nuars are no strangers to wandering the stars and exploring alien worlds, meeting other nuars along the way.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 13,
+"n": "Mazer's Endurance",
+"pre": "",
+"src": "AS",
+"sum": "Your focus is so powerful that it's easy for you to lose track of self care, but fortunately, you've trained to endure periods of stress.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 13,
+"n": "Preternatural Skill",
+"pre": "",
+"src": "AS",
+"sum": "Your ability to focus on your interests encourages rapid talent growth, allowing you to leap ahead in your studies.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 13,
+"n": "Seemingly Random Study",
+"pre": "Maze Lost",
+"src": "AS",
+"sum": "Who says topics can't be randomly connected?",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 13,
+"n": "Thought-Piercing Horns",
+"pre": "",
+"src": "AS",
+"sum": "Pain is in the mind as well as in the body, which your horns make abundantly clear on contact.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 17,
+"n": "Alter Weight",
+"pre": "",
+"src": "AS",
+"sum": "Your unnatural relationship with gravitational forces allows you to manipulate its flow to your will.",
+"tr": "Nuar"
+},
+{
+"act": "2",
+"l": 17,
+"n": "Hostile Gravity",
+"pre": "Call Forth Gravity",
+"src": "AS",
+"sum": "You extend your innate ability to alter your personal gravity to harm another creature within 120 feet, the intense pressure buckling their bones.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 17,
+"n": "Total Know-It-All",
+"pre": "",
+"src": "AS",
+"sum": "The depth of your knowledge is matched only by your ability to recall it at a moment's notice.",
+"tr": "Nuar"
+},
+{
+"act": "F",
+"l": 5,
+"n": "Battle Analysis",
+"pre": "",
+"src": "AS",
+"sum": "You attempt a check to Recall Knowledge about a single creature you can sense.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 5,
+"n": "Broad Shoulders",
+"pre": "",
+"src": "AS",
+"sum": "Your wide build allows you to carry crushing weights.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 5,
+"n": "Personal Legend",
+"pre": "",
+"src": "AS",
+"sum": "You've begun to develop your personal legend about nuar history, tailored from your own study and interests.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 5,
+"n": "Stretching Reach (Nuar)",
+"pre": "Bulky Nuar heritage",
+"src": "AS",
+"sum": "You can leverage your size to extend your reach.",
+"tr": "Nuar"
+},
+{
+"act": "R",
+"l": 5,
+"n": "Vengeful Gore",
+"pre": "",
+"src": "AS",
+"sum": "With an angry bellow, you lean into your horns to gore the offending opponent.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 9,
+"n": "Ancestral Growth",
+"pre": "",
+"src": "AS",
+"sum": "Focusing latent power from your distant minotaur cousins, you expand quickly in size.",
+"tr": "Nuar"
+},
+{
+"act": "",
+"l": 9,
+"n": "Call Forth Gravity",
+"pre": "",
+"src": "AS",
+"sum": "Gravitational forces are always accessible to you, even in a vacuum.",
+"tr": "Nuar"
+},
+{
+"act": "2",
+"l": 9,
+"n": "Goring Rush",
+"pre": "",
+"src": "AS",
+"sum": "You use the momentum of your body to charge at your opponent with your horns.",
+"tr": "Nuar, Traversal"
+},
+{
+"act": "",
+"l": 9,
+"n": "New Path",
+"pre": "Maze Lost",
+"src": "AS",
+"sum": "With a short moment of introspection, you can reposition yourself within the maze of life to find a new vocation.",
+"tr": "Nuar"
+},
+{
+"act": "2",
+"l": 9,
+"n": "Steady Advance",
+"pre": "",
+"src": "AS",
+"sum": "An object in motion stays in motion, and a person of your mass is rarely acted upon by an outside force.",
+"tr": "Nuar, Traversal"
+},
+{
+"act": "1",
+"l": 10,
+"n": "Predictive Strike",
+"pre": "Eyeswide Detective Dedication",
+"src": "AS",
+"sum": "You reach out and sense the surface thoughts of your foe, helping you predict exactly where they're going to be so you can strike true.",
+"tr": "Archetype, Concentrate, Fortune"
+},
+{
+"act": "R",
+"l": 12,
+"n": "Anticipate Danger",
+"pre": "Eyeswide Detective Dedication",
+"src": "AS",
+"sum": "The very thoughts of your enemies give them away.",
+"tr": "Archetype"
+},
+{
+"act": "2",
+"l": 14,
+"n": "See the Pattern",
+"pre": "Eyeswide Detective Dedication",
+"src": "AS",
+"sum": "You spend 10 minutes going over clues you've learned about an investigation to draw a line to a possible solution.",
+"tr": "Archetype, Concentrate, Prediction"
+},
+{
+"act": "",
+"l": 2,
+"n": "Eyeswide Detective Dedication",
+"pre": "Wis +2 or ability to cast occult spells; trained in Society",
+"src": "AS",
+"sum": "The agency has provided you with some psychic training that helps you question suspects and track down leads.",
+"tr": "Archetype, Dedication"
+},
+{
+"act": "",
+"l": 4,
+"n": "Psychic Investigation",
+"pre": "Eyeswide Detective Dedication",
+"src": "AS",
+"sum": "You're constantly casting your mind out as you search for clues.",
+"tr": "Archetype"
+},
+{
+"act": "1",
+"l": 6,
+"n": "Psychic Interrogation",
+"pre": "Eyeswide Detective Dedication",
+"src": "AS",
+"sum": "You mentally ambush a creature.",
+"tr": "Archetype, Concentrate, Linguistic, Mental"
+},
+{
+"act": "",
+"l": 8,
+"n": "Read Mental Dossier",
+"pre": "Eyeswide Detective Dedication",
+"src": "AS",
+"sum": "To you, the mind is an open book.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 10,
+"n": "Regional Manager",
+"pre": "Assistant Regional Manager",
+"src": "AS",
+"sum": "You can use the Aid reaction to help an ally, even if you haven't prepared to do so.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 12,
+"n": "Executive Aide",
+"pre": "Expense Account; Regional Manager",
+"src": "AS",
+"sum": "You've been granted your own administrative assistant who uses drones to deliver you useful items for a nominal fee.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 2,
+"n": "Franchise Manager Dedication",
+"pre": "trained in Deception, Diplomacy, or Intimidation",
+"src": "AS",
+"sum": "You become trained in Society and gain the Management Material skill feat.",
+"tr": "Archetype, Dedication"
+},
+{
+"act": "R",
+"l": 4,
+"n": "Performance Review",
+"pre": "Franchise Manager Dedication",
+"src": "AS",
+"sum": "You quickly review your ally's strategy and give them the advice they need to improve their performance.",
+"tr": "Archetype"
+},
+{
+"act": "1",
+"l": 5,
+"n": "Unexpected Downsize",
+"pre": "Franchise Manager Dedication",
+"src": "AS",
+"sum": "You use your experience and training as a manager to aggressively compel a foe within 30 feet into believing they've been fired.",
+"tr": "Skill, Archetype, Auditory"
+},
+{
+"act": "",
+"l": 6,
+"n": "Assistant Regional Manager",
+"pre": "Franchise Manager Dedication",
+"src": "AS",
+"sum": "You've been promoted to assist a mysterious supervisor who communicates via suspiciously well-timed text messages, infosphere newsreels, or even conveniently placed graffiti that quickly conveys…",
+"tr": "Archetype, Fortune"
+},
+{
+"act": "1",
+"l": 8,
+"n": "Delegate",
+"pre": "Franchise Manager Dedication",
+"src": "AS",
+"sum": "You know that teamwork makes the dream work, so you delegate your task to a teammate.",
+"tr": "Archetype, Auditory, Manipulate"
+},
+{
+"act": "1",
+"l": 8,
+"n": "Expense Account",
+"pre": "Franchise Manager Dedication",
+"src": "AS",
+"sum": "Your boss provides you with useful gifts emblazoned with the company's logo, even though the delivery seems to cost as much as the actual item.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 10,
+"n": "No! My Baubles!",
+"pre": "Treasure on My Heart",
+"src": "AS",
+"sum": "You carry so many trinkets around with you that you're only a little heartbroken when they shatter.",
+"tr": "Archetype"
+},
+{
+"act": "2",
+"l": 12,
+"n": "Stride Between",
+"pre": "Step Between",
+"src": "AS",
+"sum": "You see and step into the liminal spaces that are hidden throughout the Universe.",
+"tr": "Archetype, Teleportation"
+},
+{
+"act": "",
+"l": 2,
+"n": "Ghost Courier Dedication",
+"pre": "trained in Occultism",
+"src": "AS",
+"sum": "You've grown accustomed to the unpredictable and ever-changing nature of the Ghost Levels.",
+"tr": "Dedication"
+},
+{
+"act": "R",
+"l": 4,
+"n": "Adrenaline Rush",
+"pre": "Ghost Courier Dedication",
+"src": "AS",
+"sum": "Danger gives you a rush.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 4,
+"n": "Dissect Recordings",
+"pre": "Ghost Courier Dedication",
+"src": "AS",
+"sum": "You've spent hours going through limdive footage, and now you're an expert at finding hidden details in recordings.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 4,
+"n": "Peril Delver",
+"pre": "Ghost Courier Dedication",
+"src": "AS",
+"sum": "You know how to spot trouble.",
+"tr": "Archetype"
+},
+{
+"act": "1",
+"l": 6,
+"n": "Step Between",
+"pre": "Ghost Courier Dedication",
+"src": "AS",
+"sum": "You Stride. This Stride does not trigger reactions normally triggered by movement.",
+"tr": "Archetype, Teleportation"
+},
+{
+"act": "R",
+"l": 6,
+"n": "Treasure on My Heart",
+"pre": "Ghost Courier Dedication",
+"src": "AS",
+"sum": "As your life flashes before your eyes, you realize one of the trinkets you've been hoarding can soften the incoming blow.",
+"tr": "Archetype"
+},
+{
+"act": "R",
+"l": 8,
+"n": "Not Falling for That",
+"pre": "Ghost Courier Dedication",
+"src": "AS",
+"sum": "This isn't your last limdive.",
+"tr": "Archetype"
+},
+{
+"act": "R",
+"l": 10,
+"n": "Hold the Line",
+"pre": "Peacekeeper Dedication",
+"src": "AS",
+"sum": "As part of your daily preparations, you make a motivating speech to 10 or fewer allies.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 12,
+"n": "Decorated Peacekeeper",
+"pre": "Peacekeeper Adornments",
+"src": "AS",
+"sum": "Your iconic armored silhouette has become a beacon of hope for the people you protect.",
+"tr": "Archetype"
+},
+{
+"act": "1",
+"l": 12,
+"n": "Something to Protect",
+"pre": "Peacekeeper Dedication",
+"src": "AS",
+"sum": "You speak a powerful line that emphasizes your convictions and unwillingness to give up.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 2,
+"n": "Peacekeeper Dedication",
+"pre": "",
+"src": "AS",
+"sum": "You make peace with a grin and a gun.",
+"tr": "Archetype, Dedication"
+},
+{
+"act": "",
+"l": 4,
+"n": "Always Prepared",
+"pre": "Peacekeeper Dedication",
+"src": "AS",
+"sum": "You're trained in Mission Lore, a special Lore skill that can be used only to Recall Knowledge, but on any topic related to an assignment, mission, or quest performed on behalf of another individual…",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 4,
+"n": "Nonlethal Force",
+"pre": "Peacekeeper Dedication",
+"src": "AS",
+"sum": "You avoid harm when you can help it.",
+"tr": "Archetype"
+},
+{
+"act": "1",
+"l": 4,
+"n": "Nonlethal Spell (Peacekeeper)",
+"pre": "Peacekeeper Dedication",
+"src": "AS",
+"sum": "You can alter offensive spells to be less deadly.",
+"tr": "Archetype, Manipulate, Spellshape"
+},
+{
+"act": "",
+"l": 6,
+"n": "Peacekeeper Adornments",
+"pre": "Peacekeeper Dedication",
+"src": "AS",
+"sum": "You customize your armor with the symbols and seals of your command.",
+"tr": "Archetype"
+},
+{
+"act": "",
+"l": 8,
+"n": "Peacekeeper’s Armory",
+"pre": "Peacekeeper Dedication",
+"src": "AS",
+"sum": "You've drilled with countless weapons.",
+"tr": "Archetype"
+}
+],
+"fx": {
+"anc": {
+"Gnarefuroid": {
+"climb": 15,
+"note": "Stowaway: You can survive long periods clinging to inhospitable surfaces."
+},
+"Nuar": {
+"note": "Gravitational Adept: Your innate connection to gravity helps you navigate in treacherous environments.",
+"strikes": [
+{
+"bulk": "",
+"cat": "U",
+"dmg": "1d8 P",
+"grp": "Brawling",
+"hands": "",
+"n": "Horns",
+"range": "",
+"rng": "M",
+"tr": "Unarmed"
+}
+]
+}
+},
+"ft": {
+"Dissect Recordings": {
+"train": [
+"Computers"
+]
+},
+"Franchise Manager Dedication": {
+"train": [
+"Society"
+]
+},
+"Ghost Courier Dedication": {
+"train": [
+"Survival"
+]
+},
+"Gnarefuroid Lore": {
+"train": [
+"Crafting",
+"Survival"
+]
+},
+"Menacing Huff": {
+"train": [
+"Intimidation"
+]
+},
+"Nuar Lore": {
+"train": [
+"Piloting",
+"Survival"
+]
+},
+"Peacekeeper Dedication": {
+"train": [
+"Society"
+]
+},
+"Sticky Secretions": {
+"acts": [
+"Goo Grab"
+],
+"sit": [
+[
+"Fortitude",
+1,
+"circumstance, in some situations — see Sticky Secretions"
+],
+[
+"Reflex",
+1,
+"circumstance, in some situations — see Sticky Secretions"
+]
+],
+"train": [
+"Athletics"
+]
+},
+"Stinging Tendril": {
+"strikes": [
+{
+"bulk": "",
+"cat": "U",
+"dmg": "1d6 poison",
+"grp": "Dart",
+"hands": "",
+"n": "Tendril",
+"range": "",
+"rng": "M",
+"tr": "Agile, Finesse, Injection, Unarmed"
+}
+]
+},
+"Trash Tunneler": {
+"burrow": 15
+}
+},
+"he": {
+"Assimilating Nuar": {
+"note": "Bonus feat: Adopted Ancestry."
+},
+"Bulky Nuar": {
+"sit": [
+[
+"Fortitude",
+2,
+"circumstance, in some situations — see Bulky Nuar"
+],
+[
+"Reflex",
+2,
+"circumstance, in some situations — see Bulky Nuar"
+]
+],
+"size": "Large"
+},
+"Chemoreceptive Gnarefuroid": {
+"note": "Gnarefuroids from habitats tainted by dangerous chemical runoff develop highly sensitive taste cirrisensors.",
+"sense": "Imprecise scent 30 ft",
+"sit": [
+[
+"Fortitude",
+1,
+"circumstance, in some situations — see Chemoreceptive Gnarefuroid"
+],
+[
+"Reflex",
+1,
+"circumstance, in some situations — see Chemoreceptive Gnarefuroid"
+],
+[
+"Will",
+1,
+"circumstance, in some situations — see Chemoreceptive Gnarefuroid"
+]
+]
+},
+"Clinging Gnarefuroid": {
+"climb": 20,
+"note": "Bonus feat: Combat Climber.",
+"train": [
+"Athletics"
+]
+},
+"Hullborne Gnarefuroid": {
+"note": "Gnarefuroids who grew up attached to starships fuse hull parts together into a permanent, spaceworthy carapace."
+},
+"Lithe Nuar": {
+"note": "While great in height, your frame never fleshed out as fully as most adult nuars, giving you a lithe and spindly appearance but allowing you to move with greater agility."
+},
+"Odd-Horned Nuar": {
+"note": "You're one of the rare nuars who have an odd number of horns, which grow thicker and stronger than most."
+},
+"Techitin Gnarefuroid": {
+"note": "Bonus feat: Augmented Body.",
+"train": [
+"Crafting"
+]
+},
+"Waste Walker Nuar": {
+"res": [
+[
+"fire",
+"max(1,floor(L/2))"
+]
+],
+"sit": [
+[
+"Stealth",
+1,
+"circumstance, in some situations — see Waste Walker Nuar"
+]
+]
+},
+"Xenoresponsive Gnarefuroid": {
+"note": "Gnarefuroids who dwell in natural environments become attuned to organic energies, especially those of decay and rot."
+}
+}
+},
+"he": [
+{
+"anc": "gnarefuroid",
+"n": "Chemoreceptive Gnarefuroid",
+"src": "AS",
+"sum": "Gnarefuroids from habitats tainted by dangerous chemical runoff develop highly sensitive taste cirrisensors."
+},
+{
+"anc": "gnarefuroid",
+"n": "Clinging Gnarefuroid",
+"src": "AS",
+"sum": "Gnarefuroids accustomed to turbulent environments overproduce adhesive resin and develop appendages capable of powerful suction."
+},
+{
+"anc": "gnarefuroid",
+"n": "Hullborne Gnarefuroid",
+"src": "AS",
+"sum": "Gnarefuroids who grew up attached to starships fuse hull parts together into a permanent, spaceworthy carapace."
+},
+{
+"anc": "gnarefuroid",
+"n": "Techitin Gnarefuroid",
+"src": "AS",
+"sum": "Gnarefuroids in regular contact with advanced technology learn to easily integrate it into their bodies."
+},
+{
+"anc": "gnarefuroid",
+"n": "Xenoresponsive Gnarefuroid",
+"src": "AS",
+"sum": "Gnarefuroids who dwell in natural environments become attuned to organic energies, especially those of decay and rot."
+},
+{
+"anc": "nuar",
+"n": "Assimilating Nuar",
+"src": "AS",
+"sum": "Your ability to blend with the many other species of the Pact Worlds has led you to attain the talents of the people around you."
+},
+{
+"anc": "nuar",
+"n": "Bulky Nuar",
+"src": "AS",
+"sum": "Even among tall and heavy species, you're considered a giant bruiser."
+},
+{
+"anc": "nuar",
+"n": "Lithe Nuar",
+"src": "AS",
+"sum": "While great in height, your frame never fleshed out as fully as most adult nuars, giving you a lithe and spindly appearance but allowing you to move with greater agility."
+},
+{
+"anc": "nuar",
+"n": "Odd-Horned Nuar",
+"src": "AS",
+"sum": "You're one of the rare nuars who have an odd number of horns, which grow thicker and stronger than most."
+},
+{
+"anc": "nuar",
+"n": "Waste Walker Nuar",
+"src": "AS",
+"sum": "Your fur grows in muted shades perfectly suited for blending in with the sands of desert planets."
+}
+],
+"innate": {
+"Alter Weight": [
+{
+"d": 1,
+"n": "Gravity Field",
+"r": 8,
+"tr": "O"
+}
+],
+"Ancestral Growth": [
+{
+"d": 1,
+"n": "Enlarge",
+"r": 2,
+"tr": "O"
+}
+],
+"Call Forth Gravity": [
+{
+"d": 1,
+"n": "Personal Gravity",
+"r": 3,
+"tr": "O"
+}
+],
+"Efficient Analysis": [
+{
+"d": 0,
+"n": "Analyze Target",
+"r": "c",
+"tr": "O"
+}
+],
+"Gigafuroid Form": [
+{
+"d": 1,
+"n": "Animal Form",
+"r": 5,
+"tr": "P"
+}
+],
+"Read Mental Dossier": [
+{
+"d": 1,
+"n": "Mind Reading",
+"r": 3,
+"tr": "O"
+}
+],
+"Return to Roots": [
+{
+"d": 1,
+"n": "Entangling Flora",
+"r": 3,
+"tr": "P"
+},
+{
+"d": 1,
+"n": "Verdant Code",
+"r": 3,
+"tr": "P"
+}
+],
+"Total Know-It-All": [
+{
+"d": 1,
+"n": "Hypercognition",
+"r": 3,
+"tr": "O"
+}
+],
+"Xenoresponsive Gnarefuroid": [
+{
+"d": 0,
+"note": "Choose the spell — see Xenoresponsive Gnarefuroid.",
+"p": "c",
+"r": "c",
+"tr": "P"
+}
+]
+},
+"langs": [
+"Aklo",
+"Gnarefuroid"
+],
+"opts": {
+"a": {},
+"f": {}
+},
+"rules": {
+"a": {
+"Goo Grab": "<p><strong>Frequency</strong> once per 10 minutes</p><p><strong>Trigger</strong> A target deals physical damage to you with a melee weapon attack</p><hr><p><strong>Effect</strong> The triggering weapon sticks to a particularly thick patch of sticky resin. You attempt to Disarm the target.</p>",
+"Gunk Spray": "<p>You spew caustic chemicals in a 30-foot cone, dealing 12d6 acid damage to each creature in the area with a basic basic Fortitude save against the higher of your class DC or spell DC. Once activated, Gunk Spray can't be used again for 1d4 rounds.</p>"
+},
+"b": {},
+"f": {
+"Adaptable Membranes": "<p>Your body instinctively integrates foreign materials. You gain the Augmented Body general feat. If the chosen augmentation deals damage, increase that damage by 1 for every two augmentations you have (minimum 1). If the chosen augmentation gives you resistance to damage or has Hardness, increase it by 1 for every two augmentations you have (minimum 1).</p>",
+"Adhering Acid": "<p>You mix your sticky, corrosive resin with certain weapons and spells. The next time this turn you Strike with a spell or weapon, one creature that takes non-persistent acid damage from the Strike becomes Clumsy 1 until the start of your next turn, then becomes immune to Adhering Acid for 24 hours.</p>",
+"Adrenaline Rush": "<p><strong>Frequency</strong> once per hour</p><p><strong>Trigger</strong> You roll initiative.</p><hr><p>Danger gives you a rush. For 1 minute, you ignore the encumbered condition and gain a +2 circumstance bonus to your Athletics checks. While you are not encumbered, you gain a +5-foot circumstance bonus to your Speed for the duration.</p>",
+"Alter Weight": "<p>Your unnatural relationship with gravitational forces allows you to manipulate its flow to your will. You can cast Gravity Field as an 8th-rank occult innate spell once per day.</p>",
+"Always Prepared": "<p>You're trained in Mission Lore, a special Lore skill that can be used only to Recall Knowledge, but on any topic related to an assignment, mission, or quest performed on behalf of another individual or organization. If you fail a check to Recall Knowledge with Mission Lore, you get the effects of the Dubious Knowledge skill feat unless the question was already answered during a mission briefing. If you have legendary proficiency in Society, you gain expert proficiency in Mission Lore, but you can't increase your proficiency rank in Mission Lore by any other means.</p>",
+"Ancestral Growth": "<p>Focusing latent power from your distant minotaur cousins, you expand quickly in size. You can cast Enlarge on yourself as a 2nd-rank occult innate spell once per day. At 13th level, this spell is heightened to 4th rank.</p>",
+"Anticipate Danger": "<p><strong>Frequency</strong> once per 10 minutes</p><p><strong>Trigger</strong> A creature attacks you while you're Off-Guard to them, you share a language with that creature, and that creature is within range of your limited telepathy.</p><hr><p>The very thoughts of your enemies give them away. The triggering attack roll targets your Perception DC instead of your AC. Though this allows you to avoid taking penalties to your AC, it doesn't remove any conditions or other effects causing such penalties. For example, an enemy with sneak attack would still deal extra damage to you for being off-guard.</p>",
+"Assistant Regional Manager": "<p><strong>Frequency</strong> once per hour</p><hr><p>You've been promoted to assist a mysterious supervisor who communicates via suspiciously well-timed text messages, infosphere newsreels, or even conveniently placed graffiti that quickly conveys exactly what you need to know to get the job done. When you Recall Knowledge, your benefactor sends you a clue that allows you to make your check with Society instead of any other skill, as well as roll twice and use the better result. If you Recall Knowledge using Business Lore, Corporate Lore, or Society, reduce the frequency of Assistant Regional Manager to once per 10 minutes.</p>",
+"Assistive Goo Gush": "<p><strong>Frequency</strong> once every 10 minutes</p><hr><p>Your sticky resin flows into your wounds or the wounds of an adjacent creature currently taking persistent damage, helping to repair cellular damage. For the next minute, reduce the DC of any flat check the target rolls to recover from persistent damage as though it were being assisted. The target immediately rolls a flat check to see if it recovers from each ongoing source of persistent damage.</p>",
+"Battle Analysis": "<p><strong>Frequency</strong> once per day</p><p><strong>Trigger</strong> You roll initiative.</p><hr><p>You attempt a check to Recall Knowledge about a single creature you can sense. You gain a +1 circumstance bonus to your Recall Knowledge check if you use the same skill you're using to roll initiative. This bonus increases to +2 if you're a master in that skill.</p>",
+"Biowaste Schmiowaste": "<p>Where others see garbage and slime, you see bandages and disinfectants. Your become an expert in Medicine. If you were already an expert in Medicine or would automatically become expert from another source, you instead become trained in a skill of your choice. You gain the Unusual Treatment skill feat, and you can apply its benefit to Treat Disease and Treat Poison actions in addition to Treat Wounds.</p>",
+"Broad Shoulders": "<p>Your wide build allows you to carry crushing weights. Increase your maximum and encumbered Bulk limits by 4. You ignore the penalty to attack rolls using weapons with the kickback trait as if you had +2 Strength, regardless of your actual modifier.</p>",
+"Burst of Speed": "<p>You overexert your internal hydraulics for a burst of speed. You Stride with a +10-foot circumstance bonus to your Speed. When your movement ends, you become Suppressed until the end of your next turn. You can't use this feat while suppressed.</p>",
+"Calcifying Enzymes": "<p>Your resin contains a protective hardening reagent activated by stress. Whenever you're Clumsy, Drained, or Enfeebled, you gain resistance equal to the value of the condition against physical damage. This doesn't apply to conditions caused by beneficial effects, such as the Enlarge spell.</p>",
+"Call Forth Gravity": "<p>Gravitational forces are always accessible to you, even in a vacuum. You can cast Personal Gravity as a 3rd-rank occult innate spell once per day. The first time each day that you cast this spell while in a vacuum, that casting doesn't count toward this limit.</p>",
+"Caustic Trail": "<p><strong>Frequency</strong> once per day</p><hr><p>A mixture of resin and corrosive slime oozes from you and trails behind you as you move. You Climb or Stride twice. You leave a trail of slime in each square you leave as part of this movement, and each square adjacent to those squares, except the square where you end your movement. Each square containing slime becomes difficult terrain as well as hazardous terrain, dealing 2 acid damage for each square a creature moves through. The slime dries out, ending these effects, after 1 minute.</p><p>At 17th level, the hazardous terrain deals 6 acid damage.</p>",
+"Chemical Connoisseur": "<p>Your acute taste boosts your immunities. You gain a +2 circumstance bonus to saves against effects with the disease, ingested, olfactory, or poison traits. Any disease you contract with a level lower than your own loses the virulent trait.</p>",
+"Decorated Peacekeeper": "<p>Your iconic armored silhouette has become a beacon of hope for the people you protect. As long as you are wearing armor with Peacekeeper Adornments, you can cast Command as an innate divine spell once per hour, heightened to a spell rank equal to half your level.</p>",
+"Delegate": "<p><strong>Frequency</strong> once per day</p><hr><p>You know that teamwork makes the dream work, so you delegate your task to a teammate. Choose an ally within 30 feet who can perceive you and direct them to complete a simple task, such as attacking a target, moving to a location, or using an item. The creature becomes Quickened for 1 minute and can only use this extra action to Stride, Strike, or Activate an Item. If the target of Delegate completes your direction before the beginning of your next turn, you replenish your use of this feat.</p>",
+"Dissect Recordings": "<p>You've spent hours going through limdive footage, and now you're an expert at finding hidden details in recordings. You become trained in Computers; if you're already trained, you instead become trained in another skill of your choice. You gain the Hologram Skeptic skill feat. Additionally, when you critically fail your check to Decipher Writing, Recall Knowledge, or Seek by watching recorded footage, you fail instead.</p>",
+"Efficient Analysis": "<p>Your penchant for understanding other beings and gathering information allows you to quickly assess anyone before you. You can cast the Analyze Target cantrip as an occult innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. Once per day, as part of Casting the Spell, you can attempt a Recall Knowledge check as a free action on the target, or a single creature among the targets if you cast it on multiple creatures.</p>",
+"Executive Aide": "<p>You've been granted your own administrative assistant who uses drones to deliver you useful items for a nominal fee. You can use Prescient Planner even if you've already used it after purchasing goods, and you can use it as a single action instead of a 2-action activity, during which a corporate drone appears to deliver the item directly into your hand. In addition, five times per day, you can use Prescient Planner to pull out a common consumable item of up to 6 levels lower than your level.</p>",
+"Expense Account": "<p>Your boss provides you with useful gifts emblazoned with the company's logo, even though the delivery seems to cost as much as the actual item. You gain the Prescient Planner and Prescient Consumable general feats. When using Prescient Planner, you can find and draw the item from a worn container as a 2-action activity rather than taking 1 minute. You pick up new gifts the next time you're able to purchase goods.</p>",
+"Eyeswide Detective Dedication": "<p><strong>Access</strong> member of the Eyeswide Agency</p><hr><p>The agency has provided you with some psychic training that helps you question suspects and track down leads. You gain limited telepathy with a range of 30 feet. If you already have limited telepathy, increase its range by 30 feet. You also become an expert in Society and gain the Streetwise skill feat. If you already have the Streetwise skill feat, whenever you use Society to Gather Information and get a critical failure, you get a failure instead.</p>",
+"Foul Fragrance": "<p>You mix your resin with other chemicals to make yourself repellent to specific attackers. When you select this feat, choose one trait from among animal, beast, celestial, dragon, elemental, fey, fiend, fungus, giant, ooze, plant, spirit, undead, or any ancestry trait, such as human or ysoki. Any creature with that trait that starts its turn within a 10-foot emanation of you or attacks you with a jaws attack must succeed at a Fortitude save against the higher of your class DC or spell DC or become Sickened 1 (Sickened 2 on a critical failure). A creature that succeeds at its save is temporarily immune to all foul fragrance auras for 24 hours. You can change which trait you choose by spending 1 day of downtime adjusting your internal chemistry.</p>",
+"Franchise Manager Dedication": "<p>You become trained in Society and gain the Management Material skill feat. You can use Deception, Diplomacy, or Intimidation instead of Society to Make an Impression (Make an Impression, Make an Impression) or Impersonate (Make an Impression, Make an Impression) a professional using Management Material. You can Aid an ally using Deception, Diplomacy, or Intimidation instead of any other skill, depending on what style of management you think will help encourage them.</p><hr><p><strong>Special</strong> You can take this feat even if you already have the AbadarCorp Rep Dedication feat and haven't taken two additional AbadarCorp rep archetype feats. Franchise manager archetype feats count as AbadarCorp rep archetype feats, and vice versa, for purposes of completing the archetypes.</p>",
+"Ghost Courier Dedication": "<p>You've grown accustomed to the unpredictable and ever-changing nature of the Ghost Levels. You become trained in Survival or become an expert in it if you were already trained. You gain the Urban Survivalist skill feat.</p><p>Additionally, you've learned how to create and interpret coded symbols used for communication on the Ghost Levels. You learn the Courier Marks language, a language that's only expressed in written symbols. You can always Decipher Writing using Occultism.</p>",
+"Gigafuroid Form": "<p>You trigger a dormant survival instinct to temporarily turn into your species' ultimate evolution. You can cast Animal Form as a 5th-rank primal innate spell once per day, except instead of choosing an animal, your battle form is an aberration with a Speed of 30 feet and climb Speed of 30 feet, resistance 10 to acid and poison damage, darkvision, precise scent 60 feet, and an unarmed tentacle Strike (reach 15 feet) that deals 2d10 bludgeoning damage plus 2d6 acid damage. You can spend an action after you hit a creature with your tentacle to Grab the target. You also gain the Gunk Spray ability while in this battle form.</p>",
+"Gnarefuroid Lore": "<p>You are closely connected to ancient gnarefuroid colonies and know how your species survived eons in a hostile universe. You become trained in Crafting and Survival. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice. You also gain the Additional Lore general feat for Gnarefuroid Lore.</p>",
+"Goring Rush": "<p>You use the momentum of your body to charge at your opponent with your horns. Stride twice or Push Off once, then make a horns Strike. If you moved at least 20 feet from your starting position, your horns Strike also deals 1d6 persistent bleed damage.</p>",
+"Hold the Line": "<p><strong>Frequency</strong> once per day</p><hr><p>As part of your daily preparations, you make a motivating speech to 10 or fewer allies. Your allies must be able to perceive you during this time, but this doesn't otherwise impede their own preparation. When one of these allies is reduced to 0 Hit Points and isn't immediately killed, you can call out to them to ignite their sense of duty. The creature avoids being knocked out and remains at 1 Hit Point, and its Wounded condition increases by 1. Additionally, it gains a +5 foot status bonus to its Speed until the end of its next turn and a +1 status bonus to its first attack before the end of its next turn.</p>",
+"Hostile Gravity": "<p><strong>Frequency</strong> once per day</p><hr><p>You extend your innate ability to alter your personal gravity to harm another creature within 120 feet, the intense pressure buckling their bones. You deal 10d8 bludgeoning damage to the creature with a basic Fortitude save against the higher of your class DC or spell DC. On a failure, the creature also becomes Suppressed and Slowed 1 until the beginning of your next turn.</p>",
+"Hull Hop": "<p>A starship hull can be a dangerous place. When the need arises, you can use your internal hydraulics to launch yourself to safety. You gain a fly Speed equal to your land Speed for 10 minutes.</p>",
+"Iron Guts": "<p>Nothing turns your stomach. When you succeed at a Fortitude save to retch, reduce your sickened value by 2 (or by 3 on a critical success). Any disease you contract with a level lower than your own loses the virulent trait.</p>",
+"Junkyard Resistance": "<p>You resist the most common hazards of your unsavory habitat. Choose one damage type: acid, piercing, or poison. You gain resistance equal to half your level to that damage type.</p><hr><p><strong>Special</strong> You can take this feat multiple times. Each time you do, select a different damage type.</p>",
+"Labyrinthine Mind": "<p>Your true feelings and thoughts are tucked away in the twisting corridors of your mind, such that you and, more importantly, others have difficulty accessing them. When you roll a success on a saving throw against an emotion effect or a Mind Reading spell, you get a critical success instead.</p>",
+"Maze Lost": "<p>You constantly wander the maze of life, moving from one interest to the next; as a result, it's easy to forget past passions while delving into others. You gain the Additional Lore feat, as well as the benefits of Unmistakable Lore for that Lore subcategory, even if you don't meet the prerequisites. You can retrain Maze Lost to a different Lore skill subcategory with 1 day of downtime.</p>",
+"Mazer's Endurance": "<p>Your focus is so powerful that it's easy for you to lose track of self care, but fortunately, you've trained to endure periods of stress. You're never Fatigued as a result of hunger or starvation as long as you spend time during your daily preparations solving or creating a puzzle or riddle. You only need to sleep for 2 hours a day, and you need only 4 hours of rest between your daily preparations. Choose a Lore skill related to the puzzle or riddle you worked on. Until your next daily preparations, you become trained in that skill, and if you roll a critical failure on a check to Recall Knowledge with that Lore skill, you get a failure instead.</p>",
+"Menacing Huff": "<p>Your stature cuts a threatening figure, such that even a forceful breath can feel like a threat to smaller beings. You become trained in Intimidation. If you're already trained in Intimidation (from your background or class, for example), you become trained in another skill of your choice. You gain the Intimidating Glare skill feat. You also gain a +1 circumstance bonus to Demoralize targets that are smaller than you.</p>",
+"New Path": "<p><strong>Frequency</strong> once per day</p><hr><p>With a short moment of introspection, you can reposition yourself within the maze of life to find a new vocation. You can spend 10 minutes to Retrain the Lore skill you chose with Maze Lost to a different subcategory.</p>",
+"No! My Baubles!": "<p>You carry so many trinkets around with you that you're only a little heartbroken when they shatter. You can use Treasure on My Heart once per hour instead of once per day.</p>",
+"Nonlethal Force": "<p>You avoid harm when you can help it. During your daily preparations, you can designate a weapon on your person. It gains the nonlethal trait while you wield it. If you designate a new weapon during daily preparations, the previously designated weapon loses the nonlethal trait.</p>",
+"Nonlethal Spell (Peacekeeper)": "<p>You can alter offensive spells to be less deadly. If your next action is to Cast a Spell that deals damage and doesn't have the death or void trait, that spell gains the nonlethal trait.</p>",
+"Not Falling for That": "<p><strong>Frequency</strong> once per day</p><p><strong>Trigger</strong> You would be reduced to 0 Hit Points but not immediately killed.</p><hr><p>This isn't your last limdive. You avoid being knocked out and remain at 1 Hit Point, and your Wounded condition increases by 1. For the next minute, you gain a +1 circumstance bonus to your AC and a +5-foot status bonus to your Speed.</p>",
+"Nuar Lore": "<p>Nuars are no strangers to wandering the stars and exploring alien worlds, meeting other nuars along the way. You possess an innate sense of location that never leaves you truly lost. You become trained in Piloting and Survival. If you're already trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice.</p><p>You also gain the Additional Lore general feat for Nuar Lore.</p>",
+"Peacekeeper Adornments": "<p>You customize your armor with the symbols and seals of your command. You treat medium armor as light armor when determining your proficiency, and you treat heavy armor as medium armor. You customize your armor with Peacekeeper Adornments, gaining the armor specialization effects of that armor. While wearing this armor, you gain an item bonus to Intimidation checks equal to your armor's resilience value.</p>",
+"Peacekeeper Dedication": "<p>You make peace with a grin and a gun. You become trained in Society or become an expert in it if you were already trained. You have familiarity with weapons with the nonlethal trait—for the purpose of proficiency, you treat any of these that are martial weapons as simple weapons and any that are advanced weapons as martial weapons.</p><p>At 5th level, whenever you get a critical hit with one of these weapons, you get its critical specialization effect.</p>",
+"Peacekeeper’s Armory": "<p>You've drilled with countless weapons. You become trained in all martial weapons. If you're already trained in martial weapons, you become expert in a single weapon you're trained in.</p><hr><p><strong>Special</strong> You can select this feat more than once. Each time you do, you become expert in a weapon you're trained in.</p>",
+"Performance Review": "<p><strong>Trigger</strong> An ally within 30 feet of you critically fails a Strike</p><hr><p>You quickly review your ally's strategy and give them the advice they need to improve their performance. The next Strike the triggering ally makes before the end of their turn has the same multiple attack penalty as the critically failed Strike, but it counts toward their multiple attack penalty as normal.</p>",
+"Peril Delver": "<p>You know how to spot trouble. When using the Scout exploration activity, you gain a +2 circumstance bonus to your initiative roll instead of +1, but your allies still only receive a +1.</p><hr><p><strong>Special</strong> If you have Incredible Initiative, you instead gain a +3 circumstance bonus to your initiative when using the Scout exploration activity.</p>",
+"Personal Legend": "<p>You've begun to develop your personal legend about nuar history, tailored from your own study and interests. While not necessarily factual, the legend is captivating when you tell it. You can use any Lore skill in which you're trained to Make an Impression or Create a Diversion, instead of using Diplomacy and Deception respectively. You take a –2 circumstance penalty to your Diplomacy checks using Lore if the target isn't interested in or trained in the same or a related Lore skill (creatures are trained in the skills listed in their stat blocks).</p>",
+"Plentiful Cirrisensors": "<p>You've acclimated to constantly using multiple cirrisensors in all directions as a defense mechanism. You can't be flanked by creatures of your level or lower.</p>",
+"Predictive Strike": "<p><strong>Frequency</strong> once per 10 minutes</p><p><strong>Requirements</strong> The target is within range of your limited telepathy.</p><hr><p>You reach out and sense the surface thoughts of your foe, helping you predict exactly where they're going to be so you can strike true. Attempt a Perception check to Sense Motive.</p><hr><p><strong>Critical Success</strong> As success, except your attack also it deals 2 additional precision damage if you're trained in Perception, 4 if you're expert, 6 if you're master, and 8 if you're legendary.</p><p><strong>Success</strong> The next time you make an attack roll against the target, roll twice and use the better result. If your attack is a critical hit, the target is so surprised by the efficacy of your attack that they're also Off-Guard until the beginning of your next turn.</p>",
+"Preternatural Skill": "<p>Your ability to focus on your interests encourages rapid talent growth, allowing you to leap ahead in your studies. You gain the Assurance feat for up to two Lore skills you're trained in. You can retrain Preternatural Skill to gain Assurance for one different Lore skill with 1 day of downtime.</p>",
+"Psychic Interrogation": "<p><strong>Requirements</strong> You share a language with the target, who is in range of your limited telepathy.</p><hr><p>You mentally ambush a creature. Telepathically ask a question of a non-allied creature that you can see within range of your limited telepathy. The target must attempt a Will save saving throw against the higher of your class DC or spell DC. Regardless of the result, the target is temporarily immune to your Psychic Interrogation for 1 hour.</p><hr><p><strong>Critical Success</strong> The target is unaffected.</p><p><strong>Success</strong> The target is slightly distracted by your question and can't use reactions until the end of your next turn.</p><p><strong>Failure</strong> The target's mind is consumed by the thought of your question. They can't use reactions until the end of your next turn and are Stupefied 1 for 1 minute. They can end the stupefied condition early by taking an action to telepathically reply to your question. They don't have to answer truthfully, but you gain a +2 circumstance bonus to your Perception DC if the target attempts to Lie to you, which increases to +4 if you have the Psychic Investigation feat.</p><p><strong>Critical Failure</strong> As failure, but the target becomes Stupefied 2.</p>",
+"Psychic Investigation": "<p>You're constantly casting your mind out as you search for clues. You gain a +2 circumstance bonus to Perception checks to Sense Motive and to Seek creatures who aren't immune to mental effects and within range of your limited telepathy, and a +2 circumstance bonus to your Perception DC against such creatures attempting to Lie to you.</p>",
+"Razor Scrap": "<p>Your temporary shells are dangerous if shattered. If a creature breaks or destroys your shield with an unarmed attack or melee weapon without the reach trait, it takes 1d6 bleed damage from the shrapnel.</p>",
+"Read Mental Dossier": "<p>To you, the mind is an open book. You can cast Mind Reading as an innate occult spell once per day. Use your Intelligence as your spellcasting attribute for this innate spell if its modifier is higher than your Charisma modifier.</p>",
+"Refresh Cirrisensors": "<p><strong>Frequency</strong> once per round</p><hr><p>Your cirrisensors regenerate and help you shrug off afflictions. Attempt to counteract an effect of your choice imposing one of these conditions on you: Blinded, Dazzled, Deafened, Sickened, or Stupefied. This counteract check uses your Fortitude modifier against the target's DC, and your counteract rank is equal to half your level rounded up. If you didn't counteract the effect, but you would have if its counteract rank were 2 lower, you instead suppress the effect until the beginning of your next turn. The effect's duration doesn't elapse while it's suppressed in this way.</p><p>This effect can't cure curses, diseases, or other long-term afflictions with these conditions as part of their normal state, but it can temporarily remove the condition. If the underlying affliction isn't treated, any counteracted conditions return after 24 hours.</p>",
+"Regional Manager": "<p>You can use the Aid reaction to help an ally, even if you haven't prepared to do so. If one or more of your allies are your employees, after you Aid an ally at a skill check that doesn't have the attack trait, you can also Aid any other ally who's also one of your employees who attempts the same skill check for the same purpose that round as a free action rather than a reaction. An ally is also your employee as long as they spend at least one day of Downtime per week Earning Income on behalf of your company. They keep any income they earn, but on a Critical Failure your company's reputation might suffer.</p>",
+"Return to Roots": "<p>You expand the ways organisms can thrive in adverse settings. You can cast Entangling Flora and Verdant Code once per day each as 3rd-rank primal innate spells.</p>",
+"Sacrificial Shell (Gnarefuroid)": "<p>Your shell represents an incredible collection of priceless objects, but your life is worth more than your precious baubles. If you have a shell and would die, you instead gain temporary Hit Points equal to twice your level that last for 1 minute. Your shell breaks, leaving hazardous terrain in a 10-foot emanation centered on you that deals piercing damage equal to half your level ((half your level) piercing) for each square a creature moves through. Whether you use the shards of your broken shell or new materials, rebuilding a new shell is a downtime activity that takes 8 hours.</p>",
+"Scrap Shield": "<p>You've incorporated detritus and adhesive resin to your body to build temporary layers to your shell. As part of your daily preparations, you create either one commercial Compact Shield or one commercial Carbon Shield from detritus and your excretions. This shield can't be sold, repaired, upgraded, or altered in any way, and it disintegrates when you next make your daily preparations. You can use the Shield Block reaction with this shield.</p>",
+"Scrapper's Barricade": "<p>You gain the Barricade general feat. You can Barricade using resin and hazardous debris from your own body. Any attack that fails to hit you while you have cover from this barricade destroys it, dealing 4d8 acid damage to each creature in a 20-foot cone originating from the barricade with a basic basic Reflex save against the higher of your class or spell DC. You must spend 10 minutes collecting new debris and resin before you can make another barricade in this way.</p><hr><p><strong>Special</strong> You can use Adhering Acid on your barricade to make any creature that fails a Reflex save against your barricade Clumsy 1 until the start of your next turn.</p>",
+"See the Pattern": "<p><strong>Frequency</strong> once per day</p><hr><p>You spend 10 minutes going over clues you've learned about an investigation to draw a line to a possible solution. Choose a creature you've met and interacted with or studied for at least an hour, or a mystery that you've been investigating for at least a day, and ask a question about that topic that wouldn't normally fall under the purview of Recall Knowledge. The question must be specific and answerable, as determined by the GM. Some examples include, \"Did the tech entrepreneur really kill his assistant?\" or \"Was the hacker collective responsible for the data theft?\" You gain a flash of insight that allows you to know whether or not your line of thinking is on the right track, such as figuring out who to ask next, though you don't receive a definitive answer to your question. The GM determines your flash of insight.</p>",
+"Seemingly Random Study": "<p>Who says topics can't be randomly connected? Whenever you attempt a check to Recall Knowledge, you can roll the Lore skill you gained from Maze Lost with a –3 circumstance penalty instead of rolling with a normally applicable skill.</p>",
+"Something to Protect": "<p>You speak a powerful line that emphasizes your convictions and unwillingness to give up. You and each of your allies that heard or saw you gains temporary Hit Points equal to your level and a +1 status bonus to Will saves, AC, and attacks until the start of your next turn.</p>",
+"Steady Advance": "<p>An object in motion stays in motion, and a person of your mass is rarely acted upon by an outside force. You Stride twice or Push Off once, gaining a +2 circumstance bonus to your AC against any reactions triggered by your movement. A creature that attempts such a reaction and fails its attack roll becomes Off-Guard until the beginning of your next turn.</p>",
+"Step Between": "<p><strong>Frequency</strong> once every 10 minutes</p><p><strong>Requirements</strong> You're adjacent to a vertical surface, such as a wall.</p><hr><p>You Stride. This Stride does not trigger reactions normally triggered by movement. You can move through other creatures' spaces as though you were Tiny. During this Stride, if you're ever not adjacent to the required surface, your Stride ends.</p><hr><p><strong>Special</strong> If you're Untethered, you can Step Between as long as you're touching any surface. You ignore the untethered condition during your Stride as part of this action.</p>",
+"Sticky Secretions": "<p>You produce abundant adhesive resin. You become trained in Athletics. If you're already trained in Athletics (from your background or class, for example), you become trained in another skill of your choice. You gain a +1 circumstance bonus to your Fortitude or Reflex DC against attempts to Shove or Reposition you. Additionally, you gain the Goo Grab reaction.</p>",
+"Stinging Tendril": "<p>Your tendrils have barbs that can deliver toxins. You gain a tendril unarmed attack that deals 1d6 poison damage in the dart weapon group and has the agile, finesse, injection, and unarmed traits.</p><p>At 5th level, whenever you get a critical hit with this attack, you get its critical specialization effect.</p>",
+"Stretching Reach (Nuar)": "<p>You can leverage your size to extend your reach. When you wield a melee weapon that requires two hands and doesn't have reach, you can change between a typical two-handed grip and an extended two-handed stretch using an Interact action. Weapons wielded in your extended stretch gain a reach of 10 feet.</p>",
+"Stride Between": "<p>You see and step into the liminal spaces that are hidden throughout the Universe. You Stride twice; these Strides do not trigger reactions normally triggered by movement.</p>",
+"Sturdy Scrap": "<p>You build more durable temporary shells. The shield you create with Scrap Shield is tactical grade. You can create an advanced shield at 9th level, a superior shield at 13th level, and an elite shield at 17th level. In addition, you can use Scrap Shield to create a Riot Shield.</p>",
+"Thought-Piercing Horns": "<p>Pain is in the mind as well as in the body, which your horns make abundantly clear on contact. Your unarmed horns attack deals an additional 1d6 mental damage. On a critical hit, the target also becomes Stupefied 2 until the beginning of your next turn.</p>",
+"Total Know-It-All": "<p>The depth of your knowledge is matched only by your ability to recall it at a moment's notice. You gain the Automatic Knowledge general feat and can apply it to any skill you're expert in as long as you have Assurance in that skill. You can also cast Hypercognition as a 3rd-rank occult innate spell once per day.</p>",
+"Toxic Runoff": "<p>You secrete enough poisonous chemicals to afflict other creatures. As part of your daily preparations, you create two doses of gnarefuroid toxin. These poisons can't be properly used by any other creature, have no value, and become inert when you next make your daily preparations. The poison's save DC uses the higher of your class or spell DC.</p><p><strong>Gnarefuroid Toxin</strong> (injury, poison)</p><p><strong>Saving Throw</strong> Fortitude save</p><p><strong>Maximum Duration</strong> 6 rounds</p><p><strong>Stage 1</strong> 1d6 poison damage and Enfeebled 1 (1 round)</p><p><strong>Stage 2</strong> 1d6 poison damage, enfeebled 1, and Clumsy 1 (1 round)</p><p><strong>Stage 3</strong> 2d6 poison damage, enfeebled 1, and clumsy 1 (1 round)</p>",
+"Trash Tunneler": "<p>You comfortably slither through mounds of loose debris. You gain a burrow Speed of 15 feet.</p>",
+"Treasure on My Heart": "<p><strong>Frequency</strong> once per day</p><p><strong>Trigger</strong> You would take damage from a Strike.</p><p><strong>Requirements</strong> You have at least one item of L Bulk.</p><hr><p>As your life flashes before your eyes, you realize one of the trinkets you've been hoarding can soften the incoming blow. You gain resistance to the triggering damage equal to your level, and one item of L Bulk of your choice on your person is destroyed.</p>",
+"Unexpected Downsize": "<p>You use your experience and training as a manager to aggressively compel a foe within 30 feet into believing they've been fired. Roll a Deception check against the target's Will DC. If you're a leader in the organization, you can roll a Diplomacy check or Society check instead. The target must be a member of an organization (such a corporation, cult, gang, or military) or working on behalf of that organization. The head of an organization is immune to the effects of Unexpected Downsize.</p><hr><p><strong>Critical Success</strong> The creature becomes Unfriendly to all creatures from the same organization to which it wasn't already Hostile, even those that were previously allies. It treats no one as an ally for 1 minute.</p><p><strong>Success</strong> As success, but the effect ends after 1 round.</p><p><strong>Critical Failure</strong> The target knows you're bluffing and becomes immune to your Unexpected Downsize for 24 hours.</p>",
+"Vengeful Gore": "<p><strong>Frequency</strong> once per hour</p><p><strong>Trigger</strong> An adjacent enemy deals damage to you with an unarmed melee Strike.</p><hr><p>With an angry bellow, you lean into your horns to gore the offending opponent. Make a horns Strike against the triggering creature. If the attack is a success, the creature takes an additional 2d6 bleed damage.</p>",
+"Void Vision": "<p>Your time spent stuck to the hull of a traveling starship has made you hypersensitive to even the faintest traces of light. You gain darkvision.</p>"
+},
+"h": {
+"Assimilating Nuar": "<p>Your ability to blend with the many other species of the Pact Worlds has led you to attain the talents of the people around you. You gain the Adopted Ancestry general feat. You also gain one of that ancestry's native languages as a bonus language (such as Akitonian or Ysoki if you chose the ysoki ancestry).</p>",
+"Bulky Nuar": "<p>Even among tall and heavy species, you're considered a giant bruiser. Your size is Large instead of Medium. You gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts to Shove or Trip you. This bonus also applies to saving throws against spells or effects that attempt to move you or knock you Prone.</p>",
+"Chemoreceptive Gnarefuroid": "<p>Gnarefuroids from habitats tainted by dangerous chemical runoff develop highly sensitive taste cirrisensors. You gain imprecise scent with a range of 30 feet. You gain a +1 circumstance bonus to saves against effects with the ingested or olfactory trait; if you roll a success on a saving throw against such an effect, you critically succeed instead.</p>",
+"Clinging Gnarefuroid": "<p>Gnarefuroids accustomed to turbulent environments overproduce adhesive resin and develop appendages capable of powerful suction. Improve your climb Speed to 20 feet. You become trained in Athletics. If you would automatically become trained in Athletics (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Combat Climber skill feat.</p>",
+"Gravitational Adept": "<p>Your innate connection to gravity helps you navigate in treacherous environments. You ignore the Clumsy and Off-Guard penalties while Untethered in zero gravity.</p>",
+"Horns": "<p>Your sharp horns are as deadly as spears. You have a horns unarmed attack that deals 1d8 piercing damage, is in the brawling group, and has the unarmed trait.</p>",
+"Hullborne Gnarefuroid": "<p>Gnarefuroids who grew up attached to starships fuse hull parts together into a permanent, spaceworthy carapace. Your carapace grants a +3 item bonus to AC and has a Dex cap of +2, a check penalty of –2, a Strength threshold of +2, and one upgrade slot. You can never wear other armor or remove your carapace. This carapace has the analog and comfort traits, and it can be improved by spending credits as if it were normal armor. Your carapace is medium armor in the ceramic group for abilities and for installing upgrades.</p>",
+"Lithe Nuar": "<p>While great in height, your frame never fleshed out as fully as most adult nuars, giving you a lithe and spindly appearance but allowing you to move with greater agility. Your Speed increases by 5 feet.</p>",
+"Odd-Horned Nuar": "<p>You're one of the rare nuars who have an odd number of horns, which grow thicker and stronger than most. Your horn unarmed attack gains the deadly d8 trait.</p>",
+"Stowaway": "<p>You can survive long periods clinging to inhospitable surfaces. You add a month to the time before you suffer any penalties from starvation or thirst.</p>",
+"Techitin Gnarefuroid": "<p>Gnarefuroids in regular contact with advanced technology learn to easily integrate it into their bodies. You become trained in Crafting. If you would automatically become trained in Crafting (from your background or class, for example), you instead become trained in a skill of your choice. You gain the Augmented Body general feat.</p>",
+"Waste Walker Nuar": "<p>Your fur grows in muted shades perfectly suited for blending in with the sands of desert planets. You gain fire resistance equal to half your level. You gain a +1 circumstance bonus to Stealth to Hide or Sneak in desert environments.</p>",
+"Xenoresponsive Gnarefuroid": "<p>Gnarefuroids who dwell in natural environments become attuned to organic energies, especially those of decay and rot. Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up.</p>"
+}
+},
+"skipped": [],
+"sp": [],
+"src": "AS"
+}

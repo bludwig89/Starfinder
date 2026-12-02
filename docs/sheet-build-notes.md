@@ -296,6 +296,10 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
   - Grenades: Use button with burst size, save and damage by grade. Medical items with timed effects (Use → effect chip): Adrenosuppressant Serum, Antibiotic, Antitoxin, Coagulant, Corona Serum, Blacklight Serum, Antiemetic, Giantblood Serum.
   - New damage types on weapons: poison (injection weapons), spirit, force, vitality.
 - **Books filter:** Tech Core gear, ancestries and archetypes follow the Books row; ancestry weapon-choice lists (Unconventional Weaponry etc.) now also hide weapons from books that are off.
+## Absalom Station and adventure content (added Dec 2 — expansion Phase 6)
+- `import_book.py` and `import_gear.py` for AS and ADV: Gnarefuroid, Nuar and 11 adventure ancestries (Atraxid, Binnaquid, Elebrian, Hardor, Ikeshti, Khizar, Mecenaic, Ord, Phasorq, Shobhad, Vulkarisu), 59 heritages incl. the Corpsefolk versatile heritage, 50 backgrounds, 337 feats, 6 spells, 14 weapons, 6 armor, 49 items. Books row: "Absalom Station" and "Adventures and player's guides".
+- Archetypes with effects: Eyeswide Detective, Franchise Manager (`ARCHLINK`: its feats count for AbadarCorp Rep, and its dedication can follow AbadarCorp Rep right away), Ghost Courier, Peacekeeper (nonlethal weapon familiarity in the Strike proficiency). Granted skill feats through `FGRANT` (Streetwise, Management Material, Urban Survivalist).
+- Not included: Society play support and Society scenario items (Ben, Dec 2).
 ## Known simplifications
 - Most other feat effects (conditional bonuses, new actions, etc.) are not auto-applied: use the manual bonus fields. Auto-applied: Toughness, Fleet, Incredible Initiative, Canny Acumen, Soldier's Toughness.
 - Feat roll chips are text-detected (see Feat rolls); a feat whose roll depends on a choice the sheet doesn't track (e.g. "your connection skill", "a Recall Knowledge skill") gets no skill chip.

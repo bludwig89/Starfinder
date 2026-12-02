@@ -1083,7 +1083,7 @@ function attrs(c){const v={Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},log=[];
 function keyAttr(c){const k=CLS[c.cls];if(!k)return'';return k.key.length===1?k.key[0]:(k.key.includes(c.key)?c.key:k.key[0])}
 function hasFeat(c,n){const g=c.featGrant||{};return featSlots(c).some(x=>c.feats[x.id]===n||(g[x.id]===n&&GRANT[c.feats[x.id]])||(FGRANT[c.feats[x.id]]||[]).includes(n))||(c.bonusFeats||[]).includes(n)}
 // feats that always grant specific feats (Tech Core archetype dedications)
-const FGRANT={'Augmented Dedication':['Augmented Body'],'Pharmacologist Dedication':['Serum Crafting'],'Shield Ace Dedication':['Shield Block','Quick Repair'],'Vehicle Pilot Dedication':['Stunt Maneuver']};
+const FGRANT={'Eyeswide Detective Dedication':['Streetwise'],'Franchise Manager Dedication':['Management Material'],'Ghost Courier Dedication':['Urban Survivalist'],'Augmented Dedication':['Augmented Body'],'Pharmacologist Dedication':['Serum Crafting'],'Shield Ace Dedication':['Shield Block','Quick Repair'],'Vehicle Pilot Dedication':['Stunt Maneuver']};
 // feats that raise a save/Perception rank: Canny Acumen (expert, master at 17) and Soldier's Toughness (master Fortitude)
 function featProf(c,key){const out=[];if(c.canny===key&&hasFeat(c,'Canny Acumen'))out.push(['Canny Acumen',c.level>=17?3:2]);if(key==='fort'&&hasFeat(c,"Soldier's Toughness"))out.push(["Soldier's Toughness",3]);if(key==='perception'&&hasFeat(c,'Master Spy'))out.push(['Master Spy',3]);return out}
 function profBase(c,key){const k=CLS[c.cls];if(!k)return 0;let r=k.init[key]||0;k.prog.forEach(([L,keys,rk])=>{if(c.level>=L&&keys.includes(key))r=Math.max(r,rk)});return r}
@@ -1176,6 +1176,7 @@ function strike(c,R,w,wi){const d=wdata(w),at=R.at,L=c.level,k=CLS[c.cls];const 
 
  if(ranged&&(d.cat==='S'||d.cat==='M')&&/Analog|Tech/i.test(trB)&&hasFeat(c,'Operative Dedication'))r=Math.max(r,1);
  if(cat==='M'&&/\bTech\b/i.test(trB)&&firmware(c)==='DPS++')r=Math.max(r,prof(c,'simple'),1);
+ if(/\bNonlethal\b/i.test(trB)&&hasFeat(c,'Peacekeeper Dedication')&&(cat==='M'||cat==='A'))r=Math.max(r,prof(c,cat==='M'?'simple':'martial'));
  if(ranged&&k&&k.guns&&/Analog|Tech/i.test(trB)){const gk={S:'simpleGuns',M:'martialGuns',A:'advancedGuns'}[cat];if(gk)r=Math.max(r,prof(c,gk))}
  let am=ranged?at.Dex:(/Finesse/i.test(trB)?Math.max(at.Str,at.Dex):at.Str);
  const gr=gRow('w',w.n,w.grade);const hw=d.cat==='U'&&R.F&&R.F.hw&&!gr?R.F.hw:null;const trk=hw?hw.trk:gr?gr[5]:0;const noKick=on.some(x=>x.o.noKick);const kick=/Kickback/i.test(trB)&&at.Str<2&&!noKick?2:0;const usesDex=ranged||(/Finesse/i.test(trB)&&at.Dex>at.Str);const clu=usesDex?(R.clumsy||0):0;const atk=am+pb(r,L)+trk-clu-kick;const agile=/Agile/i.test(trB);
@@ -1218,7 +1219,7 @@ function hTraits(c){const h=byName(HE,c.heritage);return h&&h.anc==='versatile'?
 const ARCH=DATA.ARCH||{};const ARCHOF={};
 Object.entries(ARCH).forEach(([a,v])=>{v.feats.concat(v.add.map(x=>x[1])).forEach(n=>(ARCHOF[n]=ARCHOF[n]||[]).includes(a)||ARCHOF[n].push(a))});
 // Starfinder Field Agent and Xenoarchaeologist feats count for each other (Field Agent Dedication, Special)
-const ARCHLINK={'Starfinder Field Agent':['Xenoarchaeologist'],'Xenoarchaeologist':['Starfinder Field Agent']};
+const ARCHLINK={'Starfinder Field Agent':['Xenoarchaeologist'],'Xenoarchaeologist':['Starfinder Field Agent'],'AbadarCorp Rep':['Franchise Manager']};  // franchise manager feats count as AbadarCorp rep feats
 const isDed=f=>!!f&&/\bDedication\b/.test(f.tr);
 const archOfDed=n=>Object.keys(ARCH).find(a=>ARCH[a].ded===n);
 const addLvl=(c,n)=>{let l=null;(ARCHOF[n]||[]).forEach(a=>{const x=ARCH[a].add.find(y=>y[1]===n);if(x&&hasFeat(c,ARCH[a].ded))l=l===null?x[0]:Math.min(l,x[0])});return l};
@@ -1230,7 +1231,7 @@ function archetypesOf(c,uptoId){const fs=uptoId?featsBefore(c,uptoId):featSlots(
 // archetype rule problems for feat f in slot (Player Core p. 174): '' if fine
 function archMissing(c,f,slot){if(!f)return'';const a=archOfDed(f.n);
  if(a){if(ARCH[a].mc&&ARCH[a].mc===c.cls)return`You're already a ${c.cls}, so you can't take its multiclass dedication.`;
-  const open=archetypesOf(c,slot.id).filter(x=>x.ded!==f.n&&x.count<2&&!(f.n==='Starfinder Field Agent Dedication'&&x.a==='Xenoarchaeologist'));
+  const open=archetypesOf(c,slot.id).filter(x=>x.ded!==f.n&&x.count<2&&!(f.n==='Starfinder Field Agent Dedication'&&x.a==='Xenoarchaeologist')&&!(f.n==='Franchise Manager Dedication'&&x.a==='AbadarCorp Rep'));
   return open.length?`Finish your ${open.map(x=>x.a).join(' and ')} archetype first: take ${open.map(x=>2-x.count).join(' / ')} more of its feats before another dedication.`:''}
  const arcs=ARCHOF[f.n];if(!arcs||!slot)return'';
  if(slot.t==='Class'&&f.tr.toLowerCase().split(', ').includes(c.cls.toLowerCase())&&f.l<=slot.l)return'';  // your own class feat
@@ -1264,6 +1265,10 @@ const ARCHFX={
  'Hellknight Dedication':()=>({up:{Intimidation:2},armor:1}),
  'Space Pirate Dedication':()=>({up:{Piloting:'up'},note:'You gain the Holo-Roger action.'}),
  'Xenoarchaeologist Dedication':()=>({up:{Society:2,Thievery:2},sit:[['Society',1,'circumstance to Recall Knowledge (and Delve Lore) while Investigating — Xenoarchaeologist Dedication']],note:'Additional Lore for Delve Lore (add it as a Lore).'}),
+ 'Eyeswide Detective Dedication':()=>({up:{Society:2},note:'Limited telepathy 30 feet (or +30 feet if you have it).'}),
+ 'Franchise Manager Dedication':()=>({train:['Society'],note:'Use Deception, Diplomacy or Intimidation for Management Material impressions and to Aid allies.'}),
+ 'Ghost Courier Dedication':()=>({up:{Survival:'up'},note:'You know Courier Marks (written only) and can always Decipher Writing with Occultism.'}),
+ 'Peacekeeper Dedication':c=>({up:{Society:'up'},note:`Nonlethal weapons: martial count as simple, advanced as martial${c.level>=5?'; critical specialization effects on critical hits':''}.`}),
  'Starfinder Field Agent Dedication':()=>({up:{Society:2},note:'Additional Lore for Starfinder Society Lore (add it as a Lore).'}),
  'AbadarCorp Rep Dedication':()=>({note:'Additional Lore for Business or Corporate Lore (add it as a Lore).'}),
  'Augmented Dedication':()=>({implants:2,note:'Implant limit +2 (6 implanted augmentations).'}),

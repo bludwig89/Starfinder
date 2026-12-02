@@ -1,6 +1,6 @@
 # Expanding beyond Player Core — plan and progress
 
-Status (Dec 1, 2026): **Phase 5 done and verified — waiting for Ben's approval to start Phase 6.**
+Status (Dec 2, 2026): **All planned phases done (0–6).** Society play support was dropped (Ben, Dec 2); the starship sheet isn't planned for now.
 
 | Phase | Status |
 |---|---|
@@ -10,7 +10,7 @@ Status (Dec 1, 2026): **Phase 5 done and verified — waiting for Ben's approval
 | 3 — Mechanic and Technomancer | **Done Dec 1** (see "Phase 3 — as built") |
 | 4 — Companions | **Done Dec 1** (see "Phase 4 — as built") |
 | 5 — Tech Core gear, ancestries and spells | **Done Dec 1** (see "Phase 5 — as built") |
-| 6 — Absalom Station, adventures, Society | Next, after approval |
+| 6 — Absalom Station, adventures | **Done Dec 2** (see "Phase 6 — as built"); Society support dropped |
 | Starship sheet | Not planned for now (Ben, Dec 1): would be a separate page |
 
 Working rule (Ben, Dec 1): finish a phase, run a second verification pass, then pause for approval before the next phase.
@@ -74,6 +74,15 @@ Decision (Ben, Dec 1): standard archetype rules only — no Free Archetype.
 - **Fixed along the way:** creature-size choices (SRO, living hologram) showed raw template text; ancestry weapon-choice lists ignored the Books row; the regression harness now picks only Player Core gear so new books don't shift its test characters.
 - **Size:** page 3.31 → 3.78 MB.
 - **Verification (second pass):** 191 targeted checks pass (19 new: ancestries, cyborg, archetypes and their granted feats/implant limit/skills, gear counts, grade tables, upgrade slots, imported upgrade damage, augmentation Strike and implant count, hand-tabled effects, armor-upgrade action uses, grenade Use, medical timed effect, junk spells, Books filter); every new heritage at levels 1 and 5 with auto-filled Tech Core feats and every new archetype render with no NaN/undefined text; all 84 weapons/armor/shields and all 160 items (with every upgrade installed) render on the Sheet, Compendium, Print and Word, and every consumable's Use works; the 31 Player Core regression characters changed only by a new internal number (implant limit) and the all-books character's ancestry/background lists and Compendium; characters saved by the published Phase 4 build load; screenshots on desktop and phone (Sheet with Tech Core gear, Install picker, Compendium).
+
+## Phase 6 — as built (Dec 2)
+- **Absalom Station (AS):** Gnarefuroid and Nuar with 10 heritages, 82 feats, 2 actions, 8 weapons, 5 armor, 31 items.
+- **Adventures and player's guides (ADV):** 11 ancestries (Atraxid, Binnaquid, Elebrian, Hardor, Ikeshti, Khizar, Mecenaic, Ord, Phasorq, Shobhad, Vulkarisu) with 49 heritages incl. the Corpsefolk versatile heritage, 50 backgrounds, 255 feats, 6 spells, 6 weapons, 1 armor, 18 items.
+- **Archetypes:** Eyeswide Detective (Society expert, gains Streetwise, telepathy note), Franchise Manager (Society trained, gains Management Material; can follow AbadarCorp Rep right away and its feats count for AbadarCorp Rep), Ghost Courier (Survival trained or expert, gains Urban Survivalist, Courier Marks note), Peacekeeper (Society trained or expert; nonlethal martial weapons use the simple rank and advanced use the martial rank).
+- Same pipeline as before (`import_book.py`, `import_gear.py`, `archetypes.py`, `std_feats.py`, `feat_rolls.py`): no new systems were needed.
+- **Dropped (Ben, Dec 2):** Society play support (Society-legal preset, boons). Society scenario items (SFS, 67) aren't imported.
+- **Size:** page 3.78 → 4.18 MB.
+- **Verification (second pass):** 198 targeted checks pass (7 new: ancestry/background counts, Corpsefolk, the four archetypes, Ghost Courier skill and granted feat, the Franchise Manager dedication exception, Peacekeeper weapon familiarity, gear present); every new heritage at levels 1 and 5 and the four archetypes render with no NaN/undefined text; all 14 weapons, 6 armor and 49 items render on the Sheet, Compendium, Print and Word and every grenade's Use works; the 31 Player Core regression characters changed only by the Books row listing the two new books; characters saved by the published Phase 5 build load; screenshots on desktop and phone.
 
 ---
 
@@ -140,7 +149,7 @@ Needed for Tech Core's archetypes, and useful on its own. (Free Archetype droppe
 
 ## Phase 6 — Absalom Station, adventures and Society (size: S–M)
 - Absalom Station, adventure player's guides: import through the normal pipeline.
-- Society: a "Society-legal only" preset for the Books row, and an optional boons field on the Sessions tab.
+- ~~Society: a "Society-legal only" preset for the Books row, and an optional boons field on the Sessions tab.~~ Dropped (Ben, Dec 2).
 
 ## Starship sheet — not planned for now
 Decision (Ben, Dec 1): no starship sheet for now; if it's ever built, it's a completely separate page, not part of the character sheet. Original notes kept for reference:
@@ -158,7 +167,7 @@ Tech Core's tactical starship combat (ship building, hull points, shields, senso
 - Second verification pass, then pause for Ben's approval.
 
 ## Open questions for Ben
-1. Society play: worth tracking Society legality (and boons) at all?
+1. ~~Society play~~ — answered Dec 2: no Society support.
 2. ~~Starship combat~~ — answered Dec 1: not now; a separate page if ever.
 3. Any PF2e crossover content your table uses? If yes, which pieces. Otherwise the plan leaves PF2e to custom entries.
 

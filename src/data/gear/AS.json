@@ -1,0 +1,2391 @@
+{
+"W": [
+{
+"n": "Dogslicer",
+"rng": "M",
+"cat": "M",
+"grp": "Knife",
+"tr": "Agile, Analog, Finesse, Goblin",
+"dmg": "1d6 S",
+"hands": "1",
+"range": "",
+"reload": "",
+"mag": "",
+"exp": "",
+"bulk": "L",
+"price": "20",
+"lvl": "0",
+"src": "AS",
+"desc": "Goblins cherish ancestral melee weapons called dogslicers and horsechoppers, but most people don't understand why. Goblin weapons are easy to make but prone to breakage."
+},
+{
+"n": "Horsechopper",
+"rng": "M",
+"cat": "M",
+"grp": "Polearm",
+"tr": "Analog, Reach",
+"dmg": "1d10 P",
+"hands": "2",
+"range": "",
+"reload": "",
+"mag": "",
+"exp": "",
+"bulk": "1",
+"price": "20",
+"lvl": "0",
+"src": "AS",
+"desc": "Goblins cherish ancestral melee weapons called dogslicers and horsechoppers, but most people don't understand why. Goblin weapons are easy to make but prone to breakage."
+},
+{
+"n": "Liminal Laser Rifle",
+"rng": "R",
+"cat": "S",
+"grp": "Laser",
+"tr": "Magical, Tech",
+"dmg": "1d8 F",
+"hands": "2",
+"range": "100",
+"reload": "1",
+"mag": "1 charges",
+"exp": "2",
+"bulk": "2",
+"price": "230",
+"lvl": "0",
+"src": "AS",
+"desc": "There's a handmade magitech device attached to this Laser Rifle, consisting of a bracketed glowing gem and wires that connect the gem's carved glyphs to the rifle's firing mechanism. Cost 2 charges"
+},
+{
+"n": "Meme Cannon",
+"rng": "R",
+"cat": "A",
+"grp": "Mental",
+"tr": "Area (cone), Nonlethal, Tech",
+"dmg": "1d10 M",
+"hands": "2",
+"range": "15",
+"reload": "2",
+"mag": "",
+"exp": "",
+"bulk": "1",
+"price": "400",
+"lvl": "1",
+"src": "AS",
+"desc": "This weapon's actual name is the mesmeric-synaptic cannon, but it's been all but officially renamed to meme cannon. It fires bursts of sonic and visual gibberish designed to overload and overwhelm the senses of its targets. The so-called meme cannon weapon can be used to pacify even the toughest enemies of the Pact Worlds."
+},
+{
+"n": "Numbing Beam Pistol",
+"rng": "R",
+"cat": "S",
+"grp": "Cryo",
+"tr": "Nonlethal, Tech",
+"dmg": "1d6 C",
+"hands": "1",
+"range": "40",
+"reload": "1",
+"mag": "",
+"exp": "",
+"bulk": "1",
+"price": "45",
+"lvl": "0",
+"src": "AS",
+"desc": "Originally designed during the Silent War, this technology is still deployed by Stewards in combat situations. The numbing beam pistol fires a single burst of cold energy in an attempt to freeze limbs or appendages."
+},
+{
+"n": "Numbing Beam Rifle",
+"rng": "R",
+"cat": "M",
+"grp": "Cryo",
+"tr": "Area (line), Nonlethal, Tech, Unwieldy",
+"dmg": "1d10 C",
+"hands": "2",
+"range": "60",
+"reload": "2",
+"mag": "",
+"exp": "",
+"bulk": "1",
+"price": "85",
+"lvl": "0",
+"src": "AS",
+"desc": "The numbing beam rifle was designed with the same technology used for numbing beam pistols but is calibrated to take down tougher foes. Numbing beam rifles are often deployed against burly threats so they can be properly apprehended."
+},
+{
+"n": "Starday Night Special",
+"rng": "R",
+"cat": "S",
+"grp": "Projectile",
+"tr": "Magical, Tech",
+"dmg": "1d6 P",
+"hands": "1",
+"range": "60",
+"reload": "1",
+"mag": "10 projectiles",
+"exp": "1",
+"bulk": "L",
+"price": "230",
+"lvl": "1",
+"src": "AS",
+"desc": "This tactical Auto-Pistol is favored for its relatively cheap price given the benefits it provides. Detectives commonly upgrade their first Starday night special out of sentimentality."
+},
+{
+"n": "Stun Stick",
+"rng": "M",
+"cat": "S",
+"grp": "Club",
+"tr": "Analog, Finesse, Magical, Nonlethal, Parry",
+"dmg": "1d6 B",
+"hands": "1",
+"range": "",
+"reload": "",
+"mag": "",
+"exp": "",
+"bulk": "L",
+"price": "500",
+"lvl": "1",
+"src": "AS",
+"desc": "Eyeswide detectives use this advanced Baton to subdue unruly perpetrators nonlethally. The handle gives the wielder a very mild electrical shock each time it's picked up or unsheathed, so agents tend to wear insulated gloves when they think a stun stick might be needed on a case."
+}
+],
+"A": [
+{
+"n": "Eyeswide Trench Coat",
+"tr": "Comfort, Flexible, Invested, Magical, Tech",
+"cat": "Light",
+"ac": 2,
+"dex": "+2",
+"chk": "-1",
+"spd": "",
+"str": "2",
+"upg": "2",
+"price": "670",
+"lvl": "1",
+"bulk": "1",
+"grp": "Leather",
+"src": "AS",
+"desc": "This tactical Armored Coat is both fashionable and practical. While wearing this armor, you gain a +1 item bonus to Stealth checks to [[/act sneak]] and [[/act hide]] in urban environments."
+},
+{
+"n": "Gnarefuroid Carapace",
+"tr": "Analog, Comfort, Flexible",
+"cat": "Medium",
+"ac": 3,
+"dex": "+2",
+"chk": "-2",
+"spd": "",
+"str": "2",
+"upg": "1",
+"price": "0",
+"lvl": "0",
+"bulk": "",
+"grp": "Ceramic",
+"src": "AS",
+"desc": "Your carapace grants a +3 item bonus to AC and has a Dex cap of +2, a check penalty of –2, a Strength threshold of +2, and one upgrade slot. You can never wear other armor or remove your carapace. This carapace has the analog and comfort traits, and it can be improved by spending credits as if it were normal armor. Your carapace is medium armor in the ceramic group for abilities and for installing upgrades."
+},
+{
+"n": "Pact Enforcer Armor",
+"tr": "Comfort, Flexible, Tech, Uncommon",
+"cat": "Heavy",
+"ac": 5,
+"dex": "+0",
+"chk": "-3",
+"spd": "-10 ft.",
+"str": "3",
+"upg": "1",
+"price": "250",
+"lvl": "0",
+"bulk": "1",
+"grp": "Plate",
+"src": "AS",
+"desc": "Carbon steel plate forms a protective cage around the wearer that can stand up to punishing damage."
+},
+{
+"n": "Pact Keeper Armor",
+"tr": "Comfort, Flexible, Tech, Uncommon",
+"cat": "Medium",
+"ac": 3,
+"dex": "+2",
+"chk": "-2",
+"spd": "-5 ft.",
+"str": "1",
+"upg": "1",
+"price": "100",
+"lvl": "0",
+"bulk": "1",
+"grp": "Ceramic",
+"src": "AS",
+"desc": "This standard issue full set of Steward armor has a simple, functional design with space for adornments and medals to be attached once earned."
+},
+{
+"n": "Pact Observer Armor",
+"tr": "Comfort, Flexible, Tech, Uncommon",
+"cat": "Light",
+"ac": 2,
+"dex": "+2",
+"chk": "-1",
+"spd": "",
+"str": "1",
+"upg": "1",
+"price": "40",
+"lvl": "0",
+"bulk": "",
+"grp": "Chain",
+"src": "AS",
+"desc": "This lightweight armor is often worn by medics, scouts, and team leaders. This model comes with an upgrade slot to allow for ease of usability and modification in the field as needed, as the Stewards recon squads never know what they're going to face."
+}
+],
+"S": [],
+"G": [
+{
+"n": "Assault Briefcase",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Tech",
+"use": "carried",
+"bulk": "2",
+"price": "50",
+"lvl": "1",
+"sum": "This hard-shelled briefcase can hold up to 1 Bulk of documents and equipment.",
+"src": "AS",
+"desc": "This hard-shelled briefcase can hold up to 1 Bulk of documents and equipment. You can install shields and weapons into your assault briefcase, but they must be the same grade or lower than the briefcase. You can Install a one-handed ranged weapon of 1 Bulk or less into the assault briefcase. You gain a +2 item bonus to Stealth checks and DCs to Conceal a Weapon installed in the assault briefcase (+4 if the weapon has the concealable trait). You can deploy the installed weapon with an Interact action, allowing you to wield it in one hand while holding the briefcase. You can Install a Deflecting Field into the assault briefcase and use it as though it were armor. If you use a weapon integrated into the briefcase for any purpose while the shield is raised, the shield is no longer raised, and you no longer receive a bonus to your AC."
+},
+{
+"n": "Aural Grenade",
+"cat": "Grenades",
+"sub": "",
+"tr": "Consumable, Grenade, Nonlethal, Sonic, Tech",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "10",
+"lvl": "0",
+"sum": "Activate 1 Area Fire Critical 1 bleed The aural grenade contains a speaker that emits a…",
+"src": "AS",
+"desc": "Activate 1 Area Fire Critical 1 bleed The aural grenade contains a speaker that emits a dissonant, shrill sound that debilitates those closest to it when it triggers. The burst radius is 5-foot burst, and the nonlethal sonic damage is 1d8."
+},
+{
+"n": "Bledstick",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Tech, Uncommon",
+"use": "other",
+"bulk": "",
+"price": "50",
+"lvl": "3",
+"sum": "Bledsticks are illegal modifications to credsticks that impale anyone who attempts to use…",
+"src": "AS",
+"desc": "Bledsticks are illegal modifications to credsticks that impale anyone who attempts to use the credstick other than its authorized owner. A bledstick is matched to a single authorized user's biometric profile when Installed into the credstick. If any other creature uses the credstick, needles immediately erupt from the sides and surface of the bledstick, dealing 1d4 persistent bleed damage and drawing a sample of blood from the unauthorized user that can be used to identify or track the creature later. An authorized creature can disable the bledstick for any amount of time for up to 24 hours."
+},
+{
+"n": "Boundary Spray Paint",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "1400",
+"lvl": "5",
+"sum": "When this paint is sprayed onto a wall, the paint remains even if the wall is drastically…",
+"src": "AS",
+"desc": "When this paint is sprayed onto a wall, the paint remains even if the wall is drastically changed by supernatural effects, such as the layout of the Ghost Levels changing. You gain a +2 item bonus to rolls to navigate the Ghost Floors and similar liminal areas."
+},
+{
+"n": "Coat of the Crawl",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Magical, Uncommon",
+"use": "worn",
+"bulk": "L",
+"price": "300",
+"lvl": "2",
+"sum": "This coat's slick oilcloth outer shell provides a strangely useful lubrication while…",
+"src": "AS",
+"desc": "This coat's slick oilcloth outer shell provides a strangely useful lubrication while moving through tight spaces or while prone. You can move up to half your normal move Speed when you [[/act crawl]]. Additionally, you Squeeze 5 feet per round."
+},
+{
+"n": "Doorkicker Datamine",
+"cat": "Consumables",
+"sub": "",
+"tr": "Consumable, Tech",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "50",
+"lvl": "2",
+"sum": "When the autohack program is active, the UI on this datamine features an 8-bit…",
+"src": "AS",
+"desc": "When the autohack program is active, the UI on this datamine features an 8-bit lockpicking minigame that can be played while the program Hacks particularly complex locks. It provides a +2 status bonus to Computers checks for 1 minute to Hack a computer to open, close, lock, or unlock a door."
+},
+{
+"n": "Dupestick",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Tech, Uncommon",
+"use": "other",
+"bulk": "",
+"price": "10",
+"lvl": "0",
+"sum": "Dupesticks are illegally modified credsticks whose value can be changed by Hacking them…",
+"src": "AS",
+"desc": "Dupesticks are illegally modified credsticks whose value can be changed by Hacking them as a 1-minute activity. Recognizing that they are fake requires a successful Computers save check or Perception save check. Depositing or withdrawing credits from a dupestick to any other credstick results in an error that automatically exposes the true nature of the dupestick."
+},
+{
+"n": "Ghost Cloak",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Tech",
+"use": "worn",
+"bulk": "1",
+"price": "220",
+"lvl": "2",
+"sum": "This hooded cloak projects a small obscuring shadow across its wearer's body, using an…",
+"src": "AS",
+"desc": "This hooded cloak projects a small obscuring shadow across its wearer's body, using an optical weave that shines and shifts hues when viewed from the right angle. Items of Bulk up to L gain the concealable trait while stowed or worn under the cloak. The wearer can use an Interact action to pull the hood up or down, covering the wearer's head and face to obscure their identity."
+},
+{
+"n": "Ghost's Harness",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Invested, Magical, Uncommon",
+"use": "worn",
+"bulk": "",
+"price": "300",
+"lvl": "2",
+"sum": "This harness fits over your armor and is fitted with plenty of null-space pockets that…",
+"src": "AS",
+"desc": "This harness fits over your armor and is fitted with plenty of null-space pockets that enable you to carry numerous items that otherwise might weigh you down. This magically empowered harness increases the amount of Bulk its wearer can carry before being Encumbered and its maximum carried Bulk by 2."
+},
+{
+"n": "Hardening Foam Grenade",
+"cat": "Grenades",
+"sub": "",
+"tr": "Consumable, Grenade",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "10",
+"lvl": "0",
+"sum": "Activate 1 Area Fire Critical Restrained for 1 round A grenade erupts and expands as…",
+"src": "AS",
+"desc": "Activate 1 Area Fire Critical Restrained for 1 round A grenade erupts and expands as rapidly hardening foam, restricting the movements of creatures caught in its area with a basic Reflex save save. If you have access to the critical specialization effect of grenades, creatures who critically fail th"
+},
+{
+"n": "Hook Claws",
+"cat": "Augmentations",
+"sub": "Tech",
+"tr": "Tech, Uncommon",
+"use": "implanted",
+"bulk": "",
+"price": "300",
+"lvl": "2",
+"sum": "Sharp synthetic claws extend your limbs, often appearing as extra-long nail tips made of…",
+"src": "AS",
+"desc": "Sharp synthetic claws extend your limbs, often appearing as extra-long nail tips made of precious metals and gems. You gain an unarmed claw attack that deals 1d6 slashing damage, has the agile, finesse, and unarmed traits, and is in the brawling weapon group. Additionally, you gain a climb Speed of 15 feet. If you already have a climb Speed of 15 feet or more, you instead gain a +5-foot item bonus to your climb Speed."
+},
+{
+"n": "Intercepting Ears",
+"cat": "Augmentations",
+"sub": "Magitech",
+"tr": "Magical, Magitech",
+"use": "implanted",
+"bulk": "L",
+"price": "500",
+"lvl": "3",
+"sum": "Microscopic psychoactive crystals embedded in your eardrums resonate at similar…",
+"src": "AS",
+"desc": "Microscopic psychoactive crystals embedded in your eardrums resonate at similar frequencies as telepathic messages. They vibrate slightly whenever a creature within 30 feet of you sends or receives a message via limited telepathy."
+},
+{
+"n": "Limscan Lenses",
+"cat": "Augmentations",
+"sub": "Magitech",
+"tr": "Magical, Magitech, Uncommon",
+"use": "implanted",
+"bulk": "",
+"price": "18000",
+"lvl": "12",
+"sum": "Functioning as a built-in Limscanner, sensors in your eyes are calibrated to detect…",
+"src": "AS",
+"desc": "Functioning as a built-in Limscanner, sensors in your eyes are calibrated to detect fluctuations in planar energies found inside the Ghost Levels, allowing you to scan for certain anomalies during a limdive or while investigating oddities across the galaxy. You gain a +1 item bonus to Perception checks to find magical traps, to AC against attacks made by magical traps, and to saves against magical traps. Even if you aren't Searching, you get a check to find magical traps that normally require you to be Searching. You cannot Disable traps without the otherwise required proficiency."
+},
+{
+"n": "Limscanner",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Magical, Tech, Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "2200",
+"lvl": "6",
+"sum": "This magitech device is calibrated to detect fluctuations in planar energies found inside…",
+"src": "AS",
+"desc": "This magitech device is calibrated to detect fluctuations in planar energies found inside the Ghost Levels. While carrying this item, you gain a +1 item bonus to Perception checks to find magical traps, to AC against attacks made by magical traps, and to saves against magical traps. Even if you aren't Searching, you get a check to find magical traps that normally requires you to be Searching. You cannot disable traps without the otherwise required proficiency."
+},
+{
+"n": "Miasmatic Grenade",
+"cat": "Grenades",
+"sub": "",
+"tr": "Consumable, Grenade, Nonlethal, Tech",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "20",
+"lvl": "0",
+"sum": "Activate 1 Area Fire Critical Clumsy 1 while Sickened from miasmatic grenade This grenade…",
+"src": "AS",
+"desc": "Activate 1 Area Fire Critical Clumsy 1 while Sickened from miasmatic grenade This grenade is filled with nonlethal chemical compounds that emit a foul, noxious odor when released. Peacekeepers use these grenades to safely quell riots and hostage situations in crowded urban areas. If you have access "
+},
+{
+"n": "Neural Dampener",
+"cat": "Augmentations",
+"sub": "Magitech",
+"tr": "Magical, Magitech",
+"use": "implanted",
+"bulk": "L",
+"price": "5900",
+"lvl": "8",
+"sum": "Runic circuits are wired across the surface of your brain, providing protection against…",
+"src": "AS",
+"desc": "Runic circuits are wired across the surface of your brain, providing protection against attempts to read your thoughts or otherwise attack your mind. You gain mental resistance 5."
+},
+{
+"n": "Null-Space Pocket",
+"cat": "Upgrades",
+"sub": "Armor Upgrades",
+"tr": "Extradimensional, Magical, Tech",
+"use": "installed in armor",
+"bulk": "",
+"price": "2600",
+"lvl": "6",
+"sum": "A null-space pocket allows the user to stow a single item of 2 Bulk or less into an…",
+"src": "AS",
+"desc": "A null-space pocket allows the user to stow a single item of 2 Bulk or less into an extradimensional space. You cannot draw a weapon while it's in a null-space pocket, but you can use an Interact action to retrieve it. Creatures gain a –2 circumstance penalty to their Perception checks and Perception DCs to notice if you have Concealed an Object in a worn null-space pocket."
+},
+{
+"n": "Predictive Eyes",
+"cat": "Augmentations",
+"sub": "Magitech",
+"tr": "Magical, Magitech",
+"use": "implanted",
+"bulk": "L",
+"price": "2300",
+"lvl": "6",
+"sum": "Using predictive algorithms and minor divinations, runic lenses transmit information at a…",
+"src": "AS",
+"desc": "Using predictive algorithms and minor divinations, runic lenses transmit information at a rapid pace to the parietal lobe of your brain, helping you avoid danger."
+},
+{
+"n": "Psychic Fedora",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Invested, Magical",
+"use": "wornheadwear",
+"bulk": "L",
+"price": "550",
+"lvl": "3",
+"sum": "This unassuming fedora amplifies the wearer's psychic power.",
+"src": "AS",
+"desc": "This unassuming fedora amplifies the wearer's psychic power. If you have limited telepathy, creatures who are within range of your limited telepathy and to whom you can send messages to take a –1 circumstance penalty to Will saving throws against Mental Dart, Psychic Interrogation, Read Mental Dossier, and the Psychic Tap ability of intercepting ears."
+},
+{
+"n": "Replay Datamine",
+"cat": "Consumables",
+"sub": "",
+"tr": "Consumable, Tech",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "250",
+"lvl": "5",
+"sum": "This small yellow disc with black stripes can record up to 10 minutes of video.",
+"src": "AS",
+"desc": "This small yellow disc with black stripes can record up to 10 minutes of video. The datamine's video cannot be changed once it's recorded. It provides a +2 status bonus to Computers checks for 1 minute to Hack a computer to display, broadcast, or record the recorded video."
+},
+{
+"n": "Retrocognitive Lens",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Magical, Prediction, Tech, Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "68000",
+"lvl": "15",
+"sum": "The outer rim of this high-tech magnifying glass is etched with occult symbols that grant…",
+"src": "AS",
+"desc": "The outer rim of this high-tech magnifying glass is etched with occult symbols that grant it the ability to peer into the past with the right calibrations. Retrocognitive lenses can be made to augment other senses, most commonly smell, for use by blind creatures. You gain a +2 item bonus to Perception checks to [[/act seek]] and Search while using the lens. Activation—Psychic Clues (concentrate, manipulate, occult) 1 minute"
+},
+{
+"n": "Revealing Flashlight",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Tech",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "300",
+"lvl": "2",
+"sum": "This pale green torch has been modified to shine an ethereal wavelength of light.",
+"src": "AS",
+"desc": "This pale green torch has been modified to shine an ethereal wavelength of light. When activated, it emits only 30 feet of dim light and no bright light. When the light passes through a container, it reveals a silhouette of any items within. This gives the wielder a +2 item bonus to [[/act seek]] hidden treasures within the dim light. The presence of bright light counteracts this effect."
+},
+{
+"n": "Safekeep Flashlight",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Magical, Tech",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "3300",
+"lvl": "7",
+"sum": "This blocky flashlight sheds a soothing orange glow that seems to reassure the user of…",
+"src": "AS",
+"desc": "This blocky flashlight sheds a soothing orange glow that seems to reassure the user of their safety in an almost childlike way."
+},
+{
+"n": "Silvertongue Implant",
+"cat": "Augmentations",
+"sub": "Biotech",
+"tr": "Biotech",
+"use": "implanted",
+"bulk": "",
+"price": "90",
+"lvl": "1",
+"sum": "Resonating membranes create subtle harmonics that can make creatures more receptive to…",
+"src": "AS",
+"desc": "Resonating membranes create subtle harmonics that can make creatures more receptive to what you have to say. You gain a +1 item bonus to Diplomacy checks to [[/act make-an-impression]] while you're audibly speaking with someone in person, as the subtle resonant vibrations don't work via electronic communication."
+},
+{
+"n": "Swarm Acid Splice",
+"cat": "Augmentations",
+"sub": "Biotech",
+"tr": "Biotech",
+"use": "implanted",
+"bulk": "",
+"price": "100",
+"lvl": "1",
+"sum": "This gland allows you to belch up the acid weaponized by many Swarm species but doesn't…",
+"src": "AS",
+"desc": "This gland allows you to belch up the acid weaponized by many Swarm species but doesn't protect you from emesis."
+},
+{
+"n": "Swarm Adrenal Splice",
+"cat": "Augmentations",
+"sub": "Biotech",
+"tr": "Biotech",
+"use": "implanted",
+"bulk": "",
+"price": "1100",
+"lvl": "4",
+"sum": "Swarm adrenal glands allow for tiring bursts of speed.",
+"src": "AS",
+"desc": "Swarm adrenal glands allow for tiring bursts of speed."
+},
+{
+"n": "Swarm Sensory Splice",
+"cat": "Augmentations",
+"sub": "Biotech",
+"tr": "Biotech",
+"use": "implanted",
+"bulk": "",
+"price": "600",
+"lvl": "3",
+"sum": "Swarm sensory organs increase your perception.",
+"src": "AS",
+"desc": "Swarm sensory organs increase your perception."
+},
+{
+"n": "Telesthetic Beacon",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Magical, Tech, Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "3500",
+"lvl": "7",
+"sum": "This tiny metal disc is etched with intricate magicircuitry and tuned for remote viewing.",
+"src": "AS",
+"desc": "This tiny metal disc is etched with intricate magicircuitry and tuned for remote viewing. You must sync your mind to the psychic frequencies of the telesthetic beacon to be able to receive information from it; this process takes 10 minutes and requires the beacon to be in your possession the entire time. You can be attuned to only one beacon at a time, but once you've done so, you remain attuned to that beacon until you attune to another beacon, another creature attunes themselves to that beacon, or the beacon is destroyed. You gain a +2 item bonus to your Stealth check to Conceal a telesthetic beacon on your person or in a location. You can also plant a telesthetic beacon on an unwilling creature using a Thievery save check; this works like Stealing an object from that creature, except that, on a success, the target doesn't notice that the beacon has been placed on their person."
+},
+{
+"n": "Valediction Log",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Magical, Magitech",
+"use": "worn",
+"bulk": "",
+"price": "800",
+"lvl": "4",
+"sum": "This device transcribes final thoughts.",
+"src": "AS",
+"desc": "This device transcribes final thoughts. When a creature begins dying, it formulates a summary of its thoughts, condensed into no more than 100 words. These thoughts are converted into an audio log in the creature's voice, which can be retrieved from an accompanying storage device usually worn around the hip."
+},
+{
+"n": "Venture Pumps",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Tech",
+"use": "wornshoes",
+"bulk": "L",
+"price": "250",
+"lvl": "2",
+"sum": "This bold but simple footwear stores kinetic energy.",
+"src": "AS",
+"desc": "This bold but simple footwear stores kinetic energy."
+},
+{
+"n": "Vidwipe Datamine",
+"cat": "Consumables",
+"sub": "",
+"tr": "Consumable",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "150",
+"lvl": "4",
+"sum": "This small gray disc can wipe up to 1 hour of recorded video and can be affixed to any…",
+"src": "AS",
+"desc": "This small gray disc can wipe up to 1 hour of recorded video and can be affixed to any recording or video storage device. It provides a +2 status bonus to Computers checks to Hack a computer to delete existing video data for 1 minute."
+}
+],
+"grades": {
+"w": [
+[
+"Dogslicer",
+[
+[
+"Commercial",
+0,
+20,
+1,
+1,
+0
+],
+[
+"Tactical",
+2,
+370,
+1,
+1,
+1
+],
+[
+"Advanced",
+4,
+1020,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10020,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20020,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100020,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400020,
+4,
+4,
+3
+]
+]
+],
+[
+"Horsechopper",
+[
+[
+"Commercial",
+0,
+20,
+1,
+1,
+0
+],
+[
+"Tactical",
+2,
+370,
+1,
+1,
+1
+],
+[
+"Advanced",
+4,
+1020,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10020,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20020,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100020,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400020,
+4,
+4,
+3
+]
+]
+],
+[
+"Liminal Laser Rifle",
+[
+[
+"Advanced",
+4,
+1230,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10230,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20230,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100230,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400230,
+4,
+4,
+3
+]
+]
+],
+[
+"Meme Cannon",
+[
+[
+"Advanced",
+5,
+1400,
+2,
+3,
+1
+],
+[
+"Superior",
+11,
+10400,
+2,
+3,
+2
+],
+[
+"Elite",
+13,
+20400,
+3,
+4,
+2
+],
+[
+"Ultimate",
+17,
+100400,
+3,
+4,
+3
+],
+[
+"Paragon",
+20,
+400400,
+4,
+5,
+3
+]
+]
+],
+[
+"Numbing Beam Pistol",
+[
+[
+"Commercial",
+0,
+45,
+1,
+1,
+0
+],
+[
+"Tactical",
+2,
+395,
+1,
+1,
+1
+],
+[
+"Advanced",
+4,
+1045,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10045,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20045,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100045,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400045,
+4,
+4,
+3
+]
+]
+],
+[
+"Numbing Beam Rifle",
+[
+[
+"Commercial",
+0,
+85,
+1,
+1,
+0
+],
+[
+"Tactical",
+2,
+435,
+1,
+1,
+1
+],
+[
+"Advanced",
+4,
+1085,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10085,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20085,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100085,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400085,
+4,
+4,
+3
+]
+]
+],
+[
+"Starday Night Special",
+[
+[
+"Tactical",
+3,
+580,
+1,
+1,
+1
+],
+[
+"Advanced",
+5,
+1230,
+2,
+2,
+1
+],
+[
+"Superior",
+11,
+10230,
+2,
+2,
+2
+],
+[
+"Elite",
+13,
+20230,
+3,
+3,
+2
+],
+[
+"Ultimate",
+17,
+100230,
+3,
+3,
+3
+],
+[
+"Paragon",
+20,
+400230,
+4,
+4,
+3
+]
+]
+],
+[
+"Stun Stick",
+[
+[
+"Advanced",
+5,
+1500,
+2,
+3,
+1
+],
+[
+"Superior",
+11,
+10500,
+2,
+3,
+2
+],
+[
+"Elite",
+13,
+20500,
+3,
+4,
+2
+],
+[
+"Ultimate",
+17,
+100500,
+3,
+4,
+3
+],
+[
+"Paragon",
+20,
+400500,
+4,
+5,
+3
+]
+]
+]
+],
+"a": [
+[
+"Eyeswide Trench Coat",
+[
+[
+"Tactical",
+6,
+2270,
+3,
+3,
+0
+],
+[
+"Advanced",
+9,
+5670,
+3,
+3,
+1
+],
+[
+"Superior",
+12,
+14670,
+4,
+4,
+1
+],
+[
+"Elite",
+15,
+45670,
+4,
+4,
+2
+],
+[
+"Ultimate",
+19,
+240670,
+5,
+5,
+2
+],
+[
+"Paragon",
+20,
+700670,
+5,
+5,
+3
+]
+]
+],
+[
+"Gnarefuroid Carapace",
+[
+[
+"Commercial",
+0,
+0,
+1,
+3,
+0
+],
+[
+"Tactical",
+5,
+1600,
+2,
+4,
+0
+],
+[
+"Advanced",
+8,
+5000,
+2,
+4,
+1
+],
+[
+"Superior",
+11,
+14000,
+3,
+5,
+1
+],
+[
+"Elite",
+14,
+45000,
+3,
+5,
+2
+],
+[
+"Ultimate",
+18,
+240000,
+4,
+6,
+2
+],
+[
+"Paragon",
+20,
+700000,
+4,
+6,
+3
+]
+]
+],
+[
+"Pact Enforcer Armor",
+[
+[
+"Commercial",
+0,
+250,
+1,
+5,
+0
+],
+[
+"Tactical",
+5,
+1850,
+2,
+6,
+0
+],
+[
+"Advanced",
+8,
+5250,
+2,
+6,
+1
+],
+[
+"Superior",
+11,
+14250,
+3,
+7,
+1
+],
+[
+"Elite",
+14,
+45250,
+3,
+7,
+2
+],
+[
+"Ultimate",
+18,
+240250,
+4,
+8,
+2
+],
+[
+"Paragon",
+20,
+700250,
+4,
+8,
+3
+]
+]
+],
+[
+"Pact Keeper Armor",
+[
+[
+"Commercial",
+0,
+100,
+1,
+3,
+0
+],
+[
+"Tactical",
+5,
+1700,
+2,
+4,
+0
+],
+[
+"Advanced",
+8,
+5100,
+2,
+4,
+1
+],
+[
+"Superior",
+11,
+14100,
+3,
+5,
+1
+],
+[
+"Elite",
+14,
+45100,
+3,
+5,
+2
+],
+[
+"Ultimate",
+18,
+240100,
+4,
+6,
+2
+],
+[
+"Paragon",
+20,
+700100,
+4,
+6,
+3
+]
+]
+],
+[
+"Pact Observer Armor",
+[
+[
+"Commercial",
+0,
+40,
+1,
+2,
+0
+],
+[
+"Tactical",
+5,
+1640,
+2,
+3,
+0
+],
+[
+"Advanced",
+8,
+5040,
+2,
+3,
+1
+],
+[
+"Superior",
+11,
+14040,
+3,
+4,
+1
+],
+[
+"Elite",
+14,
+45040,
+3,
+4,
+2
+],
+[
+"Ultimate",
+18,
+240040,
+4,
+5,
+2
+],
+[
+"Paragon",
+20,
+700040,
+4,
+5,
+3
+]
+]
+]
+],
+"s": [],
+"g": [
+[
+"Assault Briefcase",
+[
+[
+"Commercial",
+1,
+50,
+""
+],
+[
+"Tactical",
+5,
+800,
+""
+],
+[
+"Advanced",
+8,
+2300,
+""
+],
+[
+"Superior",
+11,
+6050,
+""
+],
+[
+"Elite",
+14,
+16050,
+""
+],
+[
+"Ultimate",
+18,
+55050,
+""
+]
+]
+],
+[
+"Aural Grenade",
+[
+[
+"Commercial",
+0,
+10,
+"Critical 1 bleed The burst radius is 5 feet, and the sonic damage is 1d8."
+],
+[
+"Tactical",
+2,
+80,
+"Critical 1d4 bleed The burst radius is 10 feet, and the sonic damage is 2d8."
+],
+[
+"Advanced",
+4,
+140,
+"Critical 1d6 bleed The burst radius is 10 feet, and the sonic damage is 3d8."
+],
+[
+"Superior",
+10,
+1500,
+"Critical 1d6 bleed The burst radius is 15 feet, and the sonic damage is 8d8."
+],
+[
+"Elite",
+12,
+3000,
+"Critical 1d6 bleed The burst radius is 15 feet, and the sonic damage is 10d8."
+],
+[
+"Ultimate",
+16,
+13000,
+"Critical 1d8 bleed The burst radius is 20 feet, and the sonic damage is 12d8."
+],
+[
+"Paragon",
+19,
+50000,
+"Critical 1d8 bleed The burst radius is 20 feet, and the sonic damage is 14d8."
+]
+]
+],
+[
+"Doorkicker Datamine",
+[
+[
+"Commercial",
+2,
+50,
+""
+],
+[
+"Tactical",
+6,
+550,
+"It attempts a Computers check to Hack the door with a +11 modifier and expert skill proficiency."
+],
+[
+"Advanced",
+10,
+2050,
+"It provides a +3 status bonus to Computers checks for 1 minute to Hack a computer to open, close, lock, or unlock a door. It attempts a Computers check to Hack the door with a +16 modifier and expert skill proficiency."
+],
+[
+"Superior",
+15,
+9050,
+"It provides a +3 status bonus to Computers checks for 1 minute to Hack a computer to open, close, lock, or unlock a door. It attempts a Computers check to Hack the door with a +23 modifier and master skill proficiency."
+]
+]
+],
+[
+"Dupestick",
+[
+[
+"Commercial",
+0,
+10,
+""
+],
+[
+"Tactical",
+2,
+100,
+"Recognizing this dupestick is fake requires a successful Computers save check or Perception save check. This dupestick can store real credits on it, but attempting to withdraw more credits than are stored on it results in an error that automatically exposes the true nature of the dupestick."
+],
+[
+"Advanced",
+8,
+2300,
+"Recognizing this dupestick is fake requires a successful Computers save check or Perception save check. This dupestick can store real credits on it, but attempting to withdraw more credits than are stored on it results in an error that automatically exposes the true nature of the dupestick. In addition to storing real credits on it, you can switch the amount displayed on this dupestick to the actu"
+],
+[
+"Superior",
+14,
+6050,
+"Recognizing this dupestick is fake requires a successful Computers save check or Perception save check. This dupestick can store real credits on it, but attempting to withdraw more credits than are stored on it results in an error that automatically exposes the true nature of the dupestick. In addition to storing real credits on it, you can switch the amount displayed on this dupestick to the actu"
+]
+]
+],
+[
+"Ghost Cloak",
+[
+[
+"Commercial",
+2,
+220,
+""
+],
+[
+"Tactical",
+6,
+2200,
+"Items of Bulk up to 1 gain the concealable trait while stowed or worn under the cloak."
+]
+]
+],
+[
+"Ghost's Harness",
+[
+[
+"Commercial",
+2,
+300,
+""
+],
+[
+"Tactical",
+8,
+3300,
+"This magically empowered harness increases the amount of Bulk its wearer can carry before being Encumbered and its maximum carried Bulk by 3."
+],
+[
+"Advanced",
+12,
+15500,
+"This magically empowered harness increases the amount of Bulk its wearer can carry before being Encumbered and its maximum carried Bulk by 4."
+]
+]
+],
+[
+"Hardening Foam Grenade",
+[
+[
+"Commercial",
+0,
+10,
+"Critical Restrained for 1 round The burst radius is 5 feet, and the sonic damage is 0d8."
+],
+[
+"Tactical",
+2,
+80,
+"Critical Restrained for 1 round The burst radius is 10 feet, and the sonic damage is 0d8."
+],
+[
+"Advanced",
+4,
+120,
+"Critical Restrained for 1 round The burst radius is 10 feet, and the sonic damage is 0d8."
+],
+[
+"Superior",
+10,
+1500,
+"Critical Restrained for 2 round The burst radius is 15 feet, and the sonic damage is 0d8."
+],
+[
+"Elite",
+12,
+3000,
+"Critical Restrained for 2 round The burst radius is 15 feet, and the sonic damage is 0d8."
+],
+[
+"Ultimate",
+16,
+13000,
+"Critical Restrained for 1 minute The burst radius is 20 feet, and the sonic damage is 0d8."
+],
+[
+"Paragon",
+19,
+50000,
+"Critical Restrained for 1 minute The burst radius is 20 feet, and the sonic damage is 0d8."
+]
+]
+],
+[
+"Hook Claws",
+[
+[
+"Commercial",
+2,
+300,
+""
+],
+[
+"Tactical",
+7,
+3300,
+"Additionally, you gain a climb Speed of 20 feet. If you already have a climb Speed of 20 feet or more, your climb Speed is instead equal to your land Speed if it’s higher."
+]
+]
+],
+[
+"Intercepting Ears",
+[
+[
+"Commercial",
+3,
+500,
+""
+],
+[
+"Tactical",
+9,
+6000,
+"They vibrate slightly whenever a creature within 30 feet of you sends or receives a message via limited telepathy or telepathy (including through the use of the Telepathy spell)."
+]
+]
+],
+[
+"Miasmatic Grenade",
+[
+[
+"Commercial",
+0,
+20,
+"Critical Clumsy 1 while Sickened from miasmatic grenade The burst radius is 5 feet, and the sonic damage is 0d8."
+],
+[
+"Tactical",
+3,
+30,
+"Critical Clumsy 1 while Sickened from miasmatic grenade The burst radius is 10 feet, and the sonic damage is 0d8."
+],
+[
+"Advanced",
+5,
+110,
+"Critical Clumsy 1 while Sickened from miasmatic grenade The burst radius is 10 feet, and the sonic damage is 0d8."
+],
+[
+"Superior",
+11,
+1300,
+"Critical Clumsy 1 while Sickened from miasmatic grenade The burst radius is 20 feet, and the sonic damage is 0d8."
+],
+[
+"Elite",
+13,
+2800,
+"Critical Clumsy 2 while Sickened from miasmatic grenade The burst radius is 20 feet, and the sonic damage is 0d8."
+],
+[
+"Ultimate",
+17,
+14000,
+"Critical Clumsy 3 while Sickened from miasmatic grenade The burst radius is 20 feet, and the sonic damage is 0d8."
+],
+[
+"Paragon",
+20,
+55000,
+"Critical Clumsy 3 while Sickened from miasmatic grenade The burst radius is 30 feet, and the sonic damage is 0d8."
+]
+]
+],
+[
+"Neural Dampener",
+[
+[
+"Commercial",
+8,
+5900,
+""
+],
+[
+"Tactical",
+12,
+20900,
+"You gain mental resistance 10. Activate—Raise Mental Defenses 1 (concentrate, mental) Frequency once per day Effect Psychic energy surges across the dampener's circuitry, you gain +2 circumstance bonus to Will Saves and Will DCs against mental effects for 1 minute."
+],
+[
+"Advanced",
+18,
+212900,
+"You gain mental resistance 15. Activate—Raise Mental Defenses 1 (concentrate, mental) Frequency once per day Effect Psychic energy surges across the dampener's circuitry, you gain +3 circumstance bonus to Will Saves and Will DCs against mental effects for 1 minute."
+]
+]
+],
+[
+"Predictive Eyes",
+[
+[
+"Commercial",
+6,
+2300,
+""
+],
+[
+"Tactical",
+6,
+180000,
+"Activate—Track Movement 1 (concentrate) Frequency once per 10 minutes Effect Choose up to 2 creatures within 60 feet that you can see. Your predictive eyes track those creatures to give you split-second predictions of their actions. Until the end of your next turn, you gain a +1 circumstance bonus to AC and Reflex saving throws against attacks and effects from those creatures."
+]
+]
+],
+[
+"Psychic Fedora",
+[
+[
+"Commercial",
+3,
+550,
+""
+],
+[
+"Tactical",
+7,
+3250,
+""
+],
+[
+"Advanced",
+11,
+12000,
+""
+],
+[
+"Superior",
+15,
+60000,
+""
+],
+[
+"Elite",
+19,
+325000,
+""
+]
+]
+],
+[
+"Replay Datamine",
+[
+[
+"Commercial",
+5,
+250,
+""
+],
+[
+"Tactical",
+10,
+1550,
+"It provides a +3 status bonus to Computers checks for 1 minute to Hack a computer to display, broadcast, or record the recorded video. It attempts a Computers check to Hack the broadcast with a modifier of +16 and expert skill proficiency."
+],
+[
+"Advanced",
+15,
+12050,
+"It provides a +3 status bonus to Computers checks for 1 minute to Hack a computer to display, broadcast, or record the recorded video. It attempts a Computers check to Hack the broadcast with a modifier of +23 and master skill proficiency."
+],
+[
+"Superior",
+18,
+30050,
+"It provides a +4 status bonus to Computers checks for 1 minute to Hack a computer to display, broadcast, or record the recorded video. It attempts a Computers check to Hack the broadcast with a modifier of +37 and master skill proficiency."
+]
+]
+],
+[
+"Swarm Acid Splice",
+[
+[
+"Commercial",
+1,
+100,
+""
+],
+[
+"Tactical",
+2,
+200,
+"You take 2 acid damage and become Sickened 1."
+],
+[
+"Advanced",
+5,
+1800,
+"You take 3 acid damage and become Sickened 1."
+],
+[
+"Superior",
+10,
+10800,
+"You take 5 acid damage and become Sickened 1."
+],
+[
+"Elite",
+15,
+65000,
+"You take 8 acid damage and become Sickened 1."
+],
+[
+"Ultimate",
+18,
+240000,
+"You take 12 acid damage and become Sickened 1."
+]
+]
+],
+[
+"Swarm Adrenal Splice",
+[
+[
+"Commercial",
+4,
+1100,
+""
+],
+[
+"Tactical",
+10,
+10100,
+"Activate—Adrenal Boost r Frequency twice per day Requirements You're not Fatigued Trigger Your turn begins Effect You become Quickened until the end of the turn and can use the extra action only to Strike or Stride. You become Stunned 2 the second time a day you Adrenal Boost."
+],
+[
+"Advanced",
+16,
+100100,
+"Activate—Adrenal Boost r Frequency three times per day Requirements You're not Fatigued Trigger Your turn begins Effect You become Quickened until the end of the turn and can use the extra action only to Strike or Stride. You become Stunned 2 the second time a day you Adrenal Boost, and Stunned 3 the third time a day."
+]
+]
+],
+[
+"Telesthetic Beacon",
+[
+[
+"Commercial",
+7,
+3500,
+""
+],
+[
+"Tactical",
+9,
+6500,
+"Activate—Remote Viewing (concentrate, scrying) 1 minute Frequency once per day Requirements You're within 1 mile of the telesthetic beacon you're attuned to Effect For 10 minutes, you can perceive in all directions through the telesthetic beacon as if using your normal senses."
+]
+]
+],
+[
+"Valediction Log",
+[
+[
+"Commercial",
+4,
+800,
+""
+],
+[
+"Tactical",
+8,
+3450,
+"When a creature begins dying, it formulates a summary of its thoughts. The log amplifies its wearer's mental capacities so it can process more information in its dying moments. The wearer can calmly record its dying thoughts without a word limit. Activate—Distress Call R Trigger You are reduced to a quarter of your maximum Hit Points or lower Effect Your valediction log sends out an emergency sign"
+],
+[
+"Advanced",
+12,
+13000,
+"When a creature begins dying, it formulates a summary of its thoughts. The log amplifies its wearer's mental capacities so it can process more information in its dying moments. The wearer can calmly record its dying thoughts without a word limit. Activate—Distress Call R Trigger You are reduced to a quarter of your maximum Hit Points or lower Effect Your valediction log sends out an emergency sign"
+]
+]
+],
+[
+"Venture Pumps",
+[
+[
+"Commercial",
+2,
+250,
+""
+],
+[
+"Tactical",
+5,
+1500,
+"Activate—Speed Boost f Frequency once per hour Effect You gain a +10-foot item bonus to your Speed and a –2 item penalty to Acrobatics checks and Reflex saves until the start of your next turn."
+],
+[
+"Advanced",
+9,
+7000,
+"Activate—Speed Boost f Frequency once per hour Effect You gain a +15-foot item bonus to your Speed and a –2 item penalty to Acrobatics checks and Reflex saves until the start of your next turn."
+]
+]
+],
+[
+"Vidwipe Datamine",
+[
+[
+"Commercial",
+4,
+150,
+""
+],
+[
+"Tactical",
+8,
+750,
+"It provides a +3 status bonus to Computers checks to Hack a computer to delete existing video data for 1 minute. It attempts a Computers check to Hack the broadcast with a +13 modifier and expert skill proficiency."
+],
+[
+"Advanced",
+13,
+4750,
+"It provides a +3 status bonus to Computers checks to Hack a computer to delete existing video data for 1 minute. It attempts a Computers check to Hack the broadcast with a +20 modifier and expert skill proficiency."
+],
+[
+"Superior",
+16,
+14750,
+"It provides a +4 status bonus to Computers checks to Hack a computer to delete existing video data for 1 minute. It attempts a Computers check to Hack the broadcast with a +24 modifier and master skill proficiency."
+]
+]
+]
+]
+},
+"gx": {
+"Hook Claws": {
+"k": "g",
+"fx": [
+{
+"strikes": [
+{
+"n": "Claw",
+"rng": "M",
+"cat": "U",
+"grp": "Brawling",
+"tr": "Agile, Finesse, Unarmed",
+"dmg": "1d6 S",
+"hands": "",
+"range": "",
+"bulk": ""
+}
+]
+},
+{
+"strikes": [
+{
+"n": "Claw",
+"rng": "M",
+"cat": "U",
+"grp": "Brawling",
+"tr": "Agile, Finesse, Unarmed",
+"dmg": "1d6 S",
+"hands": "",
+"range": "",
+"bulk": ""
+}
+]
+}
+]
+},
+"Intercepting Ears": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "R",
+"t": "Psychic Tap — Trigger: Your intercepting ears alert you to a telepathic message being sent or received. (concentrate, linguistic, mental)"
+}
+},
+{
+"act": {
+"a": "R",
+"t": "Psychic Tap — Trigger: Your intercepting ears alert you to a telepathic message being sent or received. (concentrate, linguistic, mental)"
+}
+}
+]
+},
+"Limscan Lenses": {
+"k": "g",
+"fx": [
+{
+"sit": [
+[
+"Perception",
+1,
+"item, in some situations — Limscan Lenses"
+]
+]
+}
+]
+},
+"Limscanner": {
+"k": "g",
+"fx": [
+{
+"sit": [
+[
+"Perception",
+1,
+"item, in some situations — Limscanner"
+]
+]
+}
+]
+},
+"Neural Dampener": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "1",
+"t": "Raise Mental Defenses — (concentrate, mental)",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"act": {
+"a": "1",
+"t": "Raise Mental Defenses — (concentrate, mental)",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"act": {
+"a": "1",
+"t": "Raise Mental Defenses — (concentrate, mental)",
+"f": "once per day",
+"uses": 1
+}
+}
+]
+},
+"Null-Space Pocket": {
+"k": "a",
+"fx": [
+{}
+]
+},
+"Predictive Eyes": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "1",
+"t": "Track Movement — (concentrate)",
+"f": "once per 10 minutes"
+}
+},
+{
+"act": {
+"a": "1",
+"t": "Track Movement — (concentrate)",
+"f": "once per 10 minutes"
+}
+}
+]
+},
+"Psychic Fedora": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "2",
+"t": "Mental Dart — (concentrate, manipulate, mental)",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"act": {
+"a": "2",
+"t": "Mental Dart — (concentrate, manipulate, mental)",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"act": {
+"a": "2",
+"t": "Mental Dart — (concentrate, manipulate, mental)",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"act": {
+"a": "2",
+"t": "Mental Dart — (concentrate, manipulate, mental)",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"act": {
+"a": "2",
+"t": "Mental Dart — (concentrate, manipulate, mental)",
+"f": "once per day",
+"uses": 1
+}
+}
+]
+},
+"Retrocognitive Lens": {
+"k": "g",
+"fx": [
+{
+"sit": [
+[
+"Perception",
+2,
+"item, in some situations — Retrocognitive Lens"
+]
+]
+}
+]
+},
+"Revealing Flashlight": {
+"k": "g",
+"fx": [
+{
+"sit": [
+[
+"Perception",
+2,
+"item, in some situations — Revealing Flashlight"
+]
+]
+}
+]
+},
+"Safekeep Flashlight": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "",
+"t": "Go Away — (light, manipulate) You concentrate the light on something scary to ward it off. You cast a 1st-rank Fear spell (Will save save) on a creature with the aberration or undead traits. A creature that succeeds on their save against the spell becomes immune to Go A"
+}
+}
+]
+},
+"Swarm Acid Splice": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "",
+"t": "Acid Spew — (manipulate)",
+"f": "once per 10 minutes"
+}
+},
+{
+"act": {
+"a": "",
+"t": "Acid Spew — (manipulate)",
+"f": "once per 10 minutes"
+}
+},
+{
+"act": {
+"a": "",
+"t": "Acid Spew — (manipulate)",
+"f": "once per 10 minutes"
+}
+},
+{
+"act": {
+"a": "",
+"t": "Acid Spew — (manipulate)",
+"f": "once per 10 minutes"
+}
+},
+{
+"act": {
+"a": "",
+"t": "Acid Spew — (manipulate)",
+"f": "once per 10 minutes"
+}
+},
+{
+"act": {
+"a": "",
+"t": "Acid Spew — (manipulate)",
+"f": "once per 10 minutes"
+}
+}
+]
+},
+"Swarm Adrenal Splice": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "R",
+"t": "Adrenal Boost — Trigger: Your turn begins. ",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"act": {
+"a": "R",
+"t": "Adrenal Boost — Trigger: Your turn begins. ",
+"f": "twice per day",
+"uses": 2
+}
+},
+{
+"act": {
+"a": "R",
+"t": "Adrenal Boost — Trigger: Your turn begins. ",
+"f": "three times per day",
+"uses": 3
+}
+}
+]
+},
+"Swarm Sensory Splice": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "F",
+"t": "Sensory Boost — ",
+"f": "once per hour"
+}
+}
+]
+},
+"Telesthetic Beacon": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "",
+"t": "Remote Viewing (concentrate, scrying) — 1 minute",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"act": {
+"a": "",
+"t": "Remote Viewing (concentrate, scrying) — 1 minute",
+"f": "once per day",
+"uses": 1
+}
+}
+]
+},
+"Valediction Log": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "R",
+"t": "Distress Call — Trigger: You are reduced to a quarter of your maximum Hit Points or lower. "
+}
+},
+{
+"act": {
+"a": "R",
+"t": "Distress Call — Trigger: You are reduced to a quarter of your maximum Hit Points or lower. "
+}
+},
+{
+"act": {
+"a": "R",
+"t": "Distress Call — Trigger: You are reduced to a quarter of your maximum Hit Points or lower. "
+}
+}
+]
+},
+"Venture Pumps": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "F",
+"t": "Speed Boost — ",
+"f": "once per hour"
+}
+},
+{
+"act": {
+"a": "F",
+"t": "Speed Boost — ",
+"f": "once per hour"
+}
+},
+{
+"act": {
+"a": "F",
+"t": "Speed Boost — ",
+"f": "once per hour"
+}
+}
+]
+}
+},
+"cons": {
+"Aural Grenade": {
+"dmgT": "sonic"
+},
+"Hardening Foam Grenade": {
+"save": "Reflex",
+"basic": 1,
+"dmgT": "sonic"
+},
+"Miasmatic Grenade": {
+"dmgT": "sonic"
+}
+},
+"rules": {
+"Assault Briefcase": "<p>This hard-shelled briefcase can hold up to 1 Bulk of documents and equipment. You can install shields and weapons into your assault briefcase, but they must be the same grade or lower than the briefcase.</p><p>You can Install a one-handed ranged weapon of 1 Bulk or less into the assault briefcase. You gain a +2 item bonus to Stealth checks and DCs to Conceal a Weapon installed in the assault briefcase (+4 if the weapon has the concealable trait). You can deploy the installed weapon with an Interact action, allowing you to wield it in one hand while holding the briefcase.</p><p>You can Install a Deflecting Field into the assault briefcase and use it as though it were armor. If you use a weapon integrated into the briefcase for any purpose while the shield is raised, the shield is no longer raised, and you no longer receive a bonus to your AC.</p>",
+"Aural Grenade": "<p><strong>Activate</strong> ⟦1⟧ Area Fire</p><p><strong>Critical</strong> 1 bleed</p><hr><p>The aural grenade contains a speaker that emits a dissonant, shrill sound that debilitates those closest to it when it triggers.</p><p>The burst radius is 5-foot burst, and the nonlethal sonic damage is 1d8.</p>",
+"Bledstick": "<p>Bledsticks are illegal modifications to credsticks that impale anyone who attempts to use the credstick other than its authorized owner. A bledstick is matched to a single authorized user's biometric profile when Installed into the credstick. If any other creature uses the credstick, needles immediately erupt from the sides and surface of the bledstick, dealing 1d4 persistent bleed damage and drawing a sample of blood from the unauthorized user that can be used to identify or track the creature later. An authorized creature can disable the bledstick for any amount of time for up to 24 hours.</p>",
+"Boundary Spray Paint": "<p>When this paint is sprayed onto a wall, the paint remains even if the wall is drastically changed by supernatural effects, such as the layout of the Ghost Levels changing. You gain a +2 item bonus to rolls to navigate the Ghost Floors and similar liminal areas.</p>",
+"Coat of the Crawl": "<p>This coat's slick oilcloth outer shell provides a strangely useful lubrication while moving through tight spaces or while prone. You can move up to half your normal move Speed when you Crawl. Additionally, you Squeeze 5 feet per round.</p>",
+"Dogslicer": "<p><strong>Upgrades:</strong> 1</p><hr><p>Goblins cherish ancestral melee weapons called dogslicers and horsechoppers, but most people don't understand why. Goblin weapons are easy to make but prone to breakage.</p>",
+"Doorkicker Datamine": "<p>When the autohack program is active, the UI on this datamine features an 8-bit lockpicking minigame that can be played while the program Hacks particularly complex locks. It provides a +2 status bonus to Computers checks for 1 minute to Hack a computer to open, close, lock, or unlock a door.</p><p><strong>Activate—Datamine Autohack</strong> ⟦2⟧ (manipulate) The datamine quickly attempts to Hack a door's computer to open, close, lock, or unlock the door. It attempts a Computers check to Hack the door with a +5 modifier and trained skill proficiency.</p>",
+"Dupestick": "<p>Dupesticks are illegally modified credsticks whose value can be changed by Hacking them as a 1-minute activity. Recognizing that they are fake requires a successful DC 15 Computers check or DC 18 Perception check . Depositing or withdrawing credits from a dupestick to any other credstick results in an error that automatically exposes the true nature of the dupestick.</p>",
+"Eyeswide Trench Coat": "<p><strong>Upgrades:</strong> 2</p><hr><p>This tactical Armored Coat is both fashionable and practical. While wearing this armor, you gain a +1 item bonus to Stealth checks to Sneak and Hide in urban environments.</p><p><strong>Activate—Distracting Double</strong> ⟦1⟧ (concentrate, illusion, manipulate)</p><p><strong>Frequency</strong> once per day</p><hr><p><strong>Effect</strong> You swirl the bottom hem of the trench coat, which creates a temporary illusory double of you in your space. Create a Diversion with a +2 item bonus to your Deception check. You then Sneak. The DC to disbelieve the illusory double is 20, and the illusion lasts 1 minute.</p>",
+"Ghost Cloak": "<p>This hooded cloak projects a small obscuring shadow across its wearer's body, using an optical weave that shines and shifts hues when viewed from the right angle. Items of Bulk up to L gain the concealable trait while stowed or worn under the cloak. The wearer can use an Interact action to pull the hood up or down, covering the wearer's head and face to obscure their identity.</p>",
+"Ghost's Harness": "<p>This harness fits over your armor and is fitted with plenty of null-space pockets that enable you to carry numerous items that otherwise might weigh you down. This magically empowered harness increases the amount of Bulk its wearer can carry before being Encumbered and its maximum carried Bulk by 2.</p>",
+"Gnarefuroid Carapace": "<p>Your carapace grants a +3 item bonus to AC and has a Dex cap of +2, a check penalty of –2, a Strength threshold of +2, and one upgrade slot. You can never wear other armor or remove your carapace. This carapace has the analog and comfort traits, and it can be improved by spending credits as if it were normal armor. Your carapace is medium armor in the ceramic group for abilities and for installing upgrades.</p>",
+"Hardening Foam Grenade": "<p><strong>Activate</strong> ⟦1⟧ Area Fire</p><p><strong>Critical</strong> Restrained for 1 round</p><hr><p>A grenade erupts and expands as rapidly hardening foam, restricting the movements of creatures caught in its area with a basic Reflex save . If you have access to the critical specialization effect of grenades, creatures who critically fail their saving throw against hardening foam grenades are Restrained, with your class DC as the escape DC.</p><p>The burst radius is 5-foot burst, and on a failure, the creature is Off-Guard for 1 round.</p>",
+"Hook Claws": "<p>Sharp synthetic claws extend your limbs, often appearing as extra-long nail tips made of precious metals and gems. You gain an unarmed claw attack that deals 1d6 slashing damage, has the agile, finesse, and unarmed traits, and is in the brawling weapon group. Additionally, you gain a climb Speed of 15 feet. If you already have a climb Speed of 15 feet or more, you instead gain a +5-foot item bonus to your climb Speed.</p>",
+"Horsechopper": "<p><strong>Upgrades:</strong> 1</p><hr><p>Goblins cherish ancestral melee weapons called dogslicers and horsechoppers, but most people don't understand why. Goblin weapons are easy to make but prone to breakage.</p>",
+"Intercepting Ears": "<p>Microscopic psychoactive crystals embedded in your eardrums resonate at similar frequencies as telepathic messages. They vibrate slightly whenever a creature within 30 feet of you sends or receives a message via limited telepathy.</p><p><strong>Activate—Psychic Tap</strong>⟦R⟧ (concentrate, linguistic, mental)</p><p><strong>Trigger</strong> Your <em>intercepting ears</em> alert you to a telepathic message being sent or received</p><p><strong>Requirements</strong> You understand the language used in the message</p><hr><p><strong>Effect</strong> You concentrate to adjust the frequency of your crystals to overhear the message. The triggering creature attempts a DC 18 Will save . On a failure, you also hear the message.</p>",
+"Liminal Laser Rifle": "<p>There's a handmade magitech device attached to this Laser Rifle, consisting of a bracketed glowing gem and wires that connect the gem's carved glyphs to the rifle's firing mechanism.</p><p><strong>Activate—Liminal Lock</strong> ⟦1⟧</p><p><strong>Cost</strong> 2 charges</p><hr><p><strong>Effect</strong> The next time you make a ranged Strike against a target that's benefiting from cover, reduce their circumstance bonus to AC gained from cover by 1.</p><hr><p><strong>Special</strong> If you have Aim, you can Aim as part of the Liminal Lock action, and Aim reduces the target's bonus from cover by an additional 1.</p>",
+"Limscan Lenses": "<p>Functioning as a built-in Limscanner, sensors in your eyes are calibrated to detect fluctuations in planar energies found inside the Ghost Levels, allowing you to scan for certain anomalies during a limdive or while investigating oddities across the galaxy. You gain a +1 item bonus to Perception checks to find magical traps, to AC against attacks made by magical traps, and to saves against magical traps. Even if you aren't Searching, you get a check to find magical traps that normally require you to be Searching. You cannot Disable traps without the otherwise required proficiency.</p>",
+"Limscanner": "<p>This magitech device is calibrated to detect fluctuations in planar energies found inside the Ghost Levels. While carrying this item, you gain a +1 item bonus to Perception checks to find magical traps, to AC against attacks made by magical traps, and to saves against magical traps. Even if you aren't Searching, you get a check to find magical traps that normally requires you to be Searching. You cannot disable traps without the otherwise required proficiency.</p>",
+"Meme Cannon": "<p><strong>Upgrades</strong> 2</p><hr><p>This weapon's actual name is the mesmeric-synaptic cannon, but it's been all but officially renamed to meme cannon. It fires bursts of sonic and visual gibberish designed to overload and overwhelm the senses of its targets. The so-called meme cannon weapon can be used to pacify even the toughest enemies of the Pact Worlds.</p>",
+"Miasmatic Grenade": "<p><strong>Activate</strong> ⟦1⟧ Area Fire</p><p><strong>Critical</strong> Clumsy 1 while Sickened from miasmatic grenade</p><hr><p>This grenade is filled with nonlethal chemical compounds that emit a foul, noxious odor when released. Peacekeepers use these grenades to safely quell riots and hostage situations in crowded urban areas. If you have access to the critical specialization effect of grenades, creatures who critically fail their saving throw against miasmatic grenades are Clumsy.</p><p>The burst radius is 5-foot burst, and on a failure, the creature is Sickened 1.</p>",
+"Neural Dampener": "<p>Runic circuits are wired across the surface of your brain, providing protection against attempts to read your thoughts or otherwise attack your mind. You gain mental resistance 5.</p><p><strong>Activate—Raise Mental Defenses</strong> ⟦1⟧ (concentrate, mental)</p><p><strong>Frequency</strong> once per day</p><hr><p><strong>Effect</strong> Psychic energy surges across the dampener's circuitry, you gain +1 circumstance bonus to Will Saves and Will DCs against mental effects for 1 minute.</p>",
+"Null-Space Pocket": "<p>A null-space pocket allows the user to stow a single item of 2 Bulk or less into an extradimensional space. You cannot draw a weapon while it's in a <em>null-space pocket</em>, but you can use an Interact action to retrieve it. Creatures gain a –2 circumstance penalty to their Perception checks and Perception DCs to notice if you have Concealed an Object in a worn <em>null-space pocket</em>.</p>",
+"Numbing Beam Pistol": "<p><strong>Upgrades</strong> 1</p><hr><p>Originally designed during the Silent War, this technology is still deployed by Stewards in combat situations. The numbing beam pistol fires a single burst of cold energy in an attempt to freeze limbs or appendages.</p>",
+"Numbing Beam Rifle": "<p><strong>Upgrades</strong> 1</p><hr><p>The numbing beam rifle was designed with the same technology used for numbing beam pistols but is calibrated to take down tougher foes. Numbing beam rifles are often deployed against burly threats so they can be properly apprehended.</p>",
+"Pact Enforcer Armor": "<p>Carbon steel plate forms a protective cage around the wearer that can stand up to punishing damage.</p>",
+"Pact Keeper Armor": "<p>This standard issue full set of Steward armor has a simple, functional design with space for adornments and medals to be attached once earned.</p>",
+"Pact Observer Armor": "<p>This lightweight armor is often worn by medics, scouts, and team leaders. This model comes with an upgrade slot to allow for ease of usability and modification in the field as needed, as the Stewards recon squads never know what they're going to face.</p>",
+"Predictive Eyes": "<p>Using predictive algorithms and minor divinations, runic lenses transmit information at a rapid pace to the parietal lobe of your brain, helping you avoid danger.</p><p><strong>Activate—Track Movement</strong> ⟦1⟧ (concentrate)</p><p><strong>Frequency</strong> once per 10 minutes</p><hr><p><strong>Effect</strong> Choose one creature within 60 feet that you can see. Your <em>predictive eyes</em> track that creature to give you split-second predictions of its actions. Until the end of your next turn, you gain a +1 circumstance bonus to AC and Reflex saving throws against attacks and effects from that creature. If you have the Anticipate Danger class feat, this bonus applies to your Perception DC when you Anticipate Danger.</p>",
+"Psychic Fedora": "<p>This unassuming fedora amplifies the wearer's psychic power. If you have limited telepathy, creatures who are within range of your limited telepathy and to whom you can send messages to take a –1 circumstance penalty to Will saving throws against Mental Dart, Psychic Interrogation, Read Mental Dossier, and the Psychic Tap ability of intercepting ears.</p><p><strong>Activate—Mental Dart</strong> ⟦2⟧ (concentrate, manipulate, mental)</p><p><strong>Frequency</strong> once per day</p><hr><p><strong>Effect</strong> You run your hand along the fedora's brim, pushing your thoughts into the mind of a creature within 30 feet. That target takes 2d6 mental nonlethal mental damage (DC 18 basic Will save ).</p>",
+"Replay Datamine": "<p>This small yellow disc with black stripes can record up to 10 minutes of video. The datamine's video cannot be changed once it's recorded. It provides a +2 status bonus to Computers checks for 1 minute to Hack a computer to display, broadcast, or record the recorded video.</p><p><strong>Activate—Datamine Autohack</strong> ⟦2⟧ (manipulate) The datamine replaces the video output of the attached system with the recording. It attempts a Computers check to Hack the broadcast with a modifier of +9 and trained skill proficiency.</p>",
+"Retrocognitive Lens": "<p>The outer rim of this high-tech magnifying glass is etched with occult symbols that grant it the ability to peer into the past with the right calibrations. Retrocognitive lenses can be made to augment other senses, most commonly smell, for use by blind creatures. You gain a +2 item bonus to Perception checks to Seek and Search while using the lens.</p><p><strong>Activation—Psychic Clues</strong> (concentrate, manipulate, occult) 1 minute</p><p><strong>Frequency</strong> once per day</p><hr><p><strong>Effect</strong> By holding the lens up to one eye and adjusting its focus, you can see psychic impressions of events that occurred in your current vicinity over the course of the previous day. You can examine these echoes for 1 minute, gaining vague clues about what occurred during that time period. You gain a +2 item bonus to Perception checks to Sense Motive for 24 hours when questioning creatures who were present or know what happened during that time. These clues come in the form of emotional remnants and cryptic symbolism rather than clear visions. At the GM's discretion, if you learn about a particularly traumatic event, you must succeed at a DC 34 Will save or become Stupefied 2 for 1 hour (Stupefied 3 on a critical failure).</p>",
+"Revealing Flashlight": "<p>This pale green torch has been modified to shine an ethereal wavelength of light. When activated, it emits only 30 feet of dim light and no bright light. When the light passes through a container, it reveals a silhouette of any items within. This gives the wielder a +2 item bonus to Seek hidden treasures within the dim light. The presence of bright light counteracts this effect.</p>",
+"Safekeep Flashlight": "<p>This blocky flashlight sheds a soothing orange glow that seems to reassure the user of their safety in an almost childlike way.</p><p><strong>Activate—Go Away</strong> ⟦1⟧ (light, manipulate) You concentrate the light on something scary to ward it off. You cast a 1st-rank Fear spell (DC 23 Will save ) on a creature with the aberration or undead traits. A creature that succeeds on their save against the spell becomes immune to Go Away for 24 hours.</p>",
+"Silvertongue Implant": "<p>Resonating membranes create subtle harmonics that can make creatures more receptive to what you have to say. You gain a +1 item bonus to Diplomacy checks to Make an Impression while you're audibly speaking with someone in person, as the subtle resonant vibrations don't work via electronic communication.</p>",
+"Starday Night Special": "<p><strong>Upgrades:</strong> 1</p><hr><p>This tactical Auto-Pistol is favored for its relatively cheap price given the benefits it provides. Detectives commonly upgrade their first <em>Starday night special</em> out of sentimentality.</p><p><strong>Activate—Lucky Bullet</strong> ⟦F⟧ (concentrate, misfortune)</p><p><strong>Frequency</strong> once per day</p><p><strong>Trigger</strong> Your Strike with the weapon was a critical failure</p><hr><p><strong>Effect</strong> Even though your bullet completely missed your target, it managed to hit something in such a way that it still foils their plans. The target of your Strike must roll twice and take the worse result on the next check it attempts during its next turn.</p>",
+"Stun Stick": "<p><strong>Upgrades:</strong> 2</p><hr><p>Eyeswide detectives use this advanced Baton to subdue unruly perpetrators nonlethally. The handle gives the wielder a very mild electrical shock each time it's picked up or unsheathed, so agents tend to wear insulated gloves when they think a <em>stun stick</em> might be needed on a case.</p><p><strong>Activate—Short, Sharp Shock</strong> ⟦1⟧</p><p><strong>Frequency</strong> once per hour</p><hr><p><strong>Effect</strong> The length of the baton becomes wreathed in electrical energy that can temporarily wreak havoc on a creature's motor skills. Make a melee Strike with the stun stick. On a hit, you deal electricity damage instead of bludgeoning damage, and the target must succeed at a DC 20 Fortitude save or become Stunned 1 for 1 round; this is an incapacitation effect.</p>",
+"Swarm Acid Splice": "<p>This gland allows you to belch up the acid weaponized by many Swarm species but doesn't protect you from emesis.</p><p><strong>Activate—Acid Spew</strong> ⟦1⟧ (manipulate)</p><p><strong>Requirements</strong> You're not sickened</p><p><strong>Frequency</strong> once per 10 minutes</p><hr><p><strong>Effect</strong> Each creature in a 15-foot cone takes 1d8 acid damage with a DC 15 basic Reflex save . You take 1 acid damage and become Sickened 1.</p>",
+"Swarm Adrenal Splice": "<p>Swarm adrenal glands allow for tiring bursts of speed.</p><p><strong>Activate—Adrenal Boost</strong> ⟦R⟧</p><p><strong>Frequency</strong> once per day</p><p><strong>Requirements</strong> You're not Fatigued</p><p><strong>Trigger</strong> Your turn begins</p><hr><p><strong>Effect</strong> You become Quickened until the end of the turn and can use the extra action only to Strike or Stride. When this effect ends, you become Stunned 1 and fatigued until you rest for at least 10 minutes.</p>",
+"Swarm Sensory Splice": "<p>Swarm sensory organs increase your perception.</p><p><strong>Activate—Sensory Boost</strong> ⟦F⟧</p><p><strong>Frequency</strong> once per hour</p><hr><p><strong>Effect</strong> You gain darkvision 60 feet and tremorsense 20 feet for 1 minute. Each time you Seek, you become Dazzled until the end of your next turn.</p>",
+"Telesthetic Beacon": "<p>This tiny metal disc is etched with intricate magicircuitry and tuned for remote viewing. You must sync your mind to the psychic frequencies of the <em>telesthetic beacon</em> to be able to receive information from it; this process takes 10 minutes and requires the beacon to be in your possession the entire time. You can be attuned to only one beacon at a time, but once you've done so, you remain attuned to that beacon until you attune to another beacon, another creature attunes themselves to that beacon, or the beacon is destroyed. You gain a +2 item bonus to your Stealth check to Conceal a <em>telesthetic beacon</em> on your person or in a location. You can also plant a <em>telesthetic beacon</em> on an unwilling creature using a Thievery check ; this works like Stealing an object from that creature, except that, on a success, the target doesn't notice that the beacon has been placed on their person.</p><p><strong>Activate—Remote Viewing (concentrate, scrying)</strong> 1 minute</p><p><strong>Frequency</strong> once per day</p><p><strong>Requirements</strong> You're within 1 mile of the <em>telesthetic beacon</em> you're attuned to</p><hr><p><strong>Effect</strong> For 10 minutes, you can hear through the <em>telesthetic beacon</em> as if using your normal auditory senses. If the beacon was planted in a target's pocket or the folds of their clothes, that fabric doesn't impede any information you receive.</p>",
+"Valediction Log": "<p>This device transcribes final thoughts. When a creature begins dying, it formulates a summary of its thoughts, condensed into no more than 100 words. These thoughts are converted into an audio log in the creature's voice, which can be retrieved from an accompanying storage device usually worn around the hip.</p><p><strong>Activate—Distress Call</strong> ⟦R⟧</p><p><strong>Trigger</strong> You are reduced to a quarter of your maximum Hit Points or lower</p><hr><p><strong>Effect</strong> Your valediction log sends out an emergency signal to all comm units within 150 feet, alerting them to your coordinates and need for assistance.</p>",
+"Venture Pumps": "<p>This bold but simple footwear stores kinetic energy.</p><p><strong>Activate—Speed Boost</strong> ⟦F⟧</p><p><strong>Frequency</strong> once per hour</p><hr><p><strong>Effect</strong> You gain a +5-foot item bonus to your Speed and a –2 item penalty to Acrobatics checks and Reflex saves until the start of your next turn.</p>",
+"Vidwipe Datamine": "<p>This small gray disc can wipe up to 1 hour of recorded video and can be affixed to any recording or video storage device. It provides a +2 status bonus to Computers checks to Hack a computer to delete existing video data for 1 minute.</p><p><strong>Activate—Datamine Autohack</strong> ⟦2⟧ (manipulate) The datamine replaces the video output of the attached system with the recording. It attempts a Computers check to Hack the broadcast with a +7 modifier and trained skill proficiency.</p>"
+},
+"skipped": []
+}

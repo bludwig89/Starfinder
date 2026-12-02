@@ -59,7 +59,7 @@ Only the sheet. `_config.yml` excludes `README.md`, `docs/` and `src/` from the 
 cd src && python3 build.py
 python3 tools/regress.py snap /tmp/baseline.json   # before a change
 python3 tools/regress.py diff /tmp/baseline.json   # after: every calculated number, the text of every tab, Print and the Word export
-python3 tools/regress.py books                     # targeted checks (191): Books filter (with a fake second book), class features, weapon familiarity, ancestries, archetypes, Mechanic and Technomancer, companions, Tech Core origins/archetypes/gear
+python3 tools/regress.py books                     # targeted checks (198): Books filter (with a fake second book), class features, weapon familiarity, ancestries, archetypes, Mechanic and Technomancer, companions, Tech Core origins/archetypes/gear, Absalom Station and adventures
 ```
 Any difference must be one you meant to make. Regression characters are pure Player Core characters (other books turned off), so new books don't change them; `books` mode also builds every new ancestry and heritage at levels 1 and 5. The page exposes `window.__sheetEval` (end of template.html) so the script can reach the sheet's internal functions; it does nothing else.
 

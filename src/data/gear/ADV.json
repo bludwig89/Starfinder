@@ -1,0 +1,1116 @@
+{
+"W": [
+{
+"n": "Blockthrower",
+"rng": "R",
+"cat": "M",
+"grp": "Cryo",
+"tr": "Boost 1d6, Kickback, Ranged Shove, Tech",
+"dmg": "1d10 B",
+"hands": "2",
+"range": "20",
+"reload": "2",
+"mag": "1 charges",
+"exp": "5",
+"bulk": "2",
+"price": "50",
+"lvl": "0",
+"src": "ADV",
+"desc": "Salvaged from the set of Sabotage Soufflé (a popular cooking competition), these frosty weapons draw liquid from a tank through hypercooling coils to quickly generate gigantic blocks of ice that can be slung at high velocity toward their targets."
+},
+{
+"n": "Ivory Chompers",
+"rng": "M",
+"cat": "S",
+"grp": "Brawling",
+"tr": "Analog, Concealable, Free-hand",
+"dmg": "1d4 P",
+"hands": "1",
+"range": "",
+"reload": "",
+"mag": "",
+"exp": "",
+"bulk": "L",
+"price": "20",
+"lvl": "0",
+"src": "ADV",
+"desc": "Tiny pneumatic pistons hidden inside these ornate dental veneers turn them into deadly weapons. Pioneered by the undead media mogul Zo! for celebrities who need to stay armed and fashionable at all times, ivory chompers provide a last-ditch biting attack against attackers. Special designer versions incorporate custom monogrammed imprints, jewels, and metal plating for the ultimate smile."
+},
+{
+"n": "Raptorial Edge",
+"rng": "M",
+"cat": "M",
+"grp": "Sword",
+"tr": "Agile, Biotech, Finesse, Magical, Modular, Rare, Sweep",
+"dmg": "1d6 S",
+"hands": "1",
+"range": "",
+"reload": "",
+"mag": "",
+"exp": "",
+"bulk": "1",
+"price": "4000",
+"lvl": "1",
+"src": "ADV",
+"desc": "This macabre weapon integrates still-living biological material from a Krethiskar Swarm component, kept vital by necromancy and power from the weapon's battery. When this superior phase cutlass is powered, it deals mental damage rather than void damage as the szandite crystals within it project a sickly glow that surrounds the blade. One of the raptorial edge's upgrade slots has a unique 8th-level upgrade permanently installed with the acid, magical, and tech traits. This upgrade causes the weapon to deal an additional 1d6 acid damage, plus 1d10 persistent acid damage on a critical hit. The upgrade cannot be removed, but it can be improved for 60,000 credits to a 15th-level upgrade. This improvement increases the persistent acid damage on a critical hit to 2d10 and causes all acid damage dealt by the raptorial edge to ignore a target's acid resistance."
+},
+{
+"n": "Replica Zo! Microphone",
+"rng": "R",
+"cat": "A",
+"grp": "Sonic",
+"tr": "Area (cone), Nonlethal, Professional (Performance), Tech, Unwieldy",
+"dmg": "1d6 So",
+"hands": "1",
+"range": "30",
+"reload": "1",
+"mag": "1 charges",
+"exp": "5",
+"bulk": "L",
+"price": "60",
+"lvl": "0",
+"src": "ADV",
+"desc": "This ornate replica of the undead superstar's iconic microphone is an officially licensed Zo! Media product. Zo!'s microphone is rumored to be a bone scepter upgraded with the latest technologies to amplify Zo!'s voice for blasting enemies or unruly fans. The replica version possesses similar capabilities and can be used as a professional microphone or a weapon."
+},
+{
+"n": "Shobhad Longrifle",
+"rng": "R",
+"cat": "M",
+"grp": "Sniper",
+"tr": "Backstabber, Concussive, Fatal d12, Kickback, Shobhad, Unwieldy, Volley 30 ft.",
+"dmg": "1d8 P",
+"hands": "2",
+"range": "120",
+"reload": "1",
+"mag": "",
+"exp": "",
+"bulk": "1",
+"price": "200",
+"lvl": "0",
+"src": "ADV",
+"desc": "This martial sniper rifle is the traditional weapon of the shobhad-neh. It comes with a built-in commercial silencer and commercial sniper's scope that must be upgraded separately from the weapon but are integrated into the shobhad longrifle and do not occupy upgrade slots."
+},
+{
+"n": "Vertebralis Thorn",
+"rng": "M",
+"cat": "M",
+"grp": "Flail",
+"tr": "Critical (cryo), Modular, Powered, Reach, Tech",
+"dmg": "1d6 S",
+"hands": "1",
+"range": "",
+"reload": "",
+"mag": "",
+"exp": "",
+"bulk": "1",
+"price": "30",
+"lvl": "0",
+"src": "ADV",
+"desc": "The vertebralis thorn is a weapon forged in the Corpse Fleet armory, repurposed from the spinal columns of slain enemies and fitted with specialized fiber-optic cables. Corpse Fleet officers favor this weapon, primarily because a ceremonial version is presented to them after their first major conquest, generally created from the spine of a creature they personally killed."
+}
+],
+"A": [
+{
+"n": "Petrified Bark",
+"tr": "Bulwark, Comfort, Exposed",
+"cat": "Medium",
+"ac": 4,
+"dex": "+1",
+"chk": "-2",
+"spd": "-5 ft.",
+"str": "3",
+"upg": "1",
+"price": "0",
+"lvl": "1",
+"bulk": "",
+"grp": "Plate",
+"src": "ADV",
+"desc": "Note Petrified heritage only"
+}
+],
+"S": [],
+"G": [
+{
+"n": "Atraxid Jewelry",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "0",
+"lvl": "5",
+"sum": "You have an eye for the ideal jewelry needed for any occasion.",
+"src": "ADV",
+"desc": "You have an eye for the ideal jewelry needed for any occasion. In 10 minutes, you can craft the perfect accessories for one creature for one social event. The accessories confer a +2 item bonus to Diplomacy checks to [[/act make-an-impression]] at that event. A creature can only have one set of accessories per day, and they go out of style after 24 hours and can no longer be used. The accessories have negligible monetary value."
+},
+{
+"n": "Bizarre Keyring",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Invested, Occult, Uncommon",
+"use": "held in 1 hand",
+"bulk": "",
+"price": "600",
+"lvl": "3",
+"sum": "A handmade figurine of an unknown alien creature dangles from a clunky brass keyring.",
+"src": "ADV",
+"desc": "A handmade figurine of an unknown alien creature dangles from a clunky brass keyring. While holding or carrying the keyring, you gain a +1 item bonus to Occultism checks to Identify Magic and Recall Knowledge, and you can cast the Telekinetic Hand cantrip as an occult innate spell once per day."
+},
+{
+"n": "Bone Speaker Bobblehead",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Magical",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "1000",
+"lvl": "4",
+"sum": "Marketed toward living tourists in Pact Port, these festive dolls are fashioned in the…",
+"src": "ADV",
+"desc": "Marketed toward living tourists in Pact Port, these festive dolls are fashioned in the likenesses of prominent bone sages, most popularly the media mogul Zo!. Any living creature carrying a bone speaker bobblehead in one hand can speak and understand the Necril language. This does not let them understand codes, language couched in metaphor, and the like unless you can bypass the limitations of a computer-assisted translation app, such as with the Digital Ambassador skill feat."
+},
+{
+"n": "Congealer Incense",
+"cat": "Consumables",
+"sub": "",
+"tr": "Consumable, Magical, Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "300",
+"lvl": "5",
+"sum": "This delicate strand of incense is packaged in a hand-blown glass vial and crafted from…",
+"src": "ADV",
+"desc": "This delicate strand of incense is packaged in a hand-blown glass vial and crafted from petrified wood of centuries-old Eoxian trees, peppered with a tincture of elebrian ashes and enchanted sand from the Deminas Ocean. When exposed to air by breaking the container, the incense bursts into cloying, lavender-scented smoke that sticks to incorporeal creatures and stabilizes their form."
+},
+{
+"n": "Consecrated Keycaps",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Tech",
+"use": "installed in a datapad",
+"bulk": "",
+"price": "50",
+"lvl": "1",
+"sum": "These strange keycaps were left as a gift at the memorial of the deceased anacite,…",
+"src": "ADV",
+"desc": "These strange keycaps were left as a gift at the memorial of the deceased anacite, Tier-99-Professor."
+},
+{
+"n": "Cryoplate",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Magical, Tech, Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "3100",
+"lvl": "7",
+"sum": "Internal magical components, often crafted from cold siccatite or a similar material,…",
+"src": "ADV",
+"desc": "Internal magical components, often crafted from cold siccatite or a similar material, keep the surface of this thin, 1 foot– diameter disc just below the local freezing point of water. Used as the centerpiece of upscale catering set-ups to keep chilly treats or ice sculptures from melting, the cryoplate can also be put to tactical purposes in a pinch."
+},
+{
+"n": "Iovan Ammunition",
+"cat": "Consumables",
+"sub": "Ammunition",
+"tr": "Consumable, Magical, Uncommon",
+"use": "",
+"bulk": "",
+"price": "15",
+"lvl": "2",
+"sum": "Ammunition projectile",
+"src": "ADV",
+"desc": "Ammunition projectile"
+},
+{
+"n": "Iridescent Baton",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Invested, Magical, Tech, Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "2300",
+"lvl": "6",
+"sum": "The prepared interstellar performer keeps contingencies close to hand to distract or…",
+"src": "ADV",
+"desc": "The prepared interstellar performer keeps contingencies close to hand to distract or deter rowdy crowds, aggressive autograph seekers, and stage invaders. The discrete iridescent baton has a flexible nanotech nozzle that creates mundane but entertaining floating soap bubbles of any shape, including not just geometric solids like cubes, pyramids, and dodecahedrons, but also figures like animals and dragons! The iridescent baton grants a +1 item bonus to Performance checks made while incorporating it into your routine."
+},
+{
+"n": "Magefoil Grenade",
+"cat": "Grenades",
+"sub": "",
+"tr": "Consumable, Grenade, Magical, Mental, Tech, Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "10",
+"lvl": "0",
+"sum": "Activate 1 Area Fire Critical Stupefied 1 for 2 rounds These grenades discharge waves of…",
+"src": "ADV",
+"desc": "Activate 1 Area Fire Critical Stupefied 1 for 2 rounds These grenades discharge waves of psychic energy that deal mental damage with a basic Will save save. The burst radius is 5-foot burst, and the mental damage is 1d8."
+},
+{
+"n": "Marrow Paste",
+"cat": "Medical Items",
+"sub": "",
+"tr": "Consumable, Magical",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "60",
+"lvl": "2",
+"sum": "Developed and patented by Eoxian medical conglomerate Nulife, this magenta tincture's…",
+"src": "ADV",
+"desc": "Developed and patented by Eoxian medical conglomerate Nulife, this magenta tincture's metallic odor is reminiscent of fresh blood. When applied to the body of a creature that can benefit from void healing, marrow paste grants fast healing 1 for 1 minute."
+},
+{
+"n": "Multithreaded Carcanet",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Invested, Magical, Rare, Tech",
+"use": "worn",
+"bulk": "L",
+"price": "6750",
+"lvl": "9",
+"sum": "The large jewels that make up this showy necklace are etched with intricate circuitry…",
+"src": "ADV",
+"desc": "The large jewels that make up this showy necklace are etched with intricate circuitry that activates when worn against the body. The circuits can take on some of a wearer's cognitive load, increasing the speed of their thoughts. The multithreaded carcanet makes your reasoning more efficient, granting you a +2 item bonus to Computers checks."
+},
+{
+"n": "Petroleum Bravery",
+"cat": "Consumables",
+"sub": "",
+"tr": "Consumable, Rare",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "120",
+"lvl": "3",
+"sum": "Activate 1 (manipulate) This strange green slime is applied to the chest, where it seeps…",
+"src": "ADV",
+"desc": "Activate 1 (manipulate) This strange green slime is applied to the chest, where it seeps into the heart and bolsters your courage. For 1 hour after applying petroleum bravery, you have resistance 2 to mental and spirit damage. A tin of petroleum bravery has six uses before it's emptied. Effect: Petr"
+},
+{
+"n": "Pow! Ammunition",
+"cat": "Consumables",
+"sub": "Ammunition",
+"tr": "Consumable, Magical, Uncommon",
+"use": "",
+"bulk": "",
+"price": "15",
+"lvl": "2",
+"sum": "Ammunition projectile",
+"src": "ADV",
+"desc": "Ammunition projectile"
+},
+{
+"n": "Shredskin",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Invested, Magical, Uncommon",
+"use": "worn",
+"bulk": "L",
+"price": "800",
+"lvl": "4",
+"sum": "This slate-gray garment ripples with necromantic energy.",
+"src": "ADV",
+"desc": "This slate-gray garment ripples with necromantic energy. When worn properly, this magical bodysuit transforms the appearance of a living creature into that of an undead creature and grants a +1 item bonus to Stealth checks. Duration 1 minute (see text)"
+},
+{
+"n": "Skull of Yore",
+"cat": "Magic Items",
+"sub": "",
+"tr": "Invested, Magical, Uncommon",
+"use": "other",
+"bulk": "L",
+"price": "250",
+"lvl": "1",
+"sum": "This yellowing skull gazes back at you with an unreadable rictus smile.",
+"src": "ADV",
+"desc": "This yellowing skull gazes back at you with an unreadable rictus smile. When held or worn as an accessory, this magical talisman grants a +1 item bonus to Recall Knowledge checks to identify undead."
+},
+{
+"n": "Szynegation Grenade",
+"cat": "Grenades",
+"sub": "",
+"tr": "Acid, Consumable, Grenade, Magical, Tech, Uncommon",
+"use": "held in 1 hand",
+"bulk": "L",
+"price": "10",
+"lvl": "0",
+"sum": "Activate 1 Area Fire Whether crafted from genuine szynegator components or synthetic…",
+"src": "ADV",
+"desc": "Activate 1 Area Fire Whether crafted from genuine szynegator components or synthetic imitations, these grenades mimic some of the effects of the Swarm creature while dealing damage like its acidic blood. Szynegation grenades deal the listed amount of persistent acid damage with a basic Reflex save S"
+},
+{
+"n": "Tracking Module",
+"cat": "Upgrades",
+"sub": "Weapon Upgrades",
+"tr": "Magical, Tech, Uncommon",
+"use": "installed in a weapon",
+"bulk": "",
+"price": "3600",
+"lvl": "7",
+"sum": "The tracking module embeds a specific magical signature on wounds inflicted by the weapon.",
+"src": "ADV",
+"desc": "The tracking module embeds a specific magical signature on wounds inflicted by the weapon. You can attempt to Track a target damaged by your weapon, substituting an Arcana ([[/act track skill=arcana]]), Nature ([[/act track skill=nature]]), Occultism ([[/act track skill=occultism]]), or Religion ([[/act track skill=religion]]) check for the Survival check. Much like Tracking with Survival, this must take place somewhere the target has been and follow the trail; it doesn't allow anyone to find the target from a distance. The magical signature wears off after 1 week."
+},
+{
+"n": "Xenodruid's Survival Kit",
+"cat": "Adventuring Gear",
+"sub": "",
+"tr": "Uncommon",
+"use": "held in 1 hand",
+"bulk": "",
+"price": "50",
+"lvl": "5",
+"sum": "This condensed kit contains miniature models of a fishing rod, fine mesh net, shovel,…",
+"src": "ADV",
+"desc": "This condensed kit contains miniature models of a fishing rod, fine mesh net, shovel, pick, wire cage, glass cage, and sample vials. When any item is removed from the kit, it expands into a full-sized version."
+}
+],
+"grades": {
+"w": [
+[
+"Blockthrower",
+[
+[
+"Commercial",
+0,
+50,
+1,
+1,
+0
+],
+[
+"Tactical",
+2,
+400,
+1,
+1,
+1
+],
+[
+"Advanced",
+4,
+1050,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10050,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20050,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100050,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400050,
+4,
+4,
+3
+]
+]
+],
+[
+"Ivory Chompers",
+[
+[
+"Commercial",
+0,
+20,
+1,
+1,
+0
+],
+[
+"Tactical",
+2,
+370,
+1,
+1,
+1
+],
+[
+"Advanced",
+4,
+1020,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10020,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20020,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100020,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400020,
+4,
+4,
+3
+]
+]
+],
+[
+"Raptorial Edge",
+[
+[
+"Superior",
+11,
+14000,
+2,
+2,
+2
+],
+[
+"Elite",
+13,
+24000,
+3,
+3,
+2
+],
+[
+"Ultimate",
+17,
+104000,
+3,
+3,
+3
+],
+[
+"Paragon",
+20,
+404000,
+4,
+4,
+3
+]
+]
+],
+[
+"Replica Zo! Microphone",
+[
+[
+"Commercial",
+0,
+60,
+1,
+1,
+0
+],
+[
+"Tactical",
+2,
+410,
+1,
+1,
+1
+],
+[
+"Advanced",
+4,
+1060,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10060,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20060,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100060,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400060,
+4,
+4,
+3
+]
+]
+],
+[
+"Shobhad Longrifle",
+[
+[
+"Commercial",
+0,
+200,
+1,
+0,
+0
+],
+[
+"Tactical",
+2,
+550,
+1,
+0,
+1
+],
+[
+"Advanced",
+4,
+1200,
+2,
+1,
+1
+],
+[
+"Superior",
+10,
+10200,
+2,
+1,
+2
+],
+[
+"Elite",
+12,
+20200,
+3,
+2,
+2
+],
+[
+"Ultimate",
+16,
+100200,
+3,
+2,
+3
+],
+[
+"Paragon",
+19,
+400200,
+4,
+3,
+3
+]
+]
+],
+[
+"Vertebralis Thorn",
+[
+[
+"Commercial",
+0,
+30,
+1,
+1,
+0
+],
+[
+"Tactical",
+2,
+380,
+1,
+1,
+1
+],
+[
+"Advanced",
+4,
+1030,
+2,
+2,
+1
+],
+[
+"Superior",
+10,
+10030,
+2,
+2,
+2
+],
+[
+"Elite",
+12,
+20030,
+3,
+3,
+2
+],
+[
+"Ultimate",
+16,
+100030,
+3,
+3,
+3
+],
+[
+"Paragon",
+19,
+400030,
+4,
+4,
+3
+]
+]
+]
+],
+"a": [
+[
+"Petrified Bark",
+[
+[
+"Commercial",
+1,
+0,
+1,
+4,
+0
+],
+[
+"Tactical",
+6,
+1600,
+2,
+5,
+0
+],
+[
+"Advanced",
+9,
+5000,
+2,
+5,
+1
+],
+[
+"Superior",
+12,
+14000,
+3,
+6,
+1
+],
+[
+"Elite",
+15,
+45000,
+3,
+6,
+2
+],
+[
+"Ultimate",
+19,
+240000,
+4,
+7,
+2
+],
+[
+"Paragon",
+20,
+700000,
+4,
+7,
+3
+]
+]
+]
+],
+"s": [],
+"g": [
+[
+"Congealer Incense",
+[
+[
+"Commercial",
+5,
+300,
+""
+],
+[
+"Tactical",
+10,
+2000,
+""
+],
+[
+"Advanced",
+15,
+13000,
+""
+]
+]
+],
+[
+"Magefoil Grenade",
+[
+[
+"Commercial",
+0,
+10,
+"Critical Stupefied 1 for 2 rounds The burst radius is 5 feet, and the mental damage is 1d8."
+],
+[
+"Tactical",
+2,
+80,
+"Critical stupefied 1 for 2 rounds The burst radius is 10 feet, and the mental damage is 2d8."
+],
+[
+"Advanced",
+4,
+120,
+"Critical Stupefied 2 for 2 rounds, then stupefied 1 for 2 rounds The burst radius is 15 feet, and the mental damage is 3d8."
+],
+[
+"Superior",
+10,
+1500,
+"Critical Stupefied 2 for 4 rounds The burst radius is 15 feet, and the mental damage is 8d8."
+],
+[
+"Elite",
+12,
+3000,
+"Critical Stupefied 3 for 2 rounds, then stupefied 2 for 2 rounds The burst radius is 15 feet, and the mental damage is 10d8."
+],
+[
+"Ultimate",
+16,
+13000,
+"Critical Stupefied 3 for 4 rounds The burst radius is 20 feet, and the mental damage is 12d8."
+],
+[
+"Paragon",
+19,
+50000,
+"Critical Stupefied 4 for 2 rounds, then stupefied 3 for 2 rounds The burst radius is 20 feet, and the mental damage is 14d8."
+]
+]
+],
+[
+"Marrow Paste",
+[
+[
+"Commercial",
+2,
+60,
+""
+],
+[
+"Tactical",
+6,
+300,
+"When applied to the body of a creature that can benefit from void healing, marrow paste grants fast healing 3 for 1 minute."
+],
+[
+"Advanced",
+10,
+2000,
+"When applied to the body of a creature that can benefit from void healing, marrow paste grants fast healing 5 for 1 minute."
+],
+[
+"Superior",
+17,
+20000,
+"When applied to the body of a creature that can benefit from void healing, marrow paste grants fast healing 10 for 1 minute."
+]
+]
+],
+[
+"Shredskin",
+[
+[
+"Commercial",
+4,
+800,
+""
+],
+[
+"Tactical",
+9,
+6000,
+"When worn properly, this magical bodysuit transforms the appearance of a living creature into that of an undead creature and grants a +2 item bonus to Stealth checks. Activate—Necrotize 2 (manipulate) Frequency once per day Duration 10 minutes (see text) Effect The shredskin transforms your appearance into an undead version of yourself. After the normal duration of this ability ends, you can exten"
+],
+[
+"Advanced",
+15,
+55000,
+"When worn properly, this magical bodysuit transforms the appearance of a living creature into that of an undead creature and grants a +3 item bonus to Stealth checks. Activate—Necrotize 2 (manipulate) Frequency once per day Duration 1 hour (see text) Effect The shredskin transforms your appearance into an undead version of yourself. After the normal duration of this ability ends, you can extend it"
+]
+]
+],
+[
+"Szynegation Grenade",
+[
+[
+"Commercial",
+0,
+10,
+"The burst radius is 5 feet, and the acid damage is 0d6."
+],
+[
+"Tactical",
+2,
+80,
+"The burst radius is 10 feet, and the acid damage is 0d6."
+],
+[
+"Advanced",
+4,
+120,
+"The burst radius is 10 feet, and the acid damage is 0d6."
+],
+[
+"Superior",
+10,
+1500,
+"The burst radius is 15 feet, and the acid damage is 0d6."
+],
+[
+"Elite",
+12,
+3000,
+"The burst radius is 15 feet, and the acid damage is 0d6."
+],
+[
+"Ultimate",
+16,
+13000,
+"The burst radius is 20 feet, and the acid damage is 0d6."
+],
+[
+"Paragon",
+19,
+50000,
+"The burst radius is 20 feet, and the acid damage is 0d6."
+]
+]
+]
+]
+},
+"gx": {
+"Atraxid Jewelry": {
+"k": "g",
+"fx": [
+{
+"sit": [
+[
+"Diplomacy",
+2,
+"circumstance, in some situations — Atraxid Jewelry"
+]
+]
+}
+]
+},
+"Consecrated Keycaps": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "2",
+"t": "Idle Typing — (concentrate)",
+"f": "once per day",
+"uses": 1
+}
+}
+]
+},
+"Cryoplate": {
+"k": "g",
+"fx": [
+{
+"act": {
+"a": "1",
+"t": "Flash Freezer Trap — (manipulate)",
+"f": "once per day",
+"uses": 1
+}
+}
+]
+},
+"Iridescent Baton": {
+"k": "g",
+"fx": [
+{
+"sk": {
+"Performance": 1
+},
+"act": {
+"a": "2",
+"t": "Ephemeral Creation — You create a piece of bubble art in a 5-foot cube adjacent to you that lasts for 1 round and provides lesser cover. You can then [[/act create-a-diversion]] as part of this activation. If a creature interacts with the bubble art in any way, it pops, ending the"
+},
+"acts2": [
+{
+"a": "2",
+"t": "Containment Bubble — (manipulate)",
+"f": "once per day",
+"uses": 1
+}
+]
+}
+]
+},
+"Multithreaded Carcanet": {
+"k": "g",
+"fx": [
+{
+"sit": [
+[
+"Computers",
+2,
+"circumstance — Multithreaded Carcanet"
+]
+],
+"act": {
+"a": "1",
+"t": "Multitask Recall — (concentrate)",
+"f": "once per 10 minutes"
+}
+}
+]
+},
+"Shredskin": {
+"k": "g",
+"fx": [
+{
+"sk": {
+"Stealth": 1
+},
+"act": {
+"a": "2",
+"t": "Necrotize — (manipulate) Duration 1 minute (see text)",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"sk": {
+"Stealth": 2
+},
+"act": {
+"a": "2",
+"t": "Necrotize — (manipulate) Duration 10 minutes (see text)",
+"f": "once per day",
+"uses": 1
+}
+},
+{
+"sk": {
+"Stealth": 3
+},
+"act": {
+"a": "2",
+"t": "Necrotize — (manipulate) Duration 1 hour (see text)",
+"f": "once per day",
+"uses": 1
+}
+}
+]
+},
+"Tracking Module": {
+"k": "w",
+"fx": [
+{}
+]
+}
+},
+"cons": {
+"Magefoil Grenade": {
+"save": "Will",
+"basic": 1,
+"dmgT": "mental"
+},
+"Szynegation Grenade": {
+"save": "Reflex",
+"basic": 1,
+"dmgT": "acid"
+}
+},
+"rules": {
+"Atraxid Jewelry": "<p>You have an eye for the ideal jewelry needed for any occasion. In 10 minutes, you can craft the perfect accessories for one creature for one social event. The accessories confer a +2 item bonus to Diplomacy checks to Make an Impression at that event. A creature can only have one set of accessories per day, and they go out of style after 24 hours and can no longer be used. The accessories have negligible monetary value.</p>",
+"Bizarre Keyring": "<p>A handmade figurine of an unknown alien creature dangles from a clunky brass keyring. While holding or carrying the keyring, you gain a +1 item bonus to Occultism checks to Identify Magic and Recall Knowledge, and you can cast the Telekinetic Hand cantrip as an occult innate spell once per day.</p><hr><p><em>Note:</em> The item's Bulk, price and usage are listed according to SFS Rulings and Clarifications.</p>",
+"Blockthrower": "<p>Salvaged from the set of Sabotage Soufflé (a popular cooking competition), these frosty weapons draw liquid from a tank through hypercooling coils to quickly generate gigantic blocks of ice that can be slung at high velocity toward their targets.</p>",
+"Bone Speaker Bobblehead": "<p>Marketed toward living tourists in Pact Port, these festive dolls are fashioned in the likenesses of prominent bone sages, most popularly the media mogul Zo!. Any living creature carrying a bone speaker bobblehead in one hand can speak and understand the Necril language. This does not let them understand codes, language couched in metaphor, and the like unless you can bypass the limitations of a computer-assisted translation app, such as with the Digital Ambassador skill feat.</p>",
+"Congealer Incense": "<p>This delicate strand of incense is packaged in a hand-blown glass vial and crafted from petrified wood of centuries-old Eoxian trees, peppered with a tincture of elebrian ashes and enchanted sand from the Deminas Ocean. When exposed to air by breaking the container, the incense bursts into cloying, lavender-scented smoke that sticks to incorporeal creatures and stabilizes their form.</p><hr><p><strong>Activate—Break Open</strong> ⟦1⟧ (manipulate)</p><p><strong>Duration</strong> 1 minute</p><p><strong>Effect</strong> Purple smoke billows out from the incense in a 5-foot emanation. At the start of each round, this emanation increases by 5 feet (to a maximum of 30 feet). The creature who activated the congealer incense can drop it in a space as a free action, or can continue to carry it with them in 1 hand, thus moving the center of the emanation on that creature's turn. Any incorporeal creature who enters this area or begins their turn inside of it must attempt a DC 19 Fortitude save .</p><hr><p><strong>Critical Success</strong> The creature is unaffected.</p><p><strong>Success</strong> Treat the incorporeal creature's resistances as 4 lower.</p><p><strong>Failure</strong> As success, but the creature loses all immunity to precision damage and treats its resistances as 8 lower.</p><p><strong>Critical Failure</strong> As failure, but the creature is also Stunned 1.</p>",
+"Consecrated Keycaps": "<p>These strange keycaps were left as a gift at the memorial of the deceased anacite, Tier-99-Professor.</p><p><strong>Activate—Idle Typing</strong> ⟦2⟧ (concentrate)</p><p><strong>Frequency</strong> once per day</p><hr><p><strong>Effect</strong> You cast a 1st-rank Implant Data spell.</p>",
+"Cryoplate": "<p>Internal magical components, often crafted from cold siccatite or a similar material, keep the surface of this thin, 1 foot– diameter disc just below the local freezing point of water. Used as the centerpiece of upscale catering set-ups to keep chilly treats or ice sculptures from melting, the cryoplate can also be put to tactical purposes in a pinch.</p><p><strong>Activate—Flash Freezer Trap</strong> ⟦1⟧ (manipulate)</p><p><strong>Frequency</strong> once per day</p><hr><p><strong>Effect</strong> You prime the cryoplate and throw it up to 30 feet, creating a 5-foot radius burst of sudden freezing temperature that makes the area difficult terrain for 1 minute. Any creatures occupying or attempting to move through the affected terrain must attempt a DC 23 Reflex save .</p><hr><p><strong>Critical Success</strong> No effect.</p><p><strong>Success</strong> The target is Suppressed until it leaves the difficult terrain, and for 1 round thereafter.</p><p><strong>Failure</strong> As success, except the target is suppressed for 2 rounds thereafter.</p><p><strong>Critical Failure</strong> As failure, except the target is also knocked Prone.</p>",
+"Iovan Ammunition": "<p><strong>Ammunition</strong> projectile</p><hr><p>Harvested from the Diaspora by Ulrikka Clanholdings, these rocks contain charged particles from the Astral Plane. When forged in a process that is part flint-knapping and part occult communion, skilled artificers can turn shards of these rocks into ammunition capable of harming incorporeal beings. Each piece of Iovan ammunition functions as though the weapon firing it had the <em>ghost killer</em> weapon upgrade. The brittle ammunition deals 0 damage against corporeal targets, as it breaks apart upon impact. Iovan ammunition deals half damage (rounded down) to an incorporeal creature possessing a living creature, making it popular with exorcists throughout the galaxy.</p>",
+"Iridescent Baton": "<p>The prepared interstellar performer keeps contingencies close to hand to distract or deter rowdy crowds, aggressive autograph seekers, and stage invaders. The discrete <em>iridescent baton</em> has a flexible nanotech nozzle that creates mundane but entertaining floating soap bubbles of any shape, including not just geometric solids like cubes, pyramids, and dodecahedrons, but also figures like animals and dragons! The <em>iridescent baton</em> grants a +1 item bonus to Performance checks made while incorporating it into your routine.</p><hr><p><strong>Activate—Ephemeral Creation</strong> ⟦2⟧ (manipulate, water)</p><p><strong>Effect</strong> You create a piece of bubble art in a 5-foot cube adjacent to you that lasts for 1 round and provides lesser cover. You can then Create a Diversion as part of this activation. If a creature interacts with the bubble art in any way, it pops, ending the effect.</p><hr><p><strong>Activate—Containment Bubble</strong>⟦2⟧(manipulate)</p><p><strong>Frequency</strong> once per day</p><hr><p><strong>Effect</strong> You attempt to trap a Large or smaller creature within 30 feet in a sturdy bubble. The creature must attempt a DC 20 Reflex save Save. On a failure, they become trapped in a translucent bubble that blocks attacks, effects, and creatures that would pass through it, including the target; line of sight is unaffected. The bubble has AC 17, 30 Hit Points, and weakness 5 to piercing and slashing damage, and lasts until destroyed.</p>",
+"Ivory Chompers": "<p>Tiny pneumatic pistons hidden inside these ornate dental veneers turn them into deadly weapons. Pioneered by the undead media mogul Zo! for celebrities who need to stay armed and fashionable at all times, ivory chompers provide a last-ditch biting attack against attackers. Special designer versions incorporate custom monogrammed imprints, jewels, and metal plating for the ultimate smile.</p>",
+"Magefoil Grenade": "<p><strong>Activate</strong> ⟦1⟧ Area Fire</p><p><strong>Critical</strong> Stupefied 1 for 2 rounds</p><hr><p>These grenades discharge waves of psychic energy that deal mental damage with a basic Will save .</p><p>The burst radius is 5-foot burst, and the mental damage is 1d8.</p>",
+"Marrow Paste": "<p>Developed and patented by Eoxian medical conglomerate Nulife, this magenta tincture's metallic odor is reminiscent of fresh blood. When applied to the body of a creature that can benefit from void healing, marrow paste grants fast healing 1 for 1 minute.</p>",
+"Multithreaded Carcanet": "<p>The large jewels that make up this showy necklace are etched with intricate circuitry that activates when worn against the body. The circuits can take on some of a wearer's cognitive load, increasing the speed of their thoughts. The <em>multithreaded carcanet</em> makes your reasoning more efficient, granting you a +2 item bonus to Computers checks.</p><p><strong>Activate—Multitask Recall</strong> ⟦1⟧ (concentrate)</p><p><strong>Frequency</strong> once per 10 minutes</p><hr><p><strong>Effect</strong> You Recall Knowledge twice. If you have any special abilities or free actions that would normally be triggered when you Recall Knowledge, you can't use them for these actions.</p>",
+"Petrified Bark": "<p><strong>Note</strong> Petrified heritage only</p><hr><p>Your body is covered in thick, plated bark. Your bark is medium armor in the plate armor group that grants a +4 item bonus to AC, has a Dex cap of +1, a check penalty of –2, a Speed penalty of –5 feet, a Strength value of 16, and has the bulwark, comfort, and exposed traits. You can never wear other armor or remove the bark. You can etch armor runes onto the bark.</p>",
+"Petroleum Bravery": "<p><strong>Activate</strong> ⟦1⟧ (manipulate)</p><hr><p>This strange green slime is applied to the chest, where it seeps into the heart and bolsters your courage. For 1 hour after applying petroleum bravery, you have resistance 2 to mental and spirit damage. A tin of petroleum bravery has six uses before it's emptied.</p><hr><p><em>Note:</em> The item's activation, Bulk, price and usage are listed according to SFS Rulings and Clarifications.</p>",
+"Pow! Ammunition": "<p><strong>Ammunition</strong> projectile</p><hr><p>Invented by Zo! Media prop designers, this special ammunition is designed to explode in a dramatic fanfare fit for a media production without sacrificing any lethality. A weapon loaded with POW! ammunition automatically attempts to Feint targets within its first range increment. Targets of your Feint are Off-Guard against ranged attacks in your first range increment rather than melee attacks, depending on the result of the save.</p>",
+"Raptorial Edge": "<p><strong>Upgrades:</strong> 1</p><hr><p>This macabre weapon integrates still-living biological material from a Krethiskar Swarm component, kept vital by necromancy and power from the weapon's battery. When this <em>superior phase cutlass</em> is powered, it deals mental damage rather than void damage as the szandite crystals within it project a sickly glow that surrounds the blade.</p><p>One of the <em>raptorial edge's</em> upgrade slots has a unique 8th-level upgrade permanently installed with the acid, magical, and tech traits. This upgrade causes the weapon to deal an additional 1d6 acid damage, plus 1d10 persistent acid damage on a critical hit. The upgrade cannot be removed, but it can be improved for 60,000 credits to a 15th-level upgrade. This improvement increases the persistent acid damage on a critical hit to 2d10 and causes all acid damage dealt by the <em>raptorial edge</em> to ignore a target's acid resistance.</p><hr><p><strong>Activate—Mind Slice</strong> ⟦F⟧ (mental)</p><p><strong>Trigger</strong> You critically hit with a Strike with the <em>raptorial edge</em></p><hr><p><strong>Effect</strong> You perceive vague surface thoughts from the target and find out whether its Intelligence is higher than, equal to, or lower than yours, unless the target succeeds at a DC 28 Will save .</p>",
+"Replica Zo! Microphone": "<p><strong>Upgrades</strong> 1</p><hr><p>This ornate replica of the undead superstar's iconic microphone is an officially licensed Zo! Media product. Zo!'s microphone is rumored to be a bone scepter upgraded with the latest technologies to amplify Zo!'s voice for blasting enemies or unruly fans. The replica version possesses similar capabilities and can be used as a professional microphone or a weapon.</p>",
+"Shobhad Longrifle": "<p><strong>Upgrades:</strong> 0</p><hr><p>This martial sniper rifle is the traditional weapon of the shobhad-neh. It comes with a built-in commercial silencer and commercial sniper's scope that must be upgraded separately from the weapon but are integrated into the shobhad longrifle and do not occupy upgrade slots.</p>",
+"Shredskin": "<p>This slate-gray garment ripples with necromantic energy. When worn properly, this magical bodysuit transforms the appearance of a living creature into that of an undead creature and grants a +1 item bonus to Stealth checks.</p><p><strong>Activate—Necrotize</strong> ⟦2⟧ (manipulate)</p><p><strong>Frequency</strong> once per day</p><p><strong>Duration</strong> 1 minute (see text)</p><hr><p><strong>Effect</strong> The <em>shredskin</em> transforms your appearance into an undead version of yourself. Your disguise affects your visual appearance, sound, scent, and all other forms of detection, including lifesense. After the normal duration of this ability ends, you can extend it by 1 more minute by piercing yourself with hooks on the robe, causing you to lose 10 healing Hit Points. The duration can't be extended a second time, and if these Hit Points are healed, the effect ends immediately.</p>",
+"Skull of Yore": "<p>This yellowing skull gazes back at you with an unreadable rictus smile. When held or worn as an accessory, this magical talisman grants a +1 item bonus to Recall Knowledge checks to identify undead.</p>",
+"Szynegation Grenade": "<p><strong>Activate</strong> ⟦1⟧ Area Fire</p><hr><p>Whether crafted from genuine szynegator components or synthetic imitations, these grenades mimic some of the effects of the Swarm creature while dealing damage like its acidic blood. Szynegation grenades deal the listed amount of persistent acid damage with a basic Reflex save Save. If you have access to the critical specialization effect of grenades, a creature that critically fails its saving throw against a szynegation grenade cannot use electronic or telepathic communication and become Dazzled. These effects last as long as an affected creature is taking persistent acid damage from the grenade.</p><p>The burst radius is 5-foot burst, and the persistent acid damage is 1d4.</p>",
+"Tracking Module": "<p>The <em>tracking module</em> embeds a specific magical signature on wounds inflicted by the weapon. You can attempt to Track a target damaged by your weapon, substituting an Arcana (Track), Nature (Track), Occultism (Track), or Religion (Track) check for the Survival check. Much like Tracking with Survival, this must take place somewhere the target has been and follow the trail; it doesn't allow anyone to find the target from a distance. The magical signature wears off after 1 week.</p>",
+"Vertebralis Thorn": "<p><strong>Upgrades</strong> 1</p><hr><p>The vertebralis thorn is a weapon forged in the Corpse Fleet armory, repurposed from the spinal columns of slain enemies and fitted with specialized fiber-optic cables. Corpse Fleet officers favor this weapon, primarily because a ceremonial version is presented to them after their first major conquest, generally created from the spine of a creature they personally killed.</p>",
+"Xenodruid's Survival Kit": "<p>This condensed kit contains miniature models of a fishing rod, fine mesh net, shovel, pick, wire cage, glass cage, and sample vials. When any item is removed from the kit, it expands into a full-sized version.</p><hr><p><em>Note:</em> The item's Bulk, price and usage are listed according to SFS Rulings and Clarifications.</p>"
+},
+"skipped": []
+}
