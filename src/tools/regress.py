@@ -24,7 +24,7 @@ async () => {
   // regression characters use Player Core content only, so new books don't change who they are
   const PCo = o => !o.src || o.src === 'PC';
   const ANCS = Object.keys(ANC).filter(a => PCo(ANC[a])), CLASSES = Object.keys(CLS).filter(k => PCo(CLS[k]));
-  const BGP = BG.filter(PCo), FTP = FT.filter(PCo);
+  const BGP = BG.filter(PCo), FTP = FT.filter(PCo), AP = A.filter(PCo), WP = W.filter(PCo), GP = G.filter(PCo);  // gear: Player Core only, so new books don't shift the picks
   const HES = a => HE.filter(h => h.anc === a && PCo(h)).map(h => h.n);
   const mk = (i, cls, L) => {
     const c = blank(); c.id = 'T' + i; c.upd = 0;
@@ -35,10 +35,10 @@ async () => {
     c.bgPick = (BGP[(i * 7) % BGP.length].boosts || [])[0] || ''; c.bgFree = ATTRS[(i + 3) % 6];
     c.ancFree = [ATTRS[(i + 1) % 6]];
     [5, 10, 15, 20].forEach((lv, j) => { c.lv[lv] = [0, 1, 2, 3].map(k => ATTRS[(i + j + k) % 6]) });
-    const arm = A[(i * 3) % A.length]; c.armor = arm.n;
-    const ws = [W[(i * 5) % W.length], W[(i * 11 + 3) % W.length]];
+    const arm = AP[(i * 3) % AP.length]; c.armor = arm.n;
+    const ws = [WP[(i * 5) % WP.length], WP[(i * 11 + 3) % WP.length]];
     c.weapons = [{n: 'Fist', pot: 0, str: 0}].concat(ws.map(w => { const gt = grades('w', w.n); return {n: w.n, pot: 0, str: 0, grade: gt ? gt[Math.min(i % 3, gt.length - 1)][0] : ''} }));
-    c.gear = [G[(i * 13) % G.length], G[(i * 17 + 5) % G.length], G[(i * 19 + 9) % G.length]].map(g => ({n: g.n, qty: 1 + (i % 3), bulk: g.bulk || '', note: '', eq: true, inv: true}));
+    c.gear = [GP[(i * 13) % GP.length], GP[(i * 17 + 5) % GP.length], GP[(i * 19 + 9) % GP.length]].map(g => ({n: g.n, qty: 1 + (i % 3), bulk: g.bulk || '', note: '', eq: true, inv: true}));
     c.skills = {}; SKILLS.forEach(([s], j) => { if ((i + j) % 3 === 0) c.skills[s] = 1 + ((i + j) % (L >= 7 ? 3 : 2)) });
     // fill every feat slot with the first feat that fits (deterministic)
     c.srcOff = SOURCES.map(x => x[0]).filter(k => k !== 'PC');  // pure Player Core characters
@@ -139,8 +139,8 @@ BOOKS_JS = r"""
   if (typeof PHASE1 !== 'undefined' || DATA.ANCX) {
     // ---- Phase 1: Galactic Ancestries + Galaxy Guide ----
     const mk = (anc, he, L) => { const x = norm(blank()); x.id = 'P1'; x.ancestry = anc; x.heritage = he || ''; x.level = L || 1; x.cls = 'Soldier'; x.sub = 'Armor Storm'; store.chars.P1 = x; store.cur = 'P1'; return x };
-    const newA = Object.keys(ANC).filter(a => ANC[a].src && a !== 'Testling');
-    ok('34 new ancestries', newA.length === 34);
+    const newA = Object.keys(ANC).filter(a => ANC[a].src && ANC[a].src !== 'TC' && a !== 'Testling');
+    ok('34 new ancestries (Galactic Ancestries + Galaxy Guide)', newA.length === 34);
     let bad = [];
     newA.forEach(a => [1, 5].forEach(L => { HE.filter(h => h.anc === a.toLowerCase()).forEach(h => { const x = mk(a, h.n, L); try { const r = calc(x); if (!(r.hpMax > 0) || !(r.speed >= 0)) bad.push(a + '/' + h.n + ' calc');
       ['build', 'sheet', 'feats', 'spells'].forEach(tt => { tab = tt; renderNow() }); featSlots(x).filter(s => s.t === 'Ancestry').forEach(s => { if (!FT.some(f => featFits(f, s, x))) bad.push(a + ' no ancestry feats') }) } catch (e) { bad.push(a + '/' + h.n + ': ' + e.message) } }) }));
@@ -351,6 +351,36 @@ BOOKS_JS = r"""
     ok('Familiar: 4 abilities with Enhanced Familiar, AC and saves are yours, HP 5/level + Tough', X.n === 4 && X.ac === calc(t2).ac && X.will === calc(t2).will && X.hp === 7 * 8 && X.spd.fly === 25);
     ok('Print and Word text include the companion', compText(t2, calc(t2)).includes('Familiar') && compText(a, calc(a)).includes('Shotalashu'));
     ok('Old save without comp loads with the companion tab working', (() => { const o = JSON.parse(JSON.stringify(t2)); delete o.comp; const n = norm(o); store.chars.P3 = n; store.cur = 'P3'; tab = 'companion'; renderNow(); return document.getElementById('main').innerHTML.includes('Familiar') })());
+
+    // ---- Phase 5: Tech Core origins, archetypes and gear ----
+    ok('Tech Core ancestries: Living Hologram, SRO, Verthani', ['Living Hologram', 'SRO', 'Verthani'].every(a => ANC[a] && ANC[a].src === 'TC'));
+    ok('Cyborg is a versatile heritage', (byName(HE, 'Cyborg') || {}).anc === 'versatile');
+    let o5 = mk3('Soldier', 'Armor Storm', 5); o5.ancestry = 'SRO'; o5.heritage = 'Medic SRO';
+    ok('SRO: 8 HP ancestry, 25 ft', calc(o5).hpMax > 0 && ANC.SRO.hp === 8 && calc(o5).speed === 25);
+    ok('Seven Tech Core archetypes', ['Augmented', 'Grenadier', 'Junkomancer', 'Nanocyte', 'Pharmacologist', 'Shield Ace', 'Vehicle Pilot'].every(k => ARCH[k] && ARCH[k].feats.length > 4));
+    o5 = mk3('Envoy', 'From the Front', 4); o5.feats[featSlots(o5).find(x => x.t === 'Class' && x.l === 2).id] = 'Shield Ace Dedication';
+    ok('Shield Ace Dedication grants Shield Block and Quick Repair', hasFeat(o5, 'Shield Block') && hasFeat(o5, 'Quick Repair'));
+    o5.feats[featSlots(o5).find(x => x.t === 'Class' && x.l === 2).id] = 'Augmented Dedication'; ok('Augmented Dedication: implant limit 6', itemFx(o5).implMax === 6 && hasFeat(o5, 'Augmented Body'));
+    o5.feats[featSlots(o5).find(x => x.t === 'Class' && x.l === 2).id] = 'Vehicle Pilot Dedication'; ok('Vehicle Pilot Dedication: Piloting expert', skillRank(o5, 'Piloting') === 2);
+    ok('Tech Core gear imported: 50 weapons, 21 armor, 13 shields', W.filter(w => w.src === 'TC').length === 50 && A.filter(w => w.src === 'TC').length === 21 && S.filter(w => w.src === 'TC').length === 13);
+    ok('Weapon grade rows follow the improvement table', JSON.stringify(grades('w', 'Atomic Spear')[2]) === JSON.stringify(['Advanced', 4, 1025, 2, 2, 1]));
+    ok('Specific weapon starts at its own grade', grades('w', 'Adhesive Dispenser')[0][0] === 'Advanced');
+    ok('Armor upgrade slots from the item (Sensory Amplification Suit 1)', byName(A, 'Sensory Amplification Suit').upg === '1');
+    o5 = mk3('Soldier', 'Armor Storm', 10); o5.weapons = [{n: 'Voltaic Rifle', grade: 'Advanced', up: [{n: 'Acid Module', g: 'Commercial'}]}];
+    ok('Imported weapon upgrade adds damage (Acid Module +1d6 acid)', (() => { tab = 'sheet'; renderNow(); return document.getElementById('main').innerText.includes('1d6 acid') })());
+    o5.gear = [{n: 'Claws', grade: 'Commercial', eq: true}, {n: 'Tremor Soles', eq: true}, {n: 'Fins', grade: 'Tactical', eq: true}];
+    let F5 = itemFx(o5);
+    ok('Augmentation Strike (Claws) and implant count', allStrikes(o5, F5).some(x => x.w.n === 'Claw') && F5.impl === 3);
+    ok('Hand-tabled effects: tremorsense, swim 30', F5.sense.some(x => /Tremorsense/.test(x.t)) && F5.speeds.some(x => x.k === 'Swim' && x.v === 30));
+    o5.armor = 'Second Skin'; o5.armorUp = [{n: 'Adrenal Autoinjectors', g: 'Tactical'}]; o5.armorGrade = 'Advanced';
+    ok('Armor upgrade activation with uses (Adrenal Autoinjectors twice a day)', itemFx(o5).acts.some(a => a.uses === 2 && /Inject Adrenaline/.test(a.t)));
+    o5.gear = [{n: 'Corrosive Grenade', grade: 'Tactical', qty: 2}]; tab = 'sheet'; renderNow(); useItem(o5, calc(o5), 0);
+    ok('Tech Core grenade Use: 10-foot burst, basic Reflex, 2d8 acid', /Corrosive Grenade \(Tactical\) — 10-foot burst: creatures attempt a basic Reflex save/.test(document.body.innerText) && /damage \(acid\) 2d8/.test(document.body.innerText)); closeModal();
+    o5.gear = [{n: 'Antitoxin', grade: 'Advanced', qty: 1}]; renderNow(); useItem(o5, calc(o5), 0); closeModal && closeModal();
+    ok('Medical item timed effect (Antitoxin +3 vs poisons)', (ch().fxOn || []).some(e => e.n === 'Antitoxin') && itemFx(ch()).sit.some(x => x.s === 'Fortitude' && x.v === 3));
+    o5 = mk3('Technomancer', 'DPS++', 5); o5.feats[featSlots(o5).find(x => x.t === 'Class' && x.l === 2).id] = 'Junkomancer Dedication';
+    ok('Junkomancer: junk spells in the spell pickers', (() => { tab = 'spells'; renderNow(); return document.getElementById('main').innerHTML.includes('value="Junkbot"') || document.getElementById('main').innerHTML.includes('value="Junk Armor"') })());
+    o5.srcOff = ['TC']; tab = 'comp'; renderNow(); ok('Tech Core off hides Tech Core gear from pickers', (() => { const x = norm(blank()); x.srcOff = ['TC']; return !keep(x, W, '').some(w => w.src === 'TC') })());
   }
   return R;
 }

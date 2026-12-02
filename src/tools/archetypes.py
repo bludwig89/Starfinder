@@ -50,6 +50,18 @@ def main():
         fs.sort()
         ded = next(n for _, n in fs if n.endswith('Dedication'))
         out[cl] = {'ded': ded, 'feats': [ded] + [n for _, n in fs if n != ded], 'add': [], 'mc': cl if cl in CLASSES else ''}
+    # other archetypes with no journal page yet (Tech Core: Augmented, Grenadier, Junkomancer, Nanocyte, Pharmacologist, Shield Ace, Vehicle Pilot)
+    have = {v['ded'] for v in out.values()}
+    for d in sorted(glob.glob(str(PACKS / 'sf2e' / 'feats' / 'archetype' / '*'))):
+        if d.endswith('multiclass-archetypes'): continue
+        fs = []
+        for f in glob.glob(d + '/**/*.json', recursive=True):
+            j = json.load(open(f, encoding='utf-8'))
+            fs.append((j['system']['level']['value'], j['name']))
+        ded = next((n for _, n in sorted(fs) if n.endswith(' Dedication')), None)
+        if not ded or ded in have: continue
+        fs.sort()
+        out[ded[:-len(' Dedication')]] = {'ded': ded, 'feats': [ded] + [n for _, n in fs if n != ded], 'add': [], 'mc': ''}
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=0, sort_keys=True)
     for k, v in out.items():
         print(f"{k}: {len(v['feats'])} feats, additional {v['add']}{' (multiclass)' if v['mc'] else ''}")

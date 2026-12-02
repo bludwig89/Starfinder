@@ -144,3 +144,6 @@ Source: Foundry sf2e ancestries/heritages/feats packs (Player Core entries). Cod
   - Senses: Sensitive Antennae thoughtsense.
 - Display: other Speeds show under the Speed box and in Special movement, as well as in print and Word. Senses drop low-light vision when darkvision is present. Size uses the heritage size.
 - Not modeled: choice-based trainings (Skilled Human, Renewed Android), the rule that a heritage skill you already have becomes a free choice, conditional bonuses (shown as notes), and Damaya/Korasha's "free boost can't also be…" check.
+
+## Tech Core gear (built Dec 1 — expansion Phase 5)
+Book gear comes from `src/tools/import_gear.py` instead of hand tables: rule elements and "Activate" blocks give each grade's effect (`DATA.GX`), merged into UPG (armor/weapon upgrades, installable) and GFX (worn, implanted, invested items) only where no hand-written Player Core entry exists. Items whose effect is only in their text are hand-tabled in template.html (Extradimensional Cavity, Fins, Spinal Struts, Tremor Soles, Universal Translation App, Spell Server of the Streamer, plus notes). Grenades get CONS entries (save, basic, damage type) from Foundry; medical items with timed effects are hand-tabled. Details: sheet-build-notes.md → "Tech Core origins, archetypes and gear".

@@ -177,6 +177,7 @@ def fx_of(item, depth=0):
             for t in (r.get('type') if isinstance(r.get('type'), list) else [r.get('type')]):
                 o['res'].append([t, f])
         elif k == 'CreatureSize':
+            if '{' in str(r.get('value')): full = False; continue   # a choice (e.g. SRO size), left to the text
             o['size'] = SIZE.get(str(r.get('value')).lower(), title(r.get('value')))
         elif k == 'ActiveEffectLike':
             p, v = r.get('path', ''), r.get('value')

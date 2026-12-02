@@ -116,7 +116,15 @@ for v in INNX.values():
 _ftn = {f['n'] for f in FT}
 ARCH = {k: dict(v, feats=[n for n in v['feats'] if n in _ftn], add=[x for x in v['add'] if x[1] in _ftn])
         for k, v in json.load(open(D/'archetypes.json', encoding='utf-8')).items() if v['ded'] in _ftn}
-data = dict(W=W, A=A, S=S, G=G, SP=SP, FT=FT, BG=BG, HE=HE, ANCX=ANCX, FXD=FXD, LANGX=LANGX, INNX=INNX, STDF=STDF, ARCH=ARCH, PLANG=PLANG, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=json.load(open(D/'grades.json', encoding='utf-8')), ACTS=ACTS, RULES=RULES, CF=json.load(open(D/'classfeat.json', encoding='utf-8')))
+# book gear (tools/import_gear.py → data/gear/<CODE>.json): weapons, armor, shields, items, grade rows, item effects
+GRADESD = json.load(open(D/'grades.json', encoding='utf-8'))
+GX, CONSX = {}, {}
+for f in sorted((D/'gear').glob('*.json')):
+    gb = json.load(open(f, encoding='utf-8'))
+    W += gb['W']; A += gb['A']; S += gb['S']; G += gb['G']
+    for k in ('w', 'a', 's', 'g'): GRADESD[k].update({n: rows for n, rows in gb['grades'][k] if n not in GRADESD[k]})
+    GX.update(gb['gx']); CONSX.update(gb['cons'])
+data = dict(W=W, A=A, S=S, G=G, GX=GX, CONSX=CONSX, SP=SP, FT=FT, BG=BG, HE=HE, ANCX=ANCX, FXD=FXD, LANGX=LANGX, INNX=INNX, STDF=STDF, ARCH=ARCH, PLANG=PLANG, DESC=json.load(open(D/'desc.json', encoding='utf-8')), GRADES=GRADESD, ACTS=ACTS, RULES=RULES, CF=json.load(open(D/'classfeat.json', encoding='utf-8')))
 js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 tpl = open(pathlib.Path(__file__).parent/'template.html', encoding='utf-8').read()
 out = tpl.replace('/*__DATA__*/null', js)

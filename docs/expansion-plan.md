@@ -1,6 +1,6 @@
 # Expanding beyond Player Core — plan and progress
 
-Status (Dec 1, 2026): **Phase 4 done and verified — waiting for Ben's approval to start Phase 5.**
+Status (Dec 1, 2026): **Phase 5 done and verified — waiting for Ben's approval to start Phase 6.**
 
 | Phase | Status |
 |---|---|
@@ -9,8 +9,8 @@ Status (Dec 1, 2026): **Phase 4 done and verified — waiting for Ben's approval
 | 2 — Archetypes (standard rules) | **Done Dec 1** (see "Phase 2 — as built") |
 | 3 — Mechanic and Technomancer | **Done Dec 1** (see "Phase 3 — as built") |
 | 4 — Companions | **Done Dec 1** (see "Phase 4 — as built") |
-| 5 — Tech Core gear, ancestries and spells | Next, after approval |
-| 6 — Absalom Station, adventures, Society | — |
+| 5 — Tech Core gear, ancestries and spells | **Done Dec 1** (see "Phase 5 — as built") |
+| 6 — Absalom Station, adventures, Society | Next, after approval |
 | Starship sheet | Not planned for now (Ben, Dec 1): would be a separate page |
 
 Working rule (Ben, Dec 1): finish a phase, run a second verification pass, then pause for approval before the next phase.
@@ -65,6 +65,15 @@ Decision (Ben, Dec 1): standard archetype rules only — no Free Archetype.
 - Mines and turrets stay on the Sheet's Exocortex card from Phase 3 (they aren't companions); their mods are listed there.
 - **Print / Word:** Companion page and section.
 - **Verification (second pass):** 172 targeted checks pass (25 new: tab visibility, drone tiers and customization counts, attributes/HP/AC/saves/Strikes for a burly Powerful drone, mounted weapon, size options, weakness and Grounded, tab contents, Damage/Repair, customization picker, Full rest, superior drone with Wrecker, a specialized deft Racer shotalashu, familiar numbers, Print/Word text, old save without companion data); every companion type at levels 1/4/8/14/20 and every tier renders with no NaN/undefined text; the 31 Player Core regression characters changed only by the new Build checkbox; characters saved by the published Phase 3 build load; screenshots on desktop and phone (Companion tab, customization picker); the Word file opens in python-docx and LibreOffice.
+
+## Phase 5 — as built (Dec 1)
+- **Origins:** Living Hologram, SRO, Verthani (the plan's "virthani"), 19 heritages incl. the Cyborg versatile heritage, 16 backgrounds, the remaining 191 Tech Core feats — all through the Phase 1 pipeline (`import_book.py … TC`).
+- **Archetypes:** the seven Tech Core archetypes, with dedication effects and fixed granted feats (`FGRANT`: Shield Block + Quick Repair, Augmented Body, Serum Crafting, Stunt Maneuver); Augmented raises the implant limit to 6; Junkomancer adds junk spells to the spell pickers.
+- **Gear:** new `import_gear.py` → `data/gear/TC.json`: 50 weapons, 21 armor, 13 shields, 160 items, all with grade rows; item effects read from Foundry rule elements and Activate blocks (skill/situational bonuses, resistances, senses, Speeds, augmentation Strikes, weapon-upgrade damage, item actions with uses per day); 40 armor/weapon upgrades installable; grenade Use; hand-tabled text-only effects and medical timed effects.
+- **Decisions:** vehicles and hoverboards aren't in the Foundry data → Vehicle Pilot's vehicle feats are text; junk magic is handled as spells (the Junkomancer sees junk spells in the pickers); shield upgrade slots aren't needed (Tech Core shields have none in the data); syringe/injection weapons are weapons with the injection trait.
+- **Fixed along the way:** creature-size choices (SRO, living hologram) showed raw template text; ancestry weapon-choice lists ignored the Books row; the regression harness now picks only Player Core gear so new books don't shift its test characters.
+- **Size:** page 3.31 → 3.78 MB.
+- **Verification (second pass):** 191 targeted checks pass (19 new: ancestries, cyborg, archetypes and their granted feats/implant limit/skills, gear counts, grade tables, upgrade slots, imported upgrade damage, augmentation Strike and implant count, hand-tabled effects, armor-upgrade action uses, grenade Use, medical timed effect, junk spells, Books filter); every new heritage at levels 1 and 5 with auto-filled Tech Core feats and every new archetype render with no NaN/undefined text; all 84 weapons/armor/shields and all 160 items (with every upgrade installed) render on the Sheet, Compendium, Print and Word, and every consumable's Use works; the 31 Player Core regression characters changed only by a new internal number (implant limit) and the all-books character's ancestry/background lists and Compendium; characters saved by the published Phase 4 build load; screenshots on desktop and phone (Sheet with Tech Core gear, Install picker, Compendium).
 
 ---
 

@@ -1,6 +1,6 @@
 # Starfinder 2e Character Sheet
 
-An interactive Starfinder Second Edition character sheet (Player Core, Galactic Ancestries, Galaxy Guide, and the Tech Core Mechanic and Technomancer classes and companions) that runs in any browser, works offline, and installs like an app.
+An interactive Starfinder Second Edition character sheet (Player Core, Galactic Ancestries, Galaxy Guide, and Tech Core: Mechanic and Technomancer, companions, ancestries, archetypes and gear) that runs in any browser, works offline, and installs like an app.
 
 **Open the sheet:** https://bludwig89.github.io/Starfinder/
 

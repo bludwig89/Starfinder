@@ -532,7 +532,7 @@ function featRolls(c,R,name){const f=byName(FT,name);const x=f&&f.rl;if(!x)retur
  return out.length?`<div class="frolls">${out.join('')}</div>`:''}
 const eff=t=>t?`<div class="feff"><b>Effect:</b> ${esc(t)}</div>`:'';
 const $=id=>document.getElementById(id);const byName=(arr,n)=>arr.find(x=>x.n===n);
-const DT={B:'Bludgeon',P:'Pierce',S:'Slash',A:'Acid',C:'Cold',E:'Electricity',F:'Fire',So:'Sonic',M:'Mental',V:'Void',Modular:'Modular'};
+const DT={Po:'Poison',Sp:'Spirit',Fo:'Force',Vi:'Vitality',B:'Bludgeon',P:'Pierce',S:'Slash',A:'Acid',C:'Cold',E:'Electricity',F:'Fire',So:'Sonic',M:'Mental',V:'Void',Modular:'Modular'};
 const dtype=t=>String(t||'').replace(/\b(So|Modular|[BPSACEFMV])\b/g,m=>DT[m]||m);
 const dmgTxt=x=>String(x||'').replace(/^(\S+)\s+(.+)$/,(m,d,t)=>d+' '+dtype(t));
 const ACTI={
@@ -671,7 +671,7 @@ const AOPT={'Predatory':[['claw','jaws'],c=>featCount(c,'Predatory')],'Brutal An
 'Ancestral Resistance':[c=>(stdOf(c,'Ancestral Resistance')||{}).res||[],c=>((stdOf(c,'Ancestral Resistance')||{}).res||[]).length>1?featCount(c,'Ancestral Resistance'):0],
  'Ancestral Unarmed Attack':[c=>((stdOf(c,'Ancestral Unarmed Attack')||{}).atk||[]).map(a=>a.n),c=>((stdOf(c,'Ancestral Unarmed Attack')||{}).atk||[]).length>1?featCount(c,'Ancestral Unarmed Attack'):0],
  'Vali Maraquoi':[()=>W.filter(w=>(w.cat==='M'||w.cat==='A')&&/\b(Archaic|Analog)\b/.test(w.tr)).map(w=>w.n).sort(),c=>c.heritage==='Vali Maraquoi'?1:0]};
-function featCount(c,n){const g=c.featGrant||{};return featSlots(c).filter(x=>c.feats[x.id]===n||(g[x.id]===n&&GRANT[c.feats[x.id]])).length+(c.bonusFeats||[]).filter(b=>b===n).length}
+function featCount(c,n){const g=c.featGrant||{};return featSlots(c).filter(x=>c.feats[x.id]===n||(g[x.id]===n&&GRANT[c.feats[x.id]])||((typeof FGRANT!=='undefined'&&FGRANT[c.feats[x.id]])||[]).includes(n)).length+(c.bonusFeats||[]).filter(b=>b===n).length}
 function ancList(c){const L=c.level,an=ANC[c.ancestry]||{},out=[];const o=c.featOpt||{};
  if(ANCB[c.ancestry])out.push([c.ancestry,ANCB[c.ancestry](c,L,an)]);else if(FXD.anc[c.ancestry])out.push([c.ancestry,fxEval(FXD.anc[c.ancestry],L)]);
  if(HERX[c.heritage])out.push([c.heritage,HERX[c.heritage](c,L,an)]);else if(FXD.he[c.heritage])out.push([c.heritage,fxEval(FXD.he[c.heritage],L)]);
@@ -806,6 +806,42 @@ const CONS={
  'Hypopen':{msg:1},'Sprayflesh':{msg:1},'Spell Gem':{spell:1},'Spell Ampoule':{spell:1,amp:1},'Spell Chip':{spell:1,keep:1}};
 const SAVES3=['Fortitude','Reflex','Will'];
 // grenade "Critical …" text = its critical specialization effect (only with grenade critical specialization)
+// junk spells (Tech Core): a Junkomancer adds them to their spell list whatever their tradition
+const JUNKSP=['Junk Armor','Junk Grenade','Junk Restraints','Junk Weapon','Junkbot','Junkify','Scrap Shell','Conjure Junkrod','One with Junk','Wall of Junk'];
+// Tech Core items whose passive effects are only in their text (hand-tabled)
+Object.assign(GFX,{
+ 'Extradimensional Cavity':{fx:()=>({ns:5,sit:[['Stealth',1,'item — Conceal the cavity or its contents']],note:'Works as a commercial null space chamber holding up to 5 Bulk.'})},
+ 'Fins':{fx:i=>({swim:pk([20,30,40,60],i),note:"Deploy with Interact; not in more than light armor or while encumbered."})},
+ 'Spinal Struts':{fx:()=>({encB:1,note:'+1 item bonus to your Fortitude DC against Reposition and Shove.'})},
+ 'Tremor Soles':{fx:i=>({sense:`Tremorsense (${i?'precise':'imprecise'}) 30 ft`})},
+ 'Universal Translation App':{fx:()=>({sit:[['Society',2,'item — Decipher Writing']]})},
+ 'Spell Server of the Streamer':{fx:()=>({sit:[['Computers',1,'item — Access Infosphere by streaming (or roll Performance)']]})},
+ 'Mobility Enhancer (Augmentation)':{fx:(i,o)=>({note:`+${pk([5,10,15],i)}-foot item bonus to the burrow, climb, fly or swim Speed chosen at installation.`})},
+ 'Linguistic Coprocessor':{fx:()=>({note:'Understand (not speak) one more language, changeable during daily preparations.'})},
+ 'Vacuum-Adapted Lungs':{fx:()=>({note:'Hold your breath for 10 minutes and ignore vacuum while you do; acclimated to thin or thick atmosphere (chosen).'})},
+ 'Neck Frill':{fx:()=>({note:'Flare it when you Demoralize: the action is visual instead of auditory and needs no shared language.'})},
+ 'Phasic Limb':{fx:()=>({note:'That hand and its one-handed weapons touch incorporeal things and work as if they had the ghost killer upgrade.'})},
+ 'Vestibular Enhancement':{fx:()=>({note:'When untethered, a DC 15 flat check each round ignores zero-g clumsy and off-guard for 1 minute.'})},
+ 'Necrolung':{fx:()=>({note:"Breathe Eox's atmosphere for 24 hours before it needs flushing."})},
+ 'Lifesuit':{fx:()=>({note:'Basic environmental protection for 10 days (+1 day per battery charge).'})}});
+// Tech Core medical items with timed effects (Use → effect chip until it ends)
+{const gi=r=>Math.max(0,['Commercial','Tactical','Advanced','Superior','Elite','Ultimate','Paragon'].indexOf(r[0]));
+ Object.assign(CONS,{
+ 'Adrenosuppressant Serum':{timed:['1 hour',r=>({sit:[['Will',gi(r)+1,'item; +'+(gi(r)+2)+' against fear']]})]},
+ 'Antibiotic':{timed:['24 hours',r=>({sit:[['Fortitude',pk([1,2,3,4,4],gi(r)),'item, against diseases']]})]},
+ 'Antitoxin':{timed:['6 hours',r=>({sit:[['Fortitude',pk([1,2,3,4,4],gi(r)),'item, against poisons']]})]},
+ 'Coagulant':{timed:['10 minutes',r=>({res:[['persistent bleed',pk([3,5,10,20],gi(r))],['persistent poison',pk([3,5,10,20],gi(r))]]})]},
+ 'Corona Serum':{timed:['1 hour',r=>({res:[['fire',pk([5,10,15,20],gi(r))]],note:`Weakness ${pk([2,5,8,12],gi(r))} to cold; environmental heat is less severe.`})]},
+ 'Blacklight Serum':{timed:['1 hour',()=>({note:'You shed bright light in a 15-foot radius (dim light 15 feet beyond).'})]},
+ 'Antiemetic':{timed:['10 minutes',()=>({note:'Sickened values are reduced by 1.'})]},
+ 'Giantblood Serum':{timed:['5 minutes',()=>({note:'Large (after 1 minute): reach +5 feet; see the item for the rest.'})]}})}
+// book gear effects (tools/import_gear.py): rule elements and activations read from Foundry, one effect per grade.
+// Hand-written Player Core entries above win; imported weapon/armor upgrades become installable.
+{const GX=DATA.GX||{},pick=(a,i)=>a[Math.max(0,Math.min(i||0,a.length-1))]||{};
+ const conv=o=>{const r=Object.assign({},o);if(o.acts2&&o.acts2.length){r.note=[r.note,...o.acts2.map(a=>(a.f?a.f+': ':'')+a.t)].filter(Boolean).join(' ')}delete r.acts2;return r};
+ Object.entries(GX).forEach(([n,x])=>{const it=byName(G,n);if(x.k==='w'||x.k==='a'){if(!UPG[n])UPG[n]={k:x.k,auto:1,fx:i=>conv(pick(x.fx,i))}}
+  else if(!GFX[n])GFX[n]={auto:1,inv:!!(it&&/\bInvested\b/.test(it.tr)),fx:i=>conv(pick(x.fx,i))}});
+ Object.entries(DATA.CONSX||{}).forEach(([n,x])=>{if(!CONS[n])CONS[n]=x})}
 const GRCRIT={'Electromag Grenade':x=>`tech creatures and unattended tech items that critically fail become ${x}`,'Frag Grenade':x=>`creatures that critically fail take ${x}`,'Incendiary Grenade':x=>`creatures that critically fail are knocked ${x} away from the grenade`,'Flash Grenade':x=>`creatures that critically fail are ${x}`};
 const isAug=n=>{const g=byName(G,n);return!!g&&g.cat==='Augmentations'};
 const isApex=n=>{const g=byName(G,n);return!!g&&g.sub==='Apex Augmentations'};
@@ -863,7 +899,7 @@ function itemFx(c){const F={sk:{},sit:[],res:[],sense:[],move:[],notes:[],acts:[
  c.gear.forEach(g=>{if(g.inv)F.invN++});
  // timed consumable effects
  (c.fxOn||[]).forEach((e,j)=>{const k=CONS[e.n];if(k&&k.timed){const r=gRow('g',e.n,e.g)||['','','',''];add(k.timed[1](r),e.n+' ('+k.timed[0]+')','t:'+j,0)}});
- if(F.impl>4)F.warn.push(`${F.impl} implanted augmentations — the limit is 4 (apex augmentations and a few cosmetic ones don't count).`);
+ F.implMax=4+archFxAll(c).implants;if(F.impl>F.implMax)F.warn.push(`${F.impl} implanted augmentations — the limit is ${F.implMax} (apex augmentations and a few cosmetic ones don't count).`);
  if(F.invN>10)F.warn.push(`${F.invN} invested items — you can invest at most 10.`);
  const apx=c.gear.filter(g=>GFX[g.n]&&GFX[g.n].apex&&gearEq(g));if(apx.length>1)F.warn.push(`Only one apex benefit applies: ${apx[0].n} raises ${GFX[apx[0].n].apex}; the others still give their other effects.`);
  const es=ha?ha.up.filter((u,j)=>j<ha.slots&&u.n==='Energy Shielding').map(u=>u.opt||''):[];if(es.length!==new Set(es).size)F.warn.push('Each Energy Shielding upgrade must protect against a different damage type.');
@@ -974,7 +1010,7 @@ function fxCard(c,R){const F=R.F;const L=[];const li=(t,src)=>`<li>${t}${src?` <
   ${T?`<h4>Active effects</h4><div class="chips">${T}</div>`:''}
   ${SIT.length?`<h4>Situational bonuses</h4><ul class="fxl">${SIT.join('')}</ul>`:''}${N.length?`<h4>Notes</h4><ul class="fxl">${N.join('')}</ul>`:''}${L.length?`<h4>Applied to your numbers</h4><ul class="fxl">${L.join('')}</ul>`:''}
   ${A?`<h4>Item actions</h4><ul class="flist fxacts">${A}</ul><p class="mute">Daily uses reset when you take a Full rest.</p>`:''}</div>`}
-function ancChoices(c){const o=c.featOpt||{};const rows=Object.entries(AOPT).map(([n,[opts,cnt]])=>{const k=cnt(c);if(!k)return'';return`<div class="ancch"><span>${esc(n)}${n==='Brutal Anatomy'&&c.heritage==='Warblood Vesk'?' (Warblood Vesk: two)':''}</span>${Array.from({length:k},(_,i)=>`<select class="upopt" id="featOpt.${esc(n)}.${i}" data-k="featOpt.${esc(n)}.${i}" aria-label="${esc(n)} choice ${i+1}">${opt('','choose…',(o[n]||[])[i])}${(typeof opts==='function'?opts(c):opts).map(v=>opt(v,v,(o[n]||[])[i])).join('')}</select>`).join('')}</div>`}).join('');return rows?`<h4>Ancestry choices</h4>${rows}`:''}
+function ancChoices(c){const o=c.featOpt||{};const rows=Object.entries(AOPT).map(([n,[opts,cnt]])=>{const k=cnt(c);if(!k)return'';return`<div class="ancch"><span>${esc(n)}${n==='Brutal Anatomy'&&c.heritage==='Warblood Vesk'?' (Warblood Vesk: two)':''}</span>${Array.from({length:k},(_,i)=>`<select class="upopt" id="featOpt.${esc(n)}.${i}" data-k="featOpt.${esc(n)}.${i}" aria-label="${esc(n)} choice ${i+1}">${opt('','choose…',(o[n]||[])[i])}${(typeof opts==='function'?opts(c):opts).filter(v=>{const w=byName(W,v);return!w||srcOn(c,w)||(o[n]||[])[i]===v}).map(v=>opt(v,v,(o[n]||[])[i])).join('')}</select>`).join('')}</div>`}).join('');return rows?`<h4>Ancestry choices</h4>${rows}`:''}
 function ffBox(c,F){const f=F.ff,st=c.ff||{};const used=+st.used||0;const on=!!st.on;const hp=on?Math.min(+st.hp||0,f.hp):0;
  return`<div class="ffbox${on?' on':''}"><div class="ffh"><b>Force Field</b> <span class="mute">${esc(f.src)} · ${f.hp} HP, regains ${f.rg} each turn${f.dc?` · critical hits become normal hits on a DC ${f.dc} flat check`:''}</span></div>
   <div class="ffrow">${on?`<div class="hpbar ffbar"><i style="width:${hp/f.hp*100}%"></i></div><b>${hp}/${f.hp}</b>`:'<span class="mute">Inactive</span>'}
@@ -1045,7 +1081,9 @@ function attrs(c){const v={Str:0,Dex:0,Con:0,Int:0,Wis:0,Cha:0},log=[];
  [5,10,15,20].forEach(L=>{if(c.level>=L)(c.lv[L]||[]).forEach(boost)});
  ATTRS.forEach(a=>v[a]=Math.floor(v[a])+(+c.adj[a]||0));const ap=apexOf(c);if(ap)v[ap.a]=Math.max(v[ap.a]+1,4);return v}
 function keyAttr(c){const k=CLS[c.cls];if(!k)return'';return k.key.length===1?k.key[0]:(k.key.includes(c.key)?c.key:k.key[0])}
-function hasFeat(c,n){const g=c.featGrant||{};return featSlots(c).some(x=>c.feats[x.id]===n||(g[x.id]===n&&GRANT[c.feats[x.id]]))||(c.bonusFeats||[]).includes(n)}
+function hasFeat(c,n){const g=c.featGrant||{};return featSlots(c).some(x=>c.feats[x.id]===n||(g[x.id]===n&&GRANT[c.feats[x.id]])||(FGRANT[c.feats[x.id]]||[]).includes(n))||(c.bonusFeats||[]).includes(n)}
+// feats that always grant specific feats (Tech Core archetype dedications)
+const FGRANT={'Augmented Dedication':['Augmented Body'],'Pharmacologist Dedication':['Serum Crafting'],'Shield Ace Dedication':['Shield Block','Quick Repair'],'Vehicle Pilot Dedication':['Stunt Maneuver']};
 // feats that raise a save/Perception rank: Canny Acumen (expert, master at 17) and Soldier's Toughness (master Fortitude)
 function featProf(c,key){const out=[];if(c.canny===key&&hasFeat(c,'Canny Acumen'))out.push(['Canny Acumen',c.level>=17?3:2]);if(key==='fort'&&hasFeat(c,"Soldier's Toughness"))out.push(["Soldier's Toughness",3]);if(key==='perception'&&hasFeat(c,'Master Spy'))out.push(['Master Spy',3]);return out}
 function profBase(c,key){const k=CLS[c.cls];if(!k)return 0;let r=k.init[key]||0;k.prog.forEach(([L,keys,rk])=>{if(c.level>=L&&keys.includes(key))r=Math.max(r,rk)});return r}
@@ -1228,14 +1266,21 @@ const ARCHFX={
  'Xenoarchaeologist Dedication':()=>({up:{Society:2,Thievery:2},sit:[['Society',1,'circumstance to Recall Knowledge (and Delve Lore) while Investigating — Xenoarchaeologist Dedication']],note:'Additional Lore for Delve Lore (add it as a Lore).'}),
  'Starfinder Field Agent Dedication':()=>({up:{Society:2},note:'Additional Lore for Starfinder Society Lore (add it as a Lore).'}),
  'AbadarCorp Rep Dedication':()=>({note:'Additional Lore for Business or Corporate Lore (add it as a Lore).'}),
+ 'Augmented Dedication':()=>({implants:2,note:'Implant limit +2 (6 implanted augmentations).'}),
+ 'Grenadier Dedication':c=>({note:`Trained with grenades${c.level>=5?'; expert at 5th level, with grenade critical specialization effects':' (expert at 5th level)'}. You gain the Quick Toss action.`}),
+ 'Junkomancer Dedication':()=>({up:{Crafting:2},note:'Add one common junk spell of a rank you can cast to your spell list, plus one more for each junkomancer feat (note them on the Spells tab).'}),
+ 'Nanocyte Dedication':c=>({note:"Register nanocyte gear during daily preparations: up to one item per nanocyte feat, each with Bulk no greater than your Constitution modifier; it can be stowed inside your body."}),
+ 'Pharmacologist Dedication':()=>({up:{Medicine:2},note:'Medicine instead of Crafting for medical consumables; make four temporary medical consumables (up to your level) during daily preparations.'}),
+ 'Shield Ace Dedication':c=>({note:'Repairing a shield restores additional Hit Points equal to your level.'}),
+ 'Vehicle Pilot Dedication':()=>({up:{Piloting:2},note:'You can turn normally during a 2-action Drive.'}),
  'Mechanic Dedication':c=>({train:['Computers','Crafting'],note:"Custom Rig and Exocortex (no Modify on the exocortex, no exocortex mods); trained in mechanic class DC. If you were already trained in Computers and Crafting, add a skill of your choice in Extra trainings."}),
  'Expert Mechanic':c=>({up:ao(c,'Expert Mechanic')?{[ao(c,'Expert Mechanic')]:2}:{},note:'Expert in mechanic class DC. If you were already expert in Computers and Crafting, raise another trained skill instead.'}),
  "Mechanic's Ingenuity":()=>({note:"Mechanic's Ingenuity at 6th and 14th level: an extra skill increase for Computers or Crafting and an extra Computers or Crafting skill feat (add them by hand)."}),
  'Technomancer Dedication':c=>({note:`Overclock Gear and your programming language's overclock boost${ao(c,'Technomancer Dedication')?' ('+ao(c,'Technomancer Dedication')+')':''}; technomancer archetype spellcasting (Spells tab).`}),
  'Knight of Golarion Dedication':()=>({note:'Trained in two of Golarion Lore, Iomedae Lore or a lost-Golarion culture Lore (add them as Lores).'})};
-function archFxAll(c){const o={train:[],up:{},armor:0,guns:0,bulk:0,notes:[],sit:[]};
+function archFxAll(c){const o={train:[],up:{},armor:0,guns:0,bulk:0,notes:[],sit:[],implants:0};
  Object.keys(ARCHFX).forEach(n=>{if(!hasFeat(c,n))return;const x=ARCHFX[n](c,c.level)||{};(x.train||[]).filter(Boolean).forEach(s=>o.train.push(s));Object.assign(o.up,x.up||{});
-  if(x.armor)o.armor=1;if(x.guns)o.guns=1;o.bulk+=x.bulk||0;if(x.note)o.notes.push([n,x.note]);(x.sit||[]).forEach(s=>o.sit.push(s))});return o}
+  if(x.armor)o.armor=1;if(x.guns)o.guns=1;o.bulk+=x.bulk||0;o.implants+=x.implants||0;if(x.note)o.notes.push([n,x.note]);(x.sit||[]).forEach(s=>o.sit.push(s))});return o}
 // feats that grant feats (Player Core p. 174): the gained feat is chosen under the feat (c.featGrant[slot id]) and counts as one feat for the dedication
 const GRANT={};[['Envoy','Leadership'],['Operative','Gunner'],['Soldier','Soldier Training'],['Solarian','Stellar Attunement'],['Mystic','Mysticism'],['Witchwarper','Distortion'],['Mechanic','Engineering'],['Technomancer','Technomancy']].forEach(([cl,w])=>{
  GRANT['Basic '+w]={cls:cl,max:()=>2};GRANT['Advanced '+w]={cls:cl,max:c=>Math.floor(c.level/2)}});
@@ -1782,7 +1827,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   const wc=weaponCols(w,i,s);const upn=h&&h.hw?'via Hardlight Handwraps':'';const upc=virt?'':upCtl(c,h,upn),upp=virt?'':upPips(c,h,upn);
   const fxl=[s.kick?`<span class="acp" title="Kickback: −2 circumstance penalty to attack rolls unless your Strength is +2 or higher">−2 kickback</span>`:'',s.hw?`<span class="ibt" title="${esc(s.hw.src)}">${esc(s.hw.src)}</span>`:'',...s.notes.map(n=>`<span class="upnote" title="${esc(n.src)}">${esc(n.t)}</span>`),...s.crit.map(n=>`<span class="upnote crit" title="${esc(n.src)}"><b>Crit:</b> ${esc(n.t)}</span>`)].filter(Boolean).join('');
   const exTxt=s.ex.map(e=>` + ${e.d} ${e.t}`).join('');
-  return`<tr class="${virt?'':'hasact'}${s.r?'':' untrow'}"><td><b${s.r?'':' class="untr" title="Untrained in this weapon type — no proficiency bonus"'}>${esc(nm)}</b>${upp}${virt?` <span class="tag" title="From ${esc(w.aug||'')}">${isAug(w.aug)?'augmentation':'ancestry'}</span>`:''}${s.clu?' '+ENCW(R):''}<div class="mute wtype">${wc.type}${s.d.mag?' · '+esc(s.d.mag)+(+s.d.exp>1?', '+esc(s.d.exp)+' per shot':''):''}</div>${wc.tags}${fxl?`<div class="upfx">${fxl}</div>`:''}${upc}</td>
+  return`<tr class="${virt?'':'hasact'}${s.r?'':' untrow'}"><td><b${s.r?'':' class="untr" title="Untrained in this weapon type — no proficiency bonus"'}>${esc(nm)}</b>${upp}${virt?` <span class="tag" title="From ${esc(w.aug||'')}">${(n=>isAug(n)?'augmentation':byName(G,n)?'item':'ancestry')(String(w.aug||'').replace(/ \([^)]*\)$/,''))}</span>`:''}${s.clu?' '+ENCW(R):''}<div class="mute wtype">${wc.type}${s.d.mag?' · '+esc(s.d.mag)+(+s.d.exp>1?', '+esc(s.d.exp)+' per shot':''):''}</div>${wc.tags}${fxl?`<div class="upfx">${fxl}</div>`:''}${upc}</td>
   <td class="num" data-l="1st / 2nd / 3rd">${s.gl?`<div class="mute glnote">Area Fire — no attack roll. Targets save against the grenade (your class DC ${R.classDC}).</div>`:`<div class="atks">${[['1st',s.atk,''],['2nd',s.atk-s.map[0],' (2nd attack)'],['3rd',s.atk-s.map[1],' (3rd attack)']].map(([l,v,x])=>`<div class="atk" title="${l} attack">${R0(nm+x,v)}</div>`).join('')}</div>`}</td><td class="num" data-l="Damage">${s.gl?'<span class="mute">by grenade</span>':`<span class="val">${esc(s.expr)} <span class="mute">${esc(dtype(s.type))}</span></span><button class="die" data-dmg="${esc(s.roll)}" data-lbl="${esc(nm+' damage'+(exTxt?' ('+dtype(s.type)+exTxt+')':''))}"${(m=>m?` data-shot="${i}"`:'')(i>=0&&magOf(wdata(w)))} aria-label="Roll ${esc(nm)} damage" title="Roll ${esc(nm)} damage (${esc(s.roll)})${(m=>m?` — uses ${m.exp} ${esc(m.unit)}`:'')(i>=0&&magOf(wdata(w)))}">${D20}</button>${s.ex.length?`<span class="dmgx">${s.ex.map(e=>`+ ${esc(e.d)} ${esc(e.t)}`).join('<br>')}</span>`:''}`}</td><td class="num" data-l="Range">${wc.range}</td><td class="num" data-l="Hands">${wc.hands}</td><td class="num" data-l="Reload">${wc.reload}</td><td data-l="Ammo">${wc.ammo}</td><td class="num" data-l="Bulk">${esc((s.d&&s.d.bulk)||'—')}</td></tr>${virt?'':`<tr class="actrow"><td colspan="8"><div class="actline"><div class="actl">${!w.custom&&grades('w',w.n)?gradeCtl('w','weapons.'+i+'.grade',w.n,s.gr[0]):''}</div><div class="actr">${w.custom?`<button type="button" class="sm ghost" data-editcw="${i}" title="Change this custom weapon's stats">Edit</button>`:sellBtn('w:'+i,'w',w.n,s.gr&&s.gr[0])}<button class="x sm" data-delw="${i}" aria-label="Remove ${esc(nm)}" title="Drop (no refund)">✕</button></div></div></td></tr>`}`}).join('')||'<tr><td colspan="8" class="mute">No weapons yet — add some on the Gear tab.</td></tr>';
  const bg=byName(BG,c.background),he=byName(HE,c.heritage);
  const featList=featSlots(c).filter(x=>c.feats[x.id]).map(x=>{const f=byName(FT,c.feats[x.id]);const gv=f&&GRANT[f.n]&&(c.featGrant||{})[x.id],ch2=f?(ARCHOPT[f.n]||[]).map((o,i)=>ao(c,f.n,i)?o.label+': '+ao(c,f.n,i):'').filter(Boolean).join('; '):'';
@@ -1833,7 +1878,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <div class="skcount compact money">${[['credits','Credits',c.credits,'cr','Credits'],['upb','UPBs',c.upb,'upb','Universal Polymer Base']].map(([k,l,v,u,t])=>`<div class="skc mon" title="${t}"><label class="skl" for="${k}">${l}</label><span class="skbox">${inp(k,v,'number').replace('<input ','<input data-nostep="1" data-lazy="1" ')}<span>${u}</span></span></div>`).join('')}</div>
    <p class="mute">Bulk: L = light (10 L = 1). Armor, shield, weapons and gear count toward Bulk.</p></div>
   <div class="card tight"><h2>Gear</h2>${(()=>{const F=R.F;const a=[];const box=(l,u,m,t)=>{const st=u>m?'over':u===m?'done':'avail';return`<div class="lim ${st}" title="${t}"><span class="liml">${l}</span><span class="limbox"><b>${u}</b><span>of</span><b>${m}</b></span></div>`};
-  a.push(box('Implants',F.impl,4,"Implanted augmentations (limit 4; apex and cosmetic ones don't count)"));a.push(box('Invested',F.invN,10,'Invested items (limit 10)'));return a.length?`<div class="limrow">${a.join('')}</div>`:''})()}${R.contFree?`<p class="mute">Containers: ${R.contFree} Bulk inside them doesn't count.</p>`:''}${c.gear.length?'<div class="invcols mute"><span>Item</span><span class="cl">Lvl</span><span class="cu">Usage</span><span>Qty</span><span>Bulk</span><span></span></div>':''}<div class="invlist">${c.gear.map((g,i)=>{const gv=grades('g',g.n),gr=gv?gRow('g',g.n,g.grade):null;return`<div class="invrow"><div class="invmain"><span class="invnm"><input id="gear.${i}.n" data-k="gear.${i}.n" value="${esc(g.n)}" aria-label="Item" placeholder="Item">${g.n==='Hardlight Handwraps'?upPips(c,holder(c,'g:'+i),'unarmed attacks'):''}</span>${gearCols(g)}<input id="gear.${i}.qty" data-k="gear.${i}.qty" type="number" value="${esc(g.qty)}" aria-label="Quantity" title="Quantity" class="invq"><input id="gear.${i}.bulk" data-k="gear.${i}.bulk" value="${esc(g.bulk)}" aria-label="Bulk" title="Bulk" placeholder="Bulk" class="invb"><button class="x" data-delg="${i}" aria-label="Remove ${esc(g.n||'item')}" title="Drop (no refund)">✕</button></div>${trTags((byName(G,g.n)||{}).tr)}
+  a.push(box('Implants',F.impl,F.implMax,`Implanted augmentations (limit ${F.implMax}; apex and cosmetic ones don't count)`));a.push(box('Invested',F.invN,10,'Invested items (limit 10)'));return a.length?`<div class="limrow">${a.join('')}</div>`:''})()}${R.contFree?`<p class="mute">Containers: ${R.contFree} Bulk inside them doesn't count.</p>`:''}${c.gear.length?'<div class="invcols mute"><span>Item</span><span class="cl">Lvl</span><span class="cu">Usage</span><span>Qty</span><span>Bulk</span><span></span></div>':''}<div class="invlist">${c.gear.map((g,i)=>{const gv=grades('g',g.n),gr=gv?gRow('g',g.n,g.grade):null;return`<div class="invrow"><div class="invmain"><span class="invnm"><input id="gear.${i}.n" data-k="gear.${i}.n" value="${esc(g.n)}" aria-label="Item" placeholder="Item">${g.n==='Hardlight Handwraps'?upPips(c,holder(c,'g:'+i),'unarmed attacks'):''}</span>${gearCols(g)}<input id="gear.${i}.qty" data-k="gear.${i}.qty" type="number" value="${esc(g.qty)}" aria-label="Quantity" title="Quantity" class="invq"><input id="gear.${i}.bulk" data-k="gear.${i}.bulk" value="${esc(g.bulk)}" aria-label="Bulk" title="Bulk" placeholder="Bulk" class="invb"><button class="x" data-delg="${i}" aria-label="Remove ${esc(g.n||'item')}" title="Drop (no refund)">✕</button></div>${trTags((byName(G,g.n)||{}).tr)}
     ${srcTag(c,byName(G,g.n))}${(byName(G,g.n)||{}).use?`<div class="invus2 mute">Usage: ${esc(byName(G,g.n).use)}</div>`:''}<div class="invsub">${gv?gradeCtl('g','gear.'+i+'.grade',g.n,gr[0]):''}<input id="gear.${i}.note" data-k="gear.${i}.note" value="${esc(g.note||'')}" placeholder="${CONS[g.n]&&CONS[g.n].spell?'Spell name, rank (e.g. Heal, rank 2)':'Notes'}" aria-label="Notes" class="invn">${GFX[g.n]&&!GFX[g.n].inv?`<label class="invinv eqlbl" title="Its effects apply only while ${isAug(g.n)?'implanted':'equipped (worn or held)'}"><input type="checkbox" class="cbx" id="gear.${i}.eq" data-k="gear.${i}.eq"${g.eq?' checked':''}> ${isAug(g.n)?'Implanted':'Equipped'}</label>`:''}${canInv(g)?`<label class="invinv" title="Invested items: benefits only while invested; limit 10"><input type="checkbox" class="cbx" id="gear.${i}.inv" data-k="gear.${i}.inv"${g.inv?' checked':''}> Invested</label>`:''}${R.F.ns&&g.n!=='Null Space Chamber'?`<label class="invinv" title="Stored in your null space chamber: no Bulk, no benefits"><input type="checkbox" class="cbx" id="gear.${i}.ns" data-k="gear.${i}.ns"${g.ns?' checked':''}> Null space</label>`:''}${(GFX[g.n]&&GFX[g.n].opt)?`<select class="upopt" id="gear.${i}.opt" data-k="gear.${i}.opt" aria-label="${esc(g.n)} choice">${opt('','choose…',g.opt)}${GFX[g.n].opt.map(v=>opt(v,v,g.opt)).join('')}</select>`:''}${CONS[g.n]?`<button type="button" class="sm usebtn" data-use="${i}" title="${CONS[g.n].spell?'Cast the spell named in Notes':'Use one'}">${CONS[g.n].spell?'Cast':'Use'}</button>`:''}${UPG[g.n]?`<button type="button" class="sm ghost" data-ginst="${i}" title="Install in a weapon or armor">Install</button>`:''}${(byName(A,g.n)&&g.n!=='No Armor')||(c.customArmor&&g.n===c.customArmor.n)?`<button type="button" class="sm ghost" data-equip="${i}">Wear</button>`:byName(S,g.n)?`<button type="button" class="sm ghost" data-equip="${i}">Equip</button>`:''}${isAug(g.n)?'<span class="mute nosell" title="Augmentations are coded to your body and can\'t be resold">no resale</span>':sellBtn('g:'+i,byName(A,g.n)?'a':byName(S,g.n)?'s':'g',g.n,g.grade,+g.qty||1)}</div>${g.up&&g.up.length&&g.n!=='Hardlight Handwraps'?`<div class="mute gtop">Upgrades: ${esc(g.up.map(upLbl).join(', '))}</div>`:''}${gr&&gr[3]?`<div class="mute gtop">${esc(gr[3])}</div>`:''}${g.n==='Hardlight Handwraps'?upCtl(c,holder(c,'g:'+i),'unarmed attacks'):''}</div>`}).join('')||'<p class="mute">Nothing in your pack yet.</p>'}</div>
    <div class="row invadd"><button type="button" class="shopbtn" data-gocomp="gear" title="Shop for gear in the Compendium">Buy Gear</button><button class="ghost" id="addGCustom">Add Custom Gear</button></div>
 </div>
@@ -1894,7 +1939,7 @@ function vFeats(c,R){const slots=featSlots(c);const bg=byName(BG,c.background),h
 // feat action codes as words: '1' → 1 action, 'R' → reaction, 'F' → free action
 const actLbl=a=>a==='R'?'reaction':a==='F'?'free action':/^\d$/.test(a)?a+(a==='1'?' action':' actions'):a+' actions';
 // under a feat on the Feats tab: archetype choices (ARCHOPT) and the feat a feat grants (GRANT)
-function archExtras(c,slot,f){let h='';(ARCHOPT[f.n]||[]).forEach((o,i)=>{const k='archOpt.'+f.n+(i?'#'+(i+1):'');h+=`<div class="row" style="margin-top:6px"><div><label for="${esc(k)}">${esc(o.label)}</label>${sel(k,o.opts(c),ao(c,f.n,i),'— choose —')}</div></div>`});
+function archExtras(c,slot,f){let h='';if(FGRANT[f.n])h+=`<p class="mute" style="margin:6px 0 0">You also gain ${FGRANT[f.n].map(n=>ilink('feat',n)).join(' and ')}.</p>`;(ARCHOPT[f.n]||[]).forEach((o,i)=>{const k='archOpt.'+f.n+(i?'#'+(i+1):'');h+=`<div class="row" style="margin-top:6px"><div><label for="${esc(k)}">${esc(o.label)}</label>${sel(k,o.opts(c),ao(c,f.n,i),'— choose —')}</div></div>`});
  const g=GRANT[f.n];if(g){const gs=grantSlot(c,slot.id),v=(c.featGrant||{})[slot.id]||'',gf=byName(FT,v);
   h+=`<div class="fgrant"><label for="fp.g.${slot.id}">Feat gained${gs.cls?` (${esc(gs.cls.toLowerCase())} feat, level ${gs.l} or lower)`:gs.skill?` (skill feat for ${esc(gs.skill)})`:' (choose a specialization first)'}</label><div class="fpick"><button type="button" class="fpbtn${v?'':' empty'}" id="fp.g.${slot.id}" data-fpick="g.${slot.id}">${v?esc(v):'Choose the feat you gain'}</button></div>${gf?`<p class="mute" style="margin:4px 0 0">${esc(dsc(gf))} ${ilink('feat',gf.n,'','Details for '+gf.n)}</p>`:''}${gf&&!featFits(gf,gs,c)?`<div class="warn">${esc(gf.n)} doesn't fit here any more.</div>`:''}</div>`}
  return h}
@@ -1922,7 +1967,7 @@ function vGear(c,R){const ar=armorOf(c);
 
 /* ---------- SPELLS ---------- */
 function vSpells(c,R){const k=CLS[c.cls];const tl=R.trad?R.trad[0]:'';
- const okTrad=s=>!tl||s.trad.includes(tl);
+ const junk=hasFeat(c,'Junkomancer Dedication');const okTrad=s=>!tl||s.trad.includes(tl)||(junk&&JUNKSP.includes(s.n));
  const cantr=SP.filter(s=>s.t==='C'&&okTrad(s)&&srcOn(c,s)),focus=SP.filter(s=>s.t==='F'&&srcOn(c,s)&&focusOK(c,s));
  let dls=`<datalist id="dlC">${cantr.map(s=>`<option value="${esc(s.n)}">${esc(dsc(s))}</option>`).join('')}</datalist><datalist id="dlF">${focus.map(s=>`<option value="${esc(s.n)}">Rank ${s.r}</option>`).join('')}</datalist>`;
  for(let r=1;r<=10;r++)if(R.slots[r])dls+=`<datalist id="dlS${r}">${SP.filter(s=>s.t==='S'&&s.r<=r&&okTrad(s)&&srcOn(c,s)).map(s=>`<option value="${esc(s.n)}">Rank ${s.r} · ${esc(dsc(s))}</option>`).join('')}</datalist>`;

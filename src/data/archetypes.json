@@ -13,6 +13,20 @@
 ],
 "mc": ""
 },
+"Augmented": {
+"add": [],
+"ded": "Augmented Dedication",
+"feats": [
+"Augmented Dedication",
+"Augmentation Surgeon",
+"Augmented Mobility",
+"Finely Tuned",
+"Reduce Reuse Recycle",
+"Augmentation Power Surge",
+"Augmented Harmony"
+],
+"mc": ""
+},
 "Envoy": {
 "add": [],
 "ded": "Envoy Dedication",
@@ -71,6 +85,21 @@
 ],
 "mc": ""
 },
+"Grenadier": {
+"add": [],
+"ded": "Grenadier Dedication",
+"feats": [
+"Grenadier Dedication",
+"Long Thrower",
+"Soldier Synchronization",
+"Selective Blast",
+"Disorienting Grenades",
+"Extra Rebound",
+"Breaching Grenades",
+"Double Toss"
+],
+"mc": ""
+},
 "Hellknight": {
 "add": [],
 "ded": "Hellknight Dedication",
@@ -80,6 +109,19 @@
 "Infernal Bulwark",
 "Infernal Armaments",
 "Unleash Hell!"
+],
+"mc": ""
+},
+"Junkomancer": {
+"add": [],
+"ded": "Junkomancer Dedication",
+"feats": [
+"Junkomancer Dedication",
+"Junk Ammo",
+"Roughcast Armor",
+"Roughcast Weapons",
+"Junk Barricade",
+"Improved Junk Ammo"
 ],
 "mc": ""
 },
@@ -126,6 +168,29 @@
 ],
 "mc": "Mystic"
 },
+"Nanocyte": {
+"add": [],
+"ded": "Nanocyte Dedication",
+"feats": [
+"Nanocyte Dedication",
+"Alteration Array",
+"Cloud Array",
+"Ferrofluid Defense",
+"Magitech Nanites",
+"Nanite Bind",
+"Debilitating Nanites",
+"Nanite Wave",
+"Airborne Array",
+"Quickened Nanites",
+"Refracting Cloud",
+"Enhanced Nanite Armaments",
+"Naknight Form",
+"Repair Array",
+"Corrosive Array",
+"Restoration Protocol"
+],
+"mc": ""
+},
 "Operative": {
 "add": [],
 "ded": "Operative Dedication",
@@ -155,6 +220,34 @@
 "Hold the Line",
 "Decorated Peacekeeper",
 "Something to Protect"
+],
+"mc": ""
+},
+"Pharmacologist": {
+"add": [],
+"ded": "Pharmacologist Dedication",
+"feats": [
+"Pharmacologist Dedication",
+"Efficient Clinician",
+"Inorganic Adjustments",
+"Medical Weapon Familiarity",
+"Advanced Pharmacologist",
+"Crisis Care",
+"Pharmaceutical Spell"
+],
+"mc": ""
+},
+"Shield Ace": {
+"add": [],
+"ded": "Shield Ace Dedication",
+"feats": [
+"Shield Ace Dedication",
+"Area Defender",
+"Energetic Defender",
+"Guarded Repositioning",
+"Shield Warden",
+"Dual Shielded Defense",
+"Mirror Shield"
 ],
 "mc": ""
 },
@@ -246,6 +339,21 @@
 "Master Technomancer Spellcasting"
 ],
 "mc": "Technomancer"
+},
+"Vehicle Pilot": {
+"add": [],
+"ded": "Vehicle Pilot Dedication",
+"feats": [
+"Vehicle Pilot Dedication",
+"Defensive Driving",
+"Shake 'Em Off",
+"Shielding Kickflip",
+"Crash Ready",
+"Hover Pro",
+"Roadkill",
+"Drive-By Attack"
+],
+"mc": ""
 },
 "Witchwarper": {
 "add": [],
