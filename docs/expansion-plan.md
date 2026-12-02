@@ -169,7 +169,7 @@ Tech Core's tactical starship combat (ship building, hull points, shields, senso
 ## Open questions for Ben
 1. ~~Society play~~ — answered Dec 2: no Society support.
 2. ~~Starship combat~~ — answered Dec 1: not now; a separate page if ever.
-3. Any PF2e crossover content your table uses? If yes, which pieces. Otherwise the plan leaves PF2e to custom entries.
+3. ~~PF2e crossover content~~ — answered Dec 2: no Pathfinder 2e additions for now; custom entries cover one-off crossover items.
 
 ## Out of scope
 - Importing Pathfinder 2e books. Custom feats, gear, weapons and armor already cover one-off crossover items. A "custom ancestry/class" builder could follow later if the table needs it.
