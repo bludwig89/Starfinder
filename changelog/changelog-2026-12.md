@@ -54,3 +54,4 @@ Every change and addition, oldest first. Times are US Central. Days are separate
   - Proficiencies card: weapons in the left column, armor in the right, untrained ones hidden, ranks shown with the five skill-style diamonds.
   - Skills card legend uses diamonds instead of squares (main sheet and companion).
   - Weapon and armor names are centered on their training diamond.
+- **18:32** — Proficiency bonus strip on the Proficiencies card: the bonus each rank gives at your level (U +0, T level+2, E +4, M +6, L +8), with a popover explaining it.
