@@ -275,6 +275,7 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .fcols{columns:2;column-gap:22px}.fcols>li{break-inside:avoid}@media(max-width:760px){.fcols{columns:1}}
 .invactrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.invactrow>.invacts{flex:1;min-width:0}.invuse{display:flex;justify-content:flex-end;gap:6px;margin-top:6px;flex:none}.invactrow .invacts li{padding-bottom:0}.sitoff{font-size:11px;padding:1px 7px;margin-left:4px}
 .spdbox #spdpop{left:auto;right:0;transform:none;font-size:12.5px;text-transform:none;letter-spacing:normal;color:var(--ink,#e6ecff);text-align:left}.spdbox #spdpop *{text-transform:none;font-size:12.5px;color:inherit;letter-spacing:normal}.spdchg span{text-transform:none!important;letter-spacing:0!important}.spdchg{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px!important}.spdchg .up{color:#3fe0a8}.spdchg .dn{color:#ff6b7f}.spdtag{margin-left:4px}
+.fxuse{list-style:none}.fxusehd{display:flex;align-items:center;justify-content:space-between;gap:8px}.fxuse>.flist{margin:2px 0 0}.usesl{font-size:12px}.usesl.out{color:var(--bad)}
 .rkn{display:inline-flex;align-items:center;vertical-align:middle}p.rkn{display:flex}.rkn .pips.rkd{vertical-align:0;flex:none}
 @media(min-width:601px){.gearw .invlist,.gearw .invcols{--invg:minmax(0,1fr) 220px 40px 200px 96px 70px 34px}}.invgr{min-width:0}@media(max-width:600px){.invcols .cg{display:none}.invgr{grid-column:1/-1;order:10}.invgr.nog{display:none}}.invacts{margin:6px 0 0;padding:0}.invacts li{margin:0}
 .pips.rkd{padding:0 7px 0 3px;vertical-align:-2px}.pips.rkd i{width:15px;height:15px}.pips.rkd i em{font-size:9px}
@@ -850,7 +851,7 @@ Object.assign(GFX,{
 // book gear effects (tools/import_gear.py): rule elements and activations read from Foundry, one effect per grade.
 // Hand-written Player Core entries above win; imported weapon/armor upgrades become installable.
 {const GX=DATA.GX||{},pick=(a,i)=>a[Math.max(0,Math.min(i||0,a.length-1))]||{};
- const conv=o=>{const r=Object.assign({},o);if(o.acts2&&o.acts2.length){r.note=[r.note,...o.acts2.map(a=>(a.f?a.f+': ':'')+a.t)].filter(Boolean).join(' ')}delete r.acts2;return r};
+ const conv=o=>Object.assign({},o);
  Object.entries(GX).forEach(([n,x])=>{const it=byName(G,n);if(x.k==='w'||x.k==='a'){if(!UPG[n])UPG[n]={k:x.k,auto:1,fx:i=>conv(pick(x.fx,i))}}
   else if(!GFX[n])GFX[n]={auto:1,inv:!!(it&&/\bInvested\b/.test(it.tr)),fx:i=>conv(pick(x.fx,i))}});
  Object.entries(DATA.CONSX||{}).forEach(([n,x])=>{if(!CONS[n])CONS[n]=x})}
@@ -893,7 +894,7 @@ function itemFx(c){const F={sk:{},sit:[],res:[],sense:[],move:[],notes:[],acts:[
   F.encB=Math.max(F.encB,o.encB||0);F.maxB=Math.max(F.maxB,o.maxB||0);F.armSpd=Math.max(F.armSpd,o.armSpd||0);if(o.dyingDC)F.dyingDC=Math.max(F.dyingDC,o.dyingDC);
   if(o.rmTr)F.rmTr.push(o.rmTr);if(o.ff&&!F.ff)F.ff=Object.assign({src},o.ff);if(o.hw&&!F.hw)F.hw=Object.assign({src,key},o.hw);
   if(o.cont)F.cont+=o.cont;if(o.ns)F.ns+=o.ns;if(o.strike)F.strikes.push(Object.assign({src},o.strike));
-  if(o.act)F.acts.push(Object.assign({src,key},o.act));
+  if(o.act)F.acts.push(Object.assign({src,key},o.act));(o.acts2||[]).forEach((a,n)=>F.acts.push(Object.assign({src,key:key+'#'+(n+2),uk:src+'#'+(n+2)},a)));
   (o.strikes||[]).forEach(x=>F.strikes.push(Object.assign({src},x)));
   if(o.afly)F.speeds.push({k:'Fly',v:o.afly,src});if(o.climb)F.speeds.push({k:'Climb',v:o.climb,src});if(o.swim)F.speeds.push({k:'Swim',v:o.swim,src});if(o.burrow)F.speeds.push({k:'Burrow',v:o.burrow,src});if(o.langs)F.langs=(F.langs||0)+o.langs;
   if(o.spdAdd)F.spdAdd+=o.spdAdd;if(o.land)F.land=Math.max(F.land,o.land);if(o.size)F.size=o.size;if(o.hp)F.hpA=o.hp};
@@ -986,27 +987,30 @@ function targetHTML(c,n,gi){const it=byName(G,n);const g=gi!=null?c.gear[gi]:nul
  const rows=holderKeys(c).map(k=>{const h=holder(c,k);const why=upFit(h,n,grade);return`<tr class="${why?'dim':''}"><td><b>${esc(h.n)}</b><div class="mute">${h.up.length} of ${h.slots} slot${h.slots===1?'':'s'} used${h.up.length?' · '+esc(h.up.map(upLbl).join(', ')):''}</div></td><td class="num">${why?`<span class="mute">${esc(why)}</span>`:g?`<button class="sm" data-instg="${esc(k)}|${gi}">Install here</button>`:`<button class="sm buy" data-binst="${esc(k)}|${esc(n)}"${p!=null&&p>(+c.credits||0)?' disabled title="Not enough credits"':''}>Buy &amp; install here</button>`}</td></tr>`}).join('');
  return`<h2>Install ${esc(upLbl({n,g:grade}))}</h2><p class="mute">${esc(dsc(it))}${p!=null?' · '+p.toLocaleString()+' credits':''}</p>${rows?`<table class="stack uptab"><tbody>${rows}</tbody></table>`:'<p class="mute">You have no weapons or armor to install it in.</p>'}`}
 function spillUps(c,arr,where){(arr||[]).forEach(u=>c.gear.push({n:u.n,qty:1,bulk:(byName(G,u.n)||{}).bulk||'',note:'',grade:u.g||'',opt:u.opt||''}));if(arr&&arr.length)toast(`${arr.length} upgrade${arr.length===1?'':'s'} from ${esc(where)} moved to your Inventory.`)}
-function useBtns(c,R,g,i){if(isAug(g.n)&&!gearEq(g))return'';return`${CONS[g.n]?`<button type="button" class="sm usebtn" data-use="${i}" title="${CONS[g.n].spell?'Cast the spell named in Notes':'Use one'}">${CONS[g.n].spell?'Cast':'Use'}</button>`:''}${toolUse(c,R,g)}${gearActs(R,i).map((a,j)=>`<button type="button" class="sm usebtn" data-gact="${i}|${j}" title="${esc(a.t)}"${a.uses&&+((c.itemUse||{})[a.src]||0)>=a.uses?' disabled':''}>Use</button>`).join('')}${!CONS[g.n]&&!(GFX[g.n]&&GFX[g.n].tool)&&!gearActs(R,i).length&&gearHasSit(R,i)?`<button type="button" class="sm usebtn" data-siton="${esc(g.n)}" title="Use it: its situational bonuses appear in Effects with roll buttons">Use</button>`:''}`}
+function useBtns(c,R,g,i){if(isAug(g.n)&&!gearEq(g))return'';return`${CONS[g.n]?`<button type="button" class="sm usebtn" data-use="${i}" title="${CONS[g.n].spell?'Cast the spell named in Notes':'Use one'}">${CONS[g.n].spell?'Cast':'Use'}</button>`:''}${toolUse(c,R,g)}${actBtn(c,gearActs(R,i),g.n)}${!CONS[g.n]&&!(GFX[g.n]&&GFX[g.n].tool)&&!gearActs(R,i).length&&gearHasSit(R,i)?`<button type="button" class="sm usebtn" data-siton="${esc(g.n)}" title="Use it: its situational bonuses appear in Effects with roll buttons">Use</button>`:''}`}
 // toolkits (Medkit, Repair Toolkit…): Use rolls the tool's skill with its item bonus (item bonuses don't stack: the higher counts)
 function toolUse(c,R,g){const x=GFX[g.n],sk=x&&x.tool;if(!sk||!R.sk[sk])return'';const o=x.fx(GI('g',g.n,g.grade))||{},sv=(o.sit||[]).find(z=>z[0]===sk);const v=sv?sv[1]:0;
  const cur=Math.max(+((c.itemSk||{})[sk])||0,R.F.sk[sk]?R.F.sk[sk][0]:0),mod=R.sk[sk].v-cur+Math.max(cur,v),lbl=`${sk} — ${g.n}${sv?' ('+sv[2]+')':''}`;
  return`<button type="button" class="sm usebtn" data-siton="${esc(g.n)}" data-roll="${esc(lbl)}" data-mod="${mod}" title="Roll ${esc(sk)} with the ${esc(g.n)}: d20${sg(mod)}${v&&cur<v?' (includes +'+v+' item bonus)':''}">Use</button>`}
 // one item action (uses, rolls, temp HP) as a list item; gear actions show in the Gear card under their item
-const gearActKey=k=>/^g:\d+(:|$)/.test(k||'');
-const gearActs=(R,i)=>R.F.acts.filter(a=>a.key==='g:'+i||String(a.key).startsWith('g:'+i+':'));
-// Use on a gear action: spends a daily use, shows the DC, rolls the check/damage, applies temp HP
-function gearActUse(c,R,i,j){const a=gearActs(R,i)[j];if(!a)return;const k=a.src;c.itemUse=c.itemUse||{};const used=+(c.itemUse[k]||0);
+const gearActKey=k=>/^g:\d+([:#]|$)/.test(k||'');
+const gearActs=(R,i)=>R.F.acts.filter(a=>a.key==='g:'+i||String(a.key).startsWith('g:'+i+':')||String(a.key).startsWith('g:'+i+'#'));
+const actUK=a=>a.uk||a.src,actLeft=(c,a)=>a.uses?Math.max(0,a.uses-(+((c.itemUse||{})[actUK(a)]||0))):Infinity,actName=a=>String(a.t).split(' — ')[0];
+// one Use button for an item's actions; several actions → it asks which
+function actBtn(c,acts,src){if(!acts.length)return'';const out=acts.every(a=>!actLeft(c,a));return`<button type="button" class="sm usebtn" ${acts.length>1?`data-actpick="${esc(acts.map(a=>a.key).join('|'))}" data-src="${esc(src)}"`:`data-actuse="${esc(acts[0].key)}"`} title="${esc(acts.length>1?'Choose which effect to use':acts[0].t)}"${out?' disabled':''}>Use</button>`}
+// Use an item action: spends a daily use, shows the DC, rolls the check/damage, applies temp HP
+function actUse(c,R,key){const a=R.F.acts.find(x=>x.key===key);if(!a)return;const k=a.src,uk=actUK(a);c.itemUse=c.itemUse||{};const used=+(c.itemUse[uk]||0);
  if(a.uses&&used>=a.uses){toast(`<em class="tn">${esc(k)}</em>: no uses left — they reset when you take a Full rest.`);return}
- if(a.uses)c.itemUse[k]=used+1;{const g=c.gear[i];if(g&&gearHasSit(R,i))sitActivate(c,g.n)}
+ if(a.uses)c.itemUse[uk]=used+1;{const m=/^g:(\d+)/.exec(key);const g=m&&c.gear[+m[1]];if(g&&gearHasSit(R,+m[1]))sitActivate(c,g.n)}
  toast(`<em class="tn">${esc(k)}</em> ${actIcon(a.a)} ${esc(a.t)}${a.dc?`<br>Targets attempt a ${a.save?(a.save==='Reflex'&&a.dmg?'basic ':'')+esc(a.save)+' save':'save'} against <b>DC ${a.dc}</b>.`:''}${a.uses?`<br><span class="mute">${a.uses-used-1} of ${a.uses} use${a.uses===1?'':'s'} left today.</span>`:''}`);
  if(a.chk!=null)rollCheck(k+' — '+(a.lbl||'check'),a.chk);
  if(a.dmg)rollExpr(k+' damage',a.dmg,{f:1});
  if(a.temp)toast(`<em class="tn">${esc(k)}</em>: ${a.temp} temporary Hit Points. ${tempSelf(c,a.temp)}`);
  commit()}
-function fxActLi(c,a,inGear){const used=+((c.itemUse||{})[a.src]||0);const k='itemUse.'+a.src;
-  let extra=[a.dmg?`<span class="frl"><span>${esc(a.dmg)}</span><button class="die" data-dmg="${esc(a.dmg)}" data-lbl="${esc(a.src)} damage" aria-label="Roll ${esc(a.src)} damage" title="Roll ${esc(a.dmg)}">${D20}</button></span>`:'',a.dc?`<span class="frl tgt">Target ${a.save?(a.save==='Reflex'&&a.dmg?'basic ':'')+esc(a.save):'save'} vs DC ${a.dc}</span>`:'',a.chk!=null?`<span class="frl"><span>${esc(a.lbl||'Check')} ${sg(a.chk)}</span>${DIE(a.src+' — '+(a.lbl||'check'),a.chk)}</span>`:'',a.temp?`<button type="button" class="sm ghost" data-fxtemp="${a.temp}" data-src="${esc(a.src)}"${a.uses&&used>=a.uses?' disabled':''}>Gain ${a.temp} temp HP</button>`:''].filter(Boolean).join('');
-  if(inGear)extra=[a.dc?`<span class="frl tgt">Target ${a.save?(a.save==='Reflex'&&a.dmg?'basic ':'')+esc(a.save):'save'} vs DC ${a.dc}</span>`:''].filter(Boolean).join('');
-  return`<li>${inGear?'<b>Action</b>':`<b>${esc(a.src)}</b>`} ${actIcon(a.a)}${a.f&&!inGear?` <span class="mute">${esc(a.f)}</span>`:''}${a.uses?` ${track(k,used,a.uses,a.src+' uses')}`:''}<div class="mute">${esc(a.t)}</div>${extra?`<div class="frolls">${extra}</div>`:''}</li>`}
+function actPick(c,R,keys,src){const L=keys.map(k=>R.F.acts.find(x=>x.key===k)).filter(Boolean);modal(`<h2>${esc(src)}</h2><p class="mute">Choose the effect you're using.</p><div class="optlist">${L.map(a=>`<button type="button" class="ghost optbtn" data-actuse="${esc(a.key)}"${actLeft(c,a)?'':' disabled'}><span class="optn">${actIcon(a.a)}<b>${esc(actName(a))}</b>${a.f?` <span class="mute">${esc(shortFreq(a.f))}</span>`:''}${a.uses?` <span class="mute">· ${actLeft(c,a)} of ${a.uses} left</span>`:''}</span><span class="mute">${esc(a.t)}${a.dc?' · DC '+a.dc:''}${a.dmg?' · '+esc(a.dmg):''}</span></button>`).join('')}</div>`)}
+function fxActLi(c,a,inGear){const left=actLeft(c,a);
+  const extra=a.dc?`<div class="frolls"><span class="frl tgt">Target ${a.save?(a.save==='Reflex'&&a.dmg?'basic ':'')+esc(a.save):'save'} vs DC ${a.dc}</span></div>`:'';
+  return`<li>${inGear?'<b>Action</b>':`<b>${esc(actName(a))}</b>`} ${actIcon(a.a)}${a.f&&!inGear?` <span class="mute">${esc(shortFreq(a.f))}</span>`:''}${a.uses?` <span class="mute usesl${left?'':' out'}">${left} of ${a.uses} left today</span>`:''}<div class="mute">${esc(a.t)}</div>${extra}</li>`}
 // Item Effects & Actions card
 function fxCard(c,R){const F=R.F;const L=[];const li=(t,src)=>`<li>${t}${src?` <span class="fxsrc">${esc(src)}</span>`:''}</li>`;
  if(F.apex)L.push(li(`${ANAME[F.apex.a]} raised to ${sg(R.at[F.apex.a])} (+1, or to +4)`,F.apex.src));
@@ -1034,7 +1038,7 @@ function fxCard(c,R){const F=R.F;const L=[];const li=(t,src)=>`<li>${t}${src?` <
   const gg=gearOfKey(c,x.key);return`<li>+${x.v} ${circ?'circumstance':'item'} bonus — ${esc(x.t.replace(/\s*\(circumstance\)/,''))} <span class="fxsrc">${esc(x.src)}</span>${gg?` <button type="button" class="upx sitoff" data-sitoff="${esc(gg.n)}" title="Stop using it — hide this bonus" aria-label="Done using ${esc(gg.n)}">Done</button>`:''}<div class="frolls">${rolls}</div></li>`});
  const N=F.notes.map(x=>li(esc(x.t),x.src));
  const T=(c.fxOn||[]).map((e,j)=>{const k=CONS[e.n];return`<span class="chipt fxon">${esc(e.n)} <i>${esc(k&&k.timed?k.timed[0]:'')}</i><button type="button" class="upx" data-fxoff="${j}" aria-label="End ${esc(e.n)}" title="Effect ended">✕</button></span>`}).join('');
- const A=F.acts.filter(a=>!gearActKey(a.key)).map(a=>fxActLi(c,a)).join('');
+ const A=(()=>{const g={};F.acts.filter(a=>!gearActKey(a.key)).forEach(a=>(g[a.src]=g[a.src]||[]).push(a));return Object.entries(g).map(([src,L])=>`<li class="fxuse"><div class="fxusehd"><b>${esc(src)}</b>${actBtn(c,L,src)}</div><ul class="flist">${L.map(a=>fxActLi(c,a)).join('')}</ul></li>`).join('')})();
  if(R.size!==(ANC[c.ancestry]||{}).size)L.unshift(li(`Size ${esc(R.size)}`,c.heritage));if(F.hpA)L.unshift(li(`${F.hpA} Hit Points from your ancestry`,c.heritage));if(F.land)L.unshift(li(`Land Speed ${F.land} ft`,'Adaptable Limbs'));if(F.spdAdd)L.unshift(li(`Speed +${F.spdAdd} ft`,c.heritage));R.speeds.forEach(x=>L.unshift(li(`${x.k} Speed ${x.v} ft`,x.src)));{const hb=ancBoost(c);if(hb.boost&&!c.altBoosts)L.unshift(li(`${ANAME[hb.boost]} boost, ${ANAME[hb.flaw]} flaw`,c.heritage));if(hb.train)L.unshift(li(`Trained in ${hb.train}`,c.heritage))}
  if(!L.length&&!SIT.length&&!N.length&&!T&&!A&&!F.warn.length&&!ancChoices(c)&&!F.unEq.length)return'';
  return`<div class="card tight fxcard"><h2>Effects</h2>${ancChoices(c)}${F.unEq.length?`<p class="mute">Not equipped, so no effect: ${esc(F.unEq.join(', '))}. Tick Equipped, Implanted or Invested in your Inventory.</p>`:''}${F.warn.map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
@@ -2494,7 +2498,8 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  if(t.dataset.uninst){const [key,j]=t.dataset.uninst.split('|');const h=holder(c,key);if(!h)return;const arr=h.up.slice();const u=arr.splice(+j,1)[0];if(!u)return;setUp(c,key,arr);c.gear.push({n:u.n,qty:1,bulk:(byName(G,u.n)||{}).bulk||'',note:'',grade:u.g||'',opt:u.opt||''});if(window.__mod&&window.__mod.t==='upd')closeModal();commit();toast(`Uninstalled ${esc(u.n)} — it's in your Inventory.`);return}
  if(t.dataset.use!==undefined){useItem(c,R,+t.dataset.use);return}
  if(t.dataset.fxoff!==undefined){(c.fxOn||[]).splice(+t.dataset.fxoff,1);commit();return}
- if(t.dataset.gact){const [i,j]=t.dataset.gact.split('|').map(Number);gearActUse(c,R,i,j);return}
+ if(t.dataset.actuse){closeModal();actUse(c,R,t.dataset.actuse);return}
+ if(t.dataset.actpick){actPick(c,R,t.dataset.actpick.split('|'),t.dataset.src||'');return}
  if(t.dataset.selfhp){const [k,v]=t.dataset.selfhp.split('|');const src=t.dataset.src||'';const msg=k==='heal'?healSelf(c,+v):tempSelf(c,+v);t.disabled=true;t.textContent='Applied';commit();toast(`${src?'<em class="tn">'+esc(src)+'</em>: ':''}${msg}`);return}
  if(t.dataset.gaintemp){const f=t.dataset.gaintemp,src=t.dataset.src||'';const pre=rollPreview(f);rollExpr(src+' temporary HP',f,{f:/d/.test(f),fixed:pre,after:tempSelf(c,pre.tot)});commit();return}
  if(t.dataset.fxtemp){const v=+t.dataset.fxtemp,src=t.dataset.src;const msg=tempSelf(c,v);c.itemUse=c.itemUse||{};c.itemUse[src]=(+c.itemUse[src]||0)+1;commit();toast(`${esc(src)}: ${v} temporary Hit Points. ${msg}`);return}

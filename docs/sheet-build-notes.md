@@ -416,3 +416,8 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Speed box: when anything changes Speed, the label is a popover button (#spdpop) listing base Speed, each change with its source and the total, and a small colored line under it (green increases, red decreases, e.g. "−5 armor +5 item").
 - A gear row whose item is giving the active Speed item bonus shows a green "+N ft Speed" tag.
 - Gear Use buttons: beside Sell; with no Sell and no actions, in the Notes line where Sell would be; with actions, bottom-right, level with the last line of the action entry (.invactrow).
+
+## Item action Use buttons (Dec 2, per Ben)
+- Weapon/armor upgrade actions (and any non-gear item action) in the Effects card are grouped by upgrade with one Use button; the use-count checkboxes are gone — each action shows "N of M left today" (red at 0). Gear rows work the same way: one Use button per item.
+- Use: one action → uses it (actUse: spends a daily use, notification with the action text and the DC targets save against, rolls any check and damage, applies temp HP, turns on the item's situational bonuses). Several actions → a popup (actPick) lists them with action cost, short frequency, uses left, DC and damage; exhausted ones are disabled.
+- Imported items' extra activations (GX acts2, e.g. Iridescent Baton's Containment Bubble) are now real actions with their own daily-use count (stored as itemUse["<item>#2"]) instead of being folded into the item's note.
