@@ -272,6 +272,7 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .pwa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;align-items:start}.pwa h4~h4{margin-top:8px}.pcol{display:grid;gap:5px}.pitem.pdia{padding:3px 4px 3px 8px}.pitem.pdia .pips{gap:5px;padding:0 2px}.pitem.pdia .pips i{width:13px;height:13px}.pitem.pdia .pips i em{font-size:8px}@media(max-width:440px){.pitem.pdia .pips{gap:3px}.pitem.pdia .pips i{width:11px;height:11px}.pitem.pdia .pips i em{font-size:7px}.pitem.pdia{font-size:13px}}
 .legend .pips.lgd{padding:0 6px 0 2px;vertical-align:-3px}
 .selfhp{margin-top:6px;min-height:28px}.tmpbtn{border-color:rgba(56,212,255,.5)}button.tmpbtn:not(.ghost){background:linear-gradient(135deg,#1e6fd9,#38d4ff);color:#04101f}
+.fcols{columns:2;column-gap:22px}.fcols>li{break-inside:avoid}@media(max-width:760px){.fcols{columns:1}}
 .rkn{display:inline-flex;align-items:center;vertical-align:middle}p.rkn{display:flex}.rkn .pips.rkd{vertical-align:0;flex:none}
 @media(min-width:601px){.gearw .invlist,.gearw .invcols{--invg:minmax(0,1fr) 220px 40px 200px 96px 70px 34px}}.invgr{min-width:0}@media(max-width:600px){.invcols .cg{display:none}.invgr{grid-column:1/-1;order:10}.invgr.nog{display:none}}.invacts{margin:6px 0 0;padding:0}.invacts li{margin:0}
 .pips.rkd{padding:0 7px 0 3px;vertical-align:-2px}.pips.rkd i{width:15px;height:15px}.pips.rkd i em{font-size:9px}
@@ -1977,18 +1978,20 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <div class="row invadd"><button type="button" class="shopbtn" data-gocomp="gear" title="Shop for gear in the Compendium">Buy Gear</button><button class="ghost" id="addGCustom">Add Custom Gear</button></div>
 </div>
 </div>
-<div class="dnd">
- <section class="dcol">
-  ${techCard(c,R)}
-  ${fxCard(c,R)}
-  ${actsView(c)}
- </section>
- <section class="dcol">
-  <div class="card tight"><h2>Features &amp; Feats</h2><ul class="flist">
+<div class="wideband">
+  <div class="card tight wide featw"><h2>Features &amp; Feats</h2><ul class="flist fcols">
    <li>${c.heritage?ilink('heritage',c.heritage):'<b>No heritage chosen</b>'} <span class="ab">heritage</span>${he?eff(he.sum):''}</li>
    ${bg?`<li>${ilink('bg',bg.n)} <span class="ab">background</span>${eff(`Trained in ${bg.skill}${bg.lore?' and '+bg.lore+' Lore':''}${bg.feat?'; gain the '+bg.feat+' skill feat':''}.`)}</li>`:''}${bg&&bg.feat?`<li>${ilink('feat',bg.feat)} <span class="ab">background feat</span>${eff(dsc(byName(FT,bg.feat)))}${featRolls(c,R,bg.feat)}</li>`:''}
    ${c.sub?`<li>${ilink('sub',c.sub)} <span class="ab">${esc(k.sub.label.toLowerCase())}</span>${(o=>o.sk||o.trad?eff([o.sk?'Trained in '+o.sk:'',o.trad?'casts '+o.trad.toLowerCase()+' spells':''].filter(Boolean).join('; ')+'.'):'')(k.sub.opts[c.sub]||{})}</li>`:''}${clsFeats(c).map(f=>`<li>${ilink('cfeat',f.n)} <span class="ab">${esc(c.cls.toLowerCase())} ${f.l}</span>${eff(f.s)}</li>`).join('')}${featList}</ul>
    <p class="mute">Choose feats on the Feats tab.</p></div>
+</div>
+<div class="dnd">
+ <section class="dcol">
+  ${techCard(c,R)}
+  ${fxCard(c,R)}
+ </section>
+ <section class="dcol">
+  ${actsView(c)}
  </section></div>`}
 
 /* ---------- FEATS ---------- */

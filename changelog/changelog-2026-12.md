@@ -67,3 +67,4 @@ Every change and addition, oldest first. Times are US Central. Days are separate
   - Feats that give temp HP get a "Gain N temp HP" chip (Relentless Endurance, Bolstered by Battle, Soothing Anchor, Bullet Fever, Harmonic Convergence, Hang in There).
   - Medpatches now also end dying (wounded +1) when they bring you above 0 HP, like the Heal button.
 - **19:30** — Gear rows: Use buttons at the far left (gear actions like Dragon Gland roll their damage and show the DC; uses are spent automatically). Grade and its upgrade button have their own column for weapons, armor, shield and gear. Action frequency moved to the Usage column in short form (1/day, every 10 min).
+- **19:20** — Features & Feats is a full-width card with its list in two columns (one column on phones); Effects and Actions & Reactions sit side by side below it.

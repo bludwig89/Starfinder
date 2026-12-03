@@ -38,7 +38,8 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 ## Sheet layout (Nov 30, per Ben)
 - Top, two columns: left = attribute column + Hero Points / Class DC, Perception / Base Proficiency, Skills, then Proficiencies & Languages (moved up Nov 30); right = Hero Points / Class DC / AC / Initiative / Speed boxes, Saving Throws, Hit Points, Spellcasting (casters), Inventory.
 - Middle, full width: Strikes, then Defenses & Conditions — wide enough for their columns.
-- Bottom, two columns: left = Effects; right = Features & Feats, Actions & Reactions.
+- Then Features & Feats as a full-width card with its list in two columns (one on phones) (Dec 2).
+- Bottom, two columns: left = Effects; right = Actions & Reactions.
 - Phones: one column in the same order.
 
 ## Traits as tags (Nov 30)
