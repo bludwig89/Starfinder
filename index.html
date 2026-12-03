@@ -271,7 +271,6 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .invname{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;padding-left:2px}.invbt{text-align:right;font:600 14px 'Exo 2',system-ui,sans-serif;padding-right:6px}
 .pwa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;align-items:start}.pwa h4~h4{margin-top:8px}.pcol{display:grid;gap:5px}.pitem.pdia{padding:3px 4px 3px 8px}.pitem.pdia .pips{gap:5px;padding:0 2px}.pitem.pdia .pips i{width:13px;height:13px}.pitem.pdia .pips i em{font-size:8px}@media(max-width:440px){.pitem.pdia .pips{gap:3px}.pitem.pdia .pips i{width:11px;height:11px}.pitem.pdia .pips i em{font-size:7px}.pitem.pdia{font-size:13px}}
 .legend .pips.lgd{padding:0 6px 0 2px;vertical-align:-3px}
-.numdie{display:flex;align-items:center;justify-content:center;gap:8px;padding-left:36px}.numdie .die{margin:0!important;flex:none}
 .rkn{display:inline-flex;align-items:center;vertical-align:middle}p.rkn{display:flex}.rkn .pips.rkd{vertical-align:0;flex:none}
 @media(min-width:601px){.gearw .invlist,.gearw .invcols{--invg:minmax(0,1fr) 40px 220px 96px 70px 34px}}.invacts{margin:6px 0 0;padding:0}.invacts li{margin:0}
 .pips.rkd{padding:0 7px 0 3px;vertical-align:-2px}.pips.rkd i{width:15px;height:15px}.pips.rkd i em{font-size:9px}
@@ -1871,7 +1870,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <div class="abilcol">${ATTRS.map(a=>`<div class="abil"><span class="abn">${ANAME[a]}</span><b>${sg(R.at[a])}</b>${DIE(ANAME[a],R.at[a])}</div>`).join('')}</div>
    <div class="c1right">
     <div class="pillrow"><div class="pill topbox herobox"><b>${c.hero}</b><span class="popwrap"><button type="button" class="chkbtn" data-pop="heropop" aria-expanded="false" title="How Hero Points work">Hero Points</button><span class="popover" id="heropop" role="tooltip" hidden>Gain 1 at the start of each session and when granted by the GM. Spend 1 to reroll a check. Spend all to avoid death.</span></span>${track('hero',c.hero,3,'Hero Points','hero')}</div><div class="pill topbox"><b>${R.classDC}</b><span>Class DC</span><small>${rk(R.cdcR)} ${R.key}</small>${R.key==='Dex'?ENCW(R):''}</div></div>
-    <div class="pillrow profrow"><div class="pill topbox"><div class="numdie"><b>${sg(R.perc)}</b>${DIE('Perception',R.perc)}</div><span>Perception</span><small>${rk(R.percR)}</small></div><div class="pill topbox"><b>${L}</b><span>Base Proficiency</span></div></div>
+    <div class="pillrow profrow"><div class="pill topbox"><b>${sg(R.perc)}</b><span>Perception</span><small>${rk(R.percR)}</small>${DIE('Perception',R.perc)}</div><div class="pill topbox"><b>${L}</b><span>Base Proficiency</span></div></div>
     <div class="card tight"><h2>Skills</h2>${skCount}${k.skills.some(x=>x.startsWith('('))?`<p class="mute">${esc(c.cls)} also trains ${esc(k.skills[0])} — counted above.</p>`:''}${LEGEND}<p class="mute sktip">Click a diamond to set that rank.${L<7?' Master unlocks at level 7, Legendary at 15.':L<15?' Legendary unlocks at level 15.':''}</p><table class="sk"><tbody>${skillRows}</tbody></table>
      <div class="extrain"><label for="extraTrain">Extra trainings (feats, heritage, etc.)</label>${inp('extraTrain',c.extraTrain,'number')}</div></div>
    </div>
@@ -1891,7 +1890,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
  </section>
  <section class="dcol">
   <div class="trio"><div class="shieldbox topbox"><b>${R.ac}</b><span>Armor Class</span><small>${rk(R.acRank)}${sh?` +${R.shieldAc} raised`:''}</small>${ENCW(R)}</div>
-   <div class="pill topbox"><div class="numdie"><b>${sg(R.init)}</b>${DIE('Initiative',R.init)}</div><span>Initiative</span><small>Perception${R.init!==R.perc?' +2':''}</small></div>
+   <div class="pill topbox"><b>${sg(R.init)}</b><span>Initiative</span><small>Perception${R.init!==R.perc?' +2':''}</small>${DIE('Initiative',R.init)}</div>
    <div class="pill topbox"><b>${R.speed}</b><span>Speed ft</span>${R.speeds.length?`<small title="${esc(R.speeds.map(x=>x.k+' from '+x.src).join('; '))}">${esc(R.speeds.map(x=>x.k+' '+x.v).join(' · '))}</small>`:an.note&&!R.F.land?`<small>${esc(an.note)}</small>`:''}${ENCW(R)}</div></div>
   <div class="card tight"><h2>Saving Throws</h2><table class="sk"><tbody>${[['fort','Fortitude','Con'],['ref','Reflex','Dex'],['will','Will','Wis']].map(([k2,n,a])=>{const fs=featSrc(c,k2);return row(n,a,R[k2+'R'],R[k2]).replace(`<span class="ab">${a}</span>`,`<span class="ab">${a}</span>${fs.map(x=>` <span class="tag" title="Rank raised by ${esc(x)}">${esc(x)}</span>`).join('')}${k2==='ref'?' '+ENCW(R):''}${R.saveFx?` <span class="ibt" title="Item bonus to saves from ${esc(R.saveFx[1])}">+${R.saveFx[0]} ${esc(R.saveFx[1])}</span>`:''}${sitTags(c,R,n)}`)}).join('')}</tbody></table></div>
   <div class="card tight"><h2>Hit Points</h2><div class="hprow"><div><span class="mute">Maximum</span><b>${R.hpMax}</b></div><div><span class="mute">Current</span><b class="cur">${hpc}</b></div><div><span class="mute">Temporary</span><b>${+c.hp.temp||0}</b></div></div>
@@ -2086,7 +2085,7 @@ function compStrikes(c,X,lbl){const map=a=>a.agile?[4,8]:[5,10];
 const cpRow=(name,ab,r,v,lbl,suf)=>`<tr><td>${r==null?'':pips(r)}</td><td>${esc(name)}${ab?` <span class="ab">${ab}</span>`:''}${suf||''}</td><td class="num${r==null?'':' t'+r}"><span class="rkval">${R0(lbl,v)}</span></td></tr>`;
 function cpTop(X,lbl,acSmall,per,perSmall){const sp=Object.entries(X.spd).filter(([,v])=>v).map(([s,v])=>[s,v+(X.status||0)+(X.racer===s?10:0)]);const main=sp.find(x=>x[0]==='land')||sp[0]||['land',0];
  return`<div class="trio"><div class="shieldbox topbox"><b>${X.ac}</b><span>Armor Class</span><small>${acSmall}</small></div>
-  <div class="pill topbox"><div class="numdie"><b>${sg(per)}</b>${DIE(lbl+' Perception',per)}</div><span>Perception</span><small>${perSmall}</small></div>
+  <div class="pill topbox"><b>${sg(per)}</b><span>Perception</span><small>${perSmall}</small>${DIE(lbl+' Perception',per)}</div>
   <div class="pill topbox"><b>${main[1]}</b><span>${main[0]==='land'?'Speed ft':esc(main[0])+' ft'}</span>${sp.filter(x=>x!==main).length?`<small>${esc(sp.filter(x=>x!==main).map(x=>x[0]+' '+x[1]).join(' · '))}</small>`:''}${X.status||X.racer?`<small class="mute">${[X.status?'Speedster +10':'',X.racer?'Racer +10 '+X.racer:''].filter(Boolean).join(', ')}</small>`:''}</div></div>`}
 function compSheet(c,R,k,X,lbl){const m=compOf(c,k),T=X.T,tier=X.tier,robot=X.robot;
  const saves=[['fort','Fortitude','Con',X.specs.includes('Racer')&&tier>=3?4:X.pr.sav],['ref','Reflex','Dex',X.pr.sav],['will','Will','Wis',X.pr.sav]];
