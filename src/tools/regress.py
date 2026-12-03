@@ -375,7 +375,7 @@ BOOKS_JS = r"""
     o5.armor = 'Second Skin'; o5.armorUp = [{n: 'Adrenal Autoinjectors', g: 'Tactical'}]; o5.armorGrade = 'Advanced';
     ok('Armor upgrade activation with uses (Adrenal Autoinjectors twice a day)', itemFx(o5).acts.some(a => a.uses === 2 && /Inject Adrenaline/.test(a.t)));
     o5.gear = [{n: 'Corrosive Grenade', grade: 'Tactical', qty: 2}]; tab = 'sheet'; renderNow(); useItem(o5, calc(o5), 0);
-    ok('Tech Core grenade Use: 10-foot burst, basic Reflex, 2d8 acid', /Corrosive Grenade \(Tactical\) — 10-foot burst: creatures attempt a basic Reflex save/.test(document.body.innerText) && /damage \(acid\) 2d8/.test(document.body.innerText)); closeModal();
+    ok('Tech Core grenade Use: 10-foot burst, basic Reflex, 2d8 acid', /Corrosive Grenade \(Tactical\) — 10-foot burst: creatures attempt a basic Reflex save/.test(document.body.innerText) && /2d8 Acid:/.test(document.body.innerText)); closeModal();
     o5.gear = [{n: 'Antitoxin', grade: 'Advanced', qty: 1}]; renderNow(); useItem(o5, calc(o5), 0); closeModal && closeModal();
     ok('Medical item timed effect (Antitoxin +3 vs poisons)', (ch().fxOn || []).some(e => e.n === 'Antitoxin') && itemFx(ch()).sit.some(x => x.s === 'Fortitude' && x.v === 3));
     o5 = mk3('Technomancer', 'DPS++', 5); o5.feats[featSlots(o5).find(x => x.t === 'Class' && x.l === 2).id] = 'Junkomancer Dedication';
