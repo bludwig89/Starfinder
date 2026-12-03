@@ -423,7 +423,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Imported items' extra activations (GX acts2, e.g. Iridescent Baton's Containment Bubble) are now real actions with their own daily-use count (stored as itemUse["<item>#2"]) instead of being folded into the item's note.
 
 ## Damage by type (Dec 2, per Ben)
-- A Strike whose damage includes extra types (upgrades like Flaming Module or Entropic Destabilizer, or a weapon's own extra damage) rolls each part separately and shows the result by type, e.g. "6 piercing + 4 void = 10", with each part's dice underneath (dmgRoll; strike() returns parts [[formula, type]] and pers). Persistent extra damage is listed as "Plus … on a hit". Plain one-type weapons roll as before. Magazine shots are still spent.
+- A Strike whose damage includes extra types (upgrades like Flaming Module or Entropic Destabilizer, or a weapon's own extra damage) rolls each part separately and shows the result by type with no total, e.g. "6 Pierce + 4 Void" — type names capitalized and each type in its own color (DMGC/dmgColor: fire orange, cold light blue, electricity yellow, acid green, sonic purple, void violet, vitality pale gold, …), numbers unchanged, with each part's dice underneath (dmgRoll; strike() returns parts [[formula, type]] and pers). Persistent extra damage is listed as "Plus … on a hit". Plain one-type weapons roll as before. Magazine shots are still spent.
 
 ## Dying, recovery and item-effect audit (Dec 2, per Ben)
 - Recovery check DC = 10 − Auto-CPR Unit (2) − Toughness (1, per its SF2e text) + dying value; the Hit Points card names what lowered it. R.dyingDC, R.dySrc.

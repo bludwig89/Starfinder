@@ -276,6 +276,7 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .invactrow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.invactrow>.invacts{flex:1;min-width:0}.invuse{display:flex;justify-content:flex-end;gap:6px;margin-top:6px;flex:none}.invactrow .invacts li{padding-bottom:0}.sitoff{font-size:11px;padding:1px 7px;margin-left:4px}
 .spdbox #spdpop{left:auto;right:0;transform:none;font-size:12.5px;text-transform:none;letter-spacing:normal;color:var(--ink,#e6ecff);text-align:left}.spdbox #spdpop *{text-transform:none;font-size:12.5px;color:inherit;letter-spacing:normal}.spdchg span{text-transform:none!important;letter-spacing:0!important}.spdchg{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px!important}.spdchg .up{color:#3fe0a8}.spdchg .dn{color:#ff6b7f}.spdtag{margin-left:4px}
 .fxuse{list-style:none}.fxusehd{display:flex;align-items:center;justify-content:space-between;gap:8px}.fxuse>.flist{margin:2px 0 0}.usesl{font-size:12px}.usesl.out{color:var(--bad)}
+.dty{font-weight:600}
 .dpt{font:700 17px/1 'Exo 2',system-ui,sans-serif;color:#38d4ff}
 .weakl{color:#ff6b7f}
 .rkn{display:inline-flex;align-items:center;vertical-align:middle}p.rkn{display:flex}.rkn .pips.rkd{vertical-align:0;flex:none}
@@ -1408,11 +1409,15 @@ function castRolls(s,rank,R,oi){if(!s)return;const nm=s.n;const L=optsOf('s',nm)
   else if(k===0&&live&&(SAVEN[dd]||s.ddt))toast(`<em class="tn">${esc(nm)}</em>: targets attempt ${s.ddt&&(!o||o.dd===undefined)?esc(s.ddt):`a ${bs?'basic ':''}${SAVEN[dd]} save`} against your spell DC <b>${R.spDC}</b>`);
   rolls.forEach(x=>{const pre=rollPreview(x.f);const vamp=/^Vampiric/.test(nm)&&!x.h;
    rollExpr(`${nm}${tag} ${x.h===1?'healing':x.h===2?'healing or damage':'damage'}${x.t&&x.t!=='untyped'?' ('+x.t+')':''}${x.extra&&x.h===2?` (the +${x.extra} is for healing only)`:''}`,x.f,{f:1,fixed:pre,after:x.h&&nm!=='Spirit Link'?selfBtn('heal',pre.tot,nm):vamp?`<span class="mute">You gain temporary HP equal to half the damage the target takes (after resistances).</span>${selfBtn('temp',Math.floor(pre.tot/2),nm)}`:''})})}}
+// damage type: capitalized, and a color per type for roll breakdowns
+const capT=t=>String(t).replace(/\b[a-z]/g,m=>m.toUpperCase());
+const DMGC={pierc:'#c9d4e6',slash:'#e6c9a8',bludg:'#b8a48c',fire:'#ff8a3d',cold:'#7fd6ff',elec:'#ffe14d',acid:'#9be564',sonic:'#d38cff',force:'#8fa8ff',vital:'#ffe9a8',void:'#a77bff',mental:'#ff8fd0',poison:'#6fdc8c',spirit:'#b8f2ff',bleed:'#ff5a6e',untyp:'#dce7ff'};
+const dmgColor=t=>{const k=String(t).toLowerCase();const m=Object.keys(DMGC).find(x=>k.includes(x));return m?DMGC[m]:'#dce7ff'};
 // damage from a die button; weapons with extra damage types roll and total each type separately
 function dmgRoll(t,after){const lbl=t.dataset.lbl||'Roll';if(!t.dataset.dmgparts){rollExpr(lbl,t.dataset.dmg,after?{after}:{});return}
- const by={},ord=[],det=[];t.dataset.dmgparts.split(';;').forEach(p=>{const [f,ty]=p.split('|');const r=rollPreview(f);const k=(ty||'untyped').trim()||'untyped';if(!(k in by)){by[k]=0;ord.push(k)}by[k]+=r.tot;det.push(`${esc(f)} ${esc(k.toLowerCase())}: ${esc(r.parts.join(' '))}`)});
- const tot=ord.reduce((a,k)=>a+by[k],0);
- toast(`${esc(lbl.replace(/ \(.*\)$/,''))}: ${ord.map(k=>`<span class="dpt">${by[k]}</span> ${esc(k.toLowerCase())}`).join(' + ')} = <b>${tot}</b><span class="rolla">${det.join('<br>')}${t.dataset.pers?`<br>Plus ${esc(t.dataset.pers)} on a hit (rolled at the end of the target's turns).`:''}${after?'<br>'+after:''}</span>`)}
+ const by={},ord=[],det=[];t.dataset.dmgparts.split(';;').forEach(p=>{const [f,ty]=p.split('|');const r=rollPreview(f);const k=(ty||'untyped').trim()||'untyped';if(!(k in by)){by[k]=0;ord.push(k)}by[k]+=r.tot;det.push(`${esc(f)} ${esc(capT(k))}: ${esc(r.parts.join(' '))}`)});
+
+ toast(`${esc(lbl.replace(/ \(.*\)$/,''))}: ${ord.map(k=>`<span class="dpt">${by[k]}</span> <span class="dty" style="color:${dmgColor(k)}">${esc(capT(k))}</span>`).join(' + ')}<span class="rolla">${det.join('<br>')}${t.dataset.pers?`<br>Plus ${esc(t.dataset.pers)} on a hit (rolled at the end of the target's turns).`:''}${after?'<br>'+after:''}</span>`)}
 function rollCheck(label,mod){const r=d(20),tot=r+mod;toast(`${esc(label)}: d20 ${r} ${sg(mod)} = <b>${tot}</b>`,r===20?'nat20 critS':r===1?'nat1 critF':'')}
 function rollPreview(expr){let tot=0,parts=[];String(expr).replace(/\s/g,'').split(/(?=[+-])/).forEach(p=>{const m=p.match(/^([+-]?)(\d*)d(\d+)$/);if(m){const n=+(m[2]||1),sgn=m[1]==='-'?-1:1;const rs=[];for(let i=0;i<n;i++){const x=d(+m[3]);rs.push(x);tot+=sgn*x}parts.push((sgn<0?'- ':parts.length?'+ ':'')+'['+rs.join(',')+']')}else if(p){tot+=+p;parts.push((+p<0?'- ':parts.length?'+ ':'')+Math.abs(+p))}});return{tot,parts}}
 // o.f: show the formula; o.fixed: a roll already made with rollPreview; o.after: extra line (HTML)
