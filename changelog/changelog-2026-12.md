@@ -55,3 +55,6 @@ Every change and addition, oldest first. Times are US Central. Days are separate
   - Skills card legend uses diamonds instead of squares (main sheet and companion).
   - Weapon and armor names are centered on their training diamond.
 - **18:32** — Proficiency bonus strip on the Proficiencies card: the bonus each rank gives at your level (U +0, T level+2, E +4, M +6, L +8), with a popover explaining it.
+- **18:45** — Gear card and proficiency boxes.
+  - Gear is now a full-width card below Defenses & Conditions. Each item's actions (daily uses, rolls, temp HP) sit in its own row instead of the Effects card.
+  - Proficiency and Base Proficiency boxes (half width, like Hero Points) above the Skills card: bonus per rank at your level, and your level as the base. They replace the strip on the Proficiencies card.
