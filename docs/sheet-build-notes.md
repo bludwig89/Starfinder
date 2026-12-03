@@ -39,7 +39,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Top, two columns: left = attribute column + Hero Points / Class DC, Perception / Base Proficiency, Skills, then Proficiencies & Languages (moved up Nov 30); right = Hero Points / Class DC / AC / Initiative / Speed boxes, Saving Throws, Hit Points, Spellcasting (casters), Inventory.
 - Middle, full width: Strikes, then Defenses & Conditions — wide enough for their columns.
 - Then Features & Feats as a full-width card with its list in two columns (one on phones) (Dec 2).
-- Bottom, two columns: left = Effects; right = Actions & Reactions.
+- Bottom: Actions & Reactions full width, two columns inside (Effects moved under Inventory, Dec 2).
 - Phones: one column in the same order.
 
 ## Traits as tags (Nov 30)
@@ -402,6 +402,11 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - Not automated: Treat Wounds / Battle Medicine results, the mystic's vitality network, regeneration/fast healing, Steel Yourselves!, Kiss It Better, Unstoppable Directives.
 
 ## Gear rows: Use, grade column, usage (Dec 2, per Ben)
-- Every gear row's Use/Cast buttons sit at the far left of its second line: consumables (Use/Cast), toolkits (Use rolls the tool skill) and gear actions (Use per action: spends a daily use, shows the action text and the DC targets save against, rolls any check and damage, applies temp HP; disabled when no uses are left). gearActUse(). The action's list entry under the item keeps its text, use boxes and the DC tag but no dice.
+- Every gear row's Use/Cast buttons (useBtns) sit just left of Sell; items with no Sell button (augmentations, unpriced items) show them in the row's bottom-right corner (.invuse). Augmentations that aren't ticked Implanted show no Use button. Buttons: consumables (Use/Cast), toolkits (Use rolls the tool skill) and gear actions (Use per action: spends a daily use, shows the action text and the DC targets save against, rolls any check and damage, applies temp HP; disabled when no uses are left). gearActUse(). The action's list entry under the item keeps its text, use boxes and the DC tag but no dice.
 - Grade has its own column with the ▲ upgrade chip beside it: Strikes (after Weapon), Armor and Shield tables (after the name), and the Gear grid (Item | Grade | Lvl | Usage | Qty | Bulk). Ungraded/custom items show —. On phones the gear grade control drops onto its own line under the item. The action rows under weapons/armor/shield keep Sell, ✕, Edit, Unequip.
 - Usage column: the item's usage plus each action's frequency in short form (shortFreq: "once per day" → 1/day, "once per 10 minutes" → every 10 min, "once per hour" → 1/hr). The frequency is no longer repeated in the action entry.
+
+## Situational bonuses from gear only after Use (Dec 2, per Ben)
+- A gear item's situational bonuses (toolkits, Hideaway Limb, Holoskin, Climbing Kit, Magboots, Akashic Lens, Pain Journal, Voice Amplifier…) appear in Effects only after its Use button is pressed; the entry then has a Done button that hides it again. A Full rest clears them all. Stored as c.sitOn (item names). Items with only situational bonuses get a plain Use button for this; toolkit Use also rolls; gear-action Use also turns them on.
+- Always-on gear bonuses (item bonuses to skills, saves, Speed, resistances, senses) are still applied to the numbers and listed in Effects as before. Situational bonuses from consumables (timed effects) and from weapon/armor upgrades (Truesight Sight) and ancestries are unchanged.
+- Effects card moved to the right column under the Inventory card. Actions & Reactions is now a full-width card at the bottom with its list in two columns (Tech card, when there is one, above it).

@@ -68,3 +68,7 @@ Every change and addition, oldest first. Times are US Central. Days are separate
   - Medpatches now also end dying (wounded +1) when they bring you above 0 HP, like the Heal button.
 - **19:30** — Gear rows: Use buttons at the far left (gear actions like Dragon Gland roll their damage and show the DC; uses are spent automatically). Grade and its upgrade button have their own column for weapons, armor, shield and gear. Action frequency moved to the Usage column in short form (1/day, every 10 min).
 - **19:20** — Features & Feats is a full-width card with its list in two columns (one column on phones); Effects and Actions & Reactions sit side by side below it.
+- **19:40** — Gear situational bonuses only after Use; Use button placement; Effects moved.
+  - A gear item's situational bonuses (toolkits, Hideaway Limb, Holoskin…) show in Effects only after you press its Use button, with a Done button to hide them; a Full rest clears them. Items with only situational bonuses get a Use button for this.
+  - Use buttons sit next to Sell, or in the bottom-right corner of the item when it has no Sell. Implants that aren't ticked Implanted show no Use button.
+  - Effects moved under the Inventory card; Actions & Reactions is full width at the bottom with two columns.
