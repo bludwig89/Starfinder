@@ -58,3 +58,4 @@ Every change and addition, oldest first. Times are US Central. Days are separate
 - **18:45** — Gear card and proficiency boxes.
   - Gear is now a full-width card below Defenses & Conditions. Each item's actions (daily uses, rolls, temp HP) sit in its own row instead of the Effects card.
   - Proficiency and Base Proficiency boxes (half width, like Hero Points) above the Skills card: bonus per rank at your level, and your level as the base. They replace the strip on the Proficiencies card.
+- **18:40** — Proficiency box removed; Perception moved up from below Skills to sit beside Base Proficiency above the Skills card. Base Proficiency no longer says "your level".
