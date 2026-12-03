@@ -111,7 +111,7 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Untrained weapons (added Nov 29)
 - A weapon whose category the character is untrained in (proficiency rank 0, per the same rule Strikes use, incl. operative gun proficiencies) shows its name in red — red highlight only, no "Untrained" text — in Sheet → Strikes (attack and damage numbers also red) and Compendium → Weapons (so you can see before buying).
-- Strikes don't show a U/T/E/M/L rank badge next to the weapon name (removed per Ben).
+- Training diamond before names (Dec 2, per Ben): weapon names in Sheet → Strikes and the worn armor name in Defenses & Conditions start with one tier-colored rank diamond (U/T/E/M/L, same style as the Skills diamonds) for the character's proficiency in that weapon category / armor tier. Untrained items keep the red name and show the grey U diamond. The Companion sheet does the same: its attacks (unarmed and mounted weapons) show its unarmed-attack rank, and its Armor line shows its unarmored-defense rank. Helper: rkDia(r). Compendium, Print and Word export are unchanged.
 
 ## Export to Word (added Nov 29)
 - "Export" button in the top bar (next to Print) downloads "<name> - Starfinder 2e.docx", built in the browser (no library: hand-written WordprocessingML + store-only zip with CRC32). Opens in Word, Pages and Google Docs.

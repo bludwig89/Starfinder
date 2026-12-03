@@ -46,3 +46,6 @@ Every change and addition, oldest first. Times are US Central. Days are separate
   - Hit Points card like yours: the colored bar, Damage and Heal (robots: Repair) buttons, a temporary HP field and Dying/Wounded trackers. Full rest clears them.
   - Defenses and Abilities cards and a full-width Strikes table. Familiars and pets get the same layout without attributes or Strikes.
 - **17:57** — Monthly changelog files added in changelog/, filled in from the repo history back to Nov 30.
+- **18:13** — Training diamond before weapon and armor names.
+  - Sheet → Strikes and the worn armor in Defenses & Conditions: a tier-colored U/T/E/M/L diamond before the name shows your proficiency in that weapon category or armor tier. Untrained items keep their red name and show the U diamond.
+  - Companion tab: attacks show the companion's unarmed-attack rank; the Armor line shows its unarmored-defense rank.
