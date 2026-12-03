@@ -277,6 +277,7 @@ td,th{border-bottom-color:rgba(56,212,255,.12)}th{color:var(--cy);font-family:Or
 .spdbox #spdpop{left:auto;right:0;transform:none;font-size:12.5px;text-transform:none;letter-spacing:normal;color:var(--ink,#e6ecff);text-align:left}.spdbox #spdpop *{text-transform:none;font-size:12.5px;color:inherit;letter-spacing:normal}.spdchg span{text-transform:none!important;letter-spacing:0!important}.spdchg{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px!important}.spdchg .up{color:#3fe0a8}.spdchg .dn{color:#ff6b7f}.spdtag{margin-left:4px}
 .fxuse{list-style:none}.fxusehd{display:flex;align-items:center;justify-content:space-between;gap:8px}.fxuse>.flist{margin:2px 0 0}.usesl{font-size:12px}.usesl.out{color:var(--bad)}
 .dpt{font:700 17px/1 'Exo 2',system-ui,sans-serif;color:#38d4ff}
+.weakl{color:#ff6b7f}
 .rkn{display:inline-flex;align-items:center;vertical-align:middle}p.rkn{display:flex}.rkn .pips.rkd{vertical-align:0;flex:none}
 @media(min-width:601px){.gearw .invlist,.gearw .invcols{--invg:minmax(0,1fr) 220px 40px 200px 96px 70px 34px}}.invgr{min-width:0}@media(max-width:600px){.invcols .cg{display:none}.invgr{grid-column:1/-1;order:10}.invgr.nog{display:none}}.invacts{margin:6px 0 0;padding:0}.invacts li{margin:0}
 .pips.rkd{padding:0 7px 0 3px;vertical-align:-2px}.pips.rkd i{width:15px;height:15px}.pips.rkd i em{font-size:9px}
@@ -729,7 +730,7 @@ const UPG={
  'Load Lifter':{k:'a',fx:i=>({encB:i+1,maxB:i+1})},
  'Maneuvering Unit':{k:'a',fx:i=>({note:"Not off-guard or clumsy while untethered.",act:{a:'1',t:`Thrust (zero-g) — move ${pk([5,10,15,30],i)} feet in any direction and float that way.`}})},
  'Mobility Enhancer':{k:'a',fx:i=>({armSpd:pk([5,10],i)})},
- 'Radiation Buffer':{k:'a',fx:i=>({res:[['poison from radiation',pk([2,4,8,12],i)]],note:`+${i+1} status bonus to Fortitude saves against radiation.`})},
+ 'Radiation Buffer':{k:'a',fx:i=>({res:[['poison from radiation',pk([2,4,8,12],i)]],sit:[['Fortitude',i+1,'against radiation (status)']]})},
  'Thermal Capacitor':{k:'a',fx:i=>({note:`Protected from ${pk(['mild cold and mild heat','severe cold and severe heat','extreme cold and extreme heat','incredible cold and incredible heat'],i)}.`})},
  // weapons
  'Animated Intelligence':{k:'w',fx:()=>({act:{a:'2',t:'Autoattack — Release the weapon; it flies and fights on its own (see item text).'}})},
@@ -838,7 +839,7 @@ Object.assign(GFX,{
  'Tremor Soles':{fx:i=>({sense:`Tremorsense (${i?'precise':'imprecise'}) 30 ft`})},
  'Universal Translation App':{fx:()=>({sit:[['Society',2,'item — Decipher Writing']]})},
  'Spell Server of the Streamer':{fx:()=>({sit:[['Computers',1,'item — Access Infosphere by streaming (or roll Performance)']]})},
- 'Mobility Enhancer (Augmentation)':{fx:(i,o)=>({note:`+${pk([5,10,15],i)}-foot item bonus to the burrow, climb, fly or swim Speed chosen at installation.`})},
+ 'Mobility Enhancer (Augmentation)':{opt:['burrow','climb','fly','swim'],fx:(i,o)=>o?({spdK:[o,pk([5,10,15],i)]}):({note:`+${pk([5,10,15],i)}-foot item bonus to the burrow, climb, fly or swim Speed chosen at installation — choose which in its row.`})},
  'Linguistic Coprocessor':{fx:()=>({note:'Understand (not speak) one more language, changeable during daily preparations.'})},
  'Vacuum-Adapted Lungs':{fx:()=>({note:'Hold your breath for 10 minutes and ignore vacuum while you do; acclimated to thin or thick atmosphere (chosen).'})},
  'Neck Frill':{fx:()=>({note:'Flare it when you Demoralize: the action is visual instead of auditory and needs no shared language.'})},
@@ -853,7 +854,7 @@ Object.assign(GFX,{
  'Antibiotic':{timed:['24 hours',r=>({sit:[['Fortitude',pk([1,2,3,4,4],gi(r)),'item, against diseases']]})]},
  'Antitoxin':{timed:['6 hours',r=>({sit:[['Fortitude',pk([1,2,3,4,4],gi(r)),'item, against poisons']]})]},
  'Coagulant':{timed:['10 minutes',r=>({res:[['persistent bleed',pk([3,5,10,20],gi(r))],['persistent poison',pk([3,5,10,20],gi(r))]]})]},
- 'Corona Serum':{timed:['1 hour',r=>({res:[['fire',pk([5,10,15,20],gi(r))]],note:`Weakness ${pk([2,5,8,12],gi(r))} to cold; environmental heat is less severe.`})]},
+ 'Corona Serum':{timed:['1 hour',r=>({res:[['fire',pk([5,10,15,20],gi(r))]],weak:[['cold',pk([2,5,8,12],gi(r))]],note:'Environmental heat is less severe.'})]},
  'Blacklight Serum':{timed:['1 hour',()=>({note:'You shed bright light in a 15-foot radius (dim light 15 feet beyond).'})]},
  'Antiemetic':{timed:['10 minutes',()=>({note:'Sickened values are reduced by 1.'})]},
  'Giantblood Serum':{timed:['5 minutes',()=>({note:'Large (after 1 minute): reach +5 feet; see the item for the rest.'})]}})}
@@ -892,11 +893,11 @@ const gearEq=g=>{const x=GFX[g.n];return !g.ns&&(x&&x.inv?!!g.inv:!!g.eq)};
 function gearOn(c){return c.gear.map((g,i)=>[g,i]).filter(([g])=>gearEq(g))}
 function apexOf(c){const a=(c.gear||[]).find(g=>GFX[g.n]&&GFX[g.n].apex&&gearEq(g));return a?{a:GFX[a.n].apex,src:a.n}:null}
 // collect every active item effect
-function itemFx(c){const F={sk:{},sit:[],res:[],sense:[],move:[],notes:[],acts:[],strikes:[],save:null,spd:null,encB:0,maxB:0,armSpd:0,dyingDC:0,rmTr:[],ff:null,hw:null,cont:0,ns:0,warn:[],impl:0,invN:0,apex:apexOf(c),speeds:[],spdAdd:0,land:0,size:'',hpA:0};
+function itemFx(c){const F={sk:{},sit:[],res:[],weak:[],spdK:[],sense:[],move:[],notes:[],acts:[],strikes:[],save:null,spd:null,encB:0,maxB:0,armSpd:0,dyingDC:0,rmTr:[],ff:null,hw:null,cont:0,ns:0,warn:[],impl:0,invN:0,apex:apexOf(c),speeds:[],spdAdd:0,land:0,size:'',hpA:0};
  const add=(o,src,key,i)=>{if(!o)return;
   Object.entries(o.sk||{}).forEach(([s,v])=>{if(!F.sk[s]||F.sk[s][0]<v)F.sk[s]=[v,src]});
   (o.sit||[]).forEach(([s,v,t])=>F.sit.push({s,v,t,src,key}));
-  (o.res||[]).forEach(([t,v])=>F.res.push({t,v,src}));
+  (o.res||[]).forEach(([t,v])=>F.res.push({t,v,src}));(o.weak||[]).forEach(([t,v])=>F.weak.push({t,v,src}));if(o.spdK)F.spdK.push({k:o.spdK[0],v:o.spdK[1],src});
   if(o.sense)F.sense.push({t:o.sense,src});if(o.move)F.move.push({t:o.move,src});if(o.note)F.notes.push({t:o.note,src});
   if(o.fly)F.move.push({t:`fly ${o.fly} ft with wings deployed (Interact)`,src,fly:o.fly});
   if(o.save&&(!F.save||F.save[0]<o.save))F.save=[o.save,src];if(o.spd&&(!F.spd||F.spd[0]<o.spd))F.spd=[o.spd,src];
@@ -1029,15 +1030,15 @@ function fxCard(c,R){const F=R.F;const L=[];const li=(t,src)=>`<li>${t}${src?` <
  if(F.encB)L.push(li(`Encumbered above ${R.enc} Bulk, maximum ${R.maxB}`,'Load Lifter'));
  if(F.armSpd)L.push(li(`Armor Speed penalty reduced by ${F.armSpd} ft`,'Mobility Enhancer'));
  if(R.contFree)L.push(li(`${R.contFree} Bulk carried in containers doesn't count`,'Container'));
- F.res.forEach(r=>L.push(li(`Resistance ${r.v} to ${esc(r.t)}`,r.src)));F.sense.forEach(x=>L.push(li(esc(x.t),x.src)));
- if(F.dyingDC)L.push(li(`Recovery checks: DC ${R.dyingDC} + dying value`,'Auto-CPR Unit'));
+ F.res.forEach(r=>L.push(li(`Resistance ${r.v} to ${esc(r.t)}`,r.src)));F.weak.forEach(r=>L.push(li(`Weakness ${r.v} to ${esc(r.t)}`,r.src)));F.sense.forEach(x=>L.push(li(esc(x.t),x.src)));
+ if(F.dyingDC)L.push(li(`Recovery checks: DC ${R.dyingDC} + dying value (−${F.dyingDC})`,'Auto-CPR Unit'));
  if(F.hw)L.push(li(`Unarmed attacks: ${F.hw.dice} damage dice, tracking +${F.hw.trk}, ${F.hw.slots} upgrade slot${F.hw.slots===1?'':'s'}`,F.hw.src));
  F.strikes.forEach(s=>L.push(li(`New Strike: ${esc(s.n)}`,s.src)));
  const sitG={};F.sit.filter(x=>sitShown(c,x)).forEach(x=>{const k=x.t+'|'+x.src+'|'+x.v;(sitG[k]=sitG[k]||{...x,ss:[]}).ss.push(x.s)});
  // modifier for a situational roll: item bonuses don't stack (only the higher counts); circumstance bonuses add
  const SVR={Fortitude:'fort',Reflex:'ref',Will:'will'};
  const sitCur=sk=>SVR[sk]?Math.max(R.resil||0,F.save?F.save[0]:0):sk==='Perception'?(+c.percItem||0):Math.max(+(c.itemSk[sk])||0,F.sk[sk]?F.sk[sk][0]:0);
- const sitMod=(sk,x)=>{const circ=/circumstance/i.test(x.t);const base=SVR[sk]?R[SVR[sk]]:sk==='Perception'?R.perc:R.sk[sk]?R.sk[sk].v:0;if(circ)return base+x.v;const cur=sitCur(sk);return base-cur+Math.max(cur,x.v)};
+ const sitMod=(sk,x)=>{const circ=/circumstance|status/i.test(x.t);const base=SVR[sk]?R[SVR[sk]]:sk==='Perception'?R.perc:R.sk[sk]?R.sk[sk].v:0;if(circ)return base+x.v;const cur=sitCur(sk);return base-cur+Math.max(cur,x.v)};
  const SIT=Object.values(sitG).map(x=>{const lbl=sk=>sk+' — '+x.t.replace(/\s*\(circumstance\)/,'');
   if(isConsSit(x)){const on=x.ss.every(k=>SVK[k])?(x.ss.length===3?'your saving throws':x.ss.join(', ')):x.ss.length>3?'your skills':x.ss.join(', ');
    return`<li>+${x.v} ${/circumstance/i.test(x.t)?'circumstance':'item'} bonus — ${esc(x.t.replace(/\s*\(circumstance\)/,''))} <span class="fxsrc">${esc(x.src)}</span><div class="mute">Shown in green on ${on} — tap it there to roll with the bonus.</div></li>`}
@@ -1171,9 +1172,9 @@ function calc(c){const at=attrs(c),L=c.level,k=CLS[c.cls]||CLS.Soldier,an=ANC[c.
  let spd=(F.land||an.speed)+F.spdAdd+(+c.speedBonus||0);R.size=F.size||an.size;const SP=[];R.spdBase=F.land||an.speed;if(F.spdAdd)SP.push([c.heritage||'Heritage',F.spdAdd,'heritage']);if(+c.speedBonus)SP.push(['Manual adjustment',+c.speedBonus,'manual']);
  let sp=parseInt(ar.spd)||0;if(sp&&F.armSpd)sp=Math.min(0,sp+F.armSpd);if(sp){const v=(ar.str&&at.Str>=+ar.str)?Math.min(0,sp+5):sp;spd+=v;if(v)SP.push([ar.n+(v!==sp?' (Strength met: −5 less)':''),v,'armor'])}if(sh&&sh.spd){const v=parseInt(sh.spd)||0;spd+=v;if(v)SP.push([sh.n,v,'shield'])}
  if(hasFeat(c,'Fleet'))SP.push(['Fleet',5,'Fleet']);if(F.spd)SP.push([F.spd[1]+' (item bonus)',F.spd[0],'item']);
- R.speed=spd+(hasFeat(c,'Fleet')?5:0)+(F.spd?F.spd[0]:0);if(R.encS){const was=R.speed;R.speed=Math.max(5,R.speed-10);if(was!==R.speed)SP.push([R.encS>1?'Overburdened':'Encumbered',R.speed-was,R.encS>1?'overburdened':'encumbered'])}R.spdParts=SP;R.speeds=F.speeds.map(x=>({k:x.k,v:x.v==='land'?R.speed:R.encS?Math.max(5,x.v-10):x.v,src:x.src})).filter((x,i,a)=>!a.some((y,j)=>y.k===x.k&&(y.v>x.v||(y.v===x.v&&j<i))));
+ R.speed=spd+(hasFeat(c,'Fleet')?5:0)+(F.spd?F.spd[0]:0);if(R.encS){const was=R.speed;R.speed=Math.max(5,R.speed-10);if(was!==R.speed)SP.push([R.encS>1?'Overburdened':'Encumbered',R.speed-was,R.encS>1?'overburdened':'encumbered'])}R.spdParts=SP;R.speeds=F.speeds.map(x=>{const b=Math.max(0,...F.spdK.filter(y=>y.k===String(x.k).toLowerCase()).map(y=>y.v));const v=(x.v==='land'?R.speed:R.encS?Math.max(5,x.v-10):x.v)+b;return{k:x.k,v,src:x.src+(b?' + '+F.spdK.find(y=>y.k===String(x.k).toLowerCase()&&y.v===b).src+' +'+b:'')}}).filter((x,i,a)=>!a.some((y,j)=>y.k===x.k&&(y.v>x.v||(y.v===x.v&&j<i))));
  const cp=checkPen(c,at);R.cp=cp;const flex=/Flexible/.test(ar.tr);
- R.sk={};SKILLS.forEach(([s,a])=>{const r=skillRank(c,s);const mi=+(c.itemSk[s])||0,ai=F.sk[s]?F.sk[s][0]:0;let v=at[a]+pb(r,L)+Math.max(mi,ai);const ap=cp&&(a==='Str'||a==='Dex')&&!(flex&&(s==='Acrobatics'||s==='Athletics'))?cp:0;v+=ap;const cl=a==='Dex'?R.clumsy:0;v-=cl;R.sk[s]={r,v,a,ap,cl,ib:ai>mi?F.sk[s]:null}});R.dyingDC=10-F.dyingDC;
+ R.sk={};SKILLS.forEach(([s,a])=>{const r=skillRank(c,s);const mi=+(c.itemSk[s])||0,ai=F.sk[s]?F.sk[s][0]:0;let v=at[a]+pb(r,L)+Math.max(mi,ai);const ap=cp&&(a==='Str'||a==='Dex')&&!(flex&&(s==='Acrobatics'||s==='Athletics'))?cp:0;v+=ap;const cl=a==='Dex'?R.clumsy:0;v-=cl;R.sk[s]={r,v,a,ap,cl,ib:ai>mi?F.sk[s]:null}});R.dyingDC=10-F.dyingDC-(hasFeat(c,'Toughness')?1:0);R.dySrc=[F.dyingDC?'Auto-CPR Unit −'+F.dyingDC:'',hasFeat(c,'Toughness')?'Toughness −1':''].filter(Boolean);R.dyMax=Math.max(1,(hasFeat(c,'Diehard')?5:4)-(+c.doomed||0));
  R.lore1=at.Int+pb(Math.max(+c.lore1r||0,byName(BG,c.background)?.lore?1:0),L);R.lore1r=Math.max(+c.lore1r||0,byName(BG,c.background)?.lore?1:0);
  R.lore2=at.Int+pb(+c.lore2r||0,L);
  // skill budget
@@ -1958,8 +1959,8 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
   <div class="card tight"><h2>Hit Points</h2><div class="hprow"><div><span class="mute">Maximum</span><b>${R.hpMax}</b></div><div><span class="mute">Current</span><b class="cur">${hpc}</b></div><div><span class="mute">Temporary</span><b>${+c.hp.temp||0}</b></div></div>
    ${(()=>{const pct=Math.max(0,Math.min(100,hpc/R.hpMax*100));const st=pct<25?'low':pct<=75?'mid':'high';return`<div class="hpbar hpmain ${st}" role="meter" aria-label="Hit points" aria-valuemin="0" aria-valuemax="${R.hpMax}" aria-valuenow="${hpc}"><i style="width:${pct}%"></i></div>`})()}
    <div class="hpchg"><div><label for="hpDelta">Change HP by</label><input id="hpDelta" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 7"></div><div class="hpbtns"><button class="dmgbtn" id="hpDmg">Damage</button><button class="healbtn" id="hpHeal">Heal</button></div></div>
-   <div class="tmprow"><div class="tmpbox"><label for="hp.temp">Temporary HP</label>${inp('hp.temp',c.hp.temp,'number')}</div><div class="deathrow"><div><label>Dying</label>${track('dying',c.dying,Math.max(1,4-(+c.doomed||0)),'Dying','dying')}<button type="button" class="die recov" id="recovBtn"${+c.dying?'':' disabled'} title="${+c.dying?`Recovery check: flat check DC ${(R.dyingDC||10)+(+c.dying)}`:'Recovery checks are rolled while dying'}" aria-label="Roll recovery check">${D20}</button></div><div><label>Wounded</label>${track('wounded',c.wounded,3,'Wounded','wounded')}</div><div><label>Doomed</label>${track('doomed',c.doomed,3,'Doomed','doomed')}</div></div></div>
-   ${+c.dying>=4-(+c.doomed||0)?'<p class="warn"><b>Dead:</b> dying reached its maximum.</p>':+c.dying?`<p class="mute">You die at dying ${4-(+c.doomed||0)}${+c.doomed?' (reduced by doomed)':''}. Recovery check DC ${R.dyingDC+(+c.dying)}${R.F.dyingDC?' (Auto-CPR Unit)':''} at the start of each turn — roll it with the die beside Dying.${+c.hero?` <button type="button" class="sm ghost" id="heroRecov" title="Spend all Hero Points to lose the dying condition without gaining wounded">Heroic Recovery (${c.hero} Hero Point${+c.hero>1?'s':''})</button>`:''}</p>`:''}
+   <div class="tmprow"><div class="tmpbox"><label for="hp.temp">Temporary HP</label>${inp('hp.temp',c.hp.temp,'number')}</div><div class="deathrow"><div><label>Dying</label>${track('dying',c.dying,R.dyMax,'Dying','dying')}<button type="button" class="die recov" id="recovBtn"${+c.dying?'':' disabled'} title="${+c.dying?`Recovery check: flat check DC ${(R.dyingDC||10)+(+c.dying)}`:'Recovery checks are rolled while dying'}" aria-label="Roll recovery check">${D20}</button></div><div><label>Wounded</label>${track('wounded',c.wounded,3,'Wounded','wounded')}</div><div><label>Doomed</label>${track('doomed',c.doomed,3,'Doomed','doomed')}</div></div></div>
+   ${+c.dying>=R.dyMax?`<p class="warn"><b>Dead:</b> dying reached its maximum.${hasFeat(c,'Too Stubborn to Die')?` <button type="button" class="sm ghost" data-revive="stubborn" title="Reaction, once per day: lose dying and unconscious, 1 HP if at 0, wounded and doomed +1">Too Stubborn to Die</button>`:''}</p>`:+c.dying?`<p class="mute">You die at dying ${R.dyMax}${hasFeat(c,'Diehard')?' (Diehard)':''}${+c.doomed?' (reduced by doomed)':''}. Recovery check DC ${R.dyingDC+(+c.dying)}${R.dySrc.length?' ('+esc(R.dySrc.join(', '))+')':''} at the start of each turn — roll it with the die beside Dying.${['Undying','Revivification Protocol'].filter(n=>hasFeat(c,n)).map(n=>` <button type="button" class="sm ghost" data-revive="${n}" title="Before a recovery check (${n==='Undying'?'once per hour':'once per day'}): back to 1 HP, lose dying and unconscious, wounded +1">${n}</button>`).join('')}${+c.hero?` <button type="button" class="sm ghost" id="heroRecov" title="Spend all Hero Points to lose the dying condition without gaining wounded">Heroic Recovery (${c.hero} Hero Point${+c.hero>1?'s':''})</button>`:''}</p>`:''}
    ${R.F.ff?ffBox(c,R.F):''}
    <button class="ghost" id="restBtn" style="margin-top:8px;width:100%">Full rest</button></div>
   ${k.caster?`<div class="card tight"><h2>Spellcasting</h2><div class="big"><div class="stat hasdie">${DIE("Spell attack",R.spAtk,"corner")}<b>${sg(R.spAtk)}</b><span>Spell attack</span><small>${rk(R.spR)}</small></div><div class="stat"><b>${R.spDC}</b><span>Spell DC</span><small>${R.key}</small></div><div class="stat"><b>${R.maxRank}</b><span>Max rank</span></div></div>
@@ -1990,7 +1991,7 @@ function vSheet(c,R){const k=CLS[c.cls],an=ANC[c.ancestry],ar=armorOf(c),sh=byNa
    <div class="row invadd"><button type="button" class="shopbtn" data-gocomp="armor" title="Shop for armor and shields in the Compendium">Buy Armor</button><button type="button" class="ghost" data-toggle="caform" aria-expanded="false">Add Custom Armor</button></div>
    <div id="caform" class="customform" hidden><div class="g3"><div><label for="caN">Name</label><input id="caN"></div><div><label for="caCat">Tier</label><select id="caCat"><option>Unarmored</option><option selected>Light</option><option>Medium</option><option>Heavy</option></select></div><div><label for="caAC">AC bonus</label><input id="caAC" type="number" value="1"></div>
     <div><label for="caDex">Dex cap</label><input id="caDex" placeholder="+3"></div><div><label for="caChk">Check penalty</label><input id="caChk" placeholder="-1"></div><div><label for="caSpd">Speed penalty</label><input id="caSpd" placeholder="-5 ft."></div><div><label for="caStr">Strength</label><input id="caStr" placeholder="2"></div><div><label for="caBulk">Bulk</label><input id="caBulk" placeholder="1"></div><div><label for="caTr">Traits</label><input id="caTr" placeholder="Flexible"></div><div><label for="caSlots">Upgrade slots</label><input id="caSlots" type="number" min="0" value="1"></div></div><button class="ghost" id="addCA" style="margin-top:6px">Wear this armor</button></div>
-   <div class="defgrp"><h3>Resistances &amp; immunities</h3>${R.F.res.map(r=>`<div class="autol">Resistance ${r.v} to ${esc(r.t)} <span class="fxsrc">${esc(r.src)}</span></div>`).join('')}<div class="dchips">${(c.resList||[]).map((r,i)=>`<span class="dchip ${r.k.toLowerCase()}"><b>${esc(r.t)}</b> ${r.k==='Immunity'?'immunity':`${r.k.toLowerCase()} <input type="number" min="0" class="dval" id="resList.${i}.v" data-k="resList.${i}.v" value="${esc(r.v||'')}" aria-label="${esc(r.t)} ${r.k.toLowerCase()} value" placeholder="#">`}</span>`).join('')||'<span class="mute">None</span>'}</div>
+   <div class="defgrp"><h3>Resistances &amp; immunities</h3>${R.F.res.map(r=>`<div class="autol">Resistance ${r.v} to ${esc(r.t)} <span class="fxsrc">${esc(r.src)}</span></div>`).join('')}${R.F.weak.map(r=>`<div class="autol weakl">Weakness ${r.v} to ${esc(r.t)} <span class="fxsrc">${esc(r.src)}</span></div>`).join('')}<div class="dchips">${(c.resList||[]).map((r,i)=>`<span class="dchip ${r.k.toLowerCase()}"><b>${esc(r.t)}</b> ${r.k==='Immunity'?'immunity':`${r.k.toLowerCase()} <input type="number" min="0" class="dval" id="resList.${i}.v" data-k="resList.${i}.v" value="${esc(r.v||'')}" aria-label="${esc(r.t)} ${r.k.toLowerCase()} value" placeholder="#">`}</span>`).join('')||'<span class="mute">None</span>'}</div>
     ${c.resist?`<label for="resist">Other</label>${inp('resist',c.resist)}`:''}<div class="row invadd"><button type="button" class="ghost" data-openmodal="res">Add Resistance</button></div></div>
    <div class="defgrp"><h3>Conditions</h3><div class="dchips">${(c.condList||[]).map((x,i)=>`<span class="dchip cond"><b>${esc(x.n)}</b>${CONDV[x.n]?`<button type="button" class="dstep" data-condv="${i}" data-d="-1" aria-label="Lower ${esc(x.n)}">−</button><span class="dv">${x.v||1}</span><button type="button" class="dstep" data-condv="${i}" data-d="1" aria-label="Raise ${esc(x.n)}">+</button>`:''}</span>`).join('')||'<span class="mute">None</span>'}</div>
     ${c.conditions?`<label for="conditions">Other</label>${inp('conditions',c.conditions)}`:''}<div class="row invadd"><button type="button" class="ghost" data-openmodal="cond">Add Condition</button></div></div><label>Special movement</label>${R.speeds.map(x=>`<div class="autol">${esc(x.k)} Speed ${x.v} ft <span class="fxsrc">${esc(x.src)}</span></div>`).join('')}${R.F.move.map(m=>{const blk=m.fly&&(['Medium','Heavy'].includes(ar.cat)||R.encS);return`<div class="autol${blk?' dim':''}">${esc(m.t)}${blk?` — <span class="warnt">${R.encS?'not while encumbered':'not in more than light armor'}</span>`:''} <span class="fxsrc">${esc(m.src)}</span></div>`}).join('')}${inp('notes.special',c.notes.special)}</div>
@@ -2514,6 +2515,8 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  if(t.dataset.fxoff!==undefined){(c.fxOn||[]).splice(+t.dataset.fxoff,1);commit();return}
  if(t.dataset.actuse){closeModal();actUse(c,R,t.dataset.actuse);return}
  if(t.dataset.actpick){actPick(c,R,t.dataset.actpick.split('|'),t.dataset.src||'');return}
+ if(t.dataset.revive){const n=t.dataset.revive;if(n==='stubborn'){c.dying=0;if(!(c.hp.cur>0))c.hp.cur=1;c.wounded=Math.min(3,(+c.wounded||0)+1);c.doomed=Math.min(3,(+c.doomed||0)+1);commit();toast(`<em class="tn">Too Stubborn to Die</em>: you're back — ${c.hp.cur} HP, wounded ${c.wounded}, doomed ${c.doomed}.`);return}
+  c.dying=0;c.hp.cur=1;c.wounded=Math.min(3,(+c.wounded||0)+1);commit();toast(`<em class="tn">${esc(n)}</em>: restored to 1 HP and you can act this turn; wounded ${c.wounded}.`);return}
  if(t.dataset.selfhp){const [k,v]=t.dataset.selfhp.split('|');const src=t.dataset.src||'';const msg=k==='heal'?healSelf(c,+v):tempSelf(c,+v);t.disabled=true;t.textContent='Applied';commit();toast(`${src?'<em class="tn">'+esc(src)+'</em>: ':''}${msg}`);return}
  if(t.dataset.gaintemp){const f=t.dataset.gaintemp,src=t.dataset.src||'';const pre=rollPreview(f);rollExpr(src+' temporary HP',f,{f:/d/.test(f),fixed:pre,after:tempSelf(c,pre.tot)});commit();return}
  if(t.dataset.fxtemp){const v=+t.dataset.fxtemp,src=t.dataset.src;const msg=tempSelf(c,v);c.itemUse=c.itemUse||{};c.itemUse[src]=(+c.itemUse[src]||0)+1;commit();toast(`${esc(src)}: ${v} temporary Hit Points. ${msg}`);return}
@@ -2526,11 +2529,11 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
  const id=t.id;
  if(id==='hpDmg'||id==='hpHeal'){const n=Math.max(0,+document.getElementById('hpDelta').value||0);let cur=c.hp.cur==null?R.hpMax:c.hp.cur;
   if(id==='hpDmg'){let left=n;if(R.F.ff&&c.ff&&c.ff.on){const ab=Math.min(+c.ff.hp||0,left);c.ff.hp-=ab;left-=ab;if(c.ff.hp<=0){c.ff.on=false;c.ff.hp=0;toast(`Force field down after absorbing ${ab} — it can't be raised again for 10 minutes.`)}else toast(`Force field absorbed ${ab} damage (${c.ff.hp} left).`)}const tmp=+c.hp.temp||0;const ab=Math.min(tmp,left);c.hp.temp=tmp-ab;left-=ab;const was=cur;cur=Math.max(0,cur-left);
-   const dead=Math.max(1,4-(+c.doomed||0));
+   const dead=R.dyMax;
    if(left>0&&cur===0){if(+c.dying>0){c.dying=Math.min(dead,(+c.dying)+1);toast(`Took damage while dying: dying ${c.dying}.`)}else{c.dying=Math.min(dead,1+(+c.wounded||0));toast(`${was>0?'Knocked out':'Took damage'} at 0 HP: dying ${c.dying}${+c.wounded?` (1 + wounded ${c.wounded})`:''}. On a critical hit, add 1 more on the Dying track.`)}
     if(+c.dying>=dead)toast('<b>Dead:</b> dying reached '+dead+'.','nat1')}}
   else{const m=healSelf(c,n);commit();if(/dying/.test(m))toast(m);return}c.hp.cur=cur;commit();return}
- if(id==='recovBtn'){const dy=+c.dying||0;if(!dy){toast('You only roll recovery checks while dying.');return}const dead=Math.max(1,4-(+c.doomed||0)),dc=(R.dyingDC||10)+dy,r=d(20);
+ if(id==='recovBtn'){const dy=+c.dying||0;if(!dy){toast('You only roll recovery checks while dying.');return}const dead=R.dyMax,dc=(R.dyingDC||10)+dy,r=d(20);
   let deg=r>=dc+10?3:r>=dc?2:r<=dc-10?0:1;if(r===20)deg=Math.min(3,deg+1);if(r===1)deg=Math.max(0,deg-1);
   const nd=dy-[-2,-1,1,2][deg],lbl=['Critical failure','Failure','Success','Critical success'][deg];
   let msg=`Recovery check (DC ${dc}): d20 <b>${r}</b> — ${lbl}. `;

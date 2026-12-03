@@ -75,3 +75,7 @@ Every change and addition, oldest first. Times are US Central. Days are separate
 - **19:50** — Speed box shows what changes your Speed (armor, shield, heritage, Fleet, item bonuses from gear or active serums, encumbrance): a small colored line and a popover with the full breakdown. Gear giving the active Speed bonus is tagged in its row. Gear Use buttons line up with the last line of the item's action, or sit in the Notes line when there's no Sell button.
 - **20:00** — Upgrade and item actions use a Use button instead of checkboxes. In Effects, each weapon/armor upgrade with actions has one Use button; with more than one action it asks which, then rolls its dice, shows its DC and counts the daily use ("N of M left today"). Gear items work the same way, and items with extra activations (e.g. Iridescent Baton) now offer each one.
 - **20:10** — Weapon damage with extra damage types is rolled and shown by type (e.g. 3 bludgeoning + 6 fire + 1 void = 10), with each part's dice listed and any persistent damage noted.
+- **20:30** — Dying and item effects audit.
+  - Recovery checks: Auto-CPR Unit (−2) and Toughness (−1) lower the DC, and the Hit Points card says which apply. Diehard raises the death threshold to dying 5.
+  - Undying, Revivification Protocol and Too Stubborn to Die get buttons on the Hit Points card when they apply.
+  - Radiation Buffer adds a Fortitude roll against radiation; Corona Serum's cold weakness now shows as a weakness; Mobility Enhancer (augmentation) lets you pick burrow/climb/fly/swim and adds its bonus to that Speed.

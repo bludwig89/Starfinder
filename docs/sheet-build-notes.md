@@ -424,3 +424,10 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 
 ## Damage by type (Dec 2, per Ben)
 - A Strike whose damage includes extra types (upgrades like Flaming Module or Entropic Destabilizer, or a weapon's own extra damage) rolls each part separately and shows the result by type, e.g. "6 piercing + 4 void = 10", with each part's dice underneath (dmgRoll; strike() returns parts [[formula, type]] and pers). Persistent extra damage is listed as "Plus … on a hit". Plain one-type weapons roll as before. Magazine shots are still spent.
+
+## Dying, recovery and item-effect audit (Dec 2, per Ben)
+- Recovery check DC = 10 − Auto-CPR Unit (2) − Toughness (1, per its SF2e text) + dying value; the Hit Points card names what lowered it. R.dyingDC, R.dySrc.
+- Death threshold R.dyMax = 4 (5 with Diehard) − doomed, used by the Dying track, damage at 0 HP, recovery checks and the Dead warning.
+- While dying, Undying and Revivification Protocol (if you have them) show buttons: back to 1 HP, lose dying, wounded +1. When dead, Too Stubborn to Die shows a button: lose dying, 1 HP if at 0, wounded +1, doomed +1. Frequencies aren't tracked.
+- Gear/upgrade notes reviewed and turned into applied effects where the sheet can model them: Radiation Buffer's status bonus to Fortitude against radiation is a situational roll (status bonuses stack in situational rolls, like circumstance); Corona Serum's cold weakness is a real weakness (F.weak, shown in Defenses and Effects); Mobility Enhancer (augmentation) has a burrow/climb/fly/swim choice and adds its item bonus to that Speed if you have it (F.spdK).
+- Left as notes (DCs others roll against, environment, conditions the sheet doesn't apply, or GM judgment): Magboots, Spinal Struts, Voice Amplifier, Microgoggles, Chemalyzer, Antiemetic, Bone Serum, Giantblood Serum, Quicklock, environmental protections.
