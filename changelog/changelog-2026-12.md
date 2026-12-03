@@ -49,3 +49,8 @@ Every change and addition, oldest first. Times are US Central. Days are separate
 - **18:13** — Training diamond before weapon and armor names.
   - Sheet → Strikes and the worn armor in Defenses & Conditions: a tier-colored U/T/E/M/L diamond before the name shows your proficiency in that weapon category or armor tier. Untrained items keep their red name and show the U diamond.
   - Companion tab: attacks show the companion's unarmed-attack rank; the Armor line shows its unarmored-defense rank.
+- **18:25** — Gear, proficiencies and rank diamonds.
+  - Gear bought from the lists shows its name and Bulk as fixed text; Bulk is the item's base Bulk times the quantity (e.g. 4 Medpatches = 4 L). Custom gear rows stay editable.
+  - Proficiencies card: weapons in the left column, armor in the right, untrained ones hidden, ranks shown with the five skill-style diamonds.
+  - Skills card legend uses diamonds instead of squares (main sheet and companion).
+  - Weapon and armor names are centered on their training diamond.
