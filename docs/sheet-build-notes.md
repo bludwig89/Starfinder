@@ -410,3 +410,9 @@ See also: [upgrades-and-gear-effects.md](upgrades-and-gear-effects.md) (upgrades
 - A gear item's situational bonuses (toolkits, Hideaway Limb, Holoskin, Climbing Kit, Magboots, Akashic Lens, Pain Journal, Voice Amplifier…) appear in Effects only after its Use button is pressed; the entry then has a Done button that hides it again. A Full rest clears them all. Stored as c.sitOn (item names). Items with only situational bonuses get a plain Use button for this; toolkit Use also rolls; gear-action Use also turns them on.
 - Always-on gear bonuses (item bonuses to skills, saves, Speed, resistances, senses) are still applied to the numbers and listed in Effects as before. Situational bonuses from consumables (timed effects) and from weapon/armor upgrades (Truesight Sight) and ancestries are unchanged.
 - Effects card moved to the right column under the Inventory card. Actions & Reactions is now a full-width card at the bottom with its list in two columns (Tech card, when there is one, above it).
+
+## Speed breakdown (Dec 2, per Ben)
+- Speed effects were already applied (armor penalty after Strength and Mobility Enhancer, shield, heritage, Fleet, the highest item bonus from worn gear or an active consumable such as Commando Serum, encumbrance). calc() now also records them in R.spdParts ([label, ft, short tag]) and R.spdBase.
+- Speed box: when anything changes Speed, the label is a popover button (#spdpop) listing base Speed, each change with its source and the total, and a small colored line under it (green increases, red decreases, e.g. "−5 armor +5 item").
+- A gear row whose item is giving the active Speed item bonus shows a green "+N ft Speed" tag.
+- Gear Use buttons: beside Sell; with no Sell and no actions, in the Notes line where Sell would be; with actions, bottom-right, level with the last line of the action entry (.invactrow).

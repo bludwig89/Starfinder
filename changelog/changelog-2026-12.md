@@ -72,3 +72,4 @@ Every change and addition, oldest first. Times are US Central. Days are separate
   - A gear item's situational bonuses (toolkits, Hideaway Limb, Holoskin…) show in Effects only after you press its Use button, with a Done button to hide them; a Full rest clears them. Items with only situational bonuses get a Use button for this.
   - Use buttons sit next to Sell, or in the bottom-right corner of the item when it has no Sell. Implants that aren't ticked Implanted show no Use button.
   - Effects moved under the Inventory card; Actions & Reactions is full width at the bottom with two columns.
+- **19:50** — Speed box shows what changes your Speed (armor, shield, heritage, Fleet, item bonuses from gear or active serums, encumbrance): a small colored line and a popover with the full breakdown. Gear giving the active Speed bonus is tagged in its row. Gear Use buttons line up with the last line of the item's action, or sit in the Notes line when there's no Sell button.
