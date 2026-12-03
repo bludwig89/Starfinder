@@ -85,3 +85,4 @@ Every change and addition, oldest first. Times are US Central. Days are separate
 
 ## 2026-12-03
 - **16:10** — All damage rolls work the same way: Strikes with one damage type, spells, spell gems and ampoules, feat damage, gear actions, grenades, companion attacks and mines now show each damage type with its own capitalized, colored name and no total (e.g. 4 Electricity, 42 Void).
+- **16:50** — Removed the rank badge from the Class DC, Armor Class and Perception boxes.
