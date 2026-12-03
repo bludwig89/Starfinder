@@ -80,3 +80,8 @@ Every change and addition, oldest first. Times are US Central. Days are separate
   - Undying, Revivification Protocol and Too Stubborn to Die get buttons on the Hit Points card when they apply.
   - Radiation Buffer adds a Fortitude roll against radiation; Corona Serum's cold weakness now shows as a weakness; Mobility Enhancer (augmentation) lets you pick burrow/climb/fly/swim and adds its bonus to that Speed.
 - **20:15** — Damage-by-type rolls: no total, damage types capitalized and each in its own color (e.g. 9 Bludgeon + 5 Fire + 2 Void).
+
+--------
+
+## 2026-12-03
+- **16:10** — All damage rolls work the same way: Strikes with one damage type, spells, spell gems and ampoules, feat damage, gear actions, grenades, companion attacks and mines now show each damage type with its own capitalized, colored name and no total (e.g. 4 Electricity, 42 Void).
