@@ -62,3 +62,8 @@ Every change and addition, oldest first. Times are US Central. Days are separate
 - **18:50** — Toolkits (Medkit, Repair Toolkit, Hacking/Infiltrator's/Maker's Toolkit…) get a Use button in their Gear row that rolls the tool's skill, adding the toolkit's item bonus at Tactical grade. (They never had one before; only consumables did.)
 - **18:52** — Perception and Initiative roll buttons moved to the right of their numbers (also the Companion's Perception box).
 - **19:06** — Undone, per Ben: the Perception and Initiative roll buttons are back at the bottom of their boxes.
+- **19:25** — Healing and temporary HP audit.
+  - Healing spells, spell gems and ampoules: "Heal me +N" button on the roll. Spells that give you temp HP (battle forms, False Vitality, Metamorphosis, Warp Time's Rewind) apply them when cast; Vampiric Feast/Exsanguination and Vitality Web get a "Gain N temp HP" button.
+  - Feats that give temp HP get a "Gain N temp HP" chip (Relentless Endurance, Bolstered by Battle, Soothing Anchor, Bullet Fever, Harmonic Convergence, Hang in There).
+  - Medpatches now also end dying (wounded +1) when they bring you above 0 HP, like the Heal button.
+- **19:30** — Gear rows: Use buttons at the far left (gear actions like Dragon Gland roll their damage and show the DC; uses are spent automatically). Grade and its upgrade button have their own column for weapons, armor, shield and gear. Action frequency moved to the Usage column in short form (1/day, every 10 min).
