@@ -42,7 +42,7 @@ self.addEventListener('fetch',e=>{{const r=e.request;if(r.method!=='GET')return;
  if(r.mode==='navigate'){{e.respondWith(fetch(r).then(res=>{{const cp=res.clone();caches.open(VERSION).then(c=>c.put('index.html',cp));return res}}).catch(()=>caches.match('index.html')));return}}
  const u=new URL(r.url);
  // Firebase SDK files are versioned, so cache them for offline use; never touch sign-in or database traffic
- if(u.origin!==location.origin){{if(u.hostname==='www.gstatic.com'&&u.pathname.startsWith('/firebasejs/'))e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{{const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp));return res}})));return}}
+ if(u.origin!==location.origin){{if((u.hostname==='www.gstatic.com'&&u.pathname.startsWith('/firebasejs/'))||(u.hostname==='cdnjs.cloudflare.com'&&(u.pathname.startsWith('/ajax/libs/html2canvas/')||u.pathname.startsWith('/ajax/libs/pdf-lib/')))||(u.hostname==='cdn.jsdelivr.net'&&(u.pathname.startsWith('/npm/html2canvas@')||u.pathname.startsWith('/npm/pdf-lib@'))))e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{{const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp));return res}})));return}}
  e.respondWith(caches.match(r).then(m=>m||fetch(r)))}});
 ''', encoding='utf-8')
 # icons: dark disc, cyan orbit ring, "SF" monogram

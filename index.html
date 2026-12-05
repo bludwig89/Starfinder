@@ -184,6 +184,24 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 @media(max-width:600px){.top{position:static}.tabs{top:0!important}.top button{padding:6px 9px}}
 .cbx{width:22px;height:22px;min-height:0;accent-color:var(--vio);vertical-align:middle}
 #print{display:none}
+/* PDF export renders the print pages off screen with the print look */
+.pdfx{position:fixed;left:-20000px;top:0;width:740px;background:#fff;color:#000;font:10.5px/1.35 Inter,system-ui,sans-serif;z-index:-1}
+.pdfx .pp{background:#fff;color:#000;padding:0;margin:0 0 40px;box-shadow:none}.pdfx .pp div,.pdfx .pp td,.pdfx .pp table{background:transparent!important;box-shadow:none!important}.pdfx .pp h2{font-size:12px!important}
+.pdfx .die,.pdfx .upadd,.pdfx .upx,.pdfx .sitb{display:none}
+.pdfx .pp h2{font:700 12px Orbitron,Inter,sans-serif;color:#5a2d91;border-bottom:1px solid #5a2d91;margin:6px 0 4px;padding:0 0 2px;text-transform:uppercase;letter-spacing:.06em;text-shadow:none;background:none;text-align:left}
+.pdfx .pp h2::after,.pdfx .pp h2::before{display:none}
+.pdfx .pp table{width:100%;border-collapse:collapse}
+.pdfx .pp table td,.pdfx .pp table th{padding:2px 4px;font-size:10px;border:1px solid #ccc;color:#000;text-align:left;background:none;font-family:Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.pdfx .pp table th{font-weight:700;background:#f1ecfa}
+.pdfx .pp .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pdfx .pp .phead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #5a2d91;margin-bottom:6px;padding-bottom:2px}
+.pdfx .pp .phead b{font:700 18px "Exo 2",system-ui,sans-serif;color:#000}
+.pdfx .pp .pbox{border:1px solid #999;border-radius:4px;padding:4px 6px;margin-bottom:6px}
+.pdfx .pp .pattr{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;text-align:center}
+.pdfx .pp .pattr div{border:1.5px solid #5a2d91;border-radius:4px;padding:2px}
+.pdfx .pp .pattr b{font:700 16px "Exo 2",system-ui,sans-serif;display:block}
+.pdfx.hidetext .pp{color:transparent}.pdfx.hidetext .pp *{color:transparent!important}
+.pdfx.hidetext .pp h2,.pdfx.hidetext .pp th,.pdfx.hidetext .pp .phead span{color:#5a2d91!important}.pdfx.hidetext .pp th{color:#000!important}
 @media print{
   @page{size:letter;margin:10mm}
   body{background:#fff;color:#000;font-size:10.5px}
@@ -1858,7 +1876,7 @@ function setPath(o,p,v){const ks=p.split('.');let a=o;ks.slice(0,-1).forEach((k,
 function renderTop(){const c=ch(),R=calc(c);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  document.getElementById('top').innerHTML=`<div class="row1"><div class="nm">${esc(c.name||'Unnamed')}<div class="idline">${[['Level',c.level],['Ancestry',c.ancestry+(c.heritage&&c.heritage!==c.ancestry?' ('+c.heritage+')':'')],['Class',c.cls+(c.sub?' · '+c.sub:'')],['Background',c.background||'—']].map(([l,v])=>`<span class="idp"><i>${l}</i>${esc(v)}</span>`).join('')}</div><div class="sub"><span id="sync" class="syncpill">${esc(syncMsg)}</span></div></div>
  <select id="charPick" aria-label="Character">${Object.values(store.chars).map(x=>opt(x.id,x.name||'Unnamed',store.cur)).join('')}</select>
- <button id="newChar">New</button><button id="dupChar">Copy</button>${FB_ON?`<button id="acctBtn">${fbUser?'Account':'Sign in'}</button>`:''}<button id="ioBtn">Save / Load</button><button id="exportBtn" title="Download a Word (.docx) copy of this character — also opens in Pages">Export</button><button id="printBtn">Print</button></div>`;
+ <button id="newChar">New</button><button id="dupChar">Copy</button>${FB_ON?`<button id="acctBtn">${fbUser?'Account':'Sign in'}</button>`:''}<button id="ioBtn">Save / Load</button><button id="exportBtn" title="Download a fillable PDF of the printed sheet: each page as a picture with editable text boxes holding your current values">Export</button><button id="printBtn">Print</button></div>`;
  document.documentElement.style.setProperty('--toph',document.getElementById('top').offsetHeight+'px');{const tb=document.getElementById('tabs');if(tb)document.documentElement.style.setProperty('--tabsh',tb.offsetHeight+'px')}}
 const TABS=[['build','Build'],['sheet','Sheet'],['feats','Feats'],['spells','Spells'],['sessions','Sessions'],['comp','Compendium']];
 function renderTabs(){const T=TABS.slice();if(compSrc(ch()).length)T.splice(4,0,['companion','Companion']);document.getElementById('tabs').innerHTML=T.map(([k,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}
@@ -2361,6 +2379,48 @@ function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
  const cdl=cd.reduce((t,a)=>t+a.length,0);
  const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdl),...u32(off),...u16(0)]);
  return new Blob([...parts,...cd,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+// ---- Export: fillable PDF of the print pages (page picture + editable text fields over every value) ----
+const loadJS=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=()=>no(new Error('Could not load '+u));document.head.append(e)});
+const PDF_LIBS=[['html2canvas','https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'],['PDFLib','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js']];
+// standard PDF fonts only know Windows-1252: swap the sheet's other symbols for plain ones
+const pdfTxt=t=>String(t).replace(/[\u2212\u2013]/g,'-').replace(/\u2014/g,'--').replace(/[\u2018\u2019]/g,"'").replace(/[\u201c\u201d]/g,'"').replace(/\u2610/g,'[ ]').replace(/[\u2612\u2611\u2713\u2714]/g,'[x]').replace(/\u2022/g,'*').replace(/\u2026/g,'...').replace(/[\u25c6\u25c7\u25b2\u25bc\u2b25]/g,'').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/[^\x20-\x7e\u00a0-\u00ff\u20ac\u2022\u2026\u2014\u2013]/g,'');
+async function exportPdf(){const c=ch();toast('Building your PDF…');
+ try{for(const [g,a,b] of PDF_LIBS)if(!window[g]){try{await loadJS(a)}catch(e){await loadJS(b)}}}catch(e){toast('The PDF export needs an internet connection the first time (it loads two helper libraries). '+esc(e.message));return}
+ renderPrint();const box=document.createElement('div');box.className='pdfx';box.innerHTML=document.getElementById('print').innerHTML;document.body.append(box);
+ try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  const {PDFDocument,StandardFonts,rgb}=PDFLib;const pdf=await PDFDocument.create();const F0=await pdf.embedFont(StandardFonts.Helvetica),F1=await pdf.embedFont(StandardFonts.HelveticaBold);const form=pdf.getForm();
+  const PW=612,PH=792,M=28.35,k=0.75,CH=Math.floor((PH-2*M)/k);let fn=0;
+  const isLabel=el=>!!el.closest('h2,th,.phead span');
+  for(const pg of box.querySelectorAll('.pp')){const top=pg.getBoundingClientRect(),lines=[];
+   // every text run outside headings becomes one field per line
+   const tw=document.createTreeWalker(pg,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&!isLabel(n.parentElement)&&getComputedStyle(n.parentElement).display!=='none'?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+   let n;while((n=tw.nextNode())){const cs=getComputedStyle(n.parentElement),fs=parseFloat(cs.fontSize)||10,bold=+cs.fontWeight>=600||cs.fontWeight==='bold',col=cs.color;
+    const re=/\S+\s*/g;let m,cur=null;const r=document.createRange();
+    while((m=re.exec(n.nodeValue))){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const b=r.getClientRects()[0];if(!b)continue;
+     if(cur&&Math.abs(b.top-top.top-cur.t)<fs*0.5&&b.left>=cur.r-2){cur.r=Math.max(cur.r,b.right);cur.b=Math.max(cur.b,b.bottom-top.top);cur.txt+=m[0]}
+     else{if(cur)lines.push(cur);cur={l:b.left-top.left,t:b.top-top.top,r:b.right,b:b.bottom-top.top,txt:m[0],fs,bold,col,ox:top.left,box:n.parentElement.closest('td,.pbox,.pattr div,.phead,div')}}}
+    if(cur)lines.push(cur)}
+   lines.forEach(x=>{x.r=x.r-x.ox;x.txt=x.txt.trim()});
+   // empty table cells get an empty field to type into
+   pg.querySelectorAll('td').forEach(td=>{if(td.textContent.trim())return;const b=td.getBoundingClientRect();if(b.width<8)return;lines.push({l:b.left-top.left+3,t:b.top-top.top+1,r:b.right-top.left-3,b:b.bottom-top.top-1,txt:'',fs:10,bold:false,col:'rgb(0,0,0)',box:null,fixed:1})});
+   // each field reaches to the next field on its line, or to the edge of its box, so there's room to add text
+   lines.forEach(x=>{if(x.fixed||!x.box)return;const bb=x.box.getBoundingClientRect(),cs=getComputedStyle(x.box);let edge=bb.right-top.left-(parseFloat(cs.paddingRight)||0)-1;
+    lines.forEach(y=>{if(y!==x&&y.l>=x.r-1&&y.l<edge&&Math.abs(y.t-x.t)<x.fs*0.6)edge=y.l-2});x.r=Math.max(x.r,edge)});
+   // picture of the page without the field text
+   box.classList.add('hidetext');const cv=await html2canvas(pg,{scale:2,backgroundColor:'#ffffff',logging:false});box.classList.remove('hidetext');
+   const H=pg.scrollHeight;let y0=0;
+   while(y0<H-2){let y1=Math.min(H,y0+CH);if(y1<H){const cut=lines.filter(x=>x.t<y1&&x.b>y1);if(cut.length)y1=Math.min(...cut.map(x=>x.t))-1;if(y1<=y0+50)y1=Math.min(H,y0+CH)}
+    const sc=cv.width/pg.offsetWidth,sl=document.createElement('canvas');sl.width=cv.width;sl.height=Math.ceil((y1-y0)*sc);sl.getContext('2d').drawImage(cv,0,-Math.floor(y0*sc));
+    const png=await pdf.embedPng(sl.toDataURL('image/png'));const page=pdf.addPage([PW,PH]);const w=pg.offsetWidth*k,h=(y1-y0)*k;page.drawImage(png,{x:M,y:PH-M-h,width:w,height:h});
+    lines.filter(x=>x.t>=y0-1&&x.t<y1).forEach(x=>{const tf=form.createTextField('f'+(++fn));const txt=pdfTxt(x.txt);tf.setText(txt);
+     const m2=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(x.col)||[0,0,0,0];
+     tf.addToPage(page,{x:M+x.l*k-1,y:PH-M-(x.b-y0)*k-1,width:Math.max(12,(x.r-x.l)*k+2),height:Math.max(8,(x.b-x.t)*k+2),font:x.bold?F1:F0,textColor:rgb(m2[1]/255,m2[2]/255,m2[3]/255),backgroundColor:undefined,borderColor:undefined,borderWidth:0});
+     tf.setFontSize(Math.max(5,x.fs*k));tf.updateAppearances(x.bold?F1:F0)});
+    y0=y1}}
+  const bytes=await pdf.save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=`${(c.name||'Character').replace(/[\\/:*?"<>|]+/g,'')} - Starfinder 2e.pdf`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  toast(`PDF ready: ${pdf.getPageCount()} pages with ${fn} editable fields.`)}
+ catch(e){console.error(e);toast('PDF export failed: '+esc(e.message||String(e)))}
+ finally{box.remove()}}
 function exportDocx(){const c=ch(),R=calc(c),an=ANC[c.ancestry],k=CLS[c.cls],ar=armorOf(c),sh=byName(S,c.shield),bg=byName(BG,c.background),he=byName(HE,c.heritage);const hpc=c.hp.cur==null?R.hpMax:c.hp.cur;
  const X=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
  const ACC='5B3FD6',HEAD='1F3A68';
@@ -2656,7 +2716,7 @@ document.addEventListener('click',e=>{const sb=e.target.closest('[data-step]');i
   persist();renderTop();toast(esc(msg));return}
  if(id==='newChar'){const n=blank();store.chars[n.id]=n;store.cur=n.id;tab='build';commit();return}
  if(id==='dupChar'){const n=JSON.parse(JSON.stringify(c));n.id=uid();n.name=(c.name||'Character')+' (copy)';store.chars[n.id]=n;store.cur=n.id;commit();return}
- if(id==='exportBtn'){exportDocx();return}
+ if(id==='exportBtn'){exportPdf();return}
  if(id==='printBtn'){openPrint();return}
  if(id==='ioBtn'){openIO();return}
  if(id==='acctBtn'){openAccount();return}
