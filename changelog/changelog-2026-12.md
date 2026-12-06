@@ -91,3 +91,4 @@ Every change and addition, oldest first. Times are US Central. Days are separate
 
 ## 2026-12-05
 - **15:45** — Export now downloads a fillable PDF instead of a Word file: the print pages as pictures with editable text boxes holding your current values (no calculations, dropdowns or buttons). Long pages continue onto extra PDF pages. The web app caches the two PDF libraries after the first export.
+- **21:00** — PDF export now looks like the screen: the Sheet, Feats, Spells and Companion tabs in the dark theme with the same card sizes and positions (desktop layout, even from a phone), cut into Letter pages, with editable text boxes over every value.
